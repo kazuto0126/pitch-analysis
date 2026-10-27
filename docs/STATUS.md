@@ -1,11 +1,27 @@
 # 進度摘要
 
-更新：2026-10-27（台灣）。[目前成果與下一步](MOTION_ANALYSIS_V1.md)；[完整歷史紀錄](current_status.md)。
+更新：2026-10-27（台灣）。[唯一主計畫與下一步](PROJECT_PLAN.md)；[既有描述性成果](MOTION_ANALYSIS_V1.md)；[完整歷史紀錄](current_status.md)。
 
 **Phase 1 = PASSED；Native interface integration = PASSED；Phase 2 自動可靠性仍 NOT PASSED。**
 **Phase3第一個描述性曲線交付 = COMPLETE；Phase3整體尚未驗收。**
 
-## 目前：描述性交付已收束為可攜03包
+## 目前：六投手資料庫與全自動相似度主計畫
+
+使用者已確認六位：山本、大谷、Tyler Glasnow、Blake Snell、Clayton Kershaw、Tarik Skubal。
+左右投各三位、只與同慣用手比較；每人目標五顆，合計三十顆參考球。
+使用者查詢是固定後方／全身完整的單球 MP4，包含自拍；整次不能要求人工選框、標事件、選左右投或填 JSON。
+參考庫管理與開發驗收可以人工覆核，與每次查詢的全自動要求分開。
+
+[PROJECT_PLAN](PROJECT_PLAN.md)已寫定 G0–G6、12/15 目標、11/7 自動路徑檢查點、
+11/21 方法／測試清單凍結、12＋8 獨立輸入與十八題有限盲評，以及不達標的停止／變更規則。
+G0 COMPLETE；G1–G6 尚未開始。下一項 G1 要實際補上自動選人、投球側、動作窗口與新查詢證據入口。
+六人庫尚未完成；自拍適用性、相似度與全自動仍待實作及驗收，不能沿用既有人工接受來宣稱已通過。
+
+本輪只修改計畫與入口／需求文件，未推論、分析、改 core 或重跑相同 suite。
+最近產品程式仍為 Python 1341 passed／0 failed／2 skipped、Node 23 passed。
+Phase 2 自動可靠性與 Phase 3 整體狀態保持，不以新 MVP 計畫改寫。
+
+## 已完成：描述性交付已收束為可攜03包
 
 [03單一入口與ZIP](phase3_portable_review_20261026.md#最新整合交付03)包含九球原片／overlay、
 單投手整合報告／摘要、區段內讀值、兩投手並列曲線、時距對照與全部回看頁。
@@ -13,7 +29,7 @@
 只有副本呈現路徑重定向，數字、人工標籤、未知與素材資格不變；01／02包及原分析結果保留。
 本輪無產品碼修改、新分析／GT或完整suite重跑，最近仍1341 passed／0 failed／2 skipped，Node23 passed。
 實際播放未覆核、Phase狀態保持；[交付／ZIP SHA紀錄](dataset_selections/phase3_portable_review_20261027_03.json)。
-目前描述性第一版的功能與觀看交付已完成；相似度的特徵、正規化與驗收規則仍待下一階段定義。
+描述性第一版的功能與觀看交付已完成；後續相似度設計與驗收依上列新主計畫，尚未實作。
 
 ## 前段：兩投手完整曲線可同刻度並列回看
 

@@ -1,4 +1,4 @@
-# Current status — Current descriptive delivery consolidated as portable03
+# Current status — Six-pitcher automatic similarity plan frozen
 
 Updated: 2026-10-27 (Asia/Taipei)
 
@@ -6,6 +6,31 @@ Updated: 2026-10-27 (Asia/Taipei)
 **Native interface integration = PASSED (cached compatibility and optional live COCO17 entry).**
 **Phase 2 evaluation = COMPLETE; Phase 2 = NOT PASSED (automatic reliability degraded).**
 **User-authorized Phase3 first descriptive motion delivery = COMPLETE; overall Phase3 NOT EVALUATED.**
+
+The execution authority is now [PROJECT_PLAN](PROJECT_PLAN.md), version1.0 dated
+2026-10-27. The user confirmed Yamamoto, Ohtani, Tyler Glasnow, Blake Snell,
+Clayton Kershaw and Tarik Skubal, with comparisons restricted to matching throwing
+side. The target is a local, fully automatic single-pitch upload-to-comparison
+prototype by2026-12-15, including compatible rear-view self-recordings. Query
+users must not choose a person box, label events/handedness or edit JSON.
+Offline database curation and independent development review remain distinct.
+
+G0 planning is COMPLETE; G1–G6 are NOT STARTED. G1 is the next work unit:
+automatic subject initialization, throwing-side assessment, activity window and
+a separate automatic-unreviewed query contract, followed by initial comparison.
+The existing reviewed-input loader must not be weakened or supplied fabricated
+human acceptance. The6-pitcher/30-pitch reference release is not yet built.
+The plan records milestone dates, frozen comparison design, development-only
+policy decisions,12 suitable plus8 unsuitable independent queries,18 bounded
+blind comparisons, release criteria and explicit failure/change handling.
+It replaces descriptive-report extensions as the future work sequence.
+
+This is a planning/documentation-only checkpoint: no product code, inference,
+analysis, GT edits, reference promotion or new test run. Same-code test evidence
+remains1341 passed/0 failed/2 skipped, prior Node23 passed. Earlier phase statuses
+remain unchanged; MVP release criteria do not redefine Phase2 acceptance.
+
+## Prior completed descriptive delivery
 
 The [portable03 delivery](phase3_portable_review_20261026.md#最新整合交付03) now consolidates
 all current descriptive outputs, source media and review pages in one standalone
@@ -46,9 +71,10 @@ SVG geometry/metadata/text stay unchanged apart from href presentation paths.
 Original JSON paths remain provenance, with a package source mapping; this is a
 viewing/data-check bundle, not a directly rerunnable model/runtime environment.
 
-Current bounded descriptive tools and viewing delivery are complete. Quantitative
-motion similarity still needs an explicit feature, normalization and evaluation
-scope; this packaging does not add those rules. Automatic Phase2 reliability
+Current bounded descriptive tools and viewing delivery are complete. At the time
+of this package, quantitative similarity had no frozen scope; the later
+PROJECT_PLAN now specifies its baseline and evaluation, without implementation.
+This packaging itself does not add those rules. Automatic Phase2 reliability
 remains NOT PASSED and overall Phase3 NOT EVALUATED. Browser playback remains
 unverified. Same-code tests remain1341 passed/0 failed/2 skipped, prior Node23
 passed; no identical suite rerun for a packaging/docs-only change.
