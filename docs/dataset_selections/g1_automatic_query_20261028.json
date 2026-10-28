@@ -1,0 +1,101 @@
+{
+  "schema_version": "g1-automatic-query-checkpoint-v1",
+  "date": "2026-10-28",
+  "plan": "docs/PROJECT_PLAN.md",
+  "g1_status": "IN_PROGRESS",
+  "delivered_scope": "MP4-only technical inspection, full-frame detector orchestration, automatic initial subject and fixed association",
+  "not_implemented": [
+    "native_pose_query_entry",
+    "throwing_side",
+    "motion_window",
+    "initial_distance",
+    "self_recording_validation"
+  ],
+  "new_detector_calls": 0,
+  "new_pose_calls": 0,
+  "phase2_automatic_reliability": "NOT_PASSED",
+  "human_acceptance_fabricated": false,
+  "source_refs": [
+    {
+      "path": "src/pitch_analysis/query/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/pitch_analysis/query/input.py",
+      "sha256": "0aa0324d7e86f651e920f81a9780a02752b3f02d444000b5dfac624ea2333f68"
+    },
+    {
+      "path": "src/pitch_analysis/query/subject.py",
+      "sha256": "13d01c50bc6d032996d4ae3460ba7416b82a9e62c79070401d20a170ad8fcb94"
+    },
+    {
+      "path": "src/pitch_analysis/query/preparation.py",
+      "sha256": "e3afd4835448b43c962f807e05695e3d261020744c3cfeff481f4864db66bbcb"
+    },
+    {
+      "path": "src/pitch_analysis/cli.py",
+      "sha256": "097ff7dbc3d8482e419e7c0ab3ea4e23162725b89ffe8c7d2f9fe7f17cc6831d"
+    },
+    {
+      "path": "tests/test_query_input.py",
+      "sha256": "318ff1fb84c42b849c209fad3c108c6b865029bf74bbb00b76389f93e3d065f7"
+    },
+    {
+      "path": "tests/test_query_subject.py",
+      "sha256": "6de892d7117ea26c93e333a4410a063b58cdd3fc9c4e2427ab3a645ef7b856d0"
+    },
+    {
+      "path": "tests/test_query_preparation.py",
+      "sha256": "5087df7a30b3249e43f522297c840cb9979b135aee25c764f812656aa4442c4d"
+    }
+  ],
+  "development_results": {
+    "path": "analysis_results/g1_automatic_query_20261028_01/development_results.json",
+    "sha256": "a0160ce6b9228e6402a6c05af9d89be322f20c11cb0def1ef2468290fb6c9c8d"
+  },
+  "geometry_validation_recheck": {
+    "path": "analysis_results/g1_automatic_query_20261028_01/geometry_validation_recheck.json",
+    "sha256": "6a1b5b68f8c935f3a0d8f52547a6e99df75c13744c12f9066bc5517148299ab6"
+  },
+  "validation": {
+    "tests_run_unique": 1381,
+    "passed": 1379,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 2,
+    "full_suite": {
+      "path": "analysis_results/g1_automatic_query_20261028_01/verified_suite/test_results.json",
+      "sha256": "4c7504a00b3d0ef939d72f353253a5673ac1e420863714e8cae9adcb24e78f0d"
+    },
+    "junction_retry": {
+      "path": "analysis_results/g1_automatic_query_20261028_01/verified_suite/junction_retry/test_results.json",
+      "sha256": "345fc3d5bcacba3aeb33b2d388501cc2771bf1fd75f25229b6d8c18659a03ef8"
+    },
+    "formal_five_video_e2e_enabled": true,
+    "new_tests": 38,
+    "new_test_breakdown": {
+      "input": 12,
+      "subject": 13,
+      "preparation_and_cli": 13
+    },
+    "real_rtmpose_calls": 0,
+    "real_detector_calls": 0,
+    "node_changed": false,
+    "last_node_passed": 23
+  },
+  "development_summary": {
+    "technical_ready": 9,
+    "source_frames": 2161,
+    "compatible_full_frame_sources": 8,
+    "automatic_selected": 8,
+    "initial_box_agreement": 8,
+    "incompatible_cached_sources": 1
+  },
+  "results_scope": "Known development clips, cached all-candidate replay; not cold end-to-end query or generalization",
+  "excluded_cached_source": "Ohtani supplement_002: historical manual crop and ROI",
+  "missing_development_material": [
+    "rear-view self-recorded right-handed pitch",
+    "rear-view self-recorded left-handed pitch",
+    "left-handed development capture"
+  ]
+}

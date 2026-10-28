@@ -1,6 +1,6 @@
-# Current status — Six-pitcher automatic similarity plan frozen
+# Current status — G1 MP4-only query inspection and automatic initialization
 
-Updated: 2026-10-27 (Asia/Taipei)
+Updated: 2026-10-28 (Asia/Taipei)
 
 **Phase 1 = PASSED.**
 **Native interface integration = PASSED (cached compatibility and optional live COCO17 entry).**
@@ -15,7 +15,7 @@ prototype by2026-12-15, including compatible rear-view self-recordings. Query
 users must not choose a person box, label events/handedness or edit JSON.
 Offline database curation and independent development review remain distinct.
 
-G0 planning is COMPLETE; G1–G6 are NOT STARTED. G1 is the next work unit:
+G0 planning is COMPLETE; G1 is IN PROGRESS; G2–G6 are NOT STARTED. G1 is the current work unit:
 automatic subject initialization, throwing-side assessment, activity window and
 a separate automatic-unreviewed query contract, followed by initial comparison.
 The existing reviewed-input loader must not be weakened or supplied fabricated
@@ -25,10 +25,23 @@ policy decisions,12 suitable plus8 unsuitable independent queries,18 bounded
 blind comparisons, release criteria and explicit failure/change handling.
 It replaces descriptive-report extensions as the future work sequence.
 
-This is a planning/documentation-only checkpoint: no product code, inference,
-analysis, GT edits, reference promotion or new test run. Same-code test evidence
-remains1341 passed/0 failed/2 skipped, prior Node23 passed. Earlier phase statuses
-remain unchanged; MVP release criteria do not redefine Phase2 acceptance.
+The earlier G0 checkpoint was planning-only. The later [G1 query entry](automatic_query.md)
+adds metadata-free MP4 technical inspection, local source snapshots, bounded full-frame
+person detection and automatic foreground initialization using the fixed association.
+It stops at subject_prepared, not compared; pose, side/window and initial distance remain pending.
+No human acceptance is fabricated, and the reviewed-input loader stays unchanged.
+
+Nine real MP4s/2161 frames pass exact-fraction native PTS inspection. Eight full-frame
+cached candidate streams/1840 frames select the prior accepted initial boxes, with0
+different trajectory boxes. Ohtani002's321-frame historical manual-crop evidence is
+rejected for automatic replay. This is development replay, not a cold full query or
+self-recording generalization test; new detector/pose calls are0.
+
+Added38 tests. The complete suite has1381 unique cases; after8 junction capability
+retries the result is1379 passed/0 failed/2 skipped, including the formal five-video
+E2E. Two file-symlink capability cases remain skipped. JS is unchanged; prior Node23
+passed. [Sources/results](dataset_selections/g1_automatic_query_20261028.json).
+Earlier phase statuses remain unchanged; MVP release criteria do not redefine Phase2 acceptance.
 
 ## Prior completed descriptive delivery
 

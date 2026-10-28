@@ -27,6 +27,9 @@ def _emit(value: object) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Quality-aware 2-D pitching analysis.")
     commands = parser.add_subparsers(dest="command", required=True)
+    automatic_query = commands.add_parser("prepare-automatic-query", help="G1 intermediate: inspect one MP4, detect full frames and select a subject automatically; no pose or similarity yet")
+    automatic_query.add_argument("mp4")
+    automatic_query.add_argument("--output", required=True)
     skeleton_prepare = commands.add_parser("prepare-skeleton", help="Standard skeleton flow: prepare numbered first-frame people for operator selection")
     skeleton_prepare.add_argument("mp4")
     skeleton_prepare.add_argument("metadata_json")
@@ -208,6 +211,18 @@ def main() -> None:
         command.add_argument("--min-visibility", type=float, default=0.5)
         command.add_argument("--min-presence", type=float, default=0.5)
     args = parser.parse_args()
+    if args.command == "prepare-automatic-query":
+        from pathlib import Path
+        from .query.preparation import prepare_automatic_query
+        try:
+            result = prepare_automatic_query(Path.cwd(), args.mp4, args.output)
+            _emit(result)
+            if result["status"] != "subject_prepared":
+                raise SystemExit(1)
+        except (ValueError, OSError, RuntimeError) as error:
+            _emit({"status": "failed", "error": str(error)})
+            raise SystemExit(1)
+        return
     if args.command == "review-native-motion-alignment":
         from pathlib import Path
         from .analysis.native_motion_alignment_viewer import write_alignment_viewer

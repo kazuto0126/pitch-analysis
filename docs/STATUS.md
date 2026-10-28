@@ -1,6 +1,6 @@
 # 進度摘要
 
-更新：2026-10-27（台灣）。[唯一主計畫與下一步](PROJECT_PLAN.md)；[既有描述性成果](MOTION_ANALYSIS_V1.md)；[完整歷史紀錄](current_status.md)。
+更新：2026-10-28（台灣）。[唯一主計畫與下一步](PROJECT_PLAN.md)；[既有描述性成果](MOTION_ANALYSIS_V1.md)；[完整歷史紀錄](current_status.md)。
 
 **Phase 1 = PASSED；Native interface integration = PASSED；Phase 2 自動可靠性仍 NOT PASSED。**
 **Phase3第一個描述性曲線交付 = COMPLETE；Phase3整體尚未驗收。**
@@ -14,11 +14,15 @@
 
 [PROJECT_PLAN](PROJECT_PLAN.md)已寫定 G0–G6、12/15 目標、11/7 自動路徑檢查點、
 11/21 方法／測試清單凍結、12＋8 獨立輸入與十八題有限盲評，以及不達標的停止／變更規則。
-G0 COMPLETE；G1–G6 尚未開始。下一項 G1 要實際補上自動選人、投球側、動作窗口與新查詢證據入口。
+G0 COMPLETE；G1 IN PROGRESS；G2–G6 尚未開始。[G1入口](automatic_query.md)已實作MP4-only完整技術檢查、全畫面偵測、自動初始化與幾何追蹤。
+九片2161格技術檢查9/9；八片1840格完整候選重放8/8起始框與先前接受相同，軌跡框差異0。
+大谷002舊人物候選帶人工crop，拒絕作全自動重放證據。這輪新模型呼叫0，不算陌生片完整query驗收。
+下一段仍是G1：原生pose接線、投球側、動作窗口、初步距離及左投／自拍；不能用人工seed或review補成自動通過。
 六人庫尚未完成；自拍適用性、相似度與全自動仍待實作及驗收，不能沿用既有人工接受來宣稱已通過。
 
-本輪只修改計畫與入口／需求文件，未推論、分析、改 core 或重跑相同 suite。
-最近產品程式仍為 Python 1341 passed／0 failed／2 skipped、Node 23 passed。
+G0規劃檢查點沒有修改產品碼或重跑suite。後續G1新增獨立query模組與CLI；既有模型、追蹤政策、gate、raw與GT不變。
+G1新增38項測試已通過；完整suite共1381項，八項junction補跑後為1379 passed／0 failed／2 skipped，含正式五球E2E。
+兩項skip仍為Windows檔案symlink能力限制；原JS未改，最近Node23 passed。[測試與來源紀錄](dataset_selections/g1_automatic_query_20261028.json)。
 Phase 2 自動可靠性與 Phase 3 整體狀態保持，不以新 MVP 計畫改寫。
 
 ## 已完成：描述性交付已收束為可攜03包
