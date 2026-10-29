@@ -73,6 +73,14 @@ reports and do not assert that the original invocation exited0.
 The user confirmed on10/29 that left/right self-recorded development inputs are
 not currently available. They remain a G1 material dependency; existing broadcast
 inputs can support initial-distance implementation but cannot substitute for those tests.
+The subsequent left and right picher folder contains two screen-recorded broadcast
+sources: technical preflight ready at30 FPS,557/708 frames, but sampled images
+contain multiple deliveries, camera cuts and player UI. They are not suitable as
+supplied single-pitch queries and do not fulfill self-recording development.
+No new inference or input modification was performed; supplier preparation is
+needed before broadcast development use. This is an assistant source review,
+not an implemented automatic cut/multi-pitch detector or a new human GT.
+[Source evidence](dataset_selections/g1_supplied_videos_20261029.json).
 Earlier phase statuses remain unchanged; MVP release criteria do not redefine Phase2 acceptance.
 
 ## Prior completed descriptive delivery

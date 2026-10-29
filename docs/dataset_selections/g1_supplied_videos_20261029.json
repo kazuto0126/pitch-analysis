@@ -1,0 +1,148 @@
+{
+  "schema_version": "g1-supplied-video-suitability-v1",
+  "date": "2026-10-29",
+  "plan": "docs/PROJECT_PLAN.md",
+  "g1_status": "IN_PROGRESS",
+  "sources": [
+    {
+      "source_id": "source_001",
+      "filename": "螢幕錄製 2026-10-29 203040.mp4",
+      "source_ref": {
+        "path": "left and right picher/螢幕錄製 2026-10-29 203040.mp4",
+        "sha256": "c843708fab91c349c3dbb63ca2db424021119c757111f45a58f52dc52016168d"
+      },
+      "technical_ref": {
+        "path": "analysis_results/g1_supplied_videos_20261029_01/source_001_technical.json",
+        "sha256": "8b9ebc4b8b8243eea14b0baa30a9a626ffc72ac1dae1b2632005f5012e92cfc9"
+      },
+      "source_unchanged": true,
+      "inspection_seconds": 4.313000000023749,
+      "status": "ready_for_detection",
+      "reason_codes": [],
+      "development_candidate": true,
+      "source_type_confirmed": "screen_recorded_broadcast",
+      "new_detector_calls": 0,
+      "new_pose_calls": 0,
+      "self_recorded_pitching": false,
+      "dimensions": [
+        698,
+        840
+      ],
+      "fps_fraction": "30/1",
+      "frame_count": 557,
+      "duration_seconds": 18.566666666666666,
+      "contact_sheet_ref": {
+        "path": "analysis_results/g1_supplied_videos_20261029_01/source_001_contact_sheet.png",
+        "sha256": "6827ed41d41f7447a035d5dbdba7b3962ec90a89add221a8189730c0dceca54e"
+      },
+      "sampled_frame_indices": [
+        0,
+        51,
+        101,
+        152,
+        202,
+        253,
+        303,
+        354,
+        404,
+        455,
+        505,
+        556
+      ],
+      "visual_suitability": "not_suitable_as_supplied",
+      "visual_reason_codes": [
+        "multiple_delivery_segments",
+        "camera_cuts",
+        "playback_interface_in_image"
+      ],
+      "visual_review_scope": "assistant inspection of twelve sampled frames; not full video ground truth",
+      "single_pitch": false,
+      "playback_speed_verified": null,
+      "unique_pitch_count": null,
+      "throwing_side_verified": null,
+      "native_camera_fps_verified": null,
+      "reference_promotion": false,
+      "eligible_for_query_model_run_in_this_review": false
+    },
+    {
+      "source_id": "source_002",
+      "filename": "螢幕錄製 2026-10-29 203153.mp4",
+      "source_ref": {
+        "path": "left and right picher/螢幕錄製 2026-10-29 203153.mp4",
+        "sha256": "1f537cbfa54a7647feedc6e5195f6a584f9024ec7dc913725e8660e65338540e"
+      },
+      "technical_ref": {
+        "path": "analysis_results/g1_supplied_videos_20261029_01/source_002_technical.json",
+        "sha256": "27f655bdd9ad49b26098415691613d687eb694bf8f1043d6b2d2e392c4c8ecd6"
+      },
+      "source_unchanged": true,
+      "inspection_seconds": 2.125,
+      "status": "ready_for_detection",
+      "reason_codes": [],
+      "development_candidate": true,
+      "source_type_confirmed": "screen_recorded_broadcast",
+      "new_detector_calls": 0,
+      "new_pose_calls": 0,
+      "self_recorded_pitching": false,
+      "dimensions": [
+        632,
+        658
+      ],
+      "fps_fraction": "30/1",
+      "frame_count": 708,
+      "duration_seconds": 23.6,
+      "contact_sheet_ref": {
+        "path": "analysis_results/g1_supplied_videos_20261029_01/source_002_contact_sheet.png",
+        "sha256": "72c8c6057096bfdc4b97907739b30326305666753e75815e319d516bde753f28"
+      },
+      "sampled_frame_indices": [
+        0,
+        64,
+        129,
+        193,
+        257,
+        321,
+        386,
+        450,
+        514,
+        578,
+        643,
+        707
+      ],
+      "visual_suitability": "not_suitable_as_supplied",
+      "visual_reason_codes": [
+        "multiple_delivery_segments",
+        "camera_cuts",
+        "playback_interface_in_image"
+      ],
+      "visual_review_scope": "assistant inspection of twelve sampled frames; not full video ground truth",
+      "single_pitch": false,
+      "playback_speed_verified": null,
+      "unique_pitch_count": null,
+      "throwing_side_verified": null,
+      "native_camera_fps_verified": null,
+      "reference_promotion": false,
+      "eligible_for_query_model_run_in_this_review": false
+    }
+  ],
+  "new_detector_calls": 0,
+  "new_pose_calls": 0,
+  "automatic_visual_rejection_claim": false,
+  "self_recording_development_requirement_fulfilled": false,
+  "query_input_rules_changed": false,
+  "needed_for_broadcast_development": [
+    "supplier-delivered continuous full-body single-pitch MP4 with preparation and follow-through",
+    "no camera cuts, replay, speed changes or player UI over the action",
+    "preserve source provenance; screen-recording FPS is not proof of original camera FPS"
+  ],
+  "needed_for_self_recording_development": "one left-handed and one right-handed fixed rear-view full-body single pitch filmed directly by a camera",
+  "next_plan_work": "G1 initial-distance implementation using existing development evidence",
+  "source_mapping_ref": {
+    "path": "analysis_results/g1_supplied_videos_20261029_01/source_mapping.json",
+    "sha256": "152b33507b845c21d96a3bdec8f588af6aa3eceb02a84977c556aa9743d1b374"
+  },
+  "contact_sheets_ref": {
+    "path": "analysis_results/g1_supplied_videos_20261029_01/contact_sheets.json",
+    "sha256": "0ff79083e3435c650680b75728ed8484d397c79e97447b97eac63f8dc4c3b488"
+  }
+}

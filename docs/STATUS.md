@@ -26,6 +26,7 @@ G0規劃檢查點沒有修改產品碼或重跑suite。後續G1新增獨立query
 10/28 G1新增38項測試、完整suite八項junction補跑後1379 passed／0 failed／2 skipped，含正式五球E2E。[前輪紀錄](dataset_selections/g1_automatic_query_20261028.json)。
 10/29再新增38項測試，query相關76項通過。完整suite共1419項，八項junction補跑後1417 passed／0 failed／2 skipped，含正式五球E2E；兩項skip為Windows檔案symlink能力限制。[本次測試與來源SHA](dataset_selections/g1_automatic_query_20261029.json)。
 使用者10/29確認目前沒有左右投自拍開發片，列為G1待補素材；初步距離可先用既有轉播開發來源推進，不能替代自拍驗收。
+其後提供left and right picher資料夾的兩支螢幕錄影：技術檢查皆通過（30 FPS、557／708格），但畫面包含多段投球、切鏡與播放介面，不能直接當連續單球或自拍樣本。保留為供片端待整理來源；本次未跑模型、未改原片。[素材檢查紀錄](dataset_selections/g1_supplied_videos_20261029.json)。
 原JS未改，最近Node23 passed。
 測試執行器已知問題：完整suite輸出successful=true、0 failures/errors且log為OK，工具最後回報該次外層退出碼1，原因尚未定位；八項junction補跑退出0。上述測試數字依完整逐項報告，不把原始命令寫成退出0。
 Phase 2 自動可靠性與 Phase 3 整體狀態保持，不以新 MVP 計畫改寫。
