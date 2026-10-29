@@ -81,6 +81,17 @@ No new inference or input modification was performed; supplier preparation is
 needed before broadcast development use. This is an assistant source review,
 not an implemented automatic cut/multi-pitch detector or a new human GT.
 [Source evidence](dataset_selections/g1_supplied_videos_20261029.json).
+The user then authorized independent online sourcing. Two main public rear-view
+bullpen development candidates were acquired and exercised without human query
+inputs: Zac Grand122 frames/24 FPS in123.754s (LEFT) and Baily Bethke151 frames/
+30 FPS in143.447s (RIGHT), both motion_prepared with overlays. Source-side claims
+were used only after the automatic decisions. Low FPS, near-edge cap framing,
+unverified capture/mirror provenance and redistribution rights remain explicit.
+An earlier tentative RIGHT source claim was withdrawn, with its original run
+retained and excluded from side agreement. Total new detector/pose calls are532
+each, including that259-frame run. Core/policy/runtime are unchanged; previous11
+implementation/configuration SHA references match. No identical full-suite rerun.
+[Sources, qualifications and results](public_development_sources.md).
 Earlier phase statuses remain unchanged; MVP release criteria do not redefine Phase2 acceptance.
 
 ## Prior completed descriptive delivery

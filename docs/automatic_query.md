@@ -2,6 +2,8 @@
 
 更新：2026-10-29。範圍依 [PROJECT_PLAN](PROJECT_PLAN.md) 的 G1。
 
+使用者其後授權自行尋找網路開發素材；已取得的後方左右投候選、來源與限制見[公開開發素材](public_development_sources.md)。新素材只作開發，不混入reference或G5獨立驗收。
+
 目前已實作 MP4-only 技術檢查、來源快照、全畫面人物偵測、自動初始化、固定幾何追蹤、已採用 RTMPose 原生17點、投球側與活動窗口。
 這是中間步驟；尚未接相似度，不是完成的查詢產品。G1 仍 IN PROGRESS。
 

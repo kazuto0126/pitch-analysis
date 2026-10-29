@@ -27,6 +27,9 @@ G0規劃檢查點沒有修改產品碼或重跑suite。後續G1新增獨立query
 10/29再新增38項測試，query相關76項通過。完整suite共1419項，八項junction補跑後1417 passed／0 failed／2 skipped，含正式五球E2E；兩項skip為Windows檔案symlink能力限制。[本次測試與來源SHA](dataset_selections/g1_automatic_query_20261029.json)。
 使用者10/29確認目前沒有左右投自拍開發片，列為G1待補素材；初步距離可先用既有轉播開發來源推進，不能替代自拍驗收。
 其後提供left and right picher資料夾的兩支螢幕錄影：技術檢查皆通過（30 FPS、557／708格），但畫面包含多段投球、切鏡與播放介面，不能直接當連續單球或自拍樣本。保留為供片端待整理來源；本次未跑模型、未改原片。[素材檢查紀錄](dataset_selections/g1_supplied_videos_20261029.json)。
+使用者再授權自行上網找片，已取得[公開後方牛棚開發候選](public_development_sources.md)：左投Zac122格／24 FPS、右投Baily151格／30 FPS，各從MP4自動跑到motion_prepared與overlay，123.754／143.447秒，判LEFT／RIGHT；來源側沒有送入query。
+左投低於建議30FPS、右投帽頂接近上緣，原始裝置格率／鏡像與再散布授權仍未獨立確認，僅留本機候選。另支最初誤列右投的來源已撤回分類並保留原始執行，不計入符合數。
+這輪主候選各273次人物／pose，加上分類未定候選各259次，共各532次；模型、政策與核心程式SHA保持，未重跑相同完整suite。[來源／結果紀錄](dataset_selections/g1_public_sources_20261029.json)。G1仍IN PROGRESS，下一項為初步距離與完整性／來源資格處理。
 原JS未改，最近Node23 passed。
 測試執行器已知問題：完整suite輸出successful=true、0 failures/errors且log為OK，工具最後回報該次外層退出碼1，原因尚未定位；八項junction補跑退出0。上述測試數字依完整逐項報告，不把原始命令寫成退出0。
 Phase 2 自動可靠性與 Phase 3 整體狀態保持，不以新 MVP 計畫改寫。

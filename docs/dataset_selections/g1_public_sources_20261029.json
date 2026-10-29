@@ -1,0 +1,213 @@
+{
+  "schema_version": "g1-public-development-source-checkpoint-v1",
+  "date": "2026-10-29",
+  "plan": "docs/PROJECT_PLAN.md",
+  "user_authorization": "user authorized independent online material sourcing on2026-10-29",
+  "g1_status": "IN_PROGRESS",
+  "query_code_commit": "2fd5d6c01423d7dfa5ec8a6e50413aac0e929565",
+  "clips": [
+    {
+      "clip_id": "public_left_001",
+      "video_id": "VQRsF_d_3AE",
+      "side": "LEFT",
+      "webpage_url": "https://www.youtube.com/watch?v=VQRsF_d_3AE",
+      "source_title": "Zac Grand pitching mechanics (back view)Class of 2017 LHP",
+      "uploader": "Zac Grand",
+      "upload_date": "20170413",
+      "source_type": "public_self_recorded_bullpen",
+      "source_license": null,
+      "redistribution_permission_verified": false,
+      "source_ref": {
+        "path": "input/public_development_20261029_01/youtube_originals/VQRsF_d_3AE.mp4",
+        "sha256": "1ae30005ab03442898ad34cec49cfdfed12b71dc2721e50da6248ac1754ffdb4"
+      },
+      "clip_ref": {
+        "path": "input/public_development_20261029_01/clips/public_left_001.mp4",
+        "sha256": "1ae30005ab03442898ad34cec49cfdfed12b71dc2721e50da6248ac1754ffdb4"
+      },
+      "technical_ref": {
+        "path": "analysis_results/g1_public_sources_20261029_01/public_left_001_technical.json",
+        "sha256": "d823b89893e96ba3c0ede17cadea10e818a2c752ad527bd6dde3f4b26b91c29d"
+      },
+      "start": 0,
+      "end": 121,
+      "fps": "24/1",
+      "transforms": [
+        "byte-identical local copy; no re-encoding"
+      ],
+      "frame_count": 122,
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "duration_seconds": 5.083333333333333,
+      "technical_status": "ready_for_detection",
+      "pts_max_deviation_ms": 0.0003333333333333333,
+      "automatic_result": {
+        "clip_id": "public_left_001",
+        "status": "motion_prepared",
+        "stage": "awaiting_similarity_implementation",
+        "elapsed_seconds": 123.75397399999201,
+        "expected_side_from_source_screening": "LEFT",
+        "predicted_side": "LEFT",
+        "reason_codes": [],
+        "error": null,
+        "new_detector_calls_attempted": 122,
+        "new_pose_calls_attempted": 122,
+        "formal_acceptance": false,
+        "source_review_read_by_query": false,
+        "job_ref": {
+          "path": "analysis_results/g1_public_sources_20261029_01/cold_queries/public_left_001/job.json",
+          "sha256": "8bbe6e9a3ece2cc48b63ef6f218c472a2b0cf77d4016f982ac95cdc571828999"
+        }
+      },
+      "recommended_30fps_met": false,
+      "original_camera_fps_independently_verified": false,
+      "mirroring_independently_verified": false,
+      "local_development_only": true,
+      "formal_reference": false,
+      "final_acceptance_input": false,
+      "output_inspection_ref": {
+        "path": "analysis_results/g1_public_sources_20261029_01/public_left_001_output_inspection.json",
+        "sha256": "10d9f7ce9aed51b50f5fdf7fb0c3cac0bdb78968ed3f288553d8286842446082"
+      }
+    },
+    {
+      "clip_id": "public_right_002",
+      "video_id": "szAi9WKDMh4",
+      "side": "RIGHT",
+      "webpage_url": "https://www.youtube.com/watch?v=szAi9WKDMh4",
+      "source_title": "Baily Bethke RHP Back view bullpen",
+      "uploader": "Baily Bethke",
+      "upload_date": "20190211",
+      "source_type": "public_self_recorded_bullpen",
+      "source_license": null,
+      "redistribution_permission_verified": false,
+      "source_ref": {
+        "path": "input/public_development_20261029_01/youtube_originals/szAi9WKDMh4.mp4",
+        "sha256": "3dfbfece249323b838150017fd78003de1f106822119e655ce4f933626f1bdc2"
+      },
+      "clip_ref": {
+        "path": "input/public_development_20261029_01/clips/public_right_002.mp4",
+        "sha256": "531bdfdfcd4c31e25028749be3468c1d3e388337f6e9ec0cd59c804c295f3ac2"
+      },
+      "technical_ref": {
+        "path": "analysis_results/g1_public_sources_20261029_01/public_right_002_technical.json",
+        "sha256": "d8687ca1a5e3a041b1383776a097236d06f510bf5cf0202b9b2c1b0a128684aa"
+      },
+      "start": 0,
+      "end": 150,
+      "fps": "30/1",
+      "transforms": [
+        "original decoded frames0-150 sent once each to H264 encoder",
+        "same1280x720 and original30FPS; no scaling/crop/mirror/interpolation/speed change"
+      ],
+      "frame_count": 151,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "duration_seconds": 5.033333333333333,
+      "technical_status": "ready_for_detection",
+      "pts_max_deviation_ms": 0.0003333333333333333,
+      "automatic_result": {
+        "clip_id": "public_right_002",
+        "status": "motion_prepared",
+        "stage": "awaiting_similarity_implementation",
+        "elapsed_seconds": 143.44713839999167,
+        "expected_side_from_source_screening": "RIGHT",
+        "predicted_side": "RIGHT",
+        "reason_codes": [],
+        "error": null,
+        "new_detector_calls_attempted": 151,
+        "new_pose_calls_attempted": 151,
+        "formal_acceptance": false,
+        "source_review_read_by_query": false,
+        "job_ref": {
+          "path": "analysis_results/g1_public_sources_20261029_01/cold_queries/public_right_002/job.json",
+          "sha256": "1ade218cf0c3be2277305198b241ff655359b6d1889df189e04c0055a703c4b4"
+        }
+      },
+      "recommended_30fps_met": true,
+      "original_camera_fps_independently_verified": false,
+      "mirroring_independently_verified": false,
+      "local_development_only": true,
+      "formal_reference": false,
+      "final_acceptance_input": false,
+      "output_inspection_ref": {
+        "path": "analysis_results/g1_public_sources_20261029_01/public_right_002_output_inspection.json",
+        "sha256": "3ba248430ee57768b973b9111d81fd20fb234cdeaf6963c4d3f6e022777f3648"
+      }
+    }
+  ],
+  "new_detector_calls_attempted": 532,
+  "new_detector_calls_completed": 532,
+  "new_pose_calls_attempted": 532,
+  "new_pose_calls_completed": 532,
+  "main_candidate_calls_attempted": {
+    "detector": 273,
+    "pose": 273
+  },
+  "main_candidate_calls_completed": {
+    "detector": 273,
+    "pose": 273
+  },
+  "additional_run_excluded_from_side_evaluation": {
+    "clip_id": "public_right_001",
+    "status": "motion_prepared",
+    "stage": "awaiting_similarity_implementation",
+    "elapsed_seconds": 252.15741079999134,
+    "expected_side_from_source_screening": "RIGHT",
+    "predicted_side": "LEFT",
+    "reason_codes": [],
+    "error": null,
+    "new_detector_calls_attempted": 259,
+    "new_pose_calls_attempted": 259,
+    "formal_acceptance": false,
+    "source_review_read_by_query": false,
+    "job_ref": {
+      "path": "analysis_results/g1_public_sources_20261029_01/cold_queries/public_right_001/job.json",
+      "sha256": "5936fcc34ba95d3ef82cd1ce13258bb7b744bfce081b93a53065dcaeb33e83f5"
+    }
+  },
+  "additional_run_note": "initial assistant RIGHT claim withdrawn; source side unconfirmed, never treat prediction as truth",
+  "source_side_review_ref": {
+    "path": "analysis_results/g1_public_sources_20261029_01/source_side_review.json",
+    "sha256": "74dce86f7c85d7d53178a600d4c15a7ae70ebb4afc84db0353b3d3b850728707"
+  },
+  "core_or_policy_changes": false,
+  "source_files_unchanged": true,
+  "old_implementation_refs_verified": 11,
+  "new_joint_ground_truth": false,
+  "human_acceptance_fabricated": false,
+  "reference_promotions": 0,
+  "formal_acceptance": false,
+  "public_self_recording_domain_fully_verified": false,
+  "remaining_g1": [
+    "initial distance",
+    "motion completeness decision",
+    "better source capture/mirror provenance; left is24fps"
+  ],
+  "full_suite_rerun": false,
+  "full_suite_rerun_reason": "only data sourcing and documentation changed; unchanged query code exercised on two new sources",
+  "policy_freeze_ref": {
+    "path": "analysis_results/g1_public_sources_20261029_01/policies_before_public_runs.json",
+    "sha256": "d2c7ef81d4a56d872ad5c6be156a9853eaa036107e3f5f193d0016547587f62b"
+  },
+  "new_right_policy_freeze_ref": {
+    "path": "analysis_results/g1_public_sources_20261029_01/right_002_policy_before_run.json",
+    "sha256": "ffe5541840ac5090ffeeab67e82c79cb7cd02b787a3d740e4168af45ce7aef89"
+  },
+  "source_manifest_ref": {
+    "path": "analysis_results/g1_public_sources_20261029_01/development_clip_manifest_v2.json",
+    "sha256": "9960da9599642ce76d3d0853f15912b333d8f531b639db2f886b6cadedf262ce"
+  },
+  "prior_source_manifest_ref": {
+    "path": "analysis_results/g1_public_sources_20261029_01/development_clip_manifest.json",
+    "sha256": "dc840ec15a0510644c1fa0e5d1763021804b05fa0ab5ddf5884a32fddf67ffa9"
+  },
+  "run_results_ref": {
+    "path": "analysis_results/g1_public_sources_20261029_01/public_development_results_v2.json",
+    "sha256": "493167cc25baad2cb486ad83f43dd7238df2405dffc6e81029235e4d4e1666f2"
+  }
+}
