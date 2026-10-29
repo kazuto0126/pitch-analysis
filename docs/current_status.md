@@ -2,6 +2,13 @@
 
 Updated: 2026-10-29 (Asia/Taipei)
 
+Latest sourcing instruction: when additional videos are needed, first write a
+dated requirements file under docs/video_requests/ describing the purpose,
+pitcher/handedness criteria, quantity, video conditions and missing-material reason.
+The user will arrange acquisition through another program. Do not independently
+search for or download further videos. This supersedes the earlier ongoing online
+sourcing authorization; already acquired inputs and the current G0–G6 sequence remain.
+
 **Phase 1 = PASSED.**
 **Native interface integration = PASSED (cached compatibility and optional live COCO17 entry).**
 **Phase 2 evaluation = COMPLETE; Phase 2 = NOT PASSED (automatic reliability degraded).**

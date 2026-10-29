@@ -2,6 +2,8 @@
 
 更新：2026-10-29（台灣）。[唯一主計畫與下一步](PROJECT_PLAN.md)；[既有描述性成果](MOTION_ANALYSIS_V1.md)；[完整歷史紀錄](current_status.md)。
 
+**後續補片規則：先建立需求檔，由使用者交給其他程式取得；本專案不自行搜尋或下載額外影片。** 已取得素材保留，現有開發順序不變，詳見[主計畫第9節](PROJECT_PLAN.md#9-外部資料與人力依賴)。
+
 **Phase 1 = PASSED；Native interface integration = PASSED；Phase 2 自動可靠性仍 NOT PASSED。**
 **Phase3第一個描述性曲線交付 = COMPLETE；Phase3整體尚未驗收。**
 
