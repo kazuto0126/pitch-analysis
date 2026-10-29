@@ -1,17 +1,54 @@
-# 全自動查詢：G1 技術入口與主體初始化
+# 全自動查詢：G1 原生骨架與動作證據入口
 
-更新：2026-10-28。範圍依 [PROJECT_PLAN](PROJECT_PLAN.md) 的 G1。
+更新：2026-10-29。範圍依 [PROJECT_PLAN](PROJECT_PLAN.md) 的 G1。
 
-目前已實作 MP4-only 技術檢查、來源快照、全畫面人物偵測、自動初始化與固定幾何追蹤。
-這是中間步驟；尚未接 pose、左右投、動作窗口或相似度，不是完成的查詢產品。
-成功狀態是 subject_prepared，不是 compared；G1 仍 IN PROGRESS。
+目前已實作 MP4-only 技術檢查、來源快照、全畫面人物偵測、自動初始化、固定幾何追蹤、已採用 RTMPose 原生17點、投球側與活動窗口。
+這是中間步驟；尚未接相似度，不是完成的查詢產品。G1 仍 IN PROGRESS。
 
-## 開發入口
+## 新入口：自動走到原生骨架與動作證據
+
+    pitch-analysis run-automatic-query input.mp4 --output analysis_results/automatic_queries/new_query
+
+只需 MP4 與新輸出目錄，依序保存 preparation/、pose/、motion.json 與總 job.json；預設產生 pose/overlay.mp4。
+不讀人工 seed、metadata、review、GT、事件檔或供片端能量錨點，不修改原片、既有 raw 或素材資格。
+沿用已採用人物／pose模型、權重與預處理；pose每原格最多一次，失敗保存partial與嘗試／完成數，不自動重試。
+擷取前會重新從完整候選重放自動選人，核對軌跡、分數FPS、來源SHA與逐格像素，拒絕被人工改寫的選框證據。
+
+成功中間狀態是 motion_prepared，stage=awaiting_similarity_implementation；CLI此狀態退出0，其餘退出1。
+這不等於 compared、參考庫接受或Phase2通過。輸出仍是 automatic_unreviewed、pointwise_reliability=unknown、usable_for_analysis=null。
+原生逐格點沿用 native-keypoints-v1；封套使用獨立 automatic-query-native-v1，沒有捏造reviewer。
+舊 native-pose-manifest-v1、人工接受與analysis input loader的檢查保持；舊入口不接受這個新封套。
+下游必須從成功pose job及SHA綁定讀取，不能把失敗工作留下的partial或manifest當完成結果。
+
+### 動作政策 revision 0
+
+此未校準工程基線在真片實跑前寫定，沒有因本次結果調參：
+
+- 以雙髖中心平移、有效軀幹長中位數縮放；不旋轉、不插值或補關節。
+- 投球側：同側腕相對肩的相鄰速度，單位為軀幹長／秒；雙側肩／腕／髖同時有座標的原格覆蓋至少80%。兩側速度各取90百分位，較高側須至少為另一側1.25倍且大於0.15，否則不猜。
+- 活動：十二關節相對雙髖中心的相鄰速度中位數；門檻=max(0.15,速度90百分位×0.15)。合併不超過0.25秒間隙，區段至少0.25秒，前後各保留0.2秒並受原片邊界限制。
+- 零個／多個區段或投球側不明回insufficient_evidence；缺值與原格／相鄰區間分母另列。
+- 活動窗口不是啟動、抬腿最高、落地、出手或收尾事件；觸邊只發出edge_truncation_warning，motion_completeness_confirmed仍null，不能據此宣稱完整投球。
+- 有座標不是可見或正確；native score不轉成可見性、可靠性或準確率。這也尚未證明任意有活動影片就是投球。
+
+### 2026-10-29 實跑
+
+山本pitch_005只從原MP4進入，完整101格，各執行101次全畫面人物偵測與pose，118.110秒，產生101格H.264 overlay。
+自動判右投；活動窗口0–100格（0–10/3秒），觸及片段邊界，完整性未知警示保留。
+自動決策完成後才獨立核對歷史軌跡，101格選框差異0；原片SHA保持。抽看九格overlay，骨架維持投手附近；不是逐點GT或整片人工接受。
+本次為既有右投開發片的cold路徑檢查，沒有當作獨立泛化／自拍／左投／相似度驗收，也沒有把新結果提升為正式素材。
+本機輸出：analysis_results/g1_automatic_query_20261029_01/cold_yamamoto_005/。
+新增38項測試；query相關共76項通過。完整1419項suite含八項junction補跑後為1417 passed／0 failed／2 skipped；兩項為檔案symlink能力限制。來源雜湊記於[本次檢查點](dataset_selections/g1_automatic_query_20261029.json)。
+下一項仍是G1初步距離與左投／左右投自拍開發檢查；尚無完整六人參考庫或最終獨立驗收。
+使用者10/29確認目前沒有自拍開發片，素材缺口保持；本次沒有用既有轉播片替代自拍結論。
+執行器紀錄：完整suite的successful=true／OK報告與工具最後回報外層退出1不一致，原因尚未定位；junction補跑退出0。原始報告與外層狀態均保留。
+
+## 保留的分段入口：只準備主體
 
     pitch-analysis prepare-automatic-query input.mp4 --output analysis_results/automatic_queries/new_query
 
 只接受 MP4 路徑與新輸出位置，不需要 metadata、人工 seed、review 或事件檔；不接受額外 metadata 參數。
-目前透過 CLI 使用，後續本機選檔介面會呼叫同一執行入口。新片應先確認符合主計畫拍攝規範。
+分段入口只做到subject_prepared，不會執行pose；完整中間路徑使用上方run-automatic-query。後續本機選檔介面會接同一查詢流程。
 
 - 來源可在 repo 外，先完整技術檢查，通過後複製 input.mp4 到本專案新輸出目錄，複製前後比對 SHA。
 - 輸出只能是專案 analysis_results 下的新位置，存在就拒絕；不覆寫原片、舊結果或參考庫。
@@ -54,7 +91,7 @@ job保存runtime、來源與執行程式SHA、參數、進度、原格數和失�
 
 這組參數在八片開發重放前已保存，沒有依其答案調參。適用於陌生構圖、左投與自拍的效果仍未驗證；畫面中較大的其他人可能使這個假設失效，需依主計畫的有限開發／獨立驗收決策，不能直接宣稱普遍選對。
 
-## 這輪實際檢查
+## 前一輪2026-10-28檢查（保留）
 
 - 九片2161格MP4：9/9 ready_for_detection；PTS最大偏差大谷0.000667ms、山本0.000333ms。
 - 八片1840格完整畫面候選：8/8自動起始框與先前人工接受框相同；幾何軌跡框差異0。
@@ -66,4 +103,4 @@ job保存runtime、來源與執行程式SHA、參數、進度、原格數和失�
 本機證據：analysis_results/g1_automatic_query_20261028_01/。
 完整suite共1381項，八項junction補跑後1379 passed／0 failed／2 skipped，含正式五球E2E；skip仍為檔案symlink能力。
 正式測試與來源SHA見[同輪版本化紀錄](dataset_selections/g1_automatic_query_20261028.json)。
-下一段仍在G1：接入已採用RTMPose、判斷投球側、單動作窗口與初步距離；左右投自拍開發素材仍待提供，不改用人工query框或事件補足。
+其後原生pose、投球側與活動窗口已接入，見本頁上方。初步距離與左右投自拍開發素材仍待完成，不改用人工query框或事件補足。

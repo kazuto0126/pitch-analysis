@@ -1,6 +1,6 @@
-# Current status — G1 MP4-only query inspection and automatic initialization
+# Current status — G1 automatic native pose and motion evidence
 
-Updated: 2026-10-28 (Asia/Taipei)
+Updated: 2026-10-29 (Asia/Taipei)
 
 **Phase 1 = PASSED.**
 **Native interface integration = PASSED (cached compatibility and optional live COCO17 entry).**
@@ -28,19 +28,51 @@ It replaces descriptive-report extensions as the future work sequence.
 The earlier G0 checkpoint was planning-only. The later [G1 query entry](automatic_query.md)
 adds metadata-free MP4 technical inspection, local source snapshots, bounded full-frame
 person detection and automatic foreground initialization using the fixed association.
-It stops at subject_prepared, not compared; pose, side/window and initial distance remain pending.
+The segmented preparation entry stops at subject_prepared. The new MP4-only
+run-automatic-query continues automatically through native COCO17 pose, overlay,
+throwing-side evidence and a single activity window, without metadata, human
+seed/review/events or GT. Its successful intermediate state is motion_prepared,
+not compared; initial distance and self-recording/left-side development remain pending.
 No human acceptance is fabricated, and the reviewed-input loader stays unchanged.
 
-Nine real MP4s/2161 frames pass exact-fraction native PTS inspection. Eight full-frame
+On2026-10-29 Yamamoto005 ran cold from101 original MP4 frames in118.110 seconds,
+with101 new full-frame detector calls and101 native pose calls, without retry.
+It estimated RIGHT and an inclusive0–100 activity window, producing a101-frame
+H.264 overlay. The window touches clip boundaries; completeness remains unknown,
+and it is not a release/foot-plant/event annotation. A post-decision comparison
+found0 different selected boxes from the historical accepted trajectory, with
+source SHA preserved. Nine overlay contact-sheet frames were inspected and
+remained on the pitcher; no new human acceptance or pointwise GT was created.
+
+The native envelope is automatic-query-native-v1; individual raw rows retain
+native-keypoints-v1. Old manifests still require their original human evidence.
+Partial or failed query jobs cannot be loaded as completed native query inputs.
+All outputs keep automatic_unreviewed, pointwise reliability unknown and usability null.
+This is one known right-handed development clip, not independent, left-handed,
+self-recorded, similarity or full G1 acceptance.
+
+In the earlier10/28 checkpoint, nine real MP4s/2161 frames passed exact-fraction native PTS inspection. Eight full-frame
 cached candidate streams/1840 frames select the prior accepted initial boxes, with0
 different trajectory boxes. Ohtani002's321-frame historical manual-crop evidence is
 rejected for automatic replay. This is development replay, not a cold full query or
 self-recording generalization test; new detector/pose calls are0.
 
-Added38 tests. The complete suite has1381 unique cases; after8 junction capability
+The2026-10-28 checkpoint added38 tests. Its complete suite had1381 unique cases; after8 junction capability
 retries the result is1379 passed/0 failed/2 skipped, including the formal five-video
 E2E. Two file-symlink capability cases remain skipped. JS is unchanged; prior Node23
-passed. [Sources/results](dataset_selections/g1_automatic_query_20261028.json).
+passed. [Prior sources/results](dataset_selections/g1_automatic_query_20261028.json).
+The2026-10-29 checkpoint adds38 more tests; all76 query-related cases pass.
+Its complete1419-case suite, including formal five-video E2E and8 junction
+capability retries, reports1417 passed/0 failed/2 skipped (file-symlink capability).
+Latest full-suite results and source hashes are recorded in
+[the new checkpoint](dataset_selections/g1_automatic_query_20261029.json).
+Runner caveat: the complete suite wrote successful=true and an OK log with no
+failures/errors, but the tool later reported outer invocation exit1; the cause
+is unresolved. The eight-case junction retry exited0. Counts describe the test
+reports and do not assert that the original invocation exited0.
+The user confirmed on10/29 that left/right self-recorded development inputs are
+not currently available. They remain a G1 material dependency; existing broadcast
+inputs can support initial-distance implementation but cannot substitute for those tests.
 Earlier phase statuses remain unchanged; MVP release criteria do not redefine Phase2 acceptance.
 
 ## Prior completed descriptive delivery

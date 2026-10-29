@@ -1,0 +1,136 @@
+{
+  "schema_version": "g1-automatic-query-checkpoint-v1",
+  "date": "2026-10-29",
+  "plan": "docs/PROJECT_PLAN.md",
+  "g1_status": "IN_PROGRESS",
+  "delivered_scope": "MP4-only automatic subject, adopted native COCO17 pose and overlay, throwing-side and single-activity evidence",
+  "not_implemented_or_unverified": [
+    "initial_distance",
+    "motion_completeness_rejection",
+    "left_handed_development",
+    "self_recording_development",
+    "independent_acceptance"
+  ],
+  "self_recording_material_available": false,
+  "user_material_status_confirmed": "2026-10-29",
+  "phase2_automatic_reliability": "NOT_PASSED",
+  "formal_acceptance": false,
+  "human_acceptance_fabricated": false,
+  "reference_promotion": false,
+  "source_refs": [
+    {
+      "path": "src/pitch_analysis/query/pose.py",
+      "sha256": "026d128394ee136654d846516bc0ae2e4cf404996ee61bfcbd1d015280e0fc86"
+    },
+    {
+      "path": "src/pitch_analysis/query/overlay.py",
+      "sha256": "1cad2a92f717fac0304630a38804898d15af7bf488d877e585860b3aa6a1a330"
+    },
+    {
+      "path": "src/pitch_analysis/query/motion.py",
+      "sha256": "3fdbdba94fa8e7c5729f70bb587d8240e8b93158ec51ba1cf09c1ab4593cb8cf"
+    },
+    {
+      "path": "src/pitch_analysis/query/workflow.py",
+      "sha256": "5b563772833f59173809dca2b7e2ba7261b01fa95e1c463357e37eee102d92fd"
+    },
+    {
+      "path": "src/pitch_analysis/query/subject.py",
+      "sha256": "13d01c50bc6d032996d4ae3460ba7416b82a9e62c79070401d20a170ad8fcb94"
+    },
+    {
+      "path": "src/pitch_analysis/query/preparation.py",
+      "sha256": "e3afd4835448b43c962f807e05695e3d261020744c3cfeff481f4864db66bbcb"
+    },
+    {
+      "path": "src/pitch_analysis/cli.py",
+      "sha256": "54cefc653cc22cd934a93e5791435d31aaef3f756f452c3ff616157b6b2cd72c"
+    },
+    {
+      "path": "tests/test_query_pose.py",
+      "sha256": "711286222ecadbc25f20c21e494411355d80a4fe7f6cbc719d7df9e669b9136d"
+    },
+    {
+      "path": "tests/test_query_motion.py",
+      "sha256": "2177be8230d4196daa47bc86bbada2f313b43a31f5b6f8d1cb8901b2733cfa1f"
+    },
+    {
+      "path": "tests/test_query_workflow.py",
+      "sha256": "6214e114b3609b75f3fa2a5c97cc229283c6144ea98474a29d0b9e2955ab0e3b"
+    },
+    {
+      "path": ".gitattributes",
+      "sha256": "fa8d8972e2cea0e8f7d3c2765fc5dd9bc18186fcefce0782e0abe78ad8182663"
+    }
+  ],
+  "policy_frozen_before_inference_ref": {
+    "path": "analysis_results/g1_automatic_query_20261029_01/policies_before_cold_run.json",
+    "sha256": "3142078678b400bec652996d1f3d596aedcfef6ddd9587d18dbd2e5e7ec3844a"
+  },
+  "development_cold_query": {
+    "source_pitch": "pitch_005",
+    "known_development_clip": true,
+    "status": "motion_prepared",
+    "stage": "awaiting_similarity_implementation",
+    "elapsed_seconds": 118.10974610003177,
+    "source_frames": 101,
+    "new_detector_calls_attempted": 101,
+    "new_detector_calls_completed": 101,
+    "new_pose_calls_attempted": 101,
+    "new_pose_calls_completed": 101,
+    "throwing_side": "RIGHT",
+    "motion_window": {
+      "start_frame": 0,
+      "end_frame": 100,
+      "end_inclusive": true,
+      "start_seconds": 0.0,
+      "end_seconds": 3.3333333333333335,
+      "start_seconds_fraction": "0",
+      "end_seconds_fraction": "10/3",
+      "raw_frame_count": 101,
+      "basis": "pose activity, not biomechanical event annotations"
+    },
+    "edge_truncation_warning": true,
+    "motion_completeness_confirmed": null,
+    "different_historical_trajectory_boxes": 0,
+    "source_unchanged": true,
+    "overlay_inspection": "assistant inspected nine contact-sheet samples; not full human acceptance or pointwise GT",
+    "pointwise_reliability": "unknown",
+    "usable_for_analysis": null,
+    "job_ref": {
+      "path": "analysis_results/g1_automatic_query_20261029_01/cold_yamamoto_005/job.json",
+      "sha256": "998a106be6c534bac6c34fb601b6a2f2c84edc4af83dd02d79eff8af78e1e0df"
+    },
+    "overlay_ref": {
+      "path": "analysis_results/g1_automatic_query_20261029_01/cold_yamamoto_005/pose/overlay.mp4",
+      "sha256": "bef10a4809ba54346cdebbc7b5ed6706f7b82f579bf15bce42af7f632d6cf803"
+    },
+    "inspection_ref": {
+      "path": "analysis_results/g1_automatic_query_20261029_01/development_inspection.json",
+      "sha256": "62c2e9b574d0cb4a3ed6046cd56c440fa2044db79bb15af4bf71ca8947a079ba"
+    }
+  },
+  "query_tests_passed": 76,
+  "new_tests": 38,
+  "validation": {
+    "tests_run_unique": 1419,
+    "passed": 1417,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 2,
+    "formal_five_video_e2e_enabled": true,
+    "initial_ref": {
+      "path": "analysis_results/g1_automatic_query_20261029_01/verified_suite/test_results.json",
+      "sha256": "0942b4f3dd8c847a1706ea8fb5c0bba4ae0fc424b4e5fe216226c46c8b193cda"
+    },
+    "junction_retry_ref": {
+      "path": "analysis_results/g1_automatic_query_20261029_01/verified_suite/junction_retry/test_results.json",
+      "sha256": "822f78fb842daf4f9d13f15440cb033b9b5df161d357b049c2eb784d178a6f4c"
+    },
+    "remaining_skip_reason": "Windows file symlink creation is unavailable",
+    "initial_unittest_successful": true,
+    "initial_outer_invocation_exit_code_reported_by_tool": 1,
+    "junction_retry_exit_code": 0,
+    "runner_exit_discrepancy": "Test report is successful and log is OK; outer tool exit1 cause unresolved"
+  }
+}
