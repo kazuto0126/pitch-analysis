@@ -45,6 +45,10 @@ class AutomaticQueryWorkflowTests(unittest.TestCase):
         self.assertFalse(result["human_intervention_required"])
         self.assertFalse(result["reference_promotion"])
         self.assertEqual(result, read_json(self.output / "job.json"))
+        self.assertEqual(result["automatic_boundary_status"], "unresolved")
+        self.assertFalse(result["boundary_assessment_used_for_distance"])
+        self.assertEqual(read_json(self.output / "boundaries.json")["reason_codes"],
+                         ["throwing_side_or_body_scale_unavailable"])
         self.assertFalse(self.video.with_suffix(".json").exists())
 
     def test_positive_motion_is_still_an_intermediate_without_similarity(self):

@@ -33,6 +33,21 @@
 - 活動窗口不是啟動、抬腿最高、落地、出手或收尾事件；觸邊只發出edge_truncation_warning，motion_completeness_confirmed仍null，不能據此宣稱完整投球。
 - 有座標不是可見或正確；native score不轉成可見性、可靠性或準確率。這也尚未證明任意有活動影片就是投球。
 
+### 附加邊界證據 revision 1（不改既有窗口／距離）
+
+新query另寫boundaries.json及automatic_boundary_status；規則與單次重放結果見[邊界修正紀錄](g1_motion_boundary_revision1.md)。
+它把速度訊號與前後支撐姿態作粗略核對，標bracketed_activity或unresolved，不是精確事件或人工完整性GT。
+五支既有開發query有2支得到前後脈絡支持、3支未解；這不是準確率。本輪已停止調參，保留為附加證據，unresolved不新增拒絕。
+建議窗口尚未用於比較，既有特徵／距離與來源不改寫；不得據此宣告G1或MVP通過。
+
+已完成的query可唯讀續算，無新增模型呼叫：
+
+```text
+pitch-analysis assess-query-boundaries analysis_results/<completed_query> --output analysis_results/<fresh_boundary_output>
+```
+
+CLI退出0代表完成評估，JSON的unresolved仍保持未解，不當成比較成功。來源／SHA錯誤退出1；輸出不可覆寫。
+
 ### 2026-10-29 實跑
 
 山本pitch_005只從原MP4進入，完整101格，各執行101次全畫面人物偵測與pose，118.110秒，產生101格H.264 overlay。

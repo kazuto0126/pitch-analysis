@@ -11,6 +11,8 @@ import time
 
 from ..native_pose_io import reference, sha256, write_json
 from .motion import assess_query_motion
+from .boundaries import assess_query_boundaries
+from . import boundaries as boundary_module
 from .pose import read_automatic_query_pose, write_automatic_query_pose
 from .preparation import _snapshot, prepare_automatic_query
 
@@ -60,8 +62,13 @@ def run_automatic_query(root, video_path, output, *, render_overlay=True,
         manifest, rows = read_automatic_query_pose(root, output / "pose")
         motion = assess_query_motion(rows, fps_fraction=manifest["timebase"]["fps_fraction"])
         write_json(output / "motion.json", motion)
+        boundary = assess_query_boundaries(rows, fps_fraction=manifest["timebase"]["fps_fraction"])
+        boundary["implementation_sha256"] = sha256(Path(boundary_module.__file__))
+        write_json(output / "boundaries.json", boundary)
         job.update(motion_ref=reference(root, output / "motion.json"), throwing_side=motion["throwing_side"],
-                   motion_window=motion["motion_window"], reason_codes=motion["reason_codes"])
+                   motion_window=motion["motion_window"], reason_codes=motion["reason_codes"],
+                   boundary_ref=reference(root, output / "boundaries.json"),
+                   automatic_boundary_status=boundary["status"], boundary_assessment_used_for_distance=False)
         if motion["status"] == "motion_assessed":
             job.update(status="motion_prepared", stage="awaiting_similarity_implementation")
         else:

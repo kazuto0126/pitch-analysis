@@ -2,6 +2,23 @@
 
 Updated: 2026-10-30 (Asia/Taipei)
 
+Latest bounded boundary revision: a frozen, single zero-inference replay of five
+saved queries gives automatic bracketing support on2/5 (delivered right candidate
+0–155; Yamamoto005 candidate0–90), with3 unresolved due to multiple arm activity
+bursts or missing recovery support. This is evidence availability, not accuracy
+or footage rejection. No further parameter/rule iteration is authorized in this
+round. The new boundaries.json and read-only assess-query-boundaries command
+are advisory only: original motion windows, features/distances, raw/GT and quality
+gates remain. G1 is IN PROGRESS; completeness remains a release blocker. A user
+decision is pending on advancing comparison/six-player database work before this
+blocker is resolved. Until then, the original stage sequence remains.
+[Frozen method and actual results](g1_motion_boundary_revision1.md).
+The14 new tests and complete1529-case suite, including8 junction capability
+retries, report1527 passed/0 failed/2 skipped (file-symlink support), with formal
+five-video MediaPipe E2E enabled. Full log OK/successful=true again conflicts
+with outer exit1; cause unresolved, junction retry exit0. Both are preserved in
+[the current checkpoint](dataset_selections/g1_motion_boundary_revision1_20261030.json).
+
 Latest sourcing instruction: when additional videos are needed, first write a
 dated requirements file under docs/video_requests/ describing the purpose,
 pitcher/handedness criteria, quantity, video conditions and missing-material reason.

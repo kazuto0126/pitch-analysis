@@ -9,6 +9,9 @@
 **Phase 1 = PASSED；Native interface integration = PASSED；Phase 2 自動可靠性仍 NOT PASSED。**
 **Phase3第一個描述性曲線交付 = COMPLETE；Phase3整體尚未驗收。**
 
+**最新G1邊界工作：** 已完成一次凍結規則的附加判讀，新增boundaries.json與保存query的唯讀續算入口。五片中兩片得到前後脈絡支持（新交右投候選0–155、山本005候選0–90），三片未解；這不是準確率或退片結論。訊號不足以穩定確認完整性，依規則停止追加調參，只保留附加證據，不改原窗口／距離或增加拒絕。[本輪規則與結果](g1_motion_boundary_revision1.md)。G1仍IN PROGRESS；比較與六人庫是否先行正向使用者確認，未確認前不改順序，完整性保留為正式發佈待解項。
+新增14項測試，完整1529項suite含八項junction補跑後**1527 passed／0 failed／2 skipped**，含正式五球E2E；兩項為檔案symlink能力限制。完整報告OK／successful=true，但外層仍退出1，原因未解；補跑退出0。[本輪來源與測試紀錄](dataset_selections/g1_motion_boundary_revision1_20261030.json)。
+
 ## 目前：六投手資料庫與全自動相似度主計畫
 
 使用者已確認六位：山本、大谷、Tyler Glasnow、Blake Snell、Clayton Kershaw、Tarik Skubal。

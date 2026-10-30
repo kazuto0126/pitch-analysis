@@ -41,6 +41,9 @@ def main() -> None:
     native_compare.add_argument("query_dir")
     native_compare.add_argument("--reference-bank", required=True)
     native_compare.add_argument("--output", required=True)
+    boundaries = commands.add_parser("assess-query-boundaries", help="Add automatic boundary context evidence to a saved query; no inference, events or distance changes")
+    boundaries.add_argument("query_dir")
+    boundaries.add_argument("--output", required=True)
     skeleton_prepare = commands.add_parser("prepare-skeleton", help="Standard skeleton flow: prepare numbered first-frame people for operator selection")
     skeleton_prepare.add_argument("mp4")
     skeleton_prepare.add_argument("metadata_json")
@@ -222,6 +225,18 @@ def main() -> None:
         command.add_argument("--min-visibility", type=float, default=0.5)
         command.add_argument("--min-presence", type=float, default=0.5)
     args = parser.parse_args()
+    if args.command == "assess-query-boundaries":
+        from pathlib import Path
+        from .query.boundaries import write_query_boundary_assessment
+        try:
+            result = write_query_boundary_assessment(Path.cwd(), args.query_dir, args.output)
+            _emit({"status": result["status"], "reason_codes": result["reason_codes"],
+                   "suggested_window": result["suggested_window"], "output_dir": args.output,
+                   "new_inference_calls": 0, "used_for_distance": False})
+        except (ValueError, OSError, RuntimeError, KeyError, TypeError) as error:
+            _emit({"status": "failed", "error": str(error)})
+            raise SystemExit(1)
+        return
     if args.command == "build-native-development-bank":
         from pathlib import Path
         from .analysis.native_reference import write_development_reference_bank

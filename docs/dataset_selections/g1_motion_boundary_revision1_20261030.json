@@ -1,0 +1,323 @@
+{
+  "schema_version": "g1-boundary-revision1-checkpoint-v1",
+  "date": "2026-10-30",
+  "created_at_utc": "2026-10-30T07:18:55.583904+00:00",
+  "parent_commit": "22044d0f3faac1ecef23cb107938b525bf122a19",
+  "g1_status": "IN_PROGRESS",
+  "output": "analysis_results/g1_motion_boundary_revision1_20261030_01",
+  "freeze_ref": {
+    "path": "analysis_results/g1_motion_boundary_revision1_20261030_01/freeze.json",
+    "sha256": "c43a93c726f8bf59c7958ad94cc18994a9c390b07e7fb349ef353c82c76a0115"
+  },
+  "evaluation_ref": {
+    "path": "analysis_results/g1_motion_boundary_revision1_20261030_01/evaluation_summary.json",
+    "sha256": "3081c826164ebac70910198442ae38019ca0bc280bd42ab7f33f0eadc6d63bf2"
+  },
+  "policy_frozen_before_result_evaluation": true,
+  "result_notes_appended_to_method_doc_after_evaluation": true,
+  "single_evaluation_no_parameter_tuning": true,
+  "new_inference_calls": 0,
+  "new_gt_labels": 0,
+  "evidence_counts": {
+    "bracketed_activity": 2,
+    "unresolved": 3,
+    "total": 5,
+    "not_an_accuracy_measure": true
+  },
+  "records": [
+    {
+      "status": "bracketed_activity",
+      "reason_codes": [],
+      "throwing_side": "RIGHT",
+      "baseline_motion_window": {
+        "start_frame": 1,
+        "end_frame": 194,
+        "end_inclusive": true,
+        "start_seconds": 0.03336666666666667,
+        "end_seconds": 6.473133333333333,
+        "start_seconds_fraction": "1001/30000",
+        "end_seconds_fraction": "97097/15000",
+        "raw_frame_count": 194,
+        "basis": "pose activity, not biomechanical event annotations"
+      },
+      "suggested_window": {
+        "start_frame": 0,
+        "end_frame": 155,
+        "end_inclusive": true,
+        "start_seconds_fraction": "0",
+        "end_seconds_fraction": "31031/6000",
+        "touches_clip_start": true,
+        "touches_clip_end": false,
+        "basis": "automatic quiet support before and after one arm-activity burst; not exact phases"
+      },
+      "prefix_context": {
+        "start_frame": 3,
+        "end_frame": 27,
+        "source_frames": 25
+      },
+      "recovery_context": {
+        "start_frame": 145,
+        "end_frame": 149,
+        "source_frames": 5
+      },
+      "burst_candidates": [
+        {
+          "start_frame": 113,
+          "end_frame": 133,
+          "above_threshold_frames": 21
+        }
+      ],
+      "motion_completeness_confirmed": null,
+      "clip_id": "delivered_right",
+      "result_ref": {
+        "path": "analysis_results/g1_motion_boundary_revision1_20261030_01/delivered_right/boundaries.json",
+        "sha256": "0f429e87cfbc0c0292d0f886a9abb413db1b5bfa5bf674454eee0775c68e4bfc"
+      },
+      "new_inference_calls": 0
+    },
+    {
+      "status": "unresolved",
+      "reason_codes": [
+        "multiple_arm_activity_bursts"
+      ],
+      "throwing_side": "LEFT",
+      "baseline_motion_window": {
+        "start_frame": 32,
+        "end_frame": 167,
+        "end_inclusive": true,
+        "start_seconds": 1.0677333333333334,
+        "end_seconds": 5.572233333333333,
+        "start_seconds_fraction": "2002/1875",
+        "end_seconds_fraction": "167167/30000",
+        "raw_frame_count": 136,
+        "basis": "pose activity, not biomechanical event annotations"
+      },
+      "suggested_window": null,
+      "prefix_context": null,
+      "recovery_context": null,
+      "burst_candidates": [
+        {
+          "start_frame": 75,
+          "end_frame": 98,
+          "above_threshold_frames": 20
+        },
+        {
+          "start_frame": 114,
+          "end_frame": 116,
+          "above_threshold_frames": 3
+        },
+        {
+          "start_frame": 165,
+          "end_frame": 167,
+          "above_threshold_frames": 3
+        }
+      ],
+      "motion_completeness_confirmed": null,
+      "clip_id": "delivered_left",
+      "result_ref": {
+        "path": "analysis_results/g1_motion_boundary_revision1_20261030_01/delivered_left/boundaries.json",
+        "sha256": "e2f484afdcdb3bdf6e4a4006c14d83094a249b17ea6963cfd64bb96d5b9b2d19"
+      },
+      "new_inference_calls": 0
+    },
+    {
+      "status": "unresolved",
+      "reason_codes": [
+        "no_recovery_support_context"
+      ],
+      "throwing_side": "RIGHT",
+      "baseline_motion_window": {
+        "start_frame": 0,
+        "end_frame": 150,
+        "end_inclusive": true,
+        "start_seconds": 0.0,
+        "end_seconds": 5.0,
+        "start_seconds_fraction": "0",
+        "end_seconds_fraction": "5",
+        "raw_frame_count": 151,
+        "basis": "pose activity, not biomechanical event annotations"
+      },
+      "suggested_window": null,
+      "prefix_context": {
+        "start_frame": 3,
+        "end_frame": 57,
+        "source_frames": 55
+      },
+      "recovery_context": null,
+      "burst_candidates": [
+        {
+          "start_frame": 88,
+          "end_frame": 115,
+          "above_threshold_frames": 28
+        }
+      ],
+      "motion_completeness_confirmed": null,
+      "clip_id": "public_right",
+      "result_ref": {
+        "path": "analysis_results/g1_motion_boundary_revision1_20261030_01/public_right/boundaries.json",
+        "sha256": "aabf2742d48c6aee20df28c0f80756c95e98ffacfdf8fc6c018b6230a211f2b6"
+      },
+      "new_inference_calls": 0
+    },
+    {
+      "status": "unresolved",
+      "reason_codes": [
+        "multiple_arm_activity_bursts"
+      ],
+      "throwing_side": "LEFT",
+      "baseline_motion_window": {
+        "start_frame": 0,
+        "end_frame": 121,
+        "end_inclusive": true,
+        "start_seconds": 0.0,
+        "end_seconds": 5.041666666666667,
+        "start_seconds_fraction": "0",
+        "end_seconds_fraction": "121/24",
+        "raw_frame_count": 122,
+        "basis": "pose activity, not biomechanical event annotations"
+      },
+      "suggested_window": null,
+      "prefix_context": null,
+      "recovery_context": null,
+      "burst_candidates": [
+        {
+          "start_frame": 48,
+          "end_frame": 71,
+          "above_threshold_frames": 24
+        },
+        {
+          "start_frame": 79,
+          "end_frame": 81,
+          "above_threshold_frames": 3
+        }
+      ],
+      "motion_completeness_confirmed": null,
+      "clip_id": "public_left",
+      "result_ref": {
+        "path": "analysis_results/g1_motion_boundary_revision1_20261030_01/public_left/boundaries.json",
+        "sha256": "36f28edde19596be7b0858a74969f380f3fed0e2fa51ea2ce8066d6ebb518f0c"
+      },
+      "new_inference_calls": 0
+    },
+    {
+      "status": "bracketed_activity",
+      "reason_codes": [],
+      "throwing_side": "RIGHT",
+      "baseline_motion_window": {
+        "start_frame": 0,
+        "end_frame": 100,
+        "end_inclusive": true,
+        "start_seconds": 0.0,
+        "end_seconds": 3.3333333333333335,
+        "start_seconds_fraction": "0",
+        "end_seconds_fraction": "10/3",
+        "raw_frame_count": 101,
+        "basis": "pose activity, not biomechanical event annotations"
+      },
+      "suggested_window": {
+        "start_frame": 0,
+        "end_frame": 90,
+        "end_inclusive": true,
+        "start_seconds_fraction": "0",
+        "end_seconds_fraction": "3",
+        "touches_clip_start": true,
+        "touches_clip_end": false,
+        "basis": "automatic quiet support before and after one arm-activity burst; not exact phases"
+      },
+      "prefix_context": {
+        "start_frame": 3,
+        "end_frame": 6,
+        "source_frames": 4
+      },
+      "recovery_context": {
+        "start_frame": 80,
+        "end_frame": 88,
+        "source_frames": 9
+      },
+      "burst_candidates": [
+        {
+          "start_frame": 55,
+          "end_frame": 79,
+          "above_threshold_frames": 16
+        }
+      ],
+      "motion_completeness_confirmed": null,
+      "clip_id": "yamamoto_005",
+      "result_ref": {
+        "path": "analysis_results/g1_motion_boundary_revision1_20261030_01/yamamoto_005/boundaries.json",
+        "sha256": "d73fa061634acdf9d718c0f063a32fa25f7733d4be8bb00ea10483a29e25d0ae"
+      },
+      "new_inference_calls": 0
+    }
+  ],
+  "decision": "Keep advisory evidence only; stop tuning this policy. Unresolved is not footage rejection.",
+  "new_candidate_windows_used_by_distances": false,
+  "original_query_jobs_unchanged": true,
+  "original_distance_refs_unchanged": [
+    {
+      "path": "analysis_results/g1_delivered_queries_20261030_01/queries/right_001/distances/comparison.json",
+      "sha256": "2591c28363e6bca390d1437e833b9e4490db3ba2022614ef061b72b2589014a8"
+    },
+    {
+      "path": "analysis_results/g1_delivered_queries_20261030_01/queries/left_001/distances/comparison.json",
+      "sha256": "101fa3d0c2be47313c121608c1659b71c87f083673a93f824700dd50541e0e82"
+    },
+    {
+      "path": "analysis_results/g1_native_similarity_20261030_01/public_right_002/comparison.json",
+      "sha256": "5b3609295df7fcbdea75568b0156c29e013798e958c296d8c32d4095ced0e0ac"
+    },
+    {
+      "path": "analysis_results/g1_native_similarity_20261030_01/public_left_001/comparison.json",
+      "sha256": "681b6c7d0b309449b47c8499cd909d2c1b7fca98b43c1cb74319a1ac9b06f649"
+    }
+  ],
+  "models_tracking_old_quality_gates_raw_gt_changed": false,
+  "motion_completeness_confirmed_stays_null": true,
+  "numeric_mvp_acceptance_section_unchanged": true,
+  "workflow_order_change": "Pending human choice on proceeding with comparison/six-player bank while completeness remains a release blocker; original order applies until answer",
+  "tests": {
+    "unique_cases": 1529,
+    "new_cases": 14,
+    "passed": 1527,
+    "failed": 0,
+    "skipped": 2,
+    "formal_five_video_e2e_enabled": true,
+    "first_run_outer_exit_code": 1,
+    "junction_retry_outer_exit_code": 0,
+    "runner_caveat": "Full log OK/successful=true, zero failures/errors; outer command again exited1, unresolved. Junction capability retries exited0; the report does not claim the full invocation exited0.",
+    "first_run_ref": {
+      "path": "analysis_results/g1_motion_boundary_revision1_20261030_01/verified_suite/test_results.json",
+      "sha256": "e9915ea625aaf0fd9273af5caa826242796b67bf6a302fd09fc2ccb037ff16cc"
+    },
+    "junction_retry_ref": {
+      "path": "analysis_results/g1_motion_boundary_revision1_20261030_01/verified_suite/junction_retry/test_results.json",
+      "sha256": "2a2ffe8c6e074f072491e40ad0e96fc4c4c16d024ca011e05fe79b87f2bc573c"
+    }
+  },
+  "source_refs": [
+    {
+      "path": "src/pitch_analysis/query/boundaries.py",
+      "sha256": "4148478f7e39cf07e771b8141ca2bcbfdf82d9690df5be68cdf450b487fb60a9"
+    },
+    {
+      "path": "src/pitch_analysis/query/motion.py",
+      "sha256": "3fdbdba94fa8e7c5729f70bb587d8240e8b93158ec51ba1cf09c1ab4593cb8cf"
+    },
+    {
+      "path": "src/pitch_analysis/query/workflow.py",
+      "sha256": "46e7f55eab6a456374a5e64e3d44755133441eeb07a80e45f89c4291d5827d6b"
+    },
+    {
+      "path": "src/pitch_analysis/cli.py",
+      "sha256": "1ad9f8cdcb5bb0e37bb6f632ec7e968be3fce3f08f5b1e682492baa75240e90e"
+    },
+    {
+      "path": "tests/test_query_boundaries.py",
+      "sha256": "7c7187ece3632a9de1c4ec79ee2bdb8919c290972311ca5ffab215c97453d054"
+    },
+    {
+      "path": "tests/test_query_workflow.py",
+      "sha256": "1cf95b5a48931aacd128cadbd79e61b05fc8fdcf6573d0811612b6870cd24caf"
+    }
+  ]
+}
