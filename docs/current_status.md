@@ -1,4 +1,4 @@
-# Current status — G1 initial native motion distances
+# Current status — G1 delivered rear-view query development
 
 Updated: 2026-10-30 (Asia/Taipei)
 
@@ -14,7 +14,31 @@ sourcing authorization; already acquired inputs and the current G0–G6 sequence
 **Phase 2 evaluation = COMPLETE; Phase 2 = NOT PASSED (automatic reliability degraded).**
 **User-authorized Phase3 first descriptive motion delivery = COMPLETE; overall Phase3 NOT EVALUATED.**
 
-Latest G1 checkpoint: [native similarity](native_similarity.md) now connects
+Latest delivery checkpoint: two new rear-view development candidates were received
+across the query handoff's original and_02 folders; SHA and native technical facts
+match (1080p,30000/1001 FPS,195 right/168 left, max PTS deviation0.000333ms).
+Each MP4 ran once with the adopted runtime and no human boxes, side/event hints
+or retries:363 detector calls and363 RTMPose calls. RIGHT/LEFT were determined
+automatically; total cold workflow times were279.338s/245.013s. Tracking has
+195/168 frames and zero recorded breaks. Two full overlays were produced;
+12 samples per clip stayed on the foreground pitcher. This is assistant sampling,
+not whole-clip human acceptance or pointwise GT.
+The right query aligns to7 references, Yamamoto3 median0.27470035119479386 and
+Ohtani4 median0.5016436902508011; missing Tyler keeps ranking disabled. The left
+query's pose succeeds but zero left references gives insufficient_evidence,
+without cross-side distances. Activity windows1–194/32–167 both touch the end,
+so motion completeness remains unknown. Original capture provenance/speed and
+the left ankle-caption limitation remain recorded. Supplier AI review or claims
+of user approval do not become human GT. Shared originals and local snapshots
+remain unchanged; no formal materials promoted/replaced.
+[Delivery results and bound evidence](dataset_selections/g1_delivered_queries_20261030.json)
+are under analysis_results/g1_delivered_queries_20261030_01/. Product code and
+models/gates/tracking/raw/GT are unchanged, so the identical suite was not rerun;
+the latest1513/0/2 report and outer-exit discrepancy below remain the test status.
+G1 stays IN PROGRESS; next is the existing activity/completeness issue, without
+requesting these two videos again or adding model/annotation work.
+
+Prior G1 checkpoint: [native similarity](native_similarity.md) connects
 hip-centered/torso-scaled twelve-joint XY, rational 30Hz nearest-source sampling,
 common-group masked DTW and per-pitcher median distances. No inference, tracking,
 gate, raw or GT changes. Accepted source admission stays unchanged; automatic

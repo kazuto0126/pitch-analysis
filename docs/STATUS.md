@@ -48,6 +48,17 @@ Phase 2 自動可靠性與 Phase 3 整體狀態保持，不以新 MVP 計畫改�
 已先建立[兩支左右投自拍需求](video_requests/20261030_g1_self_recorded_development.md)，交由使用者安排其他程式取材；本專案沒有新搜尋下載。
 新增96項測試；完整1515項suite含八項junction補跑後，**1513 passed／0 failed／2 skipped**，含正式五球E2E。兩項skip為檔案symlink能力限制。完整log為OK、successful=true，外層命令仍退出1，原因未定位；junction補跑退出0，未把退出1改寫成0。[本輪結果與SHA](dataset_selections/g1_native_similarity_20261030.json)。
 
+### 10/30：兩支新交付片已走完自動路徑
+
+右投取自pitch-query-handoff原批次，左投取自其_02補交批次；SHA與說明一致，兩片皆1080p、30000/1001 FPS，逐格PTS最大偏差0.000333ms。交付原片／README保持，已保存本地副本。
+兩片各執行一次真實自動query，合計363次人物偵測與363次RTMPose，沒有人工框、側別、事件輸入或重試。
+右投195格，279.338秒；左投168格，245.013秒，自動判RIGHT／LEFT。各片追蹤為1格初始化加194／167格linked，track break為0；這是追蹤紀錄，不是人工identity-switch GT。
+兩份完整overlay已產生，各抽看12個原格對照，骨架維持前景投手，未見轉到其他人；不當成整片人工接受或逐點準確率。
+右片與七球皆對齊，山本3球中位距離0.2747003512、大谷4球0.5016436903；缺第三位右投，完整排名關閉。左片完成骨架後因左投參考0球，回insufficient_evidence，沒有跨側比較或假距離。
+活動窗口右1–194格、左32–167格，兩片均觸片尾，完整性仍unknown；原始拍攝格率／速度未獨立確認，左片腳踝字幕限制保留，沒有把供片AI審片或文件中的核准主張改成人工GT。
+本次僅使用既有程式處理新資料，未修改模型、追蹤、門檻、raw或GT，也未重跑相同完整suite；最近測試數字及外層退出碼異常仍見上段。
+結果：analysis_results/g1_delivered_queries_20261030_01/；[執行、來源與SHA紀錄](dataset_selections/g1_delivered_queries_20261030.json)。兩片只是開發候選，非正式參考或G5獨立驗收。G1仍IN PROGRESS，下一項是既有動作窗口／完整性問題；不重複索取本次兩片，不新增模型或逐格標註。
+
 ## 已完成：描述性交付已收束為可攜03包
 
 [03單一入口與ZIP](phase3_portable_review_20261026.md#最新整合交付03)包含九球原片／overlay、
