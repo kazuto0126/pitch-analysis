@@ -97,6 +97,7 @@
 
 ## 9. 自拍開發與獨立驗收素材
 
+- 本次G1左右投各一支的[可直接轉交需求檔](video_requests/20261030_g1_self_recorded_development.md)指定獨立交付至 `D:/project/pitch-query-handoff/g1_self_recorded_development_20261030/`，含left_001.mp4、right_001.mp4與README.md來源說明。由供片程式建立資料夾，分析端不改原檔。這不是v2轉播批次，不追加原交付索引、不假標rear_centerfield_broadcast；原 `D:/project/pitch-video-handoff/` 與contract維持。
 - 為完成全自動查詢，11/1前需要右投、左投各至少一支合規自拍開發影片；正常速度、未鏡像、固定後方、全身與完整單球。
 - 第一版查詢拍攝目標為原生720p或以上、29.97／30 FPS或以上，優先59.94／60 FPS，不需音訊；這不修改供片端v2上限或既有素材門檻。
 - 11/18前另備六支自拍驗收片，左右各三支、至少兩人，拍攝session與開發分離；優先未參與開發的人物。另六支獨立轉播查詢與八支錯誤／不適用案例見主計畫。
