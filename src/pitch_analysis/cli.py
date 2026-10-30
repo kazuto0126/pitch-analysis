@@ -30,9 +30,17 @@ def main() -> None:
     automatic_query = commands.add_parser("prepare-automatic-query", help="G1 intermediate: inspect one MP4, detect full frames and select a subject automatically; no pose or similarity yet")
     automatic_query.add_argument("mp4")
     automatic_query.add_argument("--output", required=True)
-    query = commands.add_parser("run-automatic-query", help="G1 intermediate: MP4-only automatic subject, native pose, throwing side and activity window; similarity is not implemented yet")
+    query = commands.add_parser("run-automatic-query", help="G1 development: MP4-only subject, native pose and motion; optionally calculate diagnostic distances against an installed development bank")
     query.add_argument("mp4")
     query.add_argument("--output", required=True)
+    query.add_argument("--development-reference-bank", help="Installed development manifest; distances only, no product ranking or formal acceptance")
+    native_bank = commands.add_parser("build-native-development-bank", help="Build a versioned development bank from already accepted native inputs; no inference")
+    native_bank.add_argument("config_json")
+    native_bank.add_argument("--output", required=True)
+    native_compare = commands.add_parser("compare-automatic-query", help="Calculate development distances from a completed automatic query; no new inference")
+    native_compare.add_argument("query_dir")
+    native_compare.add_argument("--reference-bank", required=True)
+    native_compare.add_argument("--output", required=True)
     skeleton_prepare = commands.add_parser("prepare-skeleton", help="Standard skeleton flow: prepare numbered first-frame people for operator selection")
     skeleton_prepare.add_argument("mp4")
     skeleton_prepare.add_argument("metadata_json")
@@ -214,13 +222,44 @@ def main() -> None:
         command.add_argument("--min-visibility", type=float, default=0.5)
         command.add_argument("--min-presence", type=float, default=0.5)
     args = parser.parse_args()
+    if args.command == "build-native-development-bank":
+        from pathlib import Path
+        from .analysis.native_reference import write_development_reference_bank
+        try:
+            result = write_development_reference_bank(Path.cwd(), args.config_json, args.output)
+            _emit({"status": "development_bank_prepared", "bank_version": result["bank_version"],
+                   "source_count": result["source_count"], "ready_count": result["ready_count"],
+                   "excluded_count": result["excluded_count"], "output_dir": args.output,
+                   "formal_release": False, "new_inference_calls": 0})
+        except (ValueError, OSError, RuntimeError, KeyError, TypeError) as error:
+            _emit({"status": "failed", "error": str(error)})
+            raise SystemExit(1)
+        return
+    if args.command == "compare-automatic-query":
+        from pathlib import Path
+        from .query.comparison import write_query_distances
+        try:
+            result = write_query_distances(Path.cwd(), args.query_dir, args.reference_bank, args.output)
+            _emit(result)
+            if result["status"] != "initial_distances_prepared":
+                raise SystemExit(1)
+        except (ValueError, OSError, RuntimeError, KeyError, TypeError) as error:
+            _emit({"status": "failed", "error": str(error)})
+            raise SystemExit(1)
+        return
     if args.command == "run-automatic-query":
         from pathlib import Path
         from .query.workflow import run_automatic_query
         try:
-            result = run_automatic_query(Path.cwd(), args.mp4, args.output)
+            if args.development_reference_bank:
+                from .query.comparison import run_query_with_distances
+                result = run_query_with_distances(Path.cwd(), args.mp4, args.development_reference_bank, args.output)
+                expected_status = "initial_distances_prepared"
+            else:
+                result = run_automatic_query(Path.cwd(), args.mp4, args.output)
+                expected_status = "motion_prepared"
             _emit(result)
-            if result["status"] != "motion_prepared":
+            if result["status"] != expected_status:
                 raise SystemExit(1)
         except (ValueError, OSError, RuntimeError) as error:
             _emit({"status": "failed", "error": str(error)})

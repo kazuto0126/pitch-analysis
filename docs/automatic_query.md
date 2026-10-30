@@ -1,11 +1,11 @@
-# 全自動查詢：G1 原生骨架與動作證據入口
+# 全自動查詢：G1 原生骨架、動作證據與初步距離
 
-更新：2026-10-29。範圍依 [PROJECT_PLAN](PROJECT_PLAN.md) 的 G1。
+更新：2026-10-30。範圍依 [PROJECT_PLAN](PROJECT_PLAN.md) 的 G1。
 
-使用者其後授權自行尋找網路開發素材；已取得的後方左右投候選、來源與限制見[公開開發素材](public_development_sources.md)。新素材只作開發，不混入reference或G5獨立驗收。
+先前已取得的後方左右投候選、來源與限制見[公開開發素材](public_development_sources.md)，只作開發，不混入reference或G5獨立驗收。依最新指示，後續補片先寫需求，由使用者安排其他程式取得；不再自行搜尋或下載。
 
 目前已實作 MP4-only 技術檢查、來源快照、全畫面人物偵測、自動初始化、固定幾何追蹤、已採用 RTMPose 原生17點、投球側與活動窗口。
-這是中間步驟；尚未接相似度，不是完成的查詢產品。G1 仍 IN PROGRESS。
+另已接上[初步原生距離](native_similarity.md)，可指定部署用開發bank或從保存query續算。這仍是中間步驟，尚無完整三人分組、動作完整性與正式自拍驗收；G1仍IN PROGRESS。
 
 ## 新入口：自動走到原生骨架與動作證據
 
@@ -105,4 +105,5 @@ job保存runtime、來源與執行程式SHA、參數、進度、原格數和失�
 本機證據：analysis_results/g1_automatic_query_20261028_01/。
 完整suite共1381項，八項junction補跑後1379 passed／0 failed／2 skipped，含正式五球E2E；skip仍為檔案symlink能力。
 正式測試與來源SHA見[同輪版本化紀錄](dataset_selections/g1_automatic_query_20261028.json)。
-其後原生pose、投球側與活動窗口已接入，見本頁上方。初步距離與左右投自拍開發素材仍待完成，不改用人工query框或事件補足。
+其後原生pose、投球側與活動窗口已接入，見本頁上方。2026-10-30再接上[初步原生距離](native_similarity.md)：compare-automatic-query只讀已完成的query續算，run-automatic-query可選部署用開發bank。
+沒有人工query框、事件或左右投參數；開發距離不出產品排名。動作完整性與左右投自拍資格仍待完成。

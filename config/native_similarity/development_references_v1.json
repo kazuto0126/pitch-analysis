@@ -1,0 +1,93 @@
+{
+  "schema_version": "native-reference-build-config-v1",
+  "bank_version": "g1_development_native_v1_20261030",
+  "formal_release": false,
+  "roster": [
+    {
+      "id": "yoshinobu_yamamoto",
+      "display_name": "Yoshinobu Yamamoto",
+      "throws": "RIGHT"
+    },
+    {
+      "id": "shohei_ohtani",
+      "display_name": "Shohei Ohtani",
+      "throws": "RIGHT"
+    },
+    {
+      "id": "tyler_glasnow",
+      "display_name": "Tyler Glasnow",
+      "throws": "RIGHT"
+    },
+    {
+      "id": "blake_snell",
+      "display_name": "Blake Snell",
+      "throws": "LEFT"
+    },
+    {
+      "id": "clayton_kershaw",
+      "display_name": "Clayton Kershaw",
+      "throws": "LEFT"
+    },
+    {
+      "id": "tarik_skubal",
+      "display_name": "Tarik Skubal",
+      "throws": "LEFT"
+    }
+  ],
+  "sources": [
+    {
+      "analysis_input_ref": {
+        "path": "analysis_results/phase2_active_cohort_closeout_20261024_01/bundles/pitch_001/native_analysis_input.json",
+        "sha256": "eacbc7fb6a7a4a68121f5cd4ab1743fcfda95d3c8aef6facaa9f3c52224e349b"
+      }
+    },
+    {
+      "analysis_input_ref": {
+        "path": "analysis_results/phase2_active_cohort_closeout_20261024_01/bundles/pitch_002/native_analysis_input.json",
+        "sha256": "36fc2e7111e7714fb61e142cc1d0eba56d2107c724afb0c6cc885f265cdf6f02"
+      }
+    },
+    {
+      "analysis_input_ref": {
+        "path": "analysis_results/phase2_active_cohort_closeout_20261024_01/bundles/pitch_004/native_analysis_input.json",
+        "sha256": "a7d653caab370b2a63c7e3dcb3a7111a481b923f7df9fbe95276e26b5e3a660b"
+      }
+    },
+    {
+      "analysis_input_ref": {
+        "path": "analysis_results/phase2_active_cohort_closeout_20261024_01/bundles/pitch_005/native_analysis_input.json",
+        "sha256": "7188524eb8207194babc8ff8305f9682009eda694b206154b7eaf6be7c601bcf"
+      }
+    },
+    {
+      "analysis_input_ref": {
+        "path": "analysis_results/phase2_native_analysis_input_20261023_01/bundles/supplement_001/native_analysis_input.json",
+        "sha256": "15fd269365e2da347d5dd7c4914efa60e4712954b470649938d24127dc558b20"
+      }
+    },
+    {
+      "analysis_input_ref": {
+        "path": "analysis_results/phase2_native_analysis_input_20261023_01/bundles/supplement_002/native_analysis_input.json",
+        "sha256": "5b64319ca96cf241c8d3a2c883c66f2d74269ab368f790b3ceb82dfb01a0f4fd"
+      }
+    },
+    {
+      "analysis_input_ref": {
+        "path": "analysis_results/phase2_native_analysis_input_20261023_01/bundles/supplement_003/native_analysis_input.json",
+        "sha256": "4a3a9c4874502bde5d800230f0149483341a25b32191d9fba1f9bde1ba6cc522"
+      }
+    },
+    {
+      "analysis_input_ref": {
+        "path": "analysis_results/phase2_native_analysis_input_20261023_01/bundles/supplement_004/native_analysis_input.json",
+        "sha256": "7530cd0e12d7ceebb763d6f63f8d1b2eb9adb556a96fb1f3dd45d1340be8b5c6"
+      }
+    },
+    {
+      "analysis_input_ref": {
+        "path": "analysis_results/phase2_native_analysis_input_20261023_01/bundles/supplement_005/native_analysis_input.json",
+        "sha256": "066847f02604f6e36b3b827f41f5dab3f6d16787c7eec3b6e7523529165219c2"
+      }
+    }
+  ]
+}

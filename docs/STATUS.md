@@ -1,6 +1,6 @@
 # 進度摘要
 
-更新：2026-10-29（台灣）。[唯一主計畫與下一步](PROJECT_PLAN.md)；[既有描述性成果](MOTION_ANALYSIS_V1.md)；[完整歷史紀錄](current_status.md)。
+更新：2026-10-30（台灣）。[唯一主計畫與下一步](PROJECT_PLAN.md)；[既有描述性成果](MOTION_ANALYSIS_V1.md)；[完整歷史紀錄](current_status.md)。
 
 **後續補片規則：先建立需求檔，由使用者交給其他程式取得；本專案不自行搜尋或下載額外影片。** 已取得素材保留，現有開發順序不變，詳見[主計畫第9節](PROJECT_PLAN.md#9-外部資料與人力依賴)。
 
@@ -21,7 +21,7 @@ G0 COMPLETE；G1 IN PROGRESS；G2–G6 尚未開始。[G1入口](automatic_query
 大谷002舊人物候選帶人工crop，拒絕作全自動重放證據。這輪新模型呼叫0，不算陌生片完整query驗收。
 10/29山本005 cold實跑101格，各101次人物偵測／pose，118.110秒；自動判右投、活動窗口0–100格、101格overlay生成。歷史軌跡只在自動決策後核對，選框差異0、來源SHA保持；抽看九格仍在投手附近，不當逐點GT或整片人工接受。
 新入口run-automatic-query只收MP4與輸出位置，獨立automatic_unreviewed封套不偽造人工接受。狀態motion_prepared而非compared；窗口觸邊、完整性仍未知。
-下一段仍是G1：初步距離、動作完整性及左投／左右投自拍開發檢查；不能用人工seed或review補成自動通過。
+下一段仍是G1：動作完整性及左投／左右投自拍開發資格檢查；初步距離已在下段接通，不能用人工seed或review補成自動通過。
 六人庫尚未完成；自拍適用性、相似度與全自動仍待實作及驗收，不能沿用既有人工接受來宣稱已通過。
 
 G0規劃檢查點沒有修改產品碼或重跑suite。後續G1新增獨立query模組與CLI；既有模型、追蹤政策、gate、raw與GT不變。
@@ -35,6 +35,18 @@ G0規劃檢查點沒有修改產品碼或重跑suite。後續G1新增獨立query
 原JS未改，最近Node23 passed。
 測試執行器已知問題：完整suite輸出successful=true、0 failures/errors且log為OK，工具最後回報該次外層退出碼1，原因尚未定位；八項junction補跑退出0。上述測試數字依完整逐項報告，不把原始命令寫成退出0。
 Phase 2 自動可靠性與 Phase 3 整體狀態保持，不以新 MVP 計畫改寫。
+
+### 10/30：已有實際初步動作距離
+
+[原生距離入口](native_similarity.md)完成十二點正規化、30Hz最近原格選樣、共同組別、受限DTW與逐投手中位距離。
+九支既有accepted native來源共2161格不重跑模型；七球可產生特徵（山本3／大谷4），山本002與大谷003因多個活動窗口而排除，不用人工事件補足。
+右投Baily開發query與七球皆完成六組對齊；山本中位距離0.3084838501（3球）、大谷0.5881571708（4球）。這是目前模型XY工程距離，不是經驗證的相似度或百分比；缺Tyler，維持incomplete_reference_coverage、ranking=null。
+左投Zac開發query因沒有左投參考而回insufficient_evidence，0次對齊、0個投手距離；沒有假排名。
+左投24FPS的122原格選出152個比較樣本，但唯一來源格與覆蓋分母仍為122；沒有新增觀測或插值。
+本輪距離計算新增人物偵測／RTMPose呼叫皆0；只讀前輪已完成的真實自動query接續計算，並非新增cold-run時間驗收。原query、raw、GT、門檻及追蹤核心保持。下述完整suite仍包含原MediaPipe五球E2E。
+結果：analysis_results/g1_native_similarity_20261030_01/。G1仍IN PROGRESS，G2–G6尚未開始；活動窗口觸邊、完整性未知，六人庫與正式自拍適用性尚未完成。
+已先建立[兩支左右投自拍需求](video_requests/20261030_g1_self_recorded_development.md)，交由使用者安排其他程式取材；本專案沒有新搜尋下載。
+新增96項測試；完整1515項suite含八項junction補跑後，**1513 passed／0 failed／2 skipped**，含正式五球E2E。兩項skip為檔案symlink能力限制。完整log為OK、successful=true，外層命令仍退出1，原因未定位；junction補跑退出0，未把退出1改寫成0。[本輪結果與SHA](dataset_selections/g1_native_similarity_20261030.json)。
 
 ## 已完成：描述性交付已收束為可攜03包
 

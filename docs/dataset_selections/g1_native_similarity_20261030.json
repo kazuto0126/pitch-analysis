@@ -1,0 +1,619 @@
+{
+  "schema_version": "g1-native-distance-checkpoint-v1",
+  "date": "2026-10-30",
+  "created_at_utc": "2026-10-30T00:10:14.426295+00:00",
+  "plan": "docs/PROJECT_PLAN.md",
+  "g1_status": "IN_PROGRESS",
+  "mvp_acceptance": "NOT_EVALUATED",
+  "scope": "initial_development_distances_only",
+  "parent_commit": "247ab9fd76964d404bb2f9b043b93ba397f97e32",
+  "output": "analysis_results/g1_native_similarity_20261030_01",
+  "method_freeze_ref": {
+    "path": "analysis_results/g1_native_similarity_20261030_01/method_freeze.json",
+    "sha256": "af4047d5c0636c1b8f71a661af120bb8d32189bda1592892ec6872d7c9be033a"
+  },
+  "post_freeze_implementation_fix": {
+    "paths": [
+      "src/pitch_analysis/query/comparison.py"
+    ],
+    "reason": "Finalize nested native/manifest/video/track and bank SHA checks; validation-only fix before real distance runs, no feature/motion/DTW parameter changes"
+  },
+  "bank_ref": {
+    "path": "analysis_results/g1_native_similarity_20261030_01/development_bank/native_reference_manifest.json",
+    "sha256": "b23bd638db4d89547530621c952c47675f34bd3a75f3dfac4abaf591855e4a14"
+  },
+  "bank": {
+    "source_count": 9,
+    "source_frames": 2161,
+    "ready_count": 7,
+    "excluded_count": 2,
+    "ready_counts_by_pitcher": {
+      "yoshinobu_yamamoto": 3,
+      "shohei_ohtani": 4,
+      "tyler_glasnow": 0,
+      "blake_snell": 0,
+      "clayton_kershaw": 0,
+      "tarik_skubal": 0
+    },
+    "excluded": [
+      {
+        "pitcher_id": "yoshinobu_yamamoto",
+        "pitch_id": "pitch_002",
+        "reason_codes": [
+          "no_single_automatic_activity_window",
+          "multiple_activity_windows"
+        ]
+      },
+      {
+        "pitcher_id": "shohei_ohtani",
+        "pitch_id": "supplement_003",
+        "reason_codes": [
+          "no_single_automatic_activity_window",
+          "ambiguous_throwing_side",
+          "multiple_activity_windows"
+        ]
+      }
+    ],
+    "formal_release": false,
+    "yamamoto_003_included": false,
+    "new_ground_truth_labels": 0
+  },
+  "queries": [
+    {
+      "clip_id": "public_right_002",
+      "status": "initial_distances_prepared",
+      "numerical_coverage_status": "incomplete_reference_coverage",
+      "reason_codes": [
+        "incomplete_reference_coverage"
+      ],
+      "throwing_side": "RIGHT",
+      "global_groups": [
+        "shoulder",
+        "elbow",
+        "wrist",
+        "hip",
+        "knee",
+        "ankle"
+      ],
+      "counts": {
+        "total_references": 7,
+        "same_side_references": 7,
+        "ready_nonself_references": 7,
+        "aligned_references": 7,
+        "alignment_attempts": 7,
+        "self_source_exclusions": 0,
+        "other_side_references": 0,
+        "unprepared_references": 0,
+        "unalignable_references": 0,
+        "same_side_pitchers": 3,
+        "compared_pitchers": 2
+      },
+      "original_window_frames": 151,
+      "comparison_samples": 151,
+      "unique_sampled_source_frames": 151,
+      "pitchers": [
+        {
+          "pitcher_id": "yoshinobu_yamamoto",
+          "display_name": "Yoshinobu Yamamoto",
+          "throwing_side": "RIGHT",
+          "status": "compared",
+          "reference_count": 3,
+          "valid_reference_count": 3,
+          "minimum_reference_pitches": 3,
+          "distance": 0.3084838501007597,
+          "per_group_median_distances": {
+            "shoulder": 0.25653448605461104,
+            "elbow": 0.3423250069850322,
+            "wrist": 0.4442521515734929,
+            "hip": 0.048002675699135654,
+            "knee": 0.27925714062447116,
+            "ankle": 0.42900054322089204
+          },
+          "per_group_valid_reference_counts": {
+            "shoulder": 3,
+            "elbow": 3,
+            "wrist": 3,
+            "hip": 3,
+            "knee": 3,
+            "ankle": 3
+          },
+          "rank": null,
+          "reason_codes": [],
+          "pointwise_reliability": "unknown",
+          "usable_for_analysis": null
+        },
+        {
+          "pitcher_id": "shohei_ohtani",
+          "display_name": "Shohei Ohtani",
+          "throwing_side": "RIGHT",
+          "status": "compared",
+          "reference_count": 4,
+          "valid_reference_count": 4,
+          "minimum_reference_pitches": 3,
+          "distance": 0.5881571708205431,
+          "per_group_median_distances": {
+            "shoulder": 0.4895983032770933,
+            "elbow": 0.6228072661757018,
+            "wrist": 0.836866527646899,
+            "hip": 0.1637490555216211,
+            "knee": 0.5543583482727585,
+            "ankle": 0.8615635240291855
+          },
+          "per_group_valid_reference_counts": {
+            "shoulder": 4,
+            "elbow": 4,
+            "wrist": 4,
+            "hip": 4,
+            "knee": 4,
+            "ankle": 4
+          },
+          "rank": null,
+          "reason_codes": [],
+          "pointwise_reliability": "unknown",
+          "usable_for_analysis": null
+        },
+        {
+          "pitcher_id": "tyler_glasnow",
+          "display_name": "Tyler Glasnow",
+          "throwing_side": "RIGHT",
+          "status": "insufficient_reference_pitches",
+          "reference_count": 0,
+          "valid_reference_count": 0,
+          "minimum_reference_pitches": 3,
+          "distance": null,
+          "per_group_median_distances": {
+            "shoulder": null,
+            "elbow": null,
+            "wrist": null,
+            "hip": null,
+            "knee": null,
+            "ankle": null
+          },
+          "per_group_valid_reference_counts": {
+            "shoulder": 0,
+            "elbow": 0,
+            "wrist": 0,
+            "hip": 0,
+            "knee": 0,
+            "ankle": 0
+          },
+          "rank": null,
+          "reason_codes": [
+            "insufficient_reference_pitches"
+          ],
+          "pointwise_reliability": "unknown",
+          "usable_for_analysis": null
+        },
+        {
+          "pitcher_id": "blake_snell",
+          "display_name": "Blake Snell",
+          "throwing_side": "LEFT",
+          "status": "not_applicable",
+          "reference_count": 0,
+          "valid_reference_count": 0,
+          "minimum_reference_pitches": 3,
+          "distance": null,
+          "per_group_median_distances": {
+            "shoulder": null,
+            "elbow": null,
+            "wrist": null,
+            "hip": null,
+            "knee": null,
+            "ankle": null
+          },
+          "per_group_valid_reference_counts": {
+            "shoulder": 0,
+            "elbow": 0,
+            "wrist": 0,
+            "hip": 0,
+            "knee": 0,
+            "ankle": 0
+          },
+          "rank": null,
+          "reason_codes": [
+            "different_throwing_side"
+          ],
+          "pointwise_reliability": "unknown",
+          "usable_for_analysis": null
+        },
+        {
+          "pitcher_id": "clayton_kershaw",
+          "display_name": "Clayton Kershaw",
+          "throwing_side": "LEFT",
+          "status": "not_applicable",
+          "reference_count": 0,
+          "valid_reference_count": 0,
+          "minimum_reference_pitches": 3,
+          "distance": null,
+          "per_group_median_distances": {
+            "shoulder": null,
+            "elbow": null,
+            "wrist": null,
+            "hip": null,
+            "knee": null,
+            "ankle": null
+          },
+          "per_group_valid_reference_counts": {
+            "shoulder": 0,
+            "elbow": 0,
+            "wrist": 0,
+            "hip": 0,
+            "knee": 0,
+            "ankle": 0
+          },
+          "rank": null,
+          "reason_codes": [
+            "different_throwing_side"
+          ],
+          "pointwise_reliability": "unknown",
+          "usable_for_analysis": null
+        },
+        {
+          "pitcher_id": "tarik_skubal",
+          "display_name": "Tarik Skubal",
+          "throwing_side": "LEFT",
+          "status": "not_applicable",
+          "reference_count": 0,
+          "valid_reference_count": 0,
+          "minimum_reference_pitches": 3,
+          "distance": null,
+          "per_group_median_distances": {
+            "shoulder": null,
+            "elbow": null,
+            "wrist": null,
+            "hip": null,
+            "knee": null,
+            "ankle": null
+          },
+          "per_group_valid_reference_counts": {
+            "shoulder": 0,
+            "elbow": 0,
+            "wrist": 0,
+            "hip": 0,
+            "knee": 0,
+            "ankle": 0
+          },
+          "rank": null,
+          "reason_codes": [
+            "different_throwing_side"
+          ],
+          "pointwise_reliability": "unknown",
+          "usable_for_analysis": null
+        }
+      ],
+      "original_query_job_ref": {
+        "path": "analysis_results/g1_public_sources_20261029_01/cold_queries/public_right_002/job.json",
+        "sha256": "1ade218cf0c3be2277305198b241ff655359b6d1889df189e04c0055a703c4b4"
+      },
+      "original_query_job_unchanged": true,
+      "job_ref": {
+        "path": "analysis_results/g1_native_similarity_20261030_01/public_right_002/job.json",
+        "sha256": "c1c50bca8853ec092d0ea7eb0f50bc55e2cde535ea3c0912d52ed116243693f9"
+      },
+      "comparison_ref": {
+        "path": "analysis_results/g1_native_similarity_20261030_01/public_right_002/comparison.json",
+        "sha256": "5b3609295df7fcbdea75568b0156c29e013798e958c296d8c32d4095ced0e0ac"
+      },
+      "resumed_distance_seconds": 98.346,
+      "cli_exit_code": 0,
+      "new_inference_calls": 0,
+      "product_ranking_available": false,
+      "motion_completeness_confirmed": null,
+      "edge_truncation_warning": true
+    },
+    {
+      "clip_id": "public_left_001",
+      "status": "insufficient_evidence",
+      "numerical_coverage_status": "incomplete_reference_coverage",
+      "reason_codes": [
+        "incomplete_reference_coverage"
+      ],
+      "throwing_side": "LEFT",
+      "global_groups": [
+        "shoulder",
+        "elbow",
+        "wrist",
+        "hip",
+        "knee",
+        "ankle"
+      ],
+      "counts": {
+        "total_references": 7,
+        "same_side_references": 0,
+        "ready_nonself_references": 0,
+        "aligned_references": 0,
+        "alignment_attempts": 0,
+        "self_source_exclusions": 0,
+        "other_side_references": 7,
+        "unprepared_references": 0,
+        "unalignable_references": 0,
+        "same_side_pitchers": 3,
+        "compared_pitchers": 0
+      },
+      "original_window_frames": 122,
+      "comparison_samples": 152,
+      "unique_sampled_source_frames": 122,
+      "pitchers": [
+        {
+          "pitcher_id": "yoshinobu_yamamoto",
+          "display_name": "Yoshinobu Yamamoto",
+          "throwing_side": "RIGHT",
+          "status": "not_applicable",
+          "reference_count": 3,
+          "valid_reference_count": 0,
+          "minimum_reference_pitches": 3,
+          "distance": null,
+          "per_group_median_distances": {
+            "shoulder": null,
+            "elbow": null,
+            "wrist": null,
+            "hip": null,
+            "knee": null,
+            "ankle": null
+          },
+          "per_group_valid_reference_counts": {
+            "shoulder": 0,
+            "elbow": 0,
+            "wrist": 0,
+            "hip": 0,
+            "knee": 0,
+            "ankle": 0
+          },
+          "rank": null,
+          "reason_codes": [
+            "different_throwing_side"
+          ],
+          "pointwise_reliability": "unknown",
+          "usable_for_analysis": null
+        },
+        {
+          "pitcher_id": "shohei_ohtani",
+          "display_name": "Shohei Ohtani",
+          "throwing_side": "RIGHT",
+          "status": "not_applicable",
+          "reference_count": 4,
+          "valid_reference_count": 0,
+          "minimum_reference_pitches": 3,
+          "distance": null,
+          "per_group_median_distances": {
+            "shoulder": null,
+            "elbow": null,
+            "wrist": null,
+            "hip": null,
+            "knee": null,
+            "ankle": null
+          },
+          "per_group_valid_reference_counts": {
+            "shoulder": 0,
+            "elbow": 0,
+            "wrist": 0,
+            "hip": 0,
+            "knee": 0,
+            "ankle": 0
+          },
+          "rank": null,
+          "reason_codes": [
+            "different_throwing_side"
+          ],
+          "pointwise_reliability": "unknown",
+          "usable_for_analysis": null
+        },
+        {
+          "pitcher_id": "tyler_glasnow",
+          "display_name": "Tyler Glasnow",
+          "throwing_side": "RIGHT",
+          "status": "not_applicable",
+          "reference_count": 0,
+          "valid_reference_count": 0,
+          "minimum_reference_pitches": 3,
+          "distance": null,
+          "per_group_median_distances": {
+            "shoulder": null,
+            "elbow": null,
+            "wrist": null,
+            "hip": null,
+            "knee": null,
+            "ankle": null
+          },
+          "per_group_valid_reference_counts": {
+            "shoulder": 0,
+            "elbow": 0,
+            "wrist": 0,
+            "hip": 0,
+            "knee": 0,
+            "ankle": 0
+          },
+          "rank": null,
+          "reason_codes": [
+            "different_throwing_side"
+          ],
+          "pointwise_reliability": "unknown",
+          "usable_for_analysis": null
+        },
+        {
+          "pitcher_id": "blake_snell",
+          "display_name": "Blake Snell",
+          "throwing_side": "LEFT",
+          "status": "insufficient_reference_pitches",
+          "reference_count": 0,
+          "valid_reference_count": 0,
+          "minimum_reference_pitches": 3,
+          "distance": null,
+          "per_group_median_distances": {
+            "shoulder": null,
+            "elbow": null,
+            "wrist": null,
+            "hip": null,
+            "knee": null,
+            "ankle": null
+          },
+          "per_group_valid_reference_counts": {
+            "shoulder": 0,
+            "elbow": 0,
+            "wrist": 0,
+            "hip": 0,
+            "knee": 0,
+            "ankle": 0
+          },
+          "rank": null,
+          "reason_codes": [
+            "insufficient_reference_pitches"
+          ],
+          "pointwise_reliability": "unknown",
+          "usable_for_analysis": null
+        },
+        {
+          "pitcher_id": "clayton_kershaw",
+          "display_name": "Clayton Kershaw",
+          "throwing_side": "LEFT",
+          "status": "insufficient_reference_pitches",
+          "reference_count": 0,
+          "valid_reference_count": 0,
+          "minimum_reference_pitches": 3,
+          "distance": null,
+          "per_group_median_distances": {
+            "shoulder": null,
+            "elbow": null,
+            "wrist": null,
+            "hip": null,
+            "knee": null,
+            "ankle": null
+          },
+          "per_group_valid_reference_counts": {
+            "shoulder": 0,
+            "elbow": 0,
+            "wrist": 0,
+            "hip": 0,
+            "knee": 0,
+            "ankle": 0
+          },
+          "rank": null,
+          "reason_codes": [
+            "insufficient_reference_pitches"
+          ],
+          "pointwise_reliability": "unknown",
+          "usable_for_analysis": null
+        },
+        {
+          "pitcher_id": "tarik_skubal",
+          "display_name": "Tarik Skubal",
+          "throwing_side": "LEFT",
+          "status": "insufficient_reference_pitches",
+          "reference_count": 0,
+          "valid_reference_count": 0,
+          "minimum_reference_pitches": 3,
+          "distance": null,
+          "per_group_median_distances": {
+            "shoulder": null,
+            "elbow": null,
+            "wrist": null,
+            "hip": null,
+            "knee": null,
+            "ankle": null
+          },
+          "per_group_valid_reference_counts": {
+            "shoulder": 0,
+            "elbow": 0,
+            "wrist": 0,
+            "hip": 0,
+            "knee": 0,
+            "ankle": 0
+          },
+          "rank": null,
+          "reason_codes": [
+            "insufficient_reference_pitches"
+          ],
+          "pointwise_reliability": "unknown",
+          "usable_for_analysis": null
+        }
+      ],
+      "original_query_job_ref": {
+        "path": "analysis_results/g1_public_sources_20261029_01/cold_queries/public_left_001/job.json",
+        "sha256": "8bbe6e9a3ece2cc48b63ef6f218c472a2b0cf77d4016f982ac95cdc571828999"
+      },
+      "original_query_job_unchanged": true,
+      "job_ref": {
+        "path": "analysis_results/g1_native_similarity_20261030_01/public_left_001/job.json",
+        "sha256": "5b05dace66211275c749361fbb9d63927ecd00a03ede91905d45298af30ec01c"
+      },
+      "comparison_ref": {
+        "path": "analysis_results/g1_native_similarity_20261030_01/public_left_001/comparison.json",
+        "sha256": "681b6c7d0b309449b47c8499cd909d2c1b7fca98b43c1cb74319a1ac9b06f649"
+      },
+      "resumed_distance_seconds": 105.201,
+      "cli_exit_code": 1,
+      "new_inference_calls": 0,
+      "product_ranking_available": false,
+      "motion_completeness_confirmed": null,
+      "edge_truncation_warning": true
+    }
+  ],
+  "new_detector_calls": 0,
+  "new_pose_calls": 0,
+  "comparison_path_contains_original_frame_and_timestamp": true,
+  "core_tracking_model_gate_raw_gt_changes": false,
+  "tests": {
+    "unique_cases": 1515,
+    "new_cases": 96,
+    "passed": 1513,
+    "failed": 0,
+    "skipped": 2,
+    "formal_five_video_e2e_enabled": true,
+    "first_run_outer_exit_code": 1,
+    "junction_retry_outer_exit_code": 0,
+    "runner_caveat": "Complete log OK and successful=true with zero failures/errors, but outer command exit1; cause unresolved and prior checkpoint showed the same discrepancy. Counts describe saved test reports, not an assertion of exit0.",
+    "first_run_ref": {
+      "path": "analysis_results/g1_native_similarity_20261030_01/verified_suite/test_results.json",
+      "sha256": "22b3d2f71808a0ce693e718d31e2455c6ec18ace2dc90980cd566f8ada187346"
+    },
+    "junction_retry_ref": {
+      "path": "analysis_results/g1_native_similarity_20261030_01/verified_suite/junction_retry/test_results.json",
+      "sha256": "79b631e45f1a0830bdb65b7beff1356b3cf9a3c99de8a48808dd21d1a1574896"
+    }
+  },
+  "source_refs": [
+    {
+      "path": "src/pitch_analysis/analysis/native_similarity.py",
+      "sha256": "ce703cc0684fb1e4c676c9eb04661d2f829016fde61424745086245b2946db31"
+    },
+    {
+      "path": "src/pitch_analysis/analysis/native_similarity_dtw.py",
+      "sha256": "02081b0ae90fc9e647340e23ab0d3966e15434c18a6b74a09faae1811af74698"
+    },
+    {
+      "path": "src/pitch_analysis/analysis/native_similarity_comparison.py",
+      "sha256": "409fbd2144ca805681b455c664f6ed04862fdd51b15e573918003fbeff71531a"
+    },
+    {
+      "path": "src/pitch_analysis/analysis/native_reference.py",
+      "sha256": "44ed2c281749c9d93e898a5b5e4503e83310756bcb985a510a3ed9abb43e6685"
+    },
+    {
+      "path": "src/pitch_analysis/query/comparison.py",
+      "sha256": "20ce2640171bc697d54f81f2e843b6c38b0a377513d70d5012458a6d26afd06d"
+    },
+    {
+      "path": "src/pitch_analysis/cli.py",
+      "sha256": "9f8ca58fed6a85975c48567f5660eb5474b5bd879cc2e6e6b7d6a7ef3d51ce01"
+    },
+    {
+      "path": "config/native_similarity/development_references_v1.json",
+      "sha256": "cc818b7c462a4819f16d70ce3455713baf66514ae6e842ee4d82c1351a0c8be7"
+    }
+  ],
+  "video_request_ref": {
+    "path": "docs/video_requests/20261030_g1_self_recorded_development.md",
+    "sha256": "81185c13c2dcaf9508766330b84c2adab1af47928c5bbeb6b6b465a8f29643a7"
+  },
+  "next": [
+    "G1 motion-completeness policy and qualified left/right self-recorded development inputs",
+    "Do not promote development distances to product rankings; G2-G6 have not started"
+  ],
+  "limitations": [
+    "Unknown pointwise accuracy and source/session provenance",
+    "Activity windows touch clip edges; completeness unknown",
+    "Only two right-handed pitchers represented; no left-handed reference",
+    "Public development candidates are not final independent acceptance material",
+    "Resumed calculation, not a new cold end-to-end timing acceptance"
+  ]
+}

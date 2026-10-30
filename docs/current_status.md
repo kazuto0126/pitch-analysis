@@ -1,6 +1,6 @@
-# Current status — G1 automatic native pose and motion evidence
+# Current status — G1 initial native motion distances
 
-Updated: 2026-10-29 (Asia/Taipei)
+Updated: 2026-10-30 (Asia/Taipei)
 
 Latest sourcing instruction: when additional videos are needed, first write a
 dated requirements file under docs/video_requests/ describing the purpose,
@@ -13,6 +13,37 @@ sourcing authorization; already acquired inputs and the current G0–G6 sequence
 **Native interface integration = PASSED (cached compatibility and optional live COCO17 entry).**
 **Phase 2 evaluation = COMPLETE; Phase 2 = NOT PASSED (automatic reliability degraded).**
 **User-authorized Phase3 first descriptive motion delivery = COMPLETE; overall Phase3 NOT EVALUATED.**
+
+Latest G1 checkpoint: [native similarity](native_similarity.md) now connects
+hip-centered/torso-scaled twelve-joint XY, rational 30Hz nearest-source sampling,
+common-group masked DTW and per-pitcher median distances. No inference, tracking,
+gate, raw or GT changes. Accepted source admission stays unchanged; automatic
+queries remain unreviewed and never become references.
+The nine accepted clips (2161 source frames) yield seven development feature
+clips: Yamamoto3 and Ohtani4. Yamamoto002 and Ohtani003 have multiple automatic
+activity windows and remain excluded, without manual event substitution.
+Saved automatic right-handed Baily query aligns to all seven using all six
+groups: Yamamoto median0.3084838501007597 (3), Ohtani0.5881571708205431 (4).
+Missing Tyler means incomplete_reference_coverage, product ranking disabled.
+The saved left-handed Zac query has zero compatible references and returns
+insufficient_evidence, zero alignments/distances. Its122 original24FPS frames
+produce152 comparison samples but only122 unique source frames; coverage
+denominators are not inflated. Both original query jobs and their sources remain
+bound and unchanged; distance preparation makes zero new detector/RTMPose calls and is
+not another cold-run acceptance. Output: analysis_results/g1_native_similarity_20261030_01/.
+The distances are engineering model-XY measurements, not calibrated accuracy,
+similarity percentages or validated product rankings. Window completeness remains
+unknown, the reference bank is development-only with unknown source/session
+provenance retained, and G1 remains IN PROGRESS; G2–G6 are NOT STARTED.
+The [dated video request](video_requests/20261030_g1_self_recorded_development.md)
+now describes the two qualified left/right self-recorded development inputs;
+the user will arrange acquisition through another program.
+This checkpoint adds96 tests. The1515-case suite, including formal five-video
+E2E and8 junction capability retries, reports1513 passed/0 failed/2 skipped
+(file-symlink capability). The full log says OK and successful=true, but the
+outer invocation again exited1; the cause remains unresolved. Junction retries
+exited0. The saved counts do not claim the original command exited0.
+[Current results, source hashes and runner evidence](dataset_selections/g1_native_similarity_20261030.json).
 
 The execution authority is now [PROJECT_PLAN](PROJECT_PLAN.md), version1.0 dated
 2026-10-27. The user confirmed Yamamoto, Ohtani, Tyler Glasnow, Blake Snell,
