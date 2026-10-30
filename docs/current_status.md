@@ -9,6 +9,17 @@ The user will arrange acquisition through another program. Do not independently
 search for or download further videos. This supersedes the earlier ongoing online
 sourcing authorization; already acquired inputs and the current G0–G6 sequence remain.
 
+Collection clarification after user feedback on10/30:720p,30/60 FPS, exact rear
+alignment and fixed0.5s padding are preferences for development, not blanket
+rejections.24/25 FPS, usable lower resolution, captions/logos, slight rear offset,
+normal self-occlusion and brief cap-tip clipping can be exercised with limitations.
+Missing capture-original/device/FPS/date evidence may remain unknown without
+triggering another footage request. The two delivered clips suffice for this
+development round. Completeness unknown is an analysis limitation, not proof of
+bad source footage. Models, tracking, raw/GT, quality/coverage gates, final numeric
+acceptance and development/final-set separation remain unchanged. No new inference
+or repeated suite is needed for this documentation correction.
+
 **Phase 1 = PASSED.**
 **Native interface integration = PASSED (cached compatibility and optional live COCO17 entry).**
 **Phase 2 evaluation = COMPLETE; Phase 2 = NOT PASSED (automatic reliability degraded).**
