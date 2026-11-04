@@ -1,6 +1,14 @@
 # 六投手參考庫：G3 候選整理
 
-2026-10-30。使用者已核准比較與資料庫先行，完整性仍阻擋正式發佈。
+更新2026-11-04。使用者已核准比較與資料庫先行，完整性仍阻擋正式發佈。
+
+## 最新進度：Glasnow五球原片覆核完成
+
+HSU在要求觀看G01–G05後回覆「全部都正確」，已依頁面七項素材清單保存五球共35筆輸入覆核；範圍不延伸到其餘三位。可追查的原回答、範圍與轉錄時間保存在annotations/input_reviews/tyler_glasnow/HSU_20261104/；未聲稱精確觀看時間。
+五球已建立來源SHA一致的本地工作副本及pitch-input-v1，G01–G04球季沿用2025、G05沿用2026；未知球隊、球種與session保持null，不把供片能量點當事件。
+沿用固定runtime完成五次首格人物偵測，產生五張編號候選圖；pose呼叫0、人工種子0、整片overlay接受0、正式提升0。其餘21支新候選的覆核仍pending且原紀錄未動。
+下一步只需HSU確認各片投手框號，再使用同一人物框追蹤＋RTMPose流程。候選圖位於analysis_results/g3_glasnow_preparation_20261104_01/seed_candidates_all.png；不預先替操作人選框。
+[本次來源、覆核及首格準備紀錄](dataset_selections/g3_glasnow_preparation_20261104.json)。本次沒有產品碼或模型修改，沒有重跑相同完整suite，最近測試數字與外層退出碼異常沿用10/30紀錄。
 
 ## 已完成的素材準備
 
@@ -8,7 +16,7 @@
 |---|---:|---:|---|
 | 山本由伸 | 8 | 4 | 從既有候選補1顆，另查是否與四球重複；003不恢復 |
 | 大谷翔平 | 10 | 5 | 沿用已接受五球，不重跑 |
-| Tyler Glasnow | 8 | 0 | G01–G05，另3球備選 |
+| Tyler Glasnow | 8 | 0 | G01–G05原片覆核完成，首格已準備，待選投手；另3球備選 |
 | Blake Snell | 6 | 0 | N01–N05，另1球備選 |
 | Clayton Kershaw | 7 | 0 | K01–K05，另2球備選；索引另有3球未匯入 |
 | Tarik Skubal | 5 | 0 | S01–S05 |
@@ -34,9 +42,9 @@ Glasnow需兩批4球湊可供五球覆核的來源；Kershaw先取單批7球。�
 既有山本四球與大谷五球直接讀保存結果；只處理新加入或缺少輸出的來源，不重跑完整舊骨架。
 每位至少五顆接受來源才算六人版完成，左右各三人，不新增投手或改變模型政策。
 
-目前26球仍是candidate、輸入覆核pending、未跑新骨架、未提升正式素材，也沒有自動填寫任何人工結論。
+26球皆仍是candidate；其中G01–G05的輸入覆核已依HSU回答完成，其餘21球pending。新完整骨架與正式提升皆0，沒有自動猜填人工結論。
 六人庫尚未完成；原Yamamoto Phase1檔案、舊GT、raw及003排除決策保持。
 
 本機證據：analysis_results/g3_native_reference_intake_20261030_01/的inventory.json、import_result.json、dedup_check.json及review_queue.json。
-26候選中11支為60000/1001 FPS、15支為30000/1001 FPS，逐格PTS最大偏差0.000666667ms；沒有重複MP4 SHA。檢查的54個交付檔案SHA／修改時間在匯入與重跑後保持。人工覆核仍全pending、history為空，新骨架與正式提升皆0。
+26候選中11支為60000/1001 FPS、15支為30000/1001 FPS，逐格PTS最大偏差0.000666667ms；沒有重複MP4 SHA。檢查的54個交付檔案SHA／修改時間在匯入與重跑後保持。10/30快照的人工覆核全pending、history為空；11/4五球覆核另存上方新紀錄，未覆寫歷史快照。
 [本輪匯入、覆核佇列及G2結果紀錄](dataset_selections/g2_g3_checkpoint_20261030.json)。

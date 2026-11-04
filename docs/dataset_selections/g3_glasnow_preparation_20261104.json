@@ -1,0 +1,1018 @@
+{
+  "schema_version": "g3-reviewed-source-preparation-checkpoint-v1",
+  "date": "2026-11-04",
+  "parent_commit": "ca3337ce197c4a8a6a5ece6d04e5025f5ac8db9a",
+  "scope": "HSU G01-G05 original-video input review and first-frame preparation only",
+  "review_context_ref": {
+    "path": "annotations/input_reviews/tyler_glasnow/HSU_20261104/review_context.json",
+    "sha256": "0eb1d708a8f8ee7ada7f32793380a8eecdb583865118154398d6c5e2e30f7283"
+  },
+  "raw_answer": "全部都正確",
+  "review_scope_not_extended_to_other_pitchers": true,
+  "input_reviewed_clips": 5,
+  "human_item_records": 35,
+  "other_new_candidates_unchanged_pending": 21,
+  "clips": [
+    {
+      "alias": "G01",
+      "pitch_id": "glasnow_g01",
+      "original_pitch_id": "20261010T132914Z_ujgG1xO0kzM_p01",
+      "original_batch_id": "20261010T132914Z_ujgG1xO0kzM",
+      "internal_pitch_id": "h_234cc9f2df537624dddad0254720f417f08cf175ae895692e62c019691cb2310",
+      "video_ref": {
+        "path": "input/g3_reference_candidates_20261104/tyler_glasnow/glasnow_g01.mp4",
+        "sha256": "3bae8a338b03b50b3ef56fdc163767c40e95e12d88c3940aa03c1d0cb66b7f6f"
+      },
+      "metadata_ref": {
+        "path": "input/g3_reference_candidates_20261104/tyler_glasnow/glasnow_g01.json",
+        "sha256": "f78d1c8c343d02df6dc15d8acd212d2d694cbcdb275cda371ae0563a62bc4d37"
+      },
+      "original_video_ref": {
+        "path": "data/intake/handoff/candidates/h_234cc9f2df537624dddad0254720f417f08cf175ae895692e62c019691cb2310/source/20261010T132914Z_ujgG1xO0kzM_p01.mp4",
+        "sha256": "3bae8a338b03b50b3ef56fdc163767c40e95e12d88c3940aa03c1d0cb66b7f6f"
+      },
+      "original_metadata_ref": {
+        "path": "data/intake/handoff/candidates/h_234cc9f2df537624dddad0254720f417f08cf175ae895692e62c019691cb2310/source/20261010T132914Z_ujgG1xO0kzM_p01.json",
+        "sha256": "c73a8a8bbd1b4728f25e92feb06c3bc8d157807ff6e7d19edfcf12a3b23fe325"
+      },
+      "provenance_ref": {
+        "path": "data/intake/handoff/candidates/h_234cc9f2df537624dddad0254720f417f08cf175ae895692e62c019691cb2310/provenance.json",
+        "sha256": "11a706a04a66cfd13a55b05be8b3dc80acad208cae913b447b59e8c782628ef5"
+      },
+      "input_review_ref": {
+        "path": "annotations/input_reviews/tyler_glasnow/HSU_20261104/G01.json",
+        "sha256": "22ea63476f39a66068eb5a0837f56e1d41191816140827089b92a2ab020a3cb5"
+      },
+      "local_review_ref": {
+        "path": "data/intake/handoff/candidates/h_234cc9f2df537624dddad0254720f417f08cf175ae895692e62c019691cb2310/review.json",
+        "sha256": "22ea63476f39a66068eb5a0837f56e1d41191816140827089b92a2ab020a3cb5"
+      },
+      "fps_fraction": "60000/1001",
+      "frame_count": 317,
+      "source_identity": {
+        "video_id": "ujgG1xO0kzM",
+        "title": "Tyler Glasnow put together a masterful performance in front of the home crowd 👏 (8 Ks, three hits!)",
+        "url": "https://www.youtube.com/watch?v=ujgG1xO0kzM",
+        "channel": "MLB",
+        "source_type": "pitching_highlights",
+        "start_sec": 40.743,
+        "end_sec": 46.044
+      },
+      "unmapped_context": {
+        "season_confidence": "high",
+        "opponent": null,
+        "game_id": null
+      },
+      "candidate_status": "candidate",
+      "input_review_status": "review_complete",
+      "formal_reference": false,
+      "pipeline_anchors_are_biomechanical_events": false,
+      "metadata_payload": {
+        "schema_version": "pitch-input-v1",
+        "pitch_id": "glasnow_g01",
+        "pitcher": {
+          "id": "tyler_glasnow",
+          "display_name": "Tyler Glasnow",
+          "throws": "RIGHT"
+        },
+        "video": {
+          "file": "glasnow_g01.mp4",
+          "camera_view": "rear_centerfield_broadcast",
+          "horizontal_mirror": false,
+          "playback_speed": 1.0,
+          "contains_single_pitch": true,
+          "continuous_shot": true,
+          "subject_framing": "full_body"
+        },
+        "context": {
+          "season": 2025,
+          "team": null,
+          "pitch_type": null,
+          "session_id": null
+        }
+      },
+      "preparation_ref": {
+        "path": "analysis_results/g3_glasnow_preparation_20261104_01/G01/preparation.json",
+        "sha256": "c1407bc3cd56676519367b28f874f2ef9f063ed186b958b73d99679867277cd4"
+      },
+      "seed_image_ref": {
+        "path": "analysis_results/g3_glasnow_preparation_20261104_01/G01/seed_candidates.png",
+        "sha256": "f6727bab65464d7dfa7994d9160033ef815da6f2113b20038b1114014a657e18"
+      },
+      "display_choices": [
+        {
+          "display_number": 1,
+          "output_index": 0,
+          "bbox_original_xyxy_px": [
+            431.93994140625,
+            161.6537628173828,
+            549.8273315429688,
+            662.9260864257812
+          ]
+        },
+        {
+          "display_number": 2,
+          "output_index": 1,
+          "bbox_original_xyxy_px": [
+            947.5610961914062,
+            193.9368896484375,
+            1005.0991821289062,
+            265.0329284667969
+          ]
+        },
+        {
+          "display_number": 3,
+          "output_index": 2,
+          "bbox_original_xyxy_px": [
+            1074.5443115234375,
+            227.8571014404297,
+            1155.7384033203125,
+            289.11187744140625
+          ]
+        }
+      ],
+      "state": "awaiting_operator_seed",
+      "detector_calls": 1,
+      "pose_calls": 0,
+      "overlay_acceptance": null,
+      "native_analysis_input": null
+    },
+    {
+      "alias": "G02",
+      "pitch_id": "glasnow_g02",
+      "original_pitch_id": "20261010T132914Z_ujgG1xO0kzM_p02",
+      "original_batch_id": "20261010T132914Z_ujgG1xO0kzM",
+      "internal_pitch_id": "h_21355720fc95a8b710a3a7c08ec92c458a966a6bbca6d03bc4212545b0bed456",
+      "video_ref": {
+        "path": "input/g3_reference_candidates_20261104/tyler_glasnow/glasnow_g02.mp4",
+        "sha256": "95ac8b68322b084411c8f8494d67ae1846ec693c7109c6a3eba7420d709f0451"
+      },
+      "metadata_ref": {
+        "path": "input/g3_reference_candidates_20261104/tyler_glasnow/glasnow_g02.json",
+        "sha256": "7da6ec7b4ac4f12106a1a73102de62bbf1c95706cf7190cf39f5ce129531e95f"
+      },
+      "original_video_ref": {
+        "path": "data/intake/handoff/candidates/h_21355720fc95a8b710a3a7c08ec92c458a966a6bbca6d03bc4212545b0bed456/source/20261010T132914Z_ujgG1xO0kzM_p02.mp4",
+        "sha256": "95ac8b68322b084411c8f8494d67ae1846ec693c7109c6a3eba7420d709f0451"
+      },
+      "original_metadata_ref": {
+        "path": "data/intake/handoff/candidates/h_21355720fc95a8b710a3a7c08ec92c458a966a6bbca6d03bc4212545b0bed456/source/20261010T132914Z_ujgG1xO0kzM_p02.json",
+        "sha256": "bcbcc4acf50cbf724dea898e11b5e253ed53ed5101ac084c6f4944c598078772"
+      },
+      "provenance_ref": {
+        "path": "data/intake/handoff/candidates/h_21355720fc95a8b710a3a7c08ec92c458a966a6bbca6d03bc4212545b0bed456/provenance.json",
+        "sha256": "0c4a902c538f9a95c68fa180d3e2baa9987f82b312c8e5ed672e8d0481732ed2"
+      },
+      "input_review_ref": {
+        "path": "annotations/input_reviews/tyler_glasnow/HSU_20261104/G02.json",
+        "sha256": "3f83af5e804eb5b54ea201c7915f709a72661bdf2b25129bcd0764d936e91fdc"
+      },
+      "local_review_ref": {
+        "path": "data/intake/handoff/candidates/h_21355720fc95a8b710a3a7c08ec92c458a966a6bbca6d03bc4212545b0bed456/review.json",
+        "sha256": "3f83af5e804eb5b54ea201c7915f709a72661bdf2b25129bcd0764d936e91fdc"
+      },
+      "fps_fraction": "60000/1001",
+      "frame_count": 365,
+      "source_identity": {
+        "video_id": "ujgG1xO0kzM",
+        "title": "Tyler Glasnow put together a masterful performance in front of the home crowd 👏 (8 Ks, three hits!)",
+        "url": "https://www.youtube.com/watch?v=ujgG1xO0kzM",
+        "channel": "MLB",
+        "source_type": "pitching_highlights",
+        "start_sec": 134.92,
+        "end_sec": 141.023
+      },
+      "unmapped_context": {
+        "season_confidence": "high",
+        "opponent": null,
+        "game_id": null
+      },
+      "candidate_status": "candidate",
+      "input_review_status": "review_complete",
+      "formal_reference": false,
+      "pipeline_anchors_are_biomechanical_events": false,
+      "metadata_payload": {
+        "schema_version": "pitch-input-v1",
+        "pitch_id": "glasnow_g02",
+        "pitcher": {
+          "id": "tyler_glasnow",
+          "display_name": "Tyler Glasnow",
+          "throws": "RIGHT"
+        },
+        "video": {
+          "file": "glasnow_g02.mp4",
+          "camera_view": "rear_centerfield_broadcast",
+          "horizontal_mirror": false,
+          "playback_speed": 1.0,
+          "contains_single_pitch": true,
+          "continuous_shot": true,
+          "subject_framing": "full_body"
+        },
+        "context": {
+          "season": 2025,
+          "team": null,
+          "pitch_type": null,
+          "session_id": null
+        }
+      },
+      "preparation_ref": {
+        "path": "analysis_results/g3_glasnow_preparation_20261104_01/G02/preparation.json",
+        "sha256": "4c7161da1854639e6d2f70d291eec7fa52a1b3917258ad903b0258e86b57b43f"
+      },
+      "seed_image_ref": {
+        "path": "analysis_results/g3_glasnow_preparation_20261104_01/G02/seed_candidates.png",
+        "sha256": "dc64627130a1b528b4ae7316eda9d78b2652ee1e37a0329a655d076d7d8a7650"
+      },
+      "display_choices": [
+        {
+          "display_number": 1,
+          "output_index": 0,
+          "bbox_original_xyxy_px": [
+            444.16473388671875,
+            197.65025329589844,
+            539.7859497070312,
+            630.4536743164062
+          ]
+        },
+        {
+          "display_number": 2,
+          "output_index": 1,
+          "bbox_original_xyxy_px": [
+            1067.46240234375,
+            252.58868408203125,
+            1142.18896484375,
+            309.30303955078125
+          ]
+        }
+      ],
+      "state": "awaiting_operator_seed",
+      "detector_calls": 1,
+      "pose_calls": 0,
+      "overlay_acceptance": null,
+      "native_analysis_input": null
+    },
+    {
+      "alias": "G03",
+      "pitch_id": "glasnow_g03",
+      "original_pitch_id": "20261010T132914Z_ujgG1xO0kzM_p03",
+      "original_batch_id": "20261010T132914Z_ujgG1xO0kzM",
+      "internal_pitch_id": "h_d0b31ac0d4e962411505b09772023c9ec549f7e176559fbf3d6cc3a83c85e34d",
+      "video_ref": {
+        "path": "input/g3_reference_candidates_20261104/tyler_glasnow/glasnow_g03.mp4",
+        "sha256": "40198e425325371d98d0b42be493c95319549f6c9c77bf0a0a697896f0aa4774"
+      },
+      "metadata_ref": {
+        "path": "input/g3_reference_candidates_20261104/tyler_glasnow/glasnow_g03.json",
+        "sha256": "2cc1a50dd1920c09aa57950525b16ed126aa9019ac0f9e41d53568474606ddbe"
+      },
+      "original_video_ref": {
+        "path": "data/intake/handoff/candidates/h_d0b31ac0d4e962411505b09772023c9ec549f7e176559fbf3d6cc3a83c85e34d/source/20261010T132914Z_ujgG1xO0kzM_p03.mp4",
+        "sha256": "40198e425325371d98d0b42be493c95319549f6c9c77bf0a0a697896f0aa4774"
+      },
+      "original_metadata_ref": {
+        "path": "data/intake/handoff/candidates/h_d0b31ac0d4e962411505b09772023c9ec549f7e176559fbf3d6cc3a83c85e34d/source/20261010T132914Z_ujgG1xO0kzM_p03.json",
+        "sha256": "2feb9a00e89d330c80ffe68ac4950676e91f809049f45acd3cdbea6f884c2dc5"
+      },
+      "provenance_ref": {
+        "path": "data/intake/handoff/candidates/h_d0b31ac0d4e962411505b09772023c9ec549f7e176559fbf3d6cc3a83c85e34d/provenance.json",
+        "sha256": "ad95412036fb87e9514ba9c4b7cbb908daf3e713dda70641390d3dabdef0f966"
+      },
+      "input_review_ref": {
+        "path": "annotations/input_reviews/tyler_glasnow/HSU_20261104/G03.json",
+        "sha256": "f9ca1715bd9a4d3c5898ee1dd1b98f04f827f5d744e55873e1385130689760a5"
+      },
+      "local_review_ref": {
+        "path": "data/intake/handoff/candidates/h_d0b31ac0d4e962411505b09772023c9ec549f7e176559fbf3d6cc3a83c85e34d/review.json",
+        "sha256": "f9ca1715bd9a4d3c5898ee1dd1b98f04f827f5d744e55873e1385130689760a5"
+      },
+      "fps_fraction": "60000/1001",
+      "frame_count": 350,
+      "source_identity": {
+        "video_id": "ujgG1xO0kzM",
+        "title": "Tyler Glasnow put together a masterful performance in front of the home crowd 👏 (8 Ks, three hits!)",
+        "url": "https://www.youtube.com/watch?v=ujgG1xO0kzM",
+        "channel": "MLB",
+        "source_type": "pitching_highlights",
+        "start_sec": 205.307,
+        "end_sec": 211.161
+      },
+      "unmapped_context": {
+        "season_confidence": "high",
+        "opponent": null,
+        "game_id": null
+      },
+      "candidate_status": "candidate",
+      "input_review_status": "review_complete",
+      "formal_reference": false,
+      "pipeline_anchors_are_biomechanical_events": false,
+      "metadata_payload": {
+        "schema_version": "pitch-input-v1",
+        "pitch_id": "glasnow_g03",
+        "pitcher": {
+          "id": "tyler_glasnow",
+          "display_name": "Tyler Glasnow",
+          "throws": "RIGHT"
+        },
+        "video": {
+          "file": "glasnow_g03.mp4",
+          "camera_view": "rear_centerfield_broadcast",
+          "horizontal_mirror": false,
+          "playback_speed": 1.0,
+          "contains_single_pitch": true,
+          "continuous_shot": true,
+          "subject_framing": "full_body"
+        },
+        "context": {
+          "season": 2025,
+          "team": null,
+          "pitch_type": null,
+          "session_id": null
+        }
+      },
+      "preparation_ref": {
+        "path": "analysis_results/g3_glasnow_preparation_20261104_01/G03/preparation.json",
+        "sha256": "7edb27846e6cbd1920f38ca40dcdcbfd2bb14212219f1cdd335644adc23f2d89"
+      },
+      "seed_image_ref": {
+        "path": "analysis_results/g3_glasnow_preparation_20261104_01/G03/seed_candidates.png",
+        "sha256": "9c0f311b4a307348f75dcdac645a83485dd36d95202599961ff8535139860ec5"
+      },
+      "display_choices": [
+        {
+          "display_number": 1,
+          "output_index": 0,
+          "bbox_original_xyxy_px": [
+            444.9300842285156,
+            216.43710327148438,
+            540.5088500976562,
+            615.5855712890625
+          ]
+        },
+        {
+          "display_number": 2,
+          "output_index": 1,
+          "bbox_original_xyxy_px": [
+            618.5582275390625,
+            280.8345031738281,
+            780.3514404296875,
+            484.1383361816406
+          ]
+        },
+        {
+          "display_number": 3,
+          "output_index": 2,
+          "bbox_original_xyxy_px": [
+            749.9852905273438,
+            151.1414337158203,
+            865.3715209960938,
+            530.367431640625
+          ]
+        },
+        {
+          "display_number": 4,
+          "output_index": 3,
+          "bbox_original_xyxy_px": [
+            591.4845581054688,
+            219.9654083251953,
+            664.8340454101562,
+            280.0528259277344
+          ]
+        },
+        {
+          "display_number": 5,
+          "output_index": 4,
+          "bbox_original_xyxy_px": [
+            225.30311584472656,
+            194.74456787109375,
+            305.2135314941406,
+            267.6482849121094
+          ]
+        },
+        {
+          "display_number": 6,
+          "output_index": 5,
+          "bbox_original_xyxy_px": [
+            286.5367431640625,
+            219.67234802246094,
+            355.7208251953125,
+            281.0611877441406
+          ]
+        }
+      ],
+      "state": "awaiting_operator_seed",
+      "detector_calls": 1,
+      "pose_calls": 0,
+      "overlay_acceptance": null,
+      "native_analysis_input": null
+    },
+    {
+      "alias": "G04",
+      "pitch_id": "glasnow_g04",
+      "original_pitch_id": "20261010T132914Z_ujgG1xO0kzM_p04",
+      "original_batch_id": "20261010T132914Z_ujgG1xO0kzM",
+      "internal_pitch_id": "h_8a8447fbd5fe0cb4f97c5987c3621913b42ea9cfdae78eccbbd9549d9bc18c82",
+      "video_ref": {
+        "path": "input/g3_reference_candidates_20261104/tyler_glasnow/glasnow_g04.mp4",
+        "sha256": "132a6a2f39f662a4cd3934122576fa95d9ead34f2dc986735dbae9f20418175a"
+      },
+      "metadata_ref": {
+        "path": "input/g3_reference_candidates_20261104/tyler_glasnow/glasnow_g04.json",
+        "sha256": "a5b05fbcae9536ca5247b1ccd76cfbd6a3dabbeef5a1b11b9cd7d4e64329b25c"
+      },
+      "original_video_ref": {
+        "path": "data/intake/handoff/candidates/h_8a8447fbd5fe0cb4f97c5987c3621913b42ea9cfdae78eccbbd9549d9bc18c82/source/20261010T132914Z_ujgG1xO0kzM_p04.mp4",
+        "sha256": "132a6a2f39f662a4cd3934122576fa95d9ead34f2dc986735dbae9f20418175a"
+      },
+      "original_metadata_ref": {
+        "path": "data/intake/handoff/candidates/h_8a8447fbd5fe0cb4f97c5987c3621913b42ea9cfdae78eccbbd9549d9bc18c82/source/20261010T132914Z_ujgG1xO0kzM_p04.json",
+        "sha256": "e13436eeadcfd492ef5827ae95f95923b34816a421c56a14cec5f4a7c64d5684"
+      },
+      "provenance_ref": {
+        "path": "data/intake/handoff/candidates/h_8a8447fbd5fe0cb4f97c5987c3621913b42ea9cfdae78eccbbd9549d9bc18c82/provenance.json",
+        "sha256": "b8e1ad30f38565908d15d006b49afb4b2c1cff2c095e72bd732b220756033871"
+      },
+      "input_review_ref": {
+        "path": "annotations/input_reviews/tyler_glasnow/HSU_20261104/G04.json",
+        "sha256": "9bd779086e8d51f10f1d6f13572b216c9431ef11dbbb4a64d4ace9d8d4496dd6"
+      },
+      "local_review_ref": {
+        "path": "data/intake/handoff/candidates/h_8a8447fbd5fe0cb4f97c5987c3621913b42ea9cfdae78eccbbd9549d9bc18c82/review.json",
+        "sha256": "9bd779086e8d51f10f1d6f13572b216c9431ef11dbbb4a64d4ace9d8d4496dd6"
+      },
+      "fps_fraction": "60000/1001",
+      "frame_count": 455,
+      "source_identity": {
+        "video_id": "ujgG1xO0kzM",
+        "title": "Tyler Glasnow put together a masterful performance in front of the home crowd 👏 (8 Ks, three hits!)",
+        "url": "https://www.youtube.com/watch?v=ujgG1xO0kzM",
+        "channel": "MLB",
+        "source_type": "pitching_highlights",
+        "start_sec": 663.365,
+        "end_sec": 670.969
+      },
+      "unmapped_context": {
+        "season_confidence": "high",
+        "opponent": null,
+        "game_id": null
+      },
+      "candidate_status": "candidate",
+      "input_review_status": "review_complete",
+      "formal_reference": false,
+      "pipeline_anchors_are_biomechanical_events": false,
+      "metadata_payload": {
+        "schema_version": "pitch-input-v1",
+        "pitch_id": "glasnow_g04",
+        "pitcher": {
+          "id": "tyler_glasnow",
+          "display_name": "Tyler Glasnow",
+          "throws": "RIGHT"
+        },
+        "video": {
+          "file": "glasnow_g04.mp4",
+          "camera_view": "rear_centerfield_broadcast",
+          "horizontal_mirror": false,
+          "playback_speed": 1.0,
+          "contains_single_pitch": true,
+          "continuous_shot": true,
+          "subject_framing": "full_body"
+        },
+        "context": {
+          "season": 2025,
+          "team": null,
+          "pitch_type": null,
+          "session_id": null
+        }
+      },
+      "preparation_ref": {
+        "path": "analysis_results/g3_glasnow_preparation_20261104_01/G04/preparation.json",
+        "sha256": "ce20fd6dee3737c59f73c9c8ee0e5eb95d99bfbc5751a246e1637407988a9b1b"
+      },
+      "seed_image_ref": {
+        "path": "analysis_results/g3_glasnow_preparation_20261104_01/G04/seed_candidates.png",
+        "sha256": "754e4661c33ed7ece2d58006f334c477e1a7f5c1d5395ecf1d1b206c3f71cec8"
+      },
+      "display_choices": [
+        {
+          "display_number": 1,
+          "output_index": 0,
+          "bbox_original_xyxy_px": [
+            1083.2254638671875,
+            606.41943359375,
+            1216.7586669921875,
+            719.3839111328125
+          ]
+        },
+        {
+          "display_number": 2,
+          "output_index": 1,
+          "bbox_original_xyxy_px": [
+            562.9615478515625,
+            171.72096252441406,
+            672.5106201171875,
+            467.2105712890625
+          ]
+        },
+        {
+          "display_number": 3,
+          "output_index": 2,
+          "bbox_original_xyxy_px": [
+            38.44753646850586,
+            226.9512939453125,
+            107.28118896484375,
+            287.443115234375
+          ]
+        },
+        {
+          "display_number": 4,
+          "output_index": 3,
+          "bbox_original_xyxy_px": [
+            627.1943969726562,
+            284.317138671875,
+            743.7813110351562,
+            473.2579345703125
+          ]
+        },
+        {
+          "display_number": 5,
+          "output_index": 4,
+          "bbox_original_xyxy_px": [
+            82.95321655273438,
+            193.7394256591797,
+            155.2837371826172,
+            273.30511474609375
+          ]
+        },
+        {
+          "display_number": 6,
+          "output_index": 5,
+          "bbox_original_xyxy_px": [
+            565.5198364257812,
+            46.70501708984375,
+            654.9071655273438,
+            132.27735900878906
+          ]
+        },
+        {
+          "display_number": 7,
+          "output_index": 6,
+          "bbox_original_xyxy_px": [
+            444.26068115234375,
+            220.57589721679688,
+            533.1029052734375,
+            608.0579833984375
+          ]
+        },
+        {
+          "display_number": 8,
+          "output_index": 7,
+          "bbox_original_xyxy_px": [
+            1062.14892578125,
+            249.2598876953125,
+            1139.19091796875,
+            310.6356201171875
+          ]
+        },
+        {
+          "display_number": 9,
+          "output_index": 8,
+          "bbox_original_xyxy_px": [
+            836.7327270507812,
+            225.0536346435547,
+            904.1908569335938,
+            287.3448791503906
+          ]
+        },
+        {
+          "display_number": 10,
+          "output_index": 9,
+          "bbox_original_xyxy_px": [
+            355.9513244628906,
+            51.88029098510742,
+            452.4469909667969,
+            130.87403869628906
+          ]
+        },
+        {
+          "display_number": 11,
+          "output_index": 10,
+          "bbox_original_xyxy_px": [
+            932.4829711914062,
+            221.97421264648438,
+            989.6902465820312,
+            286.13568115234375
+          ]
+        },
+        {
+          "display_number": 12,
+          "output_index": 11,
+          "bbox_original_xyxy_px": [
+            1126.0322265625,
+            204.2865447998047,
+            1216.288330078125,
+            306.78204345703125
+          ]
+        },
+        {
+          "display_number": 13,
+          "output_index": 12,
+          "bbox_original_xyxy_px": [
+            988.9095458984375,
+            239.05418395996094,
+            1056.2606201171875,
+            308.289306640625
+          ]
+        },
+        {
+          "display_number": 14,
+          "output_index": 13,
+          "bbox_original_xyxy_px": [
+            257.4692077636719,
+            253.75889587402344,
+            299.3709411621094,
+            287.6684265136719
+          ]
+        },
+        {
+          "display_number": 15,
+          "output_index": 14,
+          "bbox_original_xyxy_px": [
+            303.04400634765625,
+            181.27984619140625,
+            379.039306640625,
+            252.47396850585938
+          ]
+        },
+        {
+          "display_number": 16,
+          "output_index": 15,
+          "bbox_original_xyxy_px": [
+            1173.8671875,
+            171.902587890625,
+            1243.6806640625,
+            304.1607971191406
+          ]
+        },
+        {
+          "display_number": 17,
+          "output_index": 16,
+          "bbox_original_xyxy_px": [
+            373.8782653808594,
+            233.7413330078125,
+            420.8489074707031,
+            286.58074951171875
+          ]
+        },
+        {
+          "display_number": 18,
+          "output_index": 17,
+          "bbox_original_xyxy_px": [
+            -0.15212631225585938,
+            163.08448791503906,
+            64.43435668945312,
+            250.1276092529297
+          ]
+        },
+        {
+          "display_number": 19,
+          "output_index": 18,
+          "bbox_original_xyxy_px": [
+            401.7474670410156,
+            238.79461669921875,
+            461.1238098144531,
+            288.93157958984375
+          ]
+        },
+        {
+          "display_number": 20,
+          "output_index": 19,
+          "bbox_original_xyxy_px": [
+            1035.8980712890625,
+            203.535400390625,
+            1131.2833251953125,
+            293.24456787109375
+          ]
+        },
+        {
+          "display_number": 21,
+          "output_index": 20,
+          "bbox_original_xyxy_px": [
+            899.83203125,
+            243.54022216796875,
+            943.2532958984375,
+            286.87744140625
+          ]
+        },
+        {
+          "display_number": 22,
+          "output_index": 21,
+          "bbox_original_xyxy_px": [
+            221.85711669921875,
+            188.62631225585938,
+            295.84619140625,
+            251.14764404296875
+          ]
+        }
+      ],
+      "state": "awaiting_operator_seed",
+      "detector_calls": 1,
+      "pose_calls": 0,
+      "overlay_acceptance": null,
+      "native_analysis_input": null
+    },
+    {
+      "alias": "G05",
+      "pitch_id": "glasnow_g05",
+      "original_pitch_id": "20261010T135746Z_hRqPPctYebI_p01",
+      "original_batch_id": "20261010T135746Z_hRqPPctYebI",
+      "internal_pitch_id": "h_9a7bdf70c80936b290e644af95a41af4e394626f9760f8595b80d35c51836d5f",
+      "video_ref": {
+        "path": "input/g3_reference_candidates_20261104/tyler_glasnow/glasnow_g05.mp4",
+        "sha256": "005c75db7802ef0e9e300e21b50da696eba4dc34e485f3dcc40ffe07fb8d949c"
+      },
+      "metadata_ref": {
+        "path": "input/g3_reference_candidates_20261104/tyler_glasnow/glasnow_g05.json",
+        "sha256": "ddc9ce1cb321416e529d4e3331e892cf98fed5067907aa088067b74f35848adc"
+      },
+      "original_video_ref": {
+        "path": "data/intake/handoff/candidates/h_9a7bdf70c80936b290e644af95a41af4e394626f9760f8595b80d35c51836d5f/source/20261010T135746Z_hRqPPctYebI_p01.mp4",
+        "sha256": "005c75db7802ef0e9e300e21b50da696eba4dc34e485f3dcc40ffe07fb8d949c"
+      },
+      "original_metadata_ref": {
+        "path": "data/intake/handoff/candidates/h_9a7bdf70c80936b290e644af95a41af4e394626f9760f8595b80d35c51836d5f/source/20261010T135746Z_hRqPPctYebI_p01.json",
+        "sha256": "efd1761357e5f132906e16e3a0149bb00b466f7e79952f2dbf8d253b6c1abf47"
+      },
+      "provenance_ref": {
+        "path": "data/intake/handoff/candidates/h_9a7bdf70c80936b290e644af95a41af4e394626f9760f8595b80d35c51836d5f/provenance.json",
+        "sha256": "6ea3eb76d26ae332089669ad3926d1fdf674b9d9622a25ea65abbd8d6225616c"
+      },
+      "input_review_ref": {
+        "path": "annotations/input_reviews/tyler_glasnow/HSU_20261104/G05.json",
+        "sha256": "d07f07af23599d60219a640dfea61a17dfe5ba892e4caca0d38d559131a1ad6b"
+      },
+      "local_review_ref": {
+        "path": "data/intake/handoff/candidates/h_9a7bdf70c80936b290e644af95a41af4e394626f9760f8595b80d35c51836d5f/review.json",
+        "sha256": "d07f07af23599d60219a640dfea61a17dfe5ba892e4caca0d38d559131a1ad6b"
+      },
+      "fps_fraction": "30000/1001",
+      "frame_count": 122,
+      "source_identity": {
+        "video_id": "hRqPPctYebI",
+        "title": "Tyler Glasnow tosses EIGHT DOMINANT innings for the Dodgers! ⚾🔥 (9 Ks, 0 runs and just 1 HIT!)",
+        "url": "https://www.youtube.com/watch?v=hRqPPctYebI",
+        "channel": "MLB",
+        "source_type": "pitching_highlights",
+        "start_sec": 60.061,
+        "end_sec": 64.163
+      },
+      "unmapped_context": {
+        "season_confidence": "high",
+        "opponent": null,
+        "game_id": null
+      },
+      "candidate_status": "candidate",
+      "input_review_status": "review_complete",
+      "formal_reference": false,
+      "pipeline_anchors_are_biomechanical_events": false,
+      "metadata_payload": {
+        "schema_version": "pitch-input-v1",
+        "pitch_id": "glasnow_g05",
+        "pitcher": {
+          "id": "tyler_glasnow",
+          "display_name": "Tyler Glasnow",
+          "throws": "RIGHT"
+        },
+        "video": {
+          "file": "glasnow_g05.mp4",
+          "camera_view": "rear_centerfield_broadcast",
+          "horizontal_mirror": false,
+          "playback_speed": 1.0,
+          "contains_single_pitch": true,
+          "continuous_shot": true,
+          "subject_framing": "full_body"
+        },
+        "context": {
+          "season": 2026,
+          "team": null,
+          "pitch_type": null,
+          "session_id": null
+        }
+      },
+      "preparation_ref": {
+        "path": "analysis_results/g3_glasnow_preparation_20261104_01/G05/preparation.json",
+        "sha256": "9a94889f7a516833cd71eb4c9e08a6084c2adf9adc8f7db65e106e325a4c1465"
+      },
+      "seed_image_ref": {
+        "path": "analysis_results/g3_glasnow_preparation_20261104_01/G05/seed_candidates.png",
+        "sha256": "ed78fd3ae81a53168bc8681aff57536a1d1a1b15ffe05bdd7b45bc9221df0b6e"
+      },
+      "display_choices": [
+        {
+          "display_number": 1,
+          "output_index": 0,
+          "bbox_original_xyxy_px": [
+            409.97430419921875,
+            260.52252197265625,
+            509.581787109375,
+            651.5964965820312
+          ]
+        },
+        {
+          "display_number": 2,
+          "output_index": 1,
+          "bbox_original_xyxy_px": [
+            774.5706176757812,
+            135.12631225585938,
+            862.8727416992188,
+            438.6785583496094
+          ]
+        },
+        {
+          "display_number": 3,
+          "output_index": 2,
+          "bbox_original_xyxy_px": [
+            338.1953125,
+            50.69068908691406,
+            417.1878662109375,
+            128.27301025390625
+          ]
+        },
+        {
+          "display_number": 4,
+          "output_index": 3,
+          "bbox_original_xyxy_px": [
+            1049.362548828125,
+            57.909610748291016,
+            1122.822509765625,
+            130.46670532226562
+          ]
+        },
+        {
+          "display_number": 5,
+          "output_index": 4,
+          "bbox_original_xyxy_px": [
+            889.7444458007812,
+            45.65290832519531,
+            976.6377563476562,
+            135.17543029785156
+          ]
+        },
+        {
+          "display_number": 6,
+          "output_index": 5,
+          "bbox_original_xyxy_px": [
+            631.4542846679688,
+            225.3375244140625,
+            806.3368530273438,
+            411.96917724609375
+          ]
+        },
+        {
+          "display_number": 7,
+          "output_index": 6,
+          "bbox_original_xyxy_px": [
+            567.8421020507812,
+            19.304363250732422,
+            649.5231323242188,
+            130.4173126220703
+          ]
+        },
+        {
+          "display_number": 8,
+          "output_index": 7,
+          "bbox_original_xyxy_px": [
+            471.4659423828125,
+            14.02907943725586,
+            543.348876953125,
+            118.68466186523438
+          ]
+        },
+        {
+          "display_number": 9,
+          "output_index": 8,
+          "bbox_original_xyxy_px": [
+            658.774658203125,
+            46.4062385559082,
+            735.189453125,
+            132.67636108398438
+          ]
+        },
+        {
+          "display_number": 10,
+          "output_index": 9,
+          "bbox_original_xyxy_px": [
+            507.68310546875,
+            41.249908447265625,
+            596.1968994140625,
+            127.3685302734375
+          ]
+        },
+        {
+          "display_number": 11,
+          "output_index": 10,
+          "bbox_original_xyxy_px": [
+            815.8197021484375,
+            59.383113861083984,
+            897.9071044921875,
+            140.02066040039062
+          ]
+        },
+        {
+          "display_number": 12,
+          "output_index": 11,
+          "bbox_original_xyxy_px": [
+            1117.1005859375,
+            58.42888259887695,
+            1198.691650390625,
+            132.63206481933594
+          ]
+        },
+        {
+          "display_number": 13,
+          "output_index": 12,
+          "bbox_original_xyxy_px": [
+            974.8861083984375,
+            65.15458679199219,
+            1038.45458984375,
+            128.19766235351562
+          ]
+        },
+        {
+          "display_number": 14,
+          "output_index": 13,
+          "bbox_original_xyxy_px": [
+            6.379634857177734,
+            210.0335693359375,
+            68.51725769042969,
+            253.3013916015625
+          ]
+        },
+        {
+          "display_number": 15,
+          "output_index": 14,
+          "bbox_original_xyxy_px": [
+            15.179264068603516,
+            159.15428161621094,
+            77.53373718261719,
+            230.3809356689453
+          ]
+        },
+        {
+          "display_number": 16,
+          "output_index": 15,
+          "bbox_original_xyxy_px": [
+            317.9046936035156,
+            17.820056915283203,
+            378.3538513183594,
+            116.55838012695312
+          ]
+        },
+        {
+          "display_number": 17,
+          "output_index": 16,
+          "bbox_original_xyxy_px": [
+            703.496337890625,
+            139.4017791748047,
+            797.9420166015625,
+            313.99591064453125
+          ]
+        }
+      ],
+      "state": "awaiting_operator_seed",
+      "detector_calls": 1,
+      "pose_calls": 0,
+      "overlay_acceptance": null,
+      "native_analysis_input": null
+    }
+  ],
+  "first_frame_detector_calls": 5,
+  "pose_calls": 0,
+  "operator_seeds_recorded": 0,
+  "formal_promotions": 0,
+  "original_local_source_refs_unchanged": 78,
+  "source_mapping_ref": {
+    "path": "input/g3_reference_candidates_20261104/tyler_glasnow/source_mapping.json",
+    "sha256": "7d7b5ed0451b092baf012858ba5b2010c8a4037f28275319b4afceb3a24d34a2"
+  },
+  "preparation_summary_ref": {
+    "path": "analysis_results/g3_glasnow_preparation_20261104_01/preparation_summary.json",
+    "sha256": "fae4bdc3a49aabe47f992503060ebad25951e13b57ac26a0cf1f8ac6b46cb720"
+  },
+  "seed_sheet_ref": {
+    "path": "analysis_results/g3_glasnow_preparation_20261104_01/seed_candidates_all.png",
+    "sha256": "3f39e0f88db500ba090039bc6f93080e3d1250c554773792388c4482325ee9bd"
+  },
+  "product_code_models_thresholds_raw_gt_changed": false,
+  "tests": {
+    "new_test_run": false,
+    "reason": "Only human input records, local copies, existing first-frame workflow and status docs; no product code changed.",
+    "latest_full_suite": {
+      "passed": 1535,
+      "failed": 0,
+      "skipped": 2,
+      "outer_exit_code_caveat_retained": true
+    }
+  },
+  "g3_status": "IN_PROGRESS_awaiting_G01_G05_operator_seeds",
+  "g1_completeness_release_blocker_remains": true,
+  "next": "HSU identifies the pitcher display number independently per image; then reuse first-frame detections in existing seeded skeleton flow."
+}

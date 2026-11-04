@@ -1,8 +1,21 @@
 # Current status — G2 comparison baseline and G3 reference intake
 
-Updated: 2026-10-30 (Asia/Taipei)
+Updated: 2026-11-04 (Asia/Taipei)
 
-G2's method/result baseline is complete after the user-approved order change;
+Latest G3 source review: HSU replied "全部都正確" after the explicit G01-G05
+viewing request. Only these five Glasnow clips are transcribed:35 input-review
+records, with raw response/scope/recording-time provenance archived. Their
+source-bound working MP4 copies and pitch-input-v1 metadata are valid; seasons
+remain2025 for G01-G04 and2026 for G05, unknown context remains null.
+The adopted workflow made5 first-frame detector calls,0 pose calls and0 operator
+seeds. Numbered images await HSU's subject selection; no full new skeleton,
+overlay acceptance or formal promotion exists yet. The other21 new candidates'
+review histories remain untouched/pending. No product code/model/threshold/GT
+changes or repeated full suite this checkpoint; latest test counts and runner
+caveat below remain the10/30 result.
+[Latest G3 checkpoint](dataset_selections/g3_glasnow_preparation_20261104.json).
+
+10/30 checkpoint: G2's method/result baseline is complete after the user-approved order change;
 this is not similarity-validity or MVP acceptance. Results now expose all six
 group evidence entries, original windows/coverage denominators and every admitted
 reference, including two sources without features. Right query still aligns7
