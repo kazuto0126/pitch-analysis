@@ -2,7 +2,30 @@
 
 Updated: 2026-11-04 (Asia/Taipei)
 
-Latest G3 outputs: HSU confirmed Glasnow seed display numbers1/1/1/7/1. All5
+Latest G3 outputs: HSU confirmed Snell seed display numbers1/3/1/1/1. N01-N05
+completed once:182/185/221/161/155 frames,total904;899 new detector calls plus5
+reused frame0 detections,904 pose calls,0 missing/track breaks/retries/interpolation.
+Five full-timeline H.264 overlays,904 original frame/time/SHA bindings and20 page
+resources validated. Codex inspected12 sampled original/overlay pairs per clip;
+no obvious whole-skeleton subject change in these60 samples. Every-frame identity
+and joint accuracy remain unknown; HSU full-overlay acceptance remains unfilled.
+LEFT throwing joints and RIGHT lead joints are explicitly preserved.
+
+HSU also explicitly confirmed seven input checks for K01-K05,S01-S05,G06-G08.
+91 additional item records,13 SHA-identical working MP4/contracts and13 frame0
+detector preparations saved;0 pose calls,0 seeds,0 promotions for those sources.
+Kershaw1702frames/60000/1001/LEFT/seasonnull;Skubal987frames/30000/1001/LEFT/2026;
+Glasnow spares549frames/30000/1001/RIGHT/2026. Spares use independent archive/input
+locations; all17 original Glasnow working/archive/mapping files unchanged.
+Of26 newly imported candidates,23 input reviews complete/3 untouched pending
+(N06,K06,K07),161 HSU item histories total;78 original video/JSON/provenance refs
+remain unchanged. Ten new skeleton outputs still have0 human overlay acceptances
+and0 formal admissions;Glasnow known defects/G03/G05 pending review remain.
+Existing9 accepted clips and Glasnow5 were not re-inferred;product code/models/
+thresholds/raw/GT unchanged. No redundant full suite;10/30 counts/caveat remain.
+[Latest G3 sources and results](dataset_selections/g3_snell_skeleton_remaining_preparations_20261104.json).
+
+Earlier G3 outputs: HSU confirmed Glasnow seed display numbers1/1/1/7/1. All5
 clips were processed once on the adopted runtime:1609 source frames,1604 new
 detector calls plus5 saved frame0 detections,977 pose calls,632 missing frames.
 Five full-timeline native outputs and H.264 overlays are technically verified;

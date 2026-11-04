@@ -1,0 +1,32 @@
+{
+  "schema_version": "g3-source-review-context-v1",
+  "reviewer": "HSU",
+  "recorded_at_utc": "2026-11-04T11:55:49.825682Z",
+  "review_time_basis": "Time chat confirmation was transcribed; exact viewing time not supplied.",
+  "raw_answer": "K01–K05 七項全部符合",
+  "scope": [
+    "K01",
+    "K02",
+    "K03",
+    "K04",
+    "K05"
+  ],
+  "scope_basis": "The async question explicitly named K01-K05 and all seven source checks; HSU answered only this group. Do not extend to G/N/S.",
+  "displayed_checklist": [
+    "pitcher_identity",
+    "pitch_delivery_visible",
+    "not_replay_or_slow_motion",
+    "not_mirrored",
+    "full_body_in_frame",
+    "preparation_complete",
+    "follow_through_complete"
+  ],
+  "review_page_ref": {
+    "path": "analysis_results/g3_native_reference_intake_20261030_01/review/index.html",
+    "sha256": "3cd3aa4a6d6fb88a45abeff77c412747315334314b6cc67e1e0dbab0d12ec474"
+  },
+  "input_review_only": true,
+  "skeleton_acceptance": false,
+  "formal_promotion": false,
+  "pointwise_ground_truth_created": false
+}

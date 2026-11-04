@@ -1,0 +1,154 @@
+{
+  "schema_version": "seeded-skeleton-cohort-v1",
+  "status": "operator_confirmed",
+  "pitcher_id": "blake_snell",
+  "user_reply": "都正確",
+  "recorded_at_utc": "2026-11-04T11:52:59.783104Z",
+  "runtime_ref": {
+    "path": "config/seeded_skeleton_runtime.json",
+    "sha256": "842ede08119844684dbee3b49e3978af85e777f87b7cb785ba2a63209927ca80"
+  },
+  "sources": [
+    {
+      "alias": "N01",
+      "pitch_id": "snell_n01",
+      "preparation_ref": {
+        "path": "analysis_results/g3_snell_preparation_20261104_01/N01/preparation.json",
+        "sha256": "ebe07b9d656582cceaa1250e41cefcc824980fe1ec8246160cc2fc992a53a5c6"
+      },
+      "seed_ref": {
+        "path": "config/subject_seeds/snell_20261104/N01.json",
+        "sha256": "ae593b010fdf68f4810df942b2637cf26fbd9d9bb1096b3180887917db1e0254"
+      },
+      "source_video_ref": {
+        "path": "input/g3_reference_candidates_20261104/blake_snell/snell_n01.mp4",
+        "sha256": "c6d8e2caf92a65ebf04dcf2030b7492d4abec5e5b21139235e92fa6b5783c373"
+      },
+      "metadata_ref": {
+        "path": "input/g3_reference_candidates_20261104/blake_snell/snell_n01.json",
+        "sha256": "abfec8d8debcd09a7ac937347c9543bc561a3a0209d469664020a4af1e4f734b"
+      },
+      "frame_count": 182,
+      "fps_fraction": "30000/1001",
+      "max_new_detector_calls": 181,
+      "max_pose_calls": 182,
+      "candidate_status": "candidate",
+      "formal_promotion": false,
+      "output": "analysis_results/g3_snell_skeleton_20261104_01/N01"
+    },
+    {
+      "alias": "N02",
+      "pitch_id": "snell_n02",
+      "preparation_ref": {
+        "path": "analysis_results/g3_snell_preparation_20261104_01/N02/preparation.json",
+        "sha256": "9af9dce9d52ea5ab11e61c8108a961b8f114746ad55edd33da9fc7b4615ac18f"
+      },
+      "seed_ref": {
+        "path": "config/subject_seeds/snell_20261104/N02.json",
+        "sha256": "1239efdd2613e1a04299a0d6d1519302dd4271f1849958cbb5e33f361ca3ee40"
+      },
+      "source_video_ref": {
+        "path": "input/g3_reference_candidates_20261104/blake_snell/snell_n02.mp4",
+        "sha256": "7a0de83fa13bd27ab2633124ea7648dcb90977487ae9653c4114da389ac1a645"
+      },
+      "metadata_ref": {
+        "path": "input/g3_reference_candidates_20261104/blake_snell/snell_n02.json",
+        "sha256": "dbb355ed8e41c1fd62a471a52654a84449b90664d07afec749512fbbf50a2edd"
+      },
+      "frame_count": 185,
+      "fps_fraction": "30000/1001",
+      "max_new_detector_calls": 184,
+      "max_pose_calls": 185,
+      "candidate_status": "candidate",
+      "formal_promotion": false,
+      "output": "analysis_results/g3_snell_skeleton_20261104_01/N02"
+    },
+    {
+      "alias": "N03",
+      "pitch_id": "snell_n03",
+      "preparation_ref": {
+        "path": "analysis_results/g3_snell_preparation_20261104_01/N03/preparation.json",
+        "sha256": "95818b52d513e02cbefb9283a3e2f2b0907128323064064accc865919af7b923"
+      },
+      "seed_ref": {
+        "path": "config/subject_seeds/snell_20261104/N03.json",
+        "sha256": "e19e87a4ee0bc47f9698485a04499bc599fe1292358db2ddd0166e52ad19a859"
+      },
+      "source_video_ref": {
+        "path": "input/g3_reference_candidates_20261104/blake_snell/snell_n03.mp4",
+        "sha256": "285f715a8d4310bb8afac8ea452cdf1b49b5acf92304d9c6daed23daa1b819d3"
+      },
+      "metadata_ref": {
+        "path": "input/g3_reference_candidates_20261104/blake_snell/snell_n03.json",
+        "sha256": "c1dfee5242ff426437eb824000a70a7e025b3ab0ac724570050b8b29dbfdc28e"
+      },
+      "frame_count": 221,
+      "fps_fraction": "30000/1001",
+      "max_new_detector_calls": 220,
+      "max_pose_calls": 221,
+      "candidate_status": "candidate",
+      "formal_promotion": false,
+      "output": "analysis_results/g3_snell_skeleton_20261104_01/N03"
+    },
+    {
+      "alias": "N04",
+      "pitch_id": "snell_n04",
+      "preparation_ref": {
+        "path": "analysis_results/g3_snell_preparation_20261104_01/N04/preparation.json",
+        "sha256": "c7aca41fa154800b6c6a3966d9466a0974ac7093010be255ac86683b9ead8706"
+      },
+      "seed_ref": {
+        "path": "config/subject_seeds/snell_20261104/N04.json",
+        "sha256": "1562b150e8ebdbb251a179ab10a2cc9cfab66b613dd8bfc11d984fff013dcfa8"
+      },
+      "source_video_ref": {
+        "path": "input/g3_reference_candidates_20261104/blake_snell/snell_n04.mp4",
+        "sha256": "59cd5c22830cd4dff4dded3fbce9ac78168fa3528d86a47a32c88e74fffe46ce"
+      },
+      "metadata_ref": {
+        "path": "input/g3_reference_candidates_20261104/blake_snell/snell_n04.json",
+        "sha256": "5a20d2bd1cd2a107dd8e16ee4f428694e9834502cc70710abf1d80a6ff486fb5"
+      },
+      "frame_count": 161,
+      "fps_fraction": "30000/1001",
+      "max_new_detector_calls": 160,
+      "max_pose_calls": 161,
+      "candidate_status": "candidate",
+      "formal_promotion": false,
+      "output": "analysis_results/g3_snell_skeleton_20261104_01/N04"
+    },
+    {
+      "alias": "N05",
+      "pitch_id": "snell_n05",
+      "preparation_ref": {
+        "path": "analysis_results/g3_snell_preparation_20261104_01/N05/preparation.json",
+        "sha256": "603e0eaf7d600869be4b7cde2843eaedaf5eda478b680b4a28048212ee5d7b7f"
+      },
+      "seed_ref": {
+        "path": "config/subject_seeds/snell_20261104/N05.json",
+        "sha256": "3eeb967c811b706e7e7e32e6dd56b7bb230a90e14df5063b562b38a5de541c2a"
+      },
+      "source_video_ref": {
+        "path": "input/g3_reference_candidates_20261104/blake_snell/snell_n05.mp4",
+        "sha256": "3911d81d0e99b5b076cb51ef0279ed6f91b4c533e5027d5bd6fddda469cb3937"
+      },
+      "metadata_ref": {
+        "path": "input/g3_reference_candidates_20261104/blake_snell/snell_n05.json",
+        "sha256": "8320b64fd19719bd338cc1a28b882376766daefcfba9f0c051b7c9c629232a25"
+      },
+      "frame_count": 155,
+      "fps_fraction": "30000/1001",
+      "max_new_detector_calls": 154,
+      "max_pose_calls": 155,
+      "candidate_status": "candidate",
+      "formal_promotion": false,
+      "output": "analysis_results/g3_snell_skeleton_20261104_01/N05"
+    }
+  ],
+  "parallel_independent_clips": 2,
+  "automatic_retries": false,
+  "max_new_detector_calls": 899,
+  "max_pose_calls": 904,
+  "formal_promotions": 0,
+  "human_overlay_acceptance_recorded": false
+}

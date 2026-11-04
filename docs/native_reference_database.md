@@ -2,7 +2,17 @@
 
 更新2026-11-04。使用者已核准比較與資料庫先行，完整性仍阻擋正式發佈。
 
-## 最新進度：Glasnow五球已跑完，Snell五球待選投手框
+## 最新進度：Snell五球骨架完成，其他13球待選框
+
+HSU已確認Snell首格框號1／3／1／1／1，N01–N05各執行既有流程一次。五球分別182／185／221／161／155格，共904來源格；899次新人物偵測、5次既有首格沿用、904次pose，完整時間軸、原片SHA、五支H.264 overlay及20個觀看頁資源皆驗證完成。無追蹤中斷或缺值，沒有自動重試、插值、改動模型或門檻。
+Codex每球抽看12格原片／overlay，共60組，抽樣骨架維持投手附近，未見明顯整體換人；未逐格驗證身分或關節準確率。LEFT投球側使用左肩／肘／腕與右髖／膝／踝，座標存在不代表關節可見或正確。HSU的整片overlay接受仍未填，不自動入庫。
+觀看入口：analysis_results/g3_snell_skeleton_20261104_01/review/index.html。
+
+HSU另已明確確認K01–K05、S01–S05及Glasnow備選G06–G08的七項原片條件，新增91筆覆核。共13球已建立工作副本／metadata並各做一次首格偵測；pose／人工種子／正式提升皆0。Kershaw1702格、LEFT、60000/1001，球季未知保持null；Skubal987格、LEFT、30000/1001、球季2026；Glasnow備選549格、RIGHT、30000/1001、球季2026。相應候選圖位於analysis_results/g3_kershaw_preparation_20261104_01/、g3_skubal_preparation_20261104_01/、g3_glasnow_spares_preparation_20261104_01/下的seed_candidates_all.png。
+Glasnow備選使用獨立_spares輸入／覆核位置，原五球17份工作／archive／mapping SHA保持，原三球問題輸出不覆寫、不重跑。26支新候選目前23支原片覆核完成、3支備選N06／K06／K07仍pending，共161筆HSU項目紀錄；78份原始影片／JSON／provenance SHA保持。所有新球仍candidate，整片骨架接受與正式提升皆0。
+[本輪Snell結果與其餘首格準備紀錄](dataset_selections/g3_snell_skeleton_remaining_preparations_20261104.json)。既有九球與Glasnow五球未重新推論；產品碼／模型／門檻／raw／GT保持，未重跑相同完整suite。完整性仍是正式發佈阻斷項。
+
+## 前一檢查點：Glasnow五球輸出與Snell首格準備
 
 HSU已確認Glasnow首格框號1／1／1／7／1，五球各執行既有流程一次，共1609來源格、1604次新人物偵測（首格5次沿用）、977次pose。完整時間軸與五支H.264 overlay均通過既有逐格技術驗證；沒有自動重試、插值或改動門檻。
 
@@ -35,10 +45,10 @@ HSU在要求觀看G01–G05後回覆「全部都正確」，已依頁面七項�
 |---|---:|---:|---|
 | 山本由伸 | 8 | 4 | 從既有候選補1顆，另查是否與四球重複；003不恢復 |
 | 大谷翔平 | 10 | 5 | 沿用已接受五球，不重跑 |
-| Tyler Glasnow | 8 | 0 | G01–G05已產生overlay；G03／G05待整片覆核，三球有問題；另3球備選 |
-| Blake Snell | 6 | 0 | N01–N05原片覆核與首格準備完成，待選投手；另1球備選 |
-| Clayton Kershaw | 7 | 0 | K01–K05，另2球備選；索引另有3球未匯入 |
-| Tarik Skubal | 5 | 0 | S01–S05 |
+| Tyler Glasnow | 8 | 0 | G03／G05待整片覆核，原三球有問題；G06–G08原片覆核及首格完成、待選框 |
+| Blake Snell | 6 | 0 | N01–N05骨架完整、待整片覆核；另1球備選 |
+| Clayton Kershaw | 7 | 0 | K01–K05原片覆核及首格完成、待選框；另2球備選，索引另3球未匯入 |
+| Tarik Skubal | 5 | 0 | S01–S05原片覆核及首格完成、待選框 |
 
 兩個數量欄不是相加的獨立影片數；既有骨架與候選來源可能重疊。
 本次五個索引批次新增26候選、6591來源格，26成功／0拒收；ledger從3批18球增至8批44球。重跑26全跳過，批次／球數維持8／44。
@@ -61,7 +71,7 @@ Glasnow需兩批4球湊可供五球覆核的來源；Kershaw先取單批7球。�
 既有山本四球與大谷五球直接讀保存結果；只處理新加入或缺少輸出的來源，不重跑完整舊骨架。
 每位至少五顆接受來源才算六人版完成，左右各三人，不新增投手或改變模型政策。
 
-26球皆仍是candidate；其中G01–G05及N01–N05的輸入覆核已依HSU回答完成，其餘16球pending。五支Glasnow已有完整時間軸輸出，但三支骨架有缺口、其中一支還有錯人影格，人工整片接受與正式提升皆0；沒有自動猜填人工結論。
+26球皆仍是candidate；其中23球的輸入覆核已依HSU明確回答完成，N06／K06／K07仍pending。十支Glasnow／Snell已有完整時間軸輸出；Glasnow三支骨架有缺口，其中一支有錯人影格；Snell五球全程有座標，但人工整片接受與正式提升仍0。另13球待人工選首格投手；沒有自動猜填人工結論。
 六人庫尚未完成；原Yamamoto Phase1檔案、舊GT、raw及003排除決策保持。
 
 本機證據：analysis_results/g3_native_reference_intake_20261030_01/的inventory.json、import_result.json、dedup_check.json及review_queue.json。

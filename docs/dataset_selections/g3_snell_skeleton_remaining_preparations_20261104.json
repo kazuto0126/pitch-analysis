@@ -1,0 +1,1069 @@
+{
+  "schema_version": "g3-snell-skeleton-and-remaining-preparations-checkpoint-v1",
+  "date": "2026-11-04",
+  "parent_commit": "ee191fa60f0398018a0f1139d43e8d3fb8d3345c",
+  "snell": {
+    "operator_raw_reply": "都正確",
+    "display_numbers": {
+      "N01": 1,
+      "N02": 3,
+      "N03": 1,
+      "N04": 1,
+      "N05": 1
+    },
+    "cohort_config_ref": {
+      "path": "config/pilots/snell_seeded_skeleton_20261104.json",
+      "sha256": "8a58b48b807c1077da174dabd5e8fcde6d2bd51d2f7066ca837cc471b5bf3c0c"
+    },
+    "execution_results_ref": {
+      "path": "analysis_results/g3_snell_skeleton_20261104_01/cohort_execution_results.json",
+      "sha256": "b8ffcfe4caa851d7b268ffa3fff4fceb9441b6e7c332d8185ab0b8359d361940"
+    },
+    "technical_outputs_completed": 5,
+    "execution_failures": 0,
+    "source_frames": 904,
+    "new_detector_calls": 899,
+    "reused_frame0_detector_calls": 5,
+    "new_pose_calls": 904,
+    "missing_pose_frames": 0,
+    "track_break_frames": 0,
+    "automatic_retries": 0,
+    "interpolated_coordinates": 0,
+    "wall_seconds": 720.081,
+    "parallel_independent_clips": 2,
+    "timing_is_query_cold_run_benchmark": false,
+    "clips": [
+      {
+        "alias": "N01",
+        "pitch_id": "snell_n01",
+        "status": "completed",
+        "total_frames": 182,
+        "track_status_counts": {
+          "seeded": 1,
+          "linked": 181
+        },
+        "first_break_frame": null,
+        "native_pose_frames": 182,
+        "new_detector_calls": 181,
+        "pose_calls": 182,
+        "elapsed_seconds_with_parallel_execution": 285.991,
+        "joint_coordinate_evidence": {
+          "LEFT_SHOULDER": {
+            "model_observed_coordinates": 182,
+            "missing_coordinates": 0,
+            "coordinate_availability_ratio": 1.0,
+            "longest_missing_span_frames": 0,
+            "interpolated_coordinates": 0
+          },
+          "LEFT_ELBOW": {
+            "model_observed_coordinates": 182,
+            "missing_coordinates": 0,
+            "coordinate_availability_ratio": 1.0,
+            "longest_missing_span_frames": 0,
+            "interpolated_coordinates": 0
+          },
+          "LEFT_WRIST": {
+            "model_observed_coordinates": 182,
+            "missing_coordinates": 0,
+            "coordinate_availability_ratio": 1.0,
+            "longest_missing_span_frames": 0,
+            "interpolated_coordinates": 0
+          },
+          "RIGHT_HIP": {
+            "model_observed_coordinates": 182,
+            "missing_coordinates": 0,
+            "coordinate_availability_ratio": 1.0,
+            "longest_missing_span_frames": 0,
+            "interpolated_coordinates": 0
+          },
+          "RIGHT_KNEE": {
+            "model_observed_coordinates": 182,
+            "missing_coordinates": 0,
+            "coordinate_availability_ratio": 1.0,
+            "longest_missing_span_frames": 0,
+            "interpolated_coordinates": 0
+          },
+          "RIGHT_ANKLE": {
+            "model_observed_coordinates": 182,
+            "missing_coordinates": 0,
+            "coordinate_availability_ratio": 1.0,
+            "longest_missing_span_frames": 0,
+            "interpolated_coordinates": 0
+          }
+        },
+        "sampled_frame_indices": [
+          0,
+          16,
+          33,
+          49,
+          66,
+          82,
+          99,
+          115,
+          132,
+          148,
+          165,
+          181
+        ],
+        "receipt_ref": {
+          "path": "analysis_results/g3_snell_skeleton_20261104_01/N01/run_receipt.json",
+          "sha256": "b4d7640405b07c9b65d4ba02ab37ec2b1fb138185d9666137ba48f8a81d4258d"
+        },
+        "summary_ref": {
+          "path": "analysis_results/g3_snell_skeleton_20261104_01/N01/seeded_skeleton_summary.json",
+          "sha256": "0110ee80e09766160c0a23eaa87249f5de6375f8ac3082aa33fab3760978ac85"
+        },
+        "manifest_ref": {
+          "path": "analysis_results/g3_snell_skeleton_20261104_01/N01/rtmpose/snell_n01/native_pose_manifest.json",
+          "sha256": "e89ef5168c53eccbc6a889325fb033d5699601bec1efea008ebb00d6e0591c48"
+        },
+        "keypoints_ref": {
+          "path": "analysis_results/g3_snell_skeleton_20261104_01/N01/rtmpose/snell_n01/native_keypoints.jsonl",
+          "sha256": "e9175ada6813929a8d2c1a592a9409b2bcac1c2f2d615a3b1276efbafb7d5a2f"
+        },
+        "track_ref": {
+          "path": "analysis_results/g3_snell_skeleton_20261104_01/N01/subject_track.jsonl",
+          "sha256": "16ee4c059314c1147e6d43a0e0b2882f81964112920e7182b8537077b7d92476"
+        },
+        "pose_summary_ref": {
+          "path": "analysis_results/g3_snell_skeleton_20261104_01/N01/rtmpose/snell_n01/native_pose_summary.json",
+          "sha256": "699525c39ed79eca37652c7e9b24977992a639dcb8d4ee9490eb290a7130a6fe"
+        },
+        "overlay_ref": {
+          "path": "analysis_results/g3_snell_skeleton_20261104_01/N01/rtmpose/snell_n01/overlay_native.mp4",
+          "sha256": "f69099fe2ce9bfdd1af8473a2815bbefe0cf6d06128763c1716cde83feaa1eff"
+        },
+        "comparison_sheet_ref": {
+          "path": "analysis_results/g3_snell_skeleton_20261104_01/review/N01_comparison.jpg",
+          "sha256": "d0c48397cd855d5ae7a77f9c08525275ac5a444d2cd790c69ff750eee75eb9af"
+        },
+        "quality_status": "not_calibrated",
+        "pointwise_reliability": "unknown",
+        "human_overlay_acceptance": null,
+        "formal_reference": false,
+        "missing_pose_frames": 0,
+        "overlay_validation_ref": {
+          "path": "analysis_results/g3_snell_skeleton_20261104_01/N01/rtmpose/snell_n01/overlay_validation.json",
+          "sha256": "bc3d006feb3d69cc4d4179e83c28b6306697b3958e9dca63876dbb39fff3c341"
+        }
+      },
+      {
+        "alias": "N02",
+        "pitch_id": "snell_n02",
+        "status": "completed",
+        "total_frames": 185,
+        "track_status_counts": {
+          "seeded": 1,
+          "linked": 184
+        },
+        "first_break_frame": null,
+        "native_pose_frames": 185,
+        "new_detector_calls": 184,
+        "pose_calls": 185,
+        "elapsed_seconds_with_parallel_execution": 291.82,
+        "joint_coordinate_evidence": {
+          "LEFT_SHOULDER": {
+            "model_observed_coordinates": 185,
+            "missing_coordinates": 0,
+            "coordinate_availability_ratio": 1.0,
+            "longest_missing_span_frames": 0,
+            "interpolated_coordinates": 0
+          },
+          "LEFT_ELBOW": {
+            "model_observed_coordinates": 185,
+            "missing_coordinates": 0,
+            "coordinate_availability_ratio": 1.0,
+            "longest_missing_span_frames": 0,
+            "interpolated_coordinates": 0
+          },
+          "LEFT_WRIST": {
+            "model_observed_coordinates": 185,
+            "missing_coordinates": 0,
+            "coordinate_availability_ratio": 1.0,
+            "longest_missing_span_frames": 0,
+            "interpolated_coordinates": 0
+          },
+          "RIGHT_HIP": {
+            "model_observed_coordinates": 185,
+            "missing_coordinates": 0,
+            "coordinate_availability_ratio": 1.0,
+            "longest_missing_span_frames": 0,
+            "interpolated_coordinates": 0
+          },
+          "RIGHT_KNEE": {
+            "model_observed_coordinates": 185,
+            "missing_coordinates": 0,
+            "coordinate_availability_ratio": 1.0,
+            "longest_missing_span_frames": 0,
+            "interpolated_coordinates": 0
+          },
+          "RIGHT_ANKLE": {
+            "model_observed_coordinates": 185,
+            "missing_coordinates": 0,
+            "coordinate_availability_ratio": 1.0,
+            "longest_missing_span_frames": 0,
+            "interpolated_coordinates": 0
+          }
+        },
+        "sampled_frame_indices": [
+          0,
+          17,
+          33,
+          50,
+          67,
+          84,
+          100,
+          117,
+          134,
+          151,
+          167,
+          184
+        ],
+        "receipt_ref": {
+          "path": "analysis_results/g3_snell_skeleton_20261104_01/N02/run_receipt.json",
+          "sha256": "3cbc21a0f903007d983f2f20cf62636205cd61df1e2e5363b248385c19f07058"
+        },
+        "summary_ref": {
+          "path": "analysis_results/g3_snell_skeleton_20261104_01/N02/seeded_skeleton_summary.json",
+          "sha256": "e2c94ed68cea1c4094c11e504407340cb6f1b9c3c353537ea370e019a5ff0538"
+        },
+        "manifest_ref": {
+          "path": "analysis_results/g3_snell_skeleton_20261104_01/N02/rtmpose/snell_n02/native_pose_manifest.json",
+          "sha256": "434e3a98069cd14b118d885f6da60a943ccd7dc666f7ccb6679c5e8c8d1b5cd1"
+        },
+        "keypoints_ref": {
+          "path": "analysis_results/g3_snell_skeleton_20261104_01/N02/rtmpose/snell_n02/native_keypoints.jsonl",
+          "sha256": "6e19d8b045ea72f5ee784b9498dfcaa4f0fa709eea031fb477b3265c15719e52"
+        },
+        "track_ref": {
+          "path": "analysis_results/g3_snell_skeleton_20261104_01/N02/subject_track.jsonl",
+          "sha256": "ac91145392a4de98aae7e8f6c27c6077c57a69640be5ff689ba581e8ddd64103"
+        },
+        "pose_summary_ref": {
+          "path": "analysis_results/g3_snell_skeleton_20261104_01/N02/rtmpose/snell_n02/native_pose_summary.json",
+          "sha256": "68d0358bfda8977ac7143668655fb4855e198aec604fe78a0dbb8b740b6cb079"
+        },
+        "overlay_ref": {
+          "path": "analysis_results/g3_snell_skeleton_20261104_01/N02/rtmpose/snell_n02/overlay_native.mp4",
+          "sha256": "e498e8ed2d0e96e0d1a6ce36370510e3faafc448ad07007b270d2a6497f7148f"
+        },
+        "comparison_sheet_ref": {
+          "path": "analysis_results/g3_snell_skeleton_20261104_01/review/N02_comparison.jpg",
+          "sha256": "f7edf736cff7394bda043c9313044b62074fd30f42820dc5350fabf9166e6b23"
+        },
+        "quality_status": "not_calibrated",
+        "pointwise_reliability": "unknown",
+        "human_overlay_acceptance": null,
+        "formal_reference": false,
+        "missing_pose_frames": 0,
+        "overlay_validation_ref": {
+          "path": "analysis_results/g3_snell_skeleton_20261104_01/N02/rtmpose/snell_n02/overlay_validation.json",
+          "sha256": "d9295d4cdc27fa9cffea2d803a8a8d422d67c4ad5e56e3572219f5b34ff520e2"
+        }
+      },
+      {
+        "alias": "N03",
+        "pitch_id": "snell_n03",
+        "status": "completed",
+        "total_frames": 221,
+        "track_status_counts": {
+          "seeded": 1,
+          "linked": 220
+        },
+        "first_break_frame": null,
+        "native_pose_frames": 221,
+        "new_detector_calls": 220,
+        "pose_calls": 221,
+        "elapsed_seconds_with_parallel_execution": 336.479,
+        "joint_coordinate_evidence": {
+          "LEFT_SHOULDER": {
+            "model_observed_coordinates": 221,
+            "missing_coordinates": 0,
+            "coordinate_availability_ratio": 1.0,
+            "longest_missing_span_frames": 0,
+            "interpolated_coordinates": 0
+          },
+          "LEFT_ELBOW": {
+            "model_observed_coordinates": 221,
+            "missing_coordinates": 0,
+            "coordinate_availability_ratio": 1.0,
+            "longest_missing_span_frames": 0,
+            "interpolated_coordinates": 0
+          },
+          "LEFT_WRIST": {
+            "model_observed_coordinates": 221,
+            "missing_coordinates": 0,
+            "coordinate_availability_ratio": 1.0,
+            "longest_missing_span_frames": 0,
+            "interpolated_coordinates": 0
+          },
+          "RIGHT_HIP": {
+            "model_observed_coordinates": 221,
+            "missing_coordinates": 0,
+            "coordinate_availability_ratio": 1.0,
+            "longest_missing_span_frames": 0,
+            "interpolated_coordinates": 0
+          },
+          "RIGHT_KNEE": {
+            "model_observed_coordinates": 221,
+            "missing_coordinates": 0,
+            "coordinate_availability_ratio": 1.0,
+            "longest_missing_span_frames": 0,
+            "interpolated_coordinates": 0
+          },
+          "RIGHT_ANKLE": {
+            "model_observed_coordinates": 221,
+            "missing_coordinates": 0,
+            "coordinate_availability_ratio": 1.0,
+            "longest_missing_span_frames": 0,
+            "interpolated_coordinates": 0
+          }
+        },
+        "sampled_frame_indices": [
+          0,
+          20,
+          40,
+          60,
+          80,
+          100,
+          120,
+          140,
+          160,
+          180,
+          200,
+          220
+        ],
+        "receipt_ref": {
+          "path": "analysis_results/g3_snell_skeleton_20261104_01/N03/run_receipt.json",
+          "sha256": "62ddba8d037dc3aa44a8f8c2c1310cad74d790a45e329e612e0f905384f0155a"
+        },
+        "summary_ref": {
+          "path": "analysis_results/g3_snell_skeleton_20261104_01/N03/seeded_skeleton_summary.json",
+          "sha256": "dda53a7247a5549ac00e52a631738624d7d2bf03102b9ec2d837fc648bd2f91e"
+        },
+        "manifest_ref": {
+          "path": "analysis_results/g3_snell_skeleton_20261104_01/N03/rtmpose/snell_n03/native_pose_manifest.json",
+          "sha256": "4b91b5c2e43329d561442d5e07abc57c0242c572765ea8f8fdf4888e2b21e641"
+        },
+        "keypoints_ref": {
+          "path": "analysis_results/g3_snell_skeleton_20261104_01/N03/rtmpose/snell_n03/native_keypoints.jsonl",
+          "sha256": "c670f4cad7a89596bb1ad9c17a01dcde0f87a37da32bdbcacf2e4341b32cc141"
+        },
+        "track_ref": {
+          "path": "analysis_results/g3_snell_skeleton_20261104_01/N03/subject_track.jsonl",
+          "sha256": "917aec70a6f0dd807476af20321d0975833f496271fe0064e62f48bc01b8f0bd"
+        },
+        "pose_summary_ref": {
+          "path": "analysis_results/g3_snell_skeleton_20261104_01/N03/rtmpose/snell_n03/native_pose_summary.json",
+          "sha256": "3b6e87193d861eb506fb9623d6200e4174f869641577a5eeb9ddb59679595fd6"
+        },
+        "overlay_ref": {
+          "path": "analysis_results/g3_snell_skeleton_20261104_01/N03/rtmpose/snell_n03/overlay_native.mp4",
+          "sha256": "ca7a37f18745e1ec91314f3509a9d4b07d0535dbf7f13c10ef915586484ef425"
+        },
+        "comparison_sheet_ref": {
+          "path": "analysis_results/g3_snell_skeleton_20261104_01/review/N03_comparison.jpg",
+          "sha256": "8ccb0b8125b3f14b19f1bdf098b6043ae256b1be09c4a23acdc06a19f94ca2ea"
+        },
+        "quality_status": "not_calibrated",
+        "pointwise_reliability": "unknown",
+        "human_overlay_acceptance": null,
+        "formal_reference": false,
+        "missing_pose_frames": 0,
+        "overlay_validation_ref": {
+          "path": "analysis_results/g3_snell_skeleton_20261104_01/N03/rtmpose/snell_n03/overlay_validation.json",
+          "sha256": "9d762bca0b444f89eee4e0289a49519970eb2a44f6ea49940e07bb88dcb492fd"
+        }
+      },
+      {
+        "alias": "N04",
+        "pitch_id": "snell_n04",
+        "status": "completed",
+        "total_frames": 161,
+        "track_status_counts": {
+          "seeded": 1,
+          "linked": 160
+        },
+        "first_break_frame": null,
+        "native_pose_frames": 161,
+        "new_detector_calls": 160,
+        "pose_calls": 161,
+        "elapsed_seconds_with_parallel_execution": 247.54,
+        "joint_coordinate_evidence": {
+          "LEFT_SHOULDER": {
+            "model_observed_coordinates": 161,
+            "missing_coordinates": 0,
+            "coordinate_availability_ratio": 1.0,
+            "longest_missing_span_frames": 0,
+            "interpolated_coordinates": 0
+          },
+          "LEFT_ELBOW": {
+            "model_observed_coordinates": 161,
+            "missing_coordinates": 0,
+            "coordinate_availability_ratio": 1.0,
+            "longest_missing_span_frames": 0,
+            "interpolated_coordinates": 0
+          },
+          "LEFT_WRIST": {
+            "model_observed_coordinates": 161,
+            "missing_coordinates": 0,
+            "coordinate_availability_ratio": 1.0,
+            "longest_missing_span_frames": 0,
+            "interpolated_coordinates": 0
+          },
+          "RIGHT_HIP": {
+            "model_observed_coordinates": 161,
+            "missing_coordinates": 0,
+            "coordinate_availability_ratio": 1.0,
+            "longest_missing_span_frames": 0,
+            "interpolated_coordinates": 0
+          },
+          "RIGHT_KNEE": {
+            "model_observed_coordinates": 161,
+            "missing_coordinates": 0,
+            "coordinate_availability_ratio": 1.0,
+            "longest_missing_span_frames": 0,
+            "interpolated_coordinates": 0
+          },
+          "RIGHT_ANKLE": {
+            "model_observed_coordinates": 161,
+            "missing_coordinates": 0,
+            "coordinate_availability_ratio": 1.0,
+            "longest_missing_span_frames": 0,
+            "interpolated_coordinates": 0
+          }
+        },
+        "sampled_frame_indices": [
+          0,
+          15,
+          29,
+          44,
+          58,
+          73,
+          87,
+          102,
+          116,
+          131,
+          145,
+          160
+        ],
+        "receipt_ref": {
+          "path": "analysis_results/g3_snell_skeleton_20261104_01/N04/run_receipt.json",
+          "sha256": "e62387f2304df70f62a75ba431c18c2fd29cb515b0b72c2fa68fca9a8e396e74"
+        },
+        "summary_ref": {
+          "path": "analysis_results/g3_snell_skeleton_20261104_01/N04/seeded_skeleton_summary.json",
+          "sha256": "7cc2fd4593e3be9f4119681149bdd47de001361c15d101d002320c87e7e043d2"
+        },
+        "manifest_ref": {
+          "path": "analysis_results/g3_snell_skeleton_20261104_01/N04/rtmpose/snell_n04/native_pose_manifest.json",
+          "sha256": "c789e04b8c334350c44739a0a5cb16983b761798d7426e6de3bcdda68b40385a"
+        },
+        "keypoints_ref": {
+          "path": "analysis_results/g3_snell_skeleton_20261104_01/N04/rtmpose/snell_n04/native_keypoints.jsonl",
+          "sha256": "b658e74f32c9c6016051a43206f60fe9a2e357366d2c7d11e64124b6fe8e8606"
+        },
+        "track_ref": {
+          "path": "analysis_results/g3_snell_skeleton_20261104_01/N04/subject_track.jsonl",
+          "sha256": "4f2d9a6f16afbd8a1620c55eff852399d73a5eca8d28d7653a2ab763d38d8444"
+        },
+        "pose_summary_ref": {
+          "path": "analysis_results/g3_snell_skeleton_20261104_01/N04/rtmpose/snell_n04/native_pose_summary.json",
+          "sha256": "1d1dc9173a7df694a16b6e9711c8c2f2920a285100e828ba92c57186a1c08f0a"
+        },
+        "overlay_ref": {
+          "path": "analysis_results/g3_snell_skeleton_20261104_01/N04/rtmpose/snell_n04/overlay_native.mp4",
+          "sha256": "aeebcfcf87379997f3fdafc2293fbd153a856103c0c69c84b065cafe516111e1"
+        },
+        "comparison_sheet_ref": {
+          "path": "analysis_results/g3_snell_skeleton_20261104_01/review/N04_comparison.jpg",
+          "sha256": "7e4b6d7595601007e8b0bc8d2b211b9935889e38154f22cc998b2b00a03cf963"
+        },
+        "quality_status": "not_calibrated",
+        "pointwise_reliability": "unknown",
+        "human_overlay_acceptance": null,
+        "formal_reference": false,
+        "missing_pose_frames": 0,
+        "overlay_validation_ref": {
+          "path": "analysis_results/g3_snell_skeleton_20261104_01/N04/rtmpose/snell_n04/overlay_validation.json",
+          "sha256": "3ec83f78ded965011b2c70fee0886f08a889dfcd8ff774c3b5df298fdf08525c"
+        }
+      },
+      {
+        "alias": "N05",
+        "pitch_id": "snell_n05",
+        "status": "completed",
+        "total_frames": 155,
+        "track_status_counts": {
+          "seeded": 1,
+          "linked": 154
+        },
+        "first_break_frame": null,
+        "native_pose_frames": 155,
+        "new_detector_calls": 154,
+        "pose_calls": 155,
+        "elapsed_seconds_with_parallel_execution": 180.672,
+        "joint_coordinate_evidence": {
+          "LEFT_SHOULDER": {
+            "model_observed_coordinates": 155,
+            "missing_coordinates": 0,
+            "coordinate_availability_ratio": 1.0,
+            "longest_missing_span_frames": 0,
+            "interpolated_coordinates": 0
+          },
+          "LEFT_ELBOW": {
+            "model_observed_coordinates": 155,
+            "missing_coordinates": 0,
+            "coordinate_availability_ratio": 1.0,
+            "longest_missing_span_frames": 0,
+            "interpolated_coordinates": 0
+          },
+          "LEFT_WRIST": {
+            "model_observed_coordinates": 155,
+            "missing_coordinates": 0,
+            "coordinate_availability_ratio": 1.0,
+            "longest_missing_span_frames": 0,
+            "interpolated_coordinates": 0
+          },
+          "RIGHT_HIP": {
+            "model_observed_coordinates": 155,
+            "missing_coordinates": 0,
+            "coordinate_availability_ratio": 1.0,
+            "longest_missing_span_frames": 0,
+            "interpolated_coordinates": 0
+          },
+          "RIGHT_KNEE": {
+            "model_observed_coordinates": 155,
+            "missing_coordinates": 0,
+            "coordinate_availability_ratio": 1.0,
+            "longest_missing_span_frames": 0,
+            "interpolated_coordinates": 0
+          },
+          "RIGHT_ANKLE": {
+            "model_observed_coordinates": 155,
+            "missing_coordinates": 0,
+            "coordinate_availability_ratio": 1.0,
+            "longest_missing_span_frames": 0,
+            "interpolated_coordinates": 0
+          }
+        },
+        "sampled_frame_indices": [
+          0,
+          14,
+          28,
+          42,
+          56,
+          70,
+          84,
+          98,
+          112,
+          126,
+          140,
+          154
+        ],
+        "receipt_ref": {
+          "path": "analysis_results/g3_snell_skeleton_20261104_01/N05/run_receipt.json",
+          "sha256": "b32d96e2288142eb15b04ed0abdd44d3de9ffaaa69734505b7419a057b571f6b"
+        },
+        "summary_ref": {
+          "path": "analysis_results/g3_snell_skeleton_20261104_01/N05/seeded_skeleton_summary.json",
+          "sha256": "c5818f7869606f51a652dee0467460b8e72e8fa7efdcb2396785d80b812f8cd9"
+        },
+        "manifest_ref": {
+          "path": "analysis_results/g3_snell_skeleton_20261104_01/N05/rtmpose/snell_n05/native_pose_manifest.json",
+          "sha256": "075f24450cc3e6c77096528d287160fa7b48787beae65d2361c721cab1d47548"
+        },
+        "keypoints_ref": {
+          "path": "analysis_results/g3_snell_skeleton_20261104_01/N05/rtmpose/snell_n05/native_keypoints.jsonl",
+          "sha256": "bf86c8914d4a3cd4cf5674c8fc3af70465e10d7b46701e2e2de29e8e324cfe94"
+        },
+        "track_ref": {
+          "path": "analysis_results/g3_snell_skeleton_20261104_01/N05/subject_track.jsonl",
+          "sha256": "f50d956ded6f8ee3dc7d7a52d1fea37e0009084d8f0b6bdbfb7738df8e81e778"
+        },
+        "pose_summary_ref": {
+          "path": "analysis_results/g3_snell_skeleton_20261104_01/N05/rtmpose/snell_n05/native_pose_summary.json",
+          "sha256": "e6e9475cf9ca55d8b8341d4ef5194c9a1c598830dd7faaeabe703024fc6faef2"
+        },
+        "overlay_ref": {
+          "path": "analysis_results/g3_snell_skeleton_20261104_01/N05/rtmpose/snell_n05/overlay_native.mp4",
+          "sha256": "775ea94e027e8842796fe556262be053efe58f4555b2375b5c5b033f7817027f"
+        },
+        "comparison_sheet_ref": {
+          "path": "analysis_results/g3_snell_skeleton_20261104_01/review/N05_comparison.jpg",
+          "sha256": "4f99b98ecfeb020a5a3b78a32460a2ed676647ea1d2e15dee22cda36ffd251c7"
+        },
+        "quality_status": "not_calibrated",
+        "pointwise_reliability": "unknown",
+        "human_overlay_acceptance": null,
+        "formal_reference": false,
+        "missing_pose_frames": 0,
+        "overlay_validation_ref": {
+          "path": "analysis_results/g3_snell_skeleton_20261104_01/N05/rtmpose/snell_n05/overlay_validation.json",
+          "sha256": "3cf0391c4056a7e9134a5eaff460d1b894dc81d3f4e6c82db5da1edfc09b698d"
+        }
+      }
+    ],
+    "sampled_visual_inspection_ref": {
+      "path": "analysis_results/g3_snell_skeleton_20261104_01/sampled_visual_inspection.json",
+      "sha256": "c72b9bc0b6e05f05159243f5998af1bfa8f95d03b970df2d7b8c471d6961f21c"
+    },
+    "review_page_ref": {
+      "path": "analysis_results/g3_snell_skeleton_20261104_01/review/index.html",
+      "sha256": "77b34ac97b11145b69f8b10857e101014c2a1be2d9058096816641606099d8c0"
+    },
+    "validated_page_resource_count": 20,
+    "throwing_joint_names": [
+      "LEFT_SHOULDER",
+      "LEFT_ELBOW",
+      "LEFT_WRIST"
+    ],
+    "lead_joint_names": [
+      "RIGHT_HIP",
+      "RIGHT_KNEE",
+      "RIGHT_ANKLE"
+    ],
+    "human_overlay_acceptances": 0,
+    "formal_promotions": 0,
+    "next": "HSU full-overlay review before accepted native analysis input or bank admission."
+  },
+  "new_source_preparations": [
+    {
+      "group": "kershaw",
+      "pitcher_id": "clayton_kershaw",
+      "reviewed_source_count": 5,
+      "source_frames": 1702,
+      "review_context_ref": {
+        "path": "annotations/input_reviews/clayton_kershaw/HSU_20261104/review_context.json",
+        "sha256": "ee297e96761405f06a12125e0d6a383148a100bab4792a8d1a0f9b0231dc518b"
+      },
+      "source_mapping_ref": {
+        "path": "input/g3_reference_candidates_20261104/clayton_kershaw/source_mapping.json",
+        "sha256": "ebe0795ab60e00279e185a0c80db62166c8889f1d288a1b9d34e4c8c86b2d93c"
+      },
+      "review_receipt_ref": {
+        "path": "analysis_results/g3_kershaw_preparation_20261104_01/review_receipt.json",
+        "sha256": "bc8638d464d051ff5d6006d7400fbee42b3efc9b7b8f939814388a389fbfe514"
+      },
+      "preparation_summary_ref": {
+        "path": "analysis_results/g3_kershaw_preparation_20261104_01/preparation_summary.json",
+        "sha256": "51cb1d5529c4eb3153a32536f6f6f9eb5cee4ef503550e189dc54f03d546c844"
+      },
+      "verification_ref": {
+        "path": "analysis_results/g3_kershaw_preparation_20261104_01/verification.json",
+        "sha256": "ecca0109dd8a5d90fb7ad63710d9e92fd12ba12cc1afb61c1f23c97c4c8f32ff"
+      },
+      "seed_sheet_ref": {
+        "path": "analysis_results/g3_kershaw_preparation_20261104_01/seed_candidates_all.png",
+        "sha256": "d0983fa944328aafd568c89662766e5b66078d201fa1f52e5cd0603f65d15746"
+      },
+      "first_frame_detector_calls": 5,
+      "pose_calls": 0,
+      "operator_seeds_recorded": 0,
+      "formal_promotions": 0,
+      "clips": [
+        {
+          "alias": "K01",
+          "pitch_id": "kershaw_k01",
+          "original_pitch_id": "20261013T150541Z_6QTY81Sjn6g_p01",
+          "original_batch_id": "20261013T150541Z_6QTY81Sjn6g",
+          "internal_pitch_id": "h_0f85d95117d4653440b72505688b40847a02881fd20404d9b44d825cd61ed2d7",
+          "video_ref": {
+            "path": "input/g3_reference_candidates_20261104/clayton_kershaw/kershaw_k01.mp4",
+            "sha256": "88e3efb0b62cb188753a1a9357febae248d3e21383d1d145d8f987d2d7e8c284"
+          },
+          "metadata_ref": {
+            "path": "input/g3_reference_candidates_20261104/clayton_kershaw/kershaw_k01.json",
+            "sha256": "bfb72c31417ab5ead4ae97dfe6d39986154632cc4756c2f0133b51e072d4edaf"
+          },
+          "input_review_ref": {
+            "path": "annotations/input_reviews/clayton_kershaw/HSU_20261104/K01.json",
+            "sha256": "dbab130408bf0538dd147c839f85d29f004d54e4018735bdd2d51a71fe03e0f9"
+          },
+          "frame_count": 422,
+          "fps_fraction": "60000/1001",
+          "season": null,
+          "throws": "LEFT"
+        },
+        {
+          "alias": "K02",
+          "pitch_id": "kershaw_k02",
+          "original_pitch_id": "20261013T150541Z_6QTY81Sjn6g_p02",
+          "original_batch_id": "20261013T150541Z_6QTY81Sjn6g",
+          "internal_pitch_id": "h_89080ccc027d1e003b7461c85f11e376b9dba5eff2ddf2d57a2a5703ee6b4eb7",
+          "video_ref": {
+            "path": "input/g3_reference_candidates_20261104/clayton_kershaw/kershaw_k02.mp4",
+            "sha256": "f49d93e036ccaf889c210ea075ccf009d104f4ee970c7183dd6040913573661c"
+          },
+          "metadata_ref": {
+            "path": "input/g3_reference_candidates_20261104/clayton_kershaw/kershaw_k02.json",
+            "sha256": "bf062519871aac85cacbd674f81c908ce872afe3dc9948ab3f71c3639e94eebb"
+          },
+          "input_review_ref": {
+            "path": "annotations/input_reviews/clayton_kershaw/HSU_20261104/K02.json",
+            "sha256": "01e8d2fb79cbbbc13c4dbb18cc4d996e48ce162908cb811d35d4360706073155"
+          },
+          "frame_count": 329,
+          "fps_fraction": "60000/1001",
+          "season": null,
+          "throws": "LEFT"
+        },
+        {
+          "alias": "K03",
+          "pitch_id": "kershaw_k03",
+          "original_pitch_id": "20261013T150541Z_6QTY81Sjn6g_p03",
+          "original_batch_id": "20261013T150541Z_6QTY81Sjn6g",
+          "internal_pitch_id": "h_8b50ac4b6bed30d7f434e269730437f1daf58c0da8bf61ced3014bb893cfce09",
+          "video_ref": {
+            "path": "input/g3_reference_candidates_20261104/clayton_kershaw/kershaw_k03.mp4",
+            "sha256": "2af724595b21634911145070b27cd22ece8f452a1e8742cbb2deafeb33fdc4b7"
+          },
+          "metadata_ref": {
+            "path": "input/g3_reference_candidates_20261104/clayton_kershaw/kershaw_k03.json",
+            "sha256": "fae30f6225b16182e927172ba64325b9c4adc67d799a72742cc05c97464d1f70"
+          },
+          "input_review_ref": {
+            "path": "annotations/input_reviews/clayton_kershaw/HSU_20261104/K03.json",
+            "sha256": "1beb048066946e5a1e0c8563603284615835baf423c4e336a43e23c6bc3dbc18"
+          },
+          "frame_count": 323,
+          "fps_fraction": "60000/1001",
+          "season": null,
+          "throws": "LEFT"
+        },
+        {
+          "alias": "K04",
+          "pitch_id": "kershaw_k04",
+          "original_pitch_id": "20261013T150541Z_6QTY81Sjn6g_p04",
+          "original_batch_id": "20261013T150541Z_6QTY81Sjn6g",
+          "internal_pitch_id": "h_8c7a60fc6a78e59be5a8bd568614d9370011f55d133a352a1fcb15639b4b1039",
+          "video_ref": {
+            "path": "input/g3_reference_candidates_20261104/clayton_kershaw/kershaw_k04.mp4",
+            "sha256": "4695402b2e56f7b2285a62b290db58e588d96795ac98d5acd9c0dbb6aadc08ab"
+          },
+          "metadata_ref": {
+            "path": "input/g3_reference_candidates_20261104/clayton_kershaw/kershaw_k04.json",
+            "sha256": "e947c1e7548bbf2fdf95dd16b146a5f492c4d77ab10f1ab5b0cf00168de7fd66"
+          },
+          "input_review_ref": {
+            "path": "annotations/input_reviews/clayton_kershaw/HSU_20261104/K04.json",
+            "sha256": "1865bdc483b7cda259af99691d44fb408905639c02aa155aeace93b241172c09"
+          },
+          "frame_count": 305,
+          "fps_fraction": "60000/1001",
+          "season": null,
+          "throws": "LEFT"
+        },
+        {
+          "alias": "K05",
+          "pitch_id": "kershaw_k05",
+          "original_pitch_id": "20261013T150541Z_6QTY81Sjn6g_p05",
+          "original_batch_id": "20261013T150541Z_6QTY81Sjn6g",
+          "internal_pitch_id": "h_d284786edb7763585815dca68dc474b570c0eca4297ccd47455548aa7113a8c3",
+          "video_ref": {
+            "path": "input/g3_reference_candidates_20261104/clayton_kershaw/kershaw_k05.mp4",
+            "sha256": "8dc22ee2309f0453dd2d1e22dfe440687613e1738827156d2f1e54153837f453"
+          },
+          "metadata_ref": {
+            "path": "input/g3_reference_candidates_20261104/clayton_kershaw/kershaw_k05.json",
+            "sha256": "1c9ce1d7a94f337904a952d9d4c0f743448306df58d04eb5794e048c6866b61c"
+          },
+          "input_review_ref": {
+            "path": "annotations/input_reviews/clayton_kershaw/HSU_20261104/K05.json",
+            "sha256": "a4b257346e6d32e45423b5a3255e8a8d618539d2a36fe8f9085162cba82027c4"
+          },
+          "frame_count": 323,
+          "fps_fraction": "60000/1001",
+          "season": null,
+          "throws": "LEFT"
+        }
+      ]
+    },
+    {
+      "group": "skubal",
+      "pitcher_id": "tarik_skubal",
+      "reviewed_source_count": 5,
+      "source_frames": 987,
+      "review_context_ref": {
+        "path": "annotations/input_reviews/tarik_skubal/HSU_20261104/review_context.json",
+        "sha256": "6ac0e3cb669d68124ed4ec9e5aec39110cc9bb8862584b4ab3fd7145053301cd"
+      },
+      "source_mapping_ref": {
+        "path": "input/g3_reference_candidates_20261104/tarik_skubal/source_mapping.json",
+        "sha256": "09d67371f7d919c63d6764da110ce50c56e2c02d12c1d60de8f5d822f9c3ce58"
+      },
+      "review_receipt_ref": {
+        "path": "analysis_results/g3_skubal_preparation_20261104_01/review_receipt.json",
+        "sha256": "29b8ff45a3a17baec9d41d7e09b7bb4cc27c310d94f062ffc23975cde0b47112"
+      },
+      "preparation_summary_ref": {
+        "path": "analysis_results/g3_skubal_preparation_20261104_01/preparation_summary.json",
+        "sha256": "4eb22021f8073e001f53559d60f0cb6675d6d9782a444eb3e95e31c0bcae407b"
+      },
+      "verification_ref": {
+        "path": "analysis_results/g3_skubal_preparation_20261104_01/verification.json",
+        "sha256": "b834a426985ae2e5ea8c9f53aef893041475c1cdefc12792215e9ef60742ea45"
+      },
+      "seed_sheet_ref": {
+        "path": "analysis_results/g3_skubal_preparation_20261104_01/seed_candidates_all.png",
+        "sha256": "a237dcc60476d383d1d90ff99c6d70d41df5e4b508577e6976041e90f97107f4"
+      },
+      "first_frame_detector_calls": 5,
+      "pose_calls": 0,
+      "operator_seeds_recorded": 0,
+      "formal_promotions": 0,
+      "clips": [
+        {
+          "alias": "S01",
+          "pitch_id": "skubal_s01",
+          "original_pitch_id": "20261013T153840Z_mFIFD4PxHHo_p01",
+          "original_batch_id": "20261013T153840Z_mFIFD4PxHHo",
+          "internal_pitch_id": "h_3758fdce40e4f72df3141e073447bcaa01cbe957c3c43ab56351908095fd9cac",
+          "video_ref": {
+            "path": "input/g3_reference_candidates_20261104/tarik_skubal/skubal_s01.mp4",
+            "sha256": "ecdb36281368cfab7b27a1cf6ba6040cafef6b9954d731bf42ade8b228ac7cd5"
+          },
+          "metadata_ref": {
+            "path": "input/g3_reference_candidates_20261104/tarik_skubal/skubal_s01.json",
+            "sha256": "c08007f76ad76658daabb85f8630b1d59b8920c15e89e37b1e8ad891f86a461a"
+          },
+          "input_review_ref": {
+            "path": "annotations/input_reviews/tarik_skubal/HSU_20261104/S01.json",
+            "sha256": "8d059098ff776ca8f0819b789b019e728f884953b406f8aefbeebffe6fefc69a"
+          },
+          "frame_count": 154,
+          "fps_fraction": "30000/1001",
+          "season": 2026,
+          "throws": "LEFT"
+        },
+        {
+          "alias": "S02",
+          "pitch_id": "skubal_s02",
+          "original_pitch_id": "20261013T153840Z_mFIFD4PxHHo_p02",
+          "original_batch_id": "20261013T153840Z_mFIFD4PxHHo",
+          "internal_pitch_id": "h_b43f9a1ece09759d31ed9b9674b62cb36fec065b34d6d79cddde27dc490ee4a3",
+          "video_ref": {
+            "path": "input/g3_reference_candidates_20261104/tarik_skubal/skubal_s02.mp4",
+            "sha256": "4a1ed11d2e7f5e02bb4e38e6e14ea8ad56e2156b8610b83c8ff1620da9bdb3a7"
+          },
+          "metadata_ref": {
+            "path": "input/g3_reference_candidates_20261104/tarik_skubal/skubal_s02.json",
+            "sha256": "517d3cd415c17fbd1b0e044b3a137b3d0429a3445270dee77a2df5f22860d9a2"
+          },
+          "input_review_ref": {
+            "path": "annotations/input_reviews/tarik_skubal/HSU_20261104/S02.json",
+            "sha256": "777906a80b8d08069f23c401c8d45f7b43f1d856329f0c562124462bbf1f1000"
+          },
+          "frame_count": 221,
+          "fps_fraction": "30000/1001",
+          "season": 2026,
+          "throws": "LEFT"
+        },
+        {
+          "alias": "S03",
+          "pitch_id": "skubal_s03",
+          "original_pitch_id": "20261013T153840Z_mFIFD4PxHHo_p03",
+          "original_batch_id": "20261013T153840Z_mFIFD4PxHHo",
+          "internal_pitch_id": "h_b6e0629507690e990594290330062367ca81239e5e6dfe275ff6332f2819f82b",
+          "video_ref": {
+            "path": "input/g3_reference_candidates_20261104/tarik_skubal/skubal_s03.mp4",
+            "sha256": "2d0601d810503214b016c83e2759ec4e525695ca07e7c4d52ace9cf952654aa0"
+          },
+          "metadata_ref": {
+            "path": "input/g3_reference_candidates_20261104/tarik_skubal/skubal_s03.json",
+            "sha256": "0b800e739065fa929647af0a56be7a37dd138133e045724574ca2fdc8f2a20db"
+          },
+          "input_review_ref": {
+            "path": "annotations/input_reviews/tarik_skubal/HSU_20261104/S03.json",
+            "sha256": "8db712209abba526c98628c8cb1876cc9ba53ae84832173b0f6c73bf28d55534"
+          },
+          "frame_count": 185,
+          "fps_fraction": "30000/1001",
+          "season": 2026,
+          "throws": "LEFT"
+        },
+        {
+          "alias": "S04",
+          "pitch_id": "skubal_s04",
+          "original_pitch_id": "20261013T153840Z_mFIFD4PxHHo_p04",
+          "original_batch_id": "20261013T153840Z_mFIFD4PxHHo",
+          "internal_pitch_id": "h_dfd99671f72af4e906be89c59c4e0e0ebaec31d560700c7eb256cd0425c96998",
+          "video_ref": {
+            "path": "input/g3_reference_candidates_20261104/tarik_skubal/skubal_s04.mp4",
+            "sha256": "1928d3739b9c3e27dd6c289eb7d3874497dcc3f04da3d96461eb923038ccff60"
+          },
+          "metadata_ref": {
+            "path": "input/g3_reference_candidates_20261104/tarik_skubal/skubal_s04.json",
+            "sha256": "88ce2b753491c23f4f8e61b345ca4d9fa8f7d931aab5b4c671cfb9a75317dcba"
+          },
+          "input_review_ref": {
+            "path": "annotations/input_reviews/tarik_skubal/HSU_20261104/S04.json",
+            "sha256": "ae88c8a251ffb65eb2aeb76fea6e41e5707946fb011a1f9b29812eb020f84bbe"
+          },
+          "frame_count": 287,
+          "fps_fraction": "30000/1001",
+          "season": 2026,
+          "throws": "LEFT"
+        },
+        {
+          "alias": "S05",
+          "pitch_id": "skubal_s05",
+          "original_pitch_id": "20261013T153840Z_mFIFD4PxHHo_p05",
+          "original_batch_id": "20261013T153840Z_mFIFD4PxHHo",
+          "internal_pitch_id": "h_6c96779f9f1a9a59747535460a025a738d24e2e25b0c1e397bb88d28378c4acb",
+          "video_ref": {
+            "path": "input/g3_reference_candidates_20261104/tarik_skubal/skubal_s05.mp4",
+            "sha256": "f069f42ac4458e0a3c611e9e3330d662238b9dcb2b9ab3a8d9d481b838b1b230"
+          },
+          "metadata_ref": {
+            "path": "input/g3_reference_candidates_20261104/tarik_skubal/skubal_s05.json",
+            "sha256": "28457eae04658ef927d9452d736a8b44a7a400337ad00d7a67b1fbb9caf26344"
+          },
+          "input_review_ref": {
+            "path": "annotations/input_reviews/tarik_skubal/HSU_20261104/S05.json",
+            "sha256": "62f95e5d5960202e89c655ff1c33f743325ad1e6fc69a0c157ce4f9116b22f03"
+          },
+          "frame_count": 140,
+          "fps_fraction": "30000/1001",
+          "season": 2026,
+          "throws": "LEFT"
+        }
+      ]
+    },
+    {
+      "group": "glasnow_spares",
+      "pitcher_id": "tyler_glasnow",
+      "reviewed_source_count": 3,
+      "source_frames": 549,
+      "review_context_ref": {
+        "path": "annotations/input_reviews/tyler_glasnow/HSU_20261104_spares/review_context.json",
+        "sha256": "d5a8dc5cc4c2628cd015e1c387cecb5c97ba8a13bba87b8fe4cdb1a0fd7c201c"
+      },
+      "source_mapping_ref": {
+        "path": "input/g3_reference_candidates_20261104/tyler_glasnow_spares/source_mapping.json",
+        "sha256": "d7b9c1214f3faa04dba2e7b09ecffe92adcdcad2bbd8c9362dfc8535cc46425d"
+      },
+      "review_receipt_ref": {
+        "path": "analysis_results/g3_glasnow_spares_preparation_20261104_01/review_receipt.json",
+        "sha256": "f309978796b7d7e1d1087ad0b1ad2230c5544dbafbeefbb1f48f038954ee8cfe"
+      },
+      "preparation_summary_ref": {
+        "path": "analysis_results/g3_glasnow_spares_preparation_20261104_01/preparation_summary.json",
+        "sha256": "b9d7e8e6d7daacb3e590cca947b08ec5c5cef7b5a13c9fccb3ea90630cbc1db3"
+      },
+      "verification_ref": {
+        "path": "analysis_results/g3_glasnow_spares_preparation_20261104_01/verification.json",
+        "sha256": "ee0ffc5ec80933e8b0cf4c75da311adba30bb7371fe0f86f9c66f86bee6e103b"
+      },
+      "seed_sheet_ref": {
+        "path": "analysis_results/g3_glasnow_spares_preparation_20261104_01/seed_candidates_all.png",
+        "sha256": "467ffc084e2e00563df51cb7a4d493980ebbe24753864c2a01f2637b6488f023"
+      },
+      "first_frame_detector_calls": 3,
+      "pose_calls": 0,
+      "operator_seeds_recorded": 0,
+      "formal_promotions": 0,
+      "clips": [
+        {
+          "alias": "G06",
+          "pitch_id": "glasnow_g06",
+          "original_pitch_id": "20261010T135746Z_hRqPPctYebI_p02",
+          "original_batch_id": "20261010T135746Z_hRqPPctYebI",
+          "internal_pitch_id": "h_5fd4aa055a5a9b2aeb57566b77f1b3c2e66c2b8a0f901201ca9feaad8e887e04",
+          "video_ref": {
+            "path": "input/g3_reference_candidates_20261104/tyler_glasnow_spares/glasnow_g06.mp4",
+            "sha256": "17f45332f1bdf56ecd83a11d13439b606ad4c9a78080b64c9e155d0c4187d760"
+          },
+          "metadata_ref": {
+            "path": "input/g3_reference_candidates_20261104/tyler_glasnow_spares/glasnow_g06.json",
+            "sha256": "4148139d524396f40b577f54eded41d5dc5482930cf4c01b35f493efbcd098c8"
+          },
+          "input_review_ref": {
+            "path": "annotations/input_reviews/tyler_glasnow/HSU_20261104_spares/G06.json",
+            "sha256": "bf2a77da5fb13163e23623eb3ae3a37948fbcb1b7f4c8017d52dfad99dac628e"
+          },
+          "frame_count": 164,
+          "fps_fraction": "30000/1001",
+          "season": 2026,
+          "throws": "RIGHT"
+        },
+        {
+          "alias": "G07",
+          "pitch_id": "glasnow_g07",
+          "original_pitch_id": "20261010T135746Z_hRqPPctYebI_p03",
+          "original_batch_id": "20261010T135746Z_hRqPPctYebI",
+          "internal_pitch_id": "h_4aa3375bcf067921f9685082f02db15af1f2d9e84dc3d06e9584b04851eeafcf",
+          "video_ref": {
+            "path": "input/g3_reference_candidates_20261104/tyler_glasnow_spares/glasnow_g07.mp4",
+            "sha256": "eab39e3c0a4b754de4f0a46f68904d098cea82920e4f544442fca1160cbe227c"
+          },
+          "metadata_ref": {
+            "path": "input/g3_reference_candidates_20261104/tyler_glasnow_spares/glasnow_g07.json",
+            "sha256": "c97d58052775e2a63639cc07d79f88b2ec704abbc21b417a82df12314cb28687"
+          },
+          "input_review_ref": {
+            "path": "annotations/input_reviews/tyler_glasnow/HSU_20261104_spares/G07.json",
+            "sha256": "56b3729277a5e96fd2c3681fd8ac0878b117053f64852d2b37b6cf88ccb62be0"
+          },
+          "frame_count": 215,
+          "fps_fraction": "30000/1001",
+          "season": 2026,
+          "throws": "RIGHT"
+        },
+        {
+          "alias": "G08",
+          "pitch_id": "glasnow_g08",
+          "original_pitch_id": "20261010T135746Z_hRqPPctYebI_p04",
+          "original_batch_id": "20261010T135746Z_hRqPPctYebI",
+          "internal_pitch_id": "h_6af426c4bc75cfdf2fb953b875a3276f8ffb46666f2a87f9f0c9e536ee7b87cd",
+          "video_ref": {
+            "path": "input/g3_reference_candidates_20261104/tyler_glasnow_spares/glasnow_g08.mp4",
+            "sha256": "beac7ed02e8bad6c736eb900c746c74772eda188b2f34c13bcdc1d35b31318cf"
+          },
+          "metadata_ref": {
+            "path": "input/g3_reference_candidates_20261104/tyler_glasnow_spares/glasnow_g08.json",
+            "sha256": "7451730ded41ea7921155f5824724db77da6330d93c0d3cecdd3d2b794398c1c"
+          },
+          "input_review_ref": {
+            "path": "annotations/input_reviews/tyler_glasnow/HSU_20261104_spares/G08.json",
+            "sha256": "47d8039dd1e1efa22222828afa547ef38dd236f4c7c438966d8d352be6fd2f05"
+          },
+          "frame_count": 170,
+          "fps_fraction": "30000/1001",
+          "season": 2026,
+          "throws": "RIGHT"
+        }
+      ]
+    }
+  ],
+  "new_source_review_records_this_checkpoint": 91,
+  "new_first_frame_detector_calls_other_sources": 13,
+  "input_reviews_for26_new_candidates": {
+    "review_complete": 23,
+    "pending_unchanged": 3,
+    "human_item_records": 161,
+    "pending_aliases": [
+      "N06",
+      "K06",
+      "K07"
+    ]
+  },
+  "local_original_video_json_provenance_sha_unchanged": 78,
+  "approved_runtime_source_refs_verified_unchanged": 12,
+  "product_code_models_tracking_thresholds_raw_gt_changed": false,
+  "formal_reference_promotions": 0,
+  "existing_nine_accepted_native_sources_reinferred": false,
+  "existing_glasnow_five_results_reinferred": false,
+  "glasnow_g03_g05_human_overlay_acceptance": null,
+  "tests": {
+    "new_test_run": false,
+    "reason": "Existing runtime on new data plus source reviews/preparations; no product code changes. Saved timelines,source hashes,overlays validated.",
+    "last_full_suite_passed": 1535,
+    "last_full_suite_failed": 0,
+    "last_full_suite_skipped": 2,
+    "last_full_suite_outer_exit_anomaly_remains": true
+  },
+  "g3_status": "IN_PROGRESS_native_overlay_review_and_remaining_operator_seeds",
+  "g1_completeness_release_blocker_remains": true,
+  "mvp_passed": false
+}

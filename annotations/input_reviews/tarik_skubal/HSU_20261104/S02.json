@@ -1,0 +1,123 @@
+{
+  "schema": "handoff-input-review-v1",
+  "internal_pitch_id": "h_b43f9a1ece09759d31ed9b9674b62cb36fec065b34d6d79cddde27dc490ee4a3",
+  "original_pitch_id": "20261013T153840Z_mFIFD4PxHHo_p02",
+  "original_batch_id": "20261013T153840Z_mFIFD4PxHHo",
+  "source_video_sha256": "4a1ed11d2e7f5e02bb4e38e6e14ea8ad56e2156b8610b83c8ff1620da9bdb3a7",
+  "source_json_sha256": "8574a87d61983439234d4a7b24d08aa90d36d2ed749926b87300523fc5f41950",
+  "overall_status": "review_complete",
+  "items": {
+    "pitch_delivery_visible": {
+      "history": [
+        {
+          "reviewer": "HSU",
+          "reviewed_at_utc": "2026-11-04T11:58:02.706801Z",
+          "conclusion": "pass",
+          "note": "HSU在要求觀看S01-S05及頁面七項素材清單後回覆「S01–S05 七項全部符合」。僅轉錄S02的pitch_delivery_visible；非骨架接受或逐點GT，記錄時間不是另行提供的觀看時間。"
+        }
+      ],
+      "latest": {
+        "reviewer": "HSU",
+        "reviewed_at_utc": "2026-11-04T11:58:02.706801Z",
+        "conclusion": "pass",
+        "note": "HSU在要求觀看S01-S05及頁面七項素材清單後回覆「S01–S05 七項全部符合」。僅轉錄S02的pitch_delivery_visible；非骨架接受或逐點GT，記錄時間不是另行提供的觀看時間。"
+      }
+    },
+    "not_replay_or_slow_motion": {
+      "history": [
+        {
+          "reviewer": "HSU",
+          "reviewed_at_utc": "2026-11-04T11:58:02.706801Z",
+          "conclusion": "pass",
+          "note": "HSU在要求觀看S01-S05及頁面七項素材清單後回覆「S01–S05 七項全部符合」。僅轉錄S02的not_replay_or_slow_motion；非骨架接受或逐點GT，記錄時間不是另行提供的觀看時間。"
+        }
+      ],
+      "latest": {
+        "reviewer": "HSU",
+        "reviewed_at_utc": "2026-11-04T11:58:02.706801Z",
+        "conclusion": "pass",
+        "note": "HSU在要求觀看S01-S05及頁面七項素材清單後回覆「S01–S05 七項全部符合」。僅轉錄S02的not_replay_or_slow_motion；非骨架接受或逐點GT，記錄時間不是另行提供的觀看時間。"
+      }
+    },
+    "not_mirrored": {
+      "history": [
+        {
+          "reviewer": "HSU",
+          "reviewed_at_utc": "2026-11-04T11:58:02.706801Z",
+          "conclusion": "pass",
+          "note": "HSU在要求觀看S01-S05及頁面七項素材清單後回覆「S01–S05 七項全部符合」。僅轉錄S02的not_mirrored；非骨架接受或逐點GT，記錄時間不是另行提供的觀看時間。"
+        }
+      ],
+      "latest": {
+        "reviewer": "HSU",
+        "reviewed_at_utc": "2026-11-04T11:58:02.706801Z",
+        "conclusion": "pass",
+        "note": "HSU在要求觀看S01-S05及頁面七項素材清單後回覆「S01–S05 七項全部符合」。僅轉錄S02的not_mirrored；非骨架接受或逐點GT，記錄時間不是另行提供的觀看時間。"
+      }
+    },
+    "full_body_in_frame": {
+      "history": [
+        {
+          "reviewer": "HSU",
+          "reviewed_at_utc": "2026-11-04T11:58:02.706801Z",
+          "conclusion": "pass",
+          "note": "HSU在要求觀看S01-S05及頁面七項素材清單後回覆「S01–S05 七項全部符合」。僅轉錄S02的full_body_in_frame；非骨架接受或逐點GT，記錄時間不是另行提供的觀看時間。"
+        }
+      ],
+      "latest": {
+        "reviewer": "HSU",
+        "reviewed_at_utc": "2026-11-04T11:58:02.706801Z",
+        "conclusion": "pass",
+        "note": "HSU在要求觀看S01-S05及頁面七項素材清單後回覆「S01–S05 七項全部符合」。僅轉錄S02的full_body_in_frame；非骨架接受或逐點GT，記錄時間不是另行提供的觀看時間。"
+      }
+    },
+    "pitcher_identity": {
+      "history": [
+        {
+          "reviewer": "HSU",
+          "reviewed_at_utc": "2026-11-04T11:58:02.706801Z",
+          "conclusion": "pass",
+          "note": "HSU在要求觀看S01-S05及頁面七項素材清單後回覆「S01–S05 七項全部符合」。僅轉錄S02的pitcher_identity；非骨架接受或逐點GT，記錄時間不是另行提供的觀看時間。"
+        }
+      ],
+      "latest": {
+        "reviewer": "HSU",
+        "reviewed_at_utc": "2026-11-04T11:58:02.706801Z",
+        "conclusion": "pass",
+        "note": "HSU在要求觀看S01-S05及頁面七項素材清單後回覆「S01–S05 七項全部符合」。僅轉錄S02的pitcher_identity；非骨架接受或逐點GT，記錄時間不是另行提供的觀看時間。"
+      }
+    },
+    "preparation_complete": {
+      "history": [
+        {
+          "reviewer": "HSU",
+          "reviewed_at_utc": "2026-11-04T11:58:02.706801Z",
+          "conclusion": "pass",
+          "note": "HSU在要求觀看S01-S05及頁面七項素材清單後回覆「S01–S05 七項全部符合」。僅轉錄S02的preparation_complete；非骨架接受或逐點GT，記錄時間不是另行提供的觀看時間。"
+        }
+      ],
+      "latest": {
+        "reviewer": "HSU",
+        "reviewed_at_utc": "2026-11-04T11:58:02.706801Z",
+        "conclusion": "pass",
+        "note": "HSU在要求觀看S01-S05及頁面七項素材清單後回覆「S01–S05 七項全部符合」。僅轉錄S02的preparation_complete；非骨架接受或逐點GT，記錄時間不是另行提供的觀看時間。"
+      }
+    },
+    "follow_through_complete": {
+      "history": [
+        {
+          "reviewer": "HSU",
+          "reviewed_at_utc": "2026-11-04T11:58:02.706801Z",
+          "conclusion": "pass",
+          "note": "HSU在要求觀看S01-S05及頁面七項素材清單後回覆「S01–S05 七項全部符合」。僅轉錄S02的follow_through_complete；非骨架接受或逐點GT，記錄時間不是另行提供的觀看時間。"
+        }
+      ],
+      "latest": {
+        "reviewer": "HSU",
+        "reviewed_at_utc": "2026-11-04T11:58:02.706801Z",
+        "conclusion": "pass",
+        "note": "HSU在要求觀看S01-S05及頁面七項素材清單後回覆「S01–S05 七項全部符合」。僅轉錄S02的follow_through_complete；非骨架接受或逐點GT，記錄時間不是另行提供的觀看時間。"
+      }
+    }
+  }
+}

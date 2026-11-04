@@ -1,0 +1,33 @@
+{
+  "schema_version": "native-subject-seed-v1",
+  "status": "operator_confirmed",
+  "ground_truth": false,
+  "pitch_id": "snell_n03",
+  "frame_index": 0,
+  "display_number": 1,
+  "selected_output_index": 0,
+  "selected_bbox_xyxy_px": [
+    344.61737060546875,
+    261.757568359375,
+    429.05535888671875,
+    594.6267700195312
+  ],
+  "source_video_ref": {
+    "path": "input/g3_reference_candidates_20261104/blake_snell/snell_n03.mp4",
+    "sha256": "285f715a8d4310bb8afac8ea452cdf1b49b5acf92304d9c6daed23daa1b819d3"
+  },
+  "saved_detection_ref": {
+    "path": "analysis_results/g3_snell_preparation_20261104_01/N03/first_frame_candidates.json",
+    "sha256": "e7d69c290ae83f8957fb0b9f565750ddd669d96d4d1f0ffbfe1b3c7a5c1cf0b9"
+  },
+  "decoded_bgr_sha256": "2d54796a5874d6ff3f7a326d46e2d85251bc2fa911697266079f1426e4b14141",
+  "reviewer": "HSU",
+  "reviewed_at_utc": "2026-11-04T11:52:59.783104Z",
+  "user_reply": "都正確",
+  "scope": "HSU confirmed displayed N01=1,N02=3,N03=1,N04=1,N05=1; first-frame subject operation only, not whole-overlay or pointwise GT.",
+  "review_time_basis": "Time chat confirmation was recorded; exact viewing time not supplied.",
+  "displayed_sheet_ref": {
+    "path": "analysis_results/g3_snell_preparation_20261104_01/seed_candidates_all.png",
+    "sha256": "26a73fec234bfc42d864db5bc487b04eb337ee2570f8544d84685e16d94cc8d1"
+  }
+}

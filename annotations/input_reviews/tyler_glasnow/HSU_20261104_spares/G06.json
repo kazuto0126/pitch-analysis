@@ -1,0 +1,123 @@
+{
+  "schema": "handoff-input-review-v1",
+  "internal_pitch_id": "h_5fd4aa055a5a9b2aeb57566b77f1b3c2e66c2b8a0f901201ca9feaad8e887e04",
+  "original_pitch_id": "20261010T135746Z_hRqPPctYebI_p02",
+  "original_batch_id": "20261010T135746Z_hRqPPctYebI",
+  "source_video_sha256": "17f45332f1bdf56ecd83a11d13439b606ad4c9a78080b64c9e155d0c4187d760",
+  "source_json_sha256": "e9b99c105517f032b335409bf021dd923a089cf12014b32545e5e0a5f26488ec",
+  "overall_status": "review_complete",
+  "items": {
+    "pitch_delivery_visible": {
+      "history": [
+        {
+          "reviewer": "HSU",
+          "reviewed_at_utc": "2026-11-04T12:05:30.824247Z",
+          "conclusion": "pass",
+          "note": "HSU在要求觀看G06-G08及頁面七項素材清單後回覆「G06–G08 七項全部符合」。僅轉錄G06的pitch_delivery_visible；非骨架接受或逐點GT，記錄時間不是另行提供的觀看時間。"
+        }
+      ],
+      "latest": {
+        "reviewer": "HSU",
+        "reviewed_at_utc": "2026-11-04T12:05:30.824247Z",
+        "conclusion": "pass",
+        "note": "HSU在要求觀看G06-G08及頁面七項素材清單後回覆「G06–G08 七項全部符合」。僅轉錄G06的pitch_delivery_visible；非骨架接受或逐點GT，記錄時間不是另行提供的觀看時間。"
+      }
+    },
+    "not_replay_or_slow_motion": {
+      "history": [
+        {
+          "reviewer": "HSU",
+          "reviewed_at_utc": "2026-11-04T12:05:30.824247Z",
+          "conclusion": "pass",
+          "note": "HSU在要求觀看G06-G08及頁面七項素材清單後回覆「G06–G08 七項全部符合」。僅轉錄G06的not_replay_or_slow_motion；非骨架接受或逐點GT，記錄時間不是另行提供的觀看時間。"
+        }
+      ],
+      "latest": {
+        "reviewer": "HSU",
+        "reviewed_at_utc": "2026-11-04T12:05:30.824247Z",
+        "conclusion": "pass",
+        "note": "HSU在要求觀看G06-G08及頁面七項素材清單後回覆「G06–G08 七項全部符合」。僅轉錄G06的not_replay_or_slow_motion；非骨架接受或逐點GT，記錄時間不是另行提供的觀看時間。"
+      }
+    },
+    "not_mirrored": {
+      "history": [
+        {
+          "reviewer": "HSU",
+          "reviewed_at_utc": "2026-11-04T12:05:30.824247Z",
+          "conclusion": "pass",
+          "note": "HSU在要求觀看G06-G08及頁面七項素材清單後回覆「G06–G08 七項全部符合」。僅轉錄G06的not_mirrored；非骨架接受或逐點GT，記錄時間不是另行提供的觀看時間。"
+        }
+      ],
+      "latest": {
+        "reviewer": "HSU",
+        "reviewed_at_utc": "2026-11-04T12:05:30.824247Z",
+        "conclusion": "pass",
+        "note": "HSU在要求觀看G06-G08及頁面七項素材清單後回覆「G06–G08 七項全部符合」。僅轉錄G06的not_mirrored；非骨架接受或逐點GT，記錄時間不是另行提供的觀看時間。"
+      }
+    },
+    "full_body_in_frame": {
+      "history": [
+        {
+          "reviewer": "HSU",
+          "reviewed_at_utc": "2026-11-04T12:05:30.824247Z",
+          "conclusion": "pass",
+          "note": "HSU在要求觀看G06-G08及頁面七項素材清單後回覆「G06–G08 七項全部符合」。僅轉錄G06的full_body_in_frame；非骨架接受或逐點GT，記錄時間不是另行提供的觀看時間。"
+        }
+      ],
+      "latest": {
+        "reviewer": "HSU",
+        "reviewed_at_utc": "2026-11-04T12:05:30.824247Z",
+        "conclusion": "pass",
+        "note": "HSU在要求觀看G06-G08及頁面七項素材清單後回覆「G06–G08 七項全部符合」。僅轉錄G06的full_body_in_frame；非骨架接受或逐點GT，記錄時間不是另行提供的觀看時間。"
+      }
+    },
+    "pitcher_identity": {
+      "history": [
+        {
+          "reviewer": "HSU",
+          "reviewed_at_utc": "2026-11-04T12:05:30.824247Z",
+          "conclusion": "pass",
+          "note": "HSU在要求觀看G06-G08及頁面七項素材清單後回覆「G06–G08 七項全部符合」。僅轉錄G06的pitcher_identity；非骨架接受或逐點GT，記錄時間不是另行提供的觀看時間。"
+        }
+      ],
+      "latest": {
+        "reviewer": "HSU",
+        "reviewed_at_utc": "2026-11-04T12:05:30.824247Z",
+        "conclusion": "pass",
+        "note": "HSU在要求觀看G06-G08及頁面七項素材清單後回覆「G06–G08 七項全部符合」。僅轉錄G06的pitcher_identity；非骨架接受或逐點GT，記錄時間不是另行提供的觀看時間。"
+      }
+    },
+    "preparation_complete": {
+      "history": [
+        {
+          "reviewer": "HSU",
+          "reviewed_at_utc": "2026-11-04T12:05:30.824247Z",
+          "conclusion": "pass",
+          "note": "HSU在要求觀看G06-G08及頁面七項素材清單後回覆「G06–G08 七項全部符合」。僅轉錄G06的preparation_complete；非骨架接受或逐點GT，記錄時間不是另行提供的觀看時間。"
+        }
+      ],
+      "latest": {
+        "reviewer": "HSU",
+        "reviewed_at_utc": "2026-11-04T12:05:30.824247Z",
+        "conclusion": "pass",
+        "note": "HSU在要求觀看G06-G08及頁面七項素材清單後回覆「G06–G08 七項全部符合」。僅轉錄G06的preparation_complete；非骨架接受或逐點GT，記錄時間不是另行提供的觀看時間。"
+      }
+    },
+    "follow_through_complete": {
+      "history": [
+        {
+          "reviewer": "HSU",
+          "reviewed_at_utc": "2026-11-04T12:05:30.824247Z",
+          "conclusion": "pass",
+          "note": "HSU在要求觀看G06-G08及頁面七項素材清單後回覆「G06–G08 七項全部符合」。僅轉錄G06的follow_through_complete；非骨架接受或逐點GT，記錄時間不是另行提供的觀看時間。"
+        }
+      ],
+      "latest": {
+        "reviewer": "HSU",
+        "reviewed_at_utc": "2026-11-04T12:05:30.824247Z",
+        "conclusion": "pass",
+        "note": "HSU在要求觀看G06-G08及頁面七項素材清單後回覆「G06–G08 七項全部符合」。僅轉錄G06的follow_through_complete；非骨架接受或逐點GT，記錄時間不是另行提供的觀看時間。"
+      }
+    }
+  }
+}

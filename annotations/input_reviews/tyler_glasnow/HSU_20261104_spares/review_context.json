@@ -1,0 +1,30 @@
+{
+  "schema_version": "g3-source-review-context-v1",
+  "reviewer": "HSU",
+  "recorded_at_utc": "2026-11-04T12:05:30.824247Z",
+  "review_time_basis": "Time chat confirmation was transcribed; exact viewing time not supplied.",
+  "raw_answer": "G06–G08 七項全部符合",
+  "scope": [
+    "G06",
+    "G07",
+    "G08"
+  ],
+  "scope_basis": "The async question explicitly named G06-G08 and all seven source checks; HSU answered only this group. Do not extend to G01-G05/N/K/S.",
+  "displayed_checklist": [
+    "pitcher_identity",
+    "pitch_delivery_visible",
+    "not_replay_or_slow_motion",
+    "not_mirrored",
+    "full_body_in_frame",
+    "preparation_complete",
+    "follow_through_complete"
+  ],
+  "review_page_ref": {
+    "path": "analysis_results/g3_glasnow_spares_review_20261104_01/index.html",
+    "sha256": "a5ec9417f868860c3540fcc53760caccead7256eefc908bd215970c157b20f51"
+  },
+  "input_review_only": true,
+  "skeleton_acceptance": false,
+  "formal_promotion": false,
+  "pointwise_ground_truth_created": false
+}
