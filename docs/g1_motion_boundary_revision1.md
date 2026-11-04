@@ -36,7 +36,7 @@ revision0把相鄰格的十二點中位速度當活動訊號；四支開發片�
 
 這是2/5有自動支持、3/5未解決，不是準確率，也不代表三片影片不合格。已觀察到正常動作／可能錯點能產生多組強活動，這組訊號不足以穩定辨識完整性。本輪不再調參或追加小規則。
 保留為附加證據：新query會多寫boundaries.json，既有query可用assess-query-boundaries唯讀續算；unresolved不新增拒絕，也不改既有motion_window／距離。新候選窗口尚未用於特徵與排名。
-原motion_completeness_confirmed仍null；這輪沒有假造完整性通過或G1完成。開發順序是否讓比較／六人庫先行，正向使用者確認；未確認前維持主計畫順序。完整性仍是正式發佈待解項。
+原motion_completeness_confirmed仍null；這輪沒有假造完整性通過或G1完成。其後使用者已核准先推進比較與六人庫，完整性仍是正式發佈阻斷項；不再追加這組訊號規則。歷史checkpoint中的等待確認狀態保留為當時紀錄，現行順序依主計畫第8節更新。
 
 本機結果：analysis_results/g1_motion_boundary_revision1_20261030_01/。凍結檔、五份結果及來源SHA均保留，新模型呼叫0、人工GT新增0。
 新增14項測試，完整1529項suite含八項junction補跑後1527 passed／0 failed／2 skipped，含原MediaPipe五球E2E；兩項skip為檔案symlink能力限制。完整log為OK／successful=true，外層命令仍退出1、原因未定位；junction補跑退出0，均如實保留。[來源、測試與原距離未變的紀錄](dataset_selections/g1_motion_boundary_revision1_20261030.json)。

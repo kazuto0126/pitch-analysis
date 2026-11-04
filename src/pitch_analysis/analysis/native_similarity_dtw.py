@@ -83,7 +83,9 @@ def _cell(left: dict, right: dict, groups: list[str]) -> tuple[float, dict[str, 
         if not math.isfinite(distance):
             raise ValueError("group distance is not finite")
         distances[group] = distance
-    if len(distances) < MIN_SHARED_GROUPS:
+    if (len(distances) < MIN_SHARED_GROUPS
+            or not {"shoulder", "hip", "knee"} <= distances.keys()
+            or not {"elbow", "wrist"} & distances.keys()):
         return None
     return math.fsum(value / len(distances) for value in distances.values()), distances
 

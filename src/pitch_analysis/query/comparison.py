@@ -27,6 +27,7 @@ def write_query_distances(root, query_dir, reference_bank, output):
     output.mkdir(parents=True, exist_ok=False)
     receipt = {"schema_version": "automatic-query-distance-job-v1", "status": "processing",
                "scope": "g1_development_diagnostic", "formal_acceptance": False,
+               "development_stage": "G2", "release_blockers": ["motion_completeness_unresolved", "reference_bank_not_released"],
                "new_inference_calls": 0, "reference_promotion": False,
                "pointwise_reliability": "unknown", "usable_for_analysis": None,
                "reason_codes": [], "error": None,
@@ -85,7 +86,7 @@ def write_query_distances(root, query_dir, reference_bank, output):
         reader = BoundReader(root, refs)
         for ref in refs:
             reader.path(ref)
-        references = [record for record in bank["records"] if record.get("features") is not None]
+        references = bank["records"]
         comparison = compare_native_query(features, references, bank["roster"])
         # This bank is deliberately unreleased and motion completeness is still
         # unknown. Numerical results remain available for development, while
@@ -95,6 +96,7 @@ def write_query_distances(root, query_dir, reference_bank, output):
             if "rank" in person:
                 person["rank"] = None
         comparison.update(scope="g1_development_diagnostic", numerical_coverage_status=numerical_status,
+                          development_stage="G2", release_blockers=receipt["release_blockers"],
                           status="development_diagnostic", ranking=None, formal_acceptance=False,
                           product_ranking_available=False, bank_version=bank["bank_version"],
                           query_motion_completeness_confirmed=motion.get("motion_completeness_confirmed"),

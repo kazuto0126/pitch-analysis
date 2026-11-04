@@ -1,6 +1,30 @@
-# Current status — G1 delivered rear-view query development
+# Current status — G2 comparison baseline and G3 reference intake
 
 Updated: 2026-10-30 (Asia/Taipei)
+
+G2's method/result baseline is complete after the user-approved order change;
+this is not similarity-validity or MVP acceptance. Results now expose all six
+group evidence entries, original windows/coverage denominators and every admitted
+reference, including two sources without features. Right query still aligns7
+of9 sources, Yamamoto total4/valid3 and Ohtani total5/valid4; numeric medians/group
+denominators are unchanged. The left query still has no compatible references.
+DTW local cells now enforce the already-written mandatory shoulder/hip/knee and
+elbow-or-wrist rule; band/cost/thresholds/ties stay unchanged. Four prior outputs'
+14 paths/2512 cells already comply. Rankings remain disabled and completeness
+plus unreleased reference bank remain explicit release blockers.
+G3 imported26 new candidates/6591 frames from five indexed batches,0 rejected;
+ledger moved3 batches/18 pitches to8/44. Reimport skips all26 and keeps8/44.
+Glasnow8,Snell6,Kershaw7,Skubal5; proposed first-five review per pitcher totals20,
+with6 spares. The offline original-video page is ready; all new reviews remain
+pending, no human conclusions or new native inference/promotion occurred.
+[G3 review workflow](native_reference_database.md) / [current evidence](dataset_selections/g2_g3_checkpoint_20261030.json).
+The8 new tests and full1537-case suite with8 junction retries report1535 passed,
+0 failed,2 skipped (file-symlink support), with formal five-video E2E enabled.
+Full log OK/successful=true still conflicts with outer exit1; retry exit0.
+An initial75-case handoff subset hit26 sandbox-default TEMP setup/cleanup errors;
+the complete suite uses project-owned TEMP and covers those cases successfully.
+No product code was changed to mask that environment problem. Historical results
+below remain records of their checkpoints rather than the latest test count.
 
 Latest bounded boundary revision: a frozen, single zero-inference replay of five
 saved queries gives automatic bracketing support on2/5 (delivered right candidate
@@ -9,9 +33,10 @@ bursts or missing recovery support. This is evidence availability, not accuracy
 or footage rejection. No further parameter/rule iteration is authorized in this
 round. The new boundaries.json and read-only assess-query-boundaries command
 are advisory only: original motion windows, features/distances, raw/GT and quality
-gates remain. G1 is IN PROGRESS; completeness remains a release blocker. A user
-decision is pending on advancing comparison/six-player database work before this
-blocker is resolved. Until then, the original stage sequence remains.
+gates remain. G1 is IN PROGRESS; completeness remains a release blocker. The user
+has now explicitly approved advancing G2 comparison and G3 six-player database
+work before that blocker is resolved. Numeric acceptance and automatic-query
+requirements are unchanged; no more boundary-signal tuning is added.
 [Frozen method and actual results](g1_motion_boundary_revision1.md).
 The14 new tests and complete1529-case suite, including8 junction capability
 retries, report1527 passed/0 failed/2 skipped (file-symlink support), with formal

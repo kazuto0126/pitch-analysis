@@ -1,0 +1,248 @@
+{
+  "schema_version": "g2-g3-checkpoint-v1",
+  "date": "2026-10-30",
+  "created_at_utc": "2026-10-30T08:37:37.213828+00:00",
+  "parent_commit": "44d311a0b2a328c4626b056c8733b7d461089f80",
+  "user_approved_order": "Advance motion comparison and six-pitcher database; completeness remains a formal release blocker",
+  "g1_status": "IN_PROGRESS_release_blocker",
+  "g2_status": "BASELINE_COMPLETE",
+  "g3_status": "IN_PROGRESS_source_review_pending",
+  "mvp_status": "NOT_EVALUATED",
+  "mvp_passed": false,
+  "release_blockers": ["motion_completeness_unresolved", "reference_bank_not_released"],
+  "g2_output": "analysis_results/g2_native_comparison_20261030_01",
+  "g3_output": "analysis_results/g3_native_reference_intake_20261030_01",
+  "comparison_records": [
+    {
+      "clip_id": "right_001",
+      "job_ref": {
+        "path": "analysis_results/g2_native_comparison_20261030_01/right_001/job.json",
+        "sha256": "d51afbd0c09d37e76b58e5f557e7c5b94a6ef725306ceba3cd986e484b7ef389"
+      },
+      "comparison_ref": {
+        "path": "analysis_results/g2_native_comparison_20261030_01/right_001/comparison.json",
+        "sha256": "38d9b3193ca3dfc36c5b38ec6a7df1a9fd668a9d604f63f07ebbdbb0ab3b4749"
+      },
+      "old_comparison_ref": {
+        "path": "analysis_results/g1_delivered_queries_20261030_01/queries/right_001/distances/comparison.json",
+        "sha256": "2591c28363e6bca390d1437e833b9e4490db3ba2022614ef061b72b2589014a8"
+      },
+      "numerical_distances_and_group_denominators_unchanged": true,
+      "status": "initial_distances_prepared",
+      "old_visible_reference_count": 7,
+      "new_visible_reference_count": 9,
+      "aligned_references": 7,
+      "player_counts": [
+        {
+          "pitcher_id": "yoshinobu_yamamoto",
+          "reference_count": 4,
+          "feature_ready_reference_count": 3,
+          "valid_reference_count": 3,
+          "distance": 0.27470035119479386
+        },
+        {
+          "pitcher_id": "shohei_ohtani",
+          "reference_count": 5,
+          "feature_ready_reference_count": 4,
+          "valid_reference_count": 4,
+          "distance": 0.5016436902508011
+        },
+        {
+          "pitcher_id": "tyler_glasnow",
+          "reference_count": 0,
+          "feature_ready_reference_count": 0,
+          "valid_reference_count": 0,
+          "distance": null
+        },
+        {
+          "pitcher_id": "blake_snell",
+          "reference_count": 0,
+          "feature_ready_reference_count": 0,
+          "valid_reference_count": 0,
+          "distance": null
+        },
+        {
+          "pitcher_id": "clayton_kershaw",
+          "reference_count": 0,
+          "feature_ready_reference_count": 0,
+          "valid_reference_count": 0,
+          "distance": null
+        },
+        {
+          "pitcher_id": "tarik_skubal",
+          "reference_count": 0,
+          "feature_ready_reference_count": 0,
+          "valid_reference_count": 0,
+          "distance": null
+        }
+      ]
+    },
+    {
+      "clip_id": "left_001",
+      "job_ref": {
+        "path": "analysis_results/g2_native_comparison_20261030_01/left_001/job.json",
+        "sha256": "380a206ab9ba3f5c7fd2afe8c21fb98cfda7e5304a927bd135b0848103907d29"
+      },
+      "comparison_ref": {
+        "path": "analysis_results/g2_native_comparison_20261030_01/left_001/comparison.json",
+        "sha256": "75278ac2a36933193a4862d16f4f4314f149d04c0e73841fd5663118a80eb755"
+      },
+      "old_comparison_ref": {
+        "path": "analysis_results/g1_delivered_queries_20261030_01/queries/left_001/distances/comparison.json",
+        "sha256": "101fa3d0c2be47313c121608c1659b71c87f083673a93f824700dd50541e0e82"
+      },
+      "numerical_distances_and_group_denominators_unchanged": true,
+      "status": "insufficient_evidence",
+      "old_visible_reference_count": 7,
+      "new_visible_reference_count": 9,
+      "aligned_references": 0,
+      "player_counts": [
+        {
+          "pitcher_id": "yoshinobu_yamamoto",
+          "reference_count": 4,
+          "feature_ready_reference_count": 3,
+          "valid_reference_count": 0,
+          "distance": null
+        },
+        {
+          "pitcher_id": "shohei_ohtani",
+          "reference_count": 5,
+          "feature_ready_reference_count": 4,
+          "valid_reference_count": 0,
+          "distance": null
+        },
+        {
+          "pitcher_id": "tyler_glasnow",
+          "reference_count": 0,
+          "feature_ready_reference_count": 0,
+          "valid_reference_count": 0,
+          "distance": null
+        },
+        {
+          "pitcher_id": "blake_snell",
+          "reference_count": 0,
+          "feature_ready_reference_count": 0,
+          "valid_reference_count": 0,
+          "distance": null
+        },
+        {
+          "pitcher_id": "clayton_kershaw",
+          "reference_count": 0,
+          "feature_ready_reference_count": 0,
+          "valid_reference_count": 0,
+          "distance": null
+        },
+        {
+          "pitcher_id": "tarik_skubal",
+          "reference_count": 0,
+          "feature_ready_reference_count": 0,
+          "valid_reference_count": 0,
+          "distance": null
+        }
+      ]
+    }
+  ],
+  "dtw_bugfix": {
+    "type": "Enforce already-documented required groups at every local alignment cell",
+    "changed_thresholds_band_cost_or_ties": false,
+    "old_published_alignments_audited": 14,
+    "old_path_cells_audited": 2512,
+    "old_path_cells_missing_required_groups": 0,
+    "new_real_query_distances_unchanged": true
+  },
+  "g3": {
+    "inventory_ref": {
+      "path": "analysis_results/g3_native_reference_intake_20261030_01/inventory.json",
+      "sha256": "01c6d9fc9e1fc9158d7f45fa1783e5de1b0fdbd2e565bcff311ea44c391a9c05"
+    },
+    "import_result_ref": {
+      "path": "analysis_results/g3_native_reference_intake_20261030_01/import_result.json",
+      "sha256": "6ea41efc5e5b5764a8f245861155ae5b787d21e5e1fdaf37e55caaee31ae6c43"
+    },
+    "dedup_result_ref": {
+      "path": "analysis_results/g3_native_reference_intake_20261030_01/dedup_check.json",
+      "sha256": "59fa1eb9753a03d2e2875ee78f07868203d241f88528c838fd2a02cc395f8937"
+    },
+    "review_queue_ref": {
+      "path": "analysis_results/g3_native_reference_intake_20261030_01/review_queue.json",
+      "sha256": "8c38bcf67290fc2c02e8cea482177dc3de98c120530b48df8d74d5200add0a32"
+    },
+    "review_page_ref": {
+      "path": "analysis_results/g3_native_reference_intake_20261030_01/review/index.html",
+      "sha256": "3cd3aa4a6d6fb88a45abeff77c412747315334314b6cc67e1e0dbab0d12ec474"
+    },
+    "new_candidate_count": 26,
+    "new_source_frames": 6591,
+    "rejected": 0,
+    "ledger_before": {
+      "batches": 3,
+      "pitches": 18,
+      "events": 69
+    },
+    "ledger_after": {
+      "batches": 8,
+      "pitches": 44,
+      "events": 100
+    },
+    "candidate_counts": {
+      "tyler_glasnow": 8,
+      "blake_snell": 6,
+      "clayton_kershaw": 7,
+      "tarik_skubal": 5
+    },
+    "review_queue_count": 20,
+    "spares": 6,
+    "source_fps_counts": {
+      "60000/1001": 11,
+      "30000/1001": 15
+    },
+    "max_pts_deviation_ms": 0.0006666666666666666,
+    "shared_sha_and_mtime_unchanged_for_snapshotted_files": 54,
+    "new_reviews_or_formal_promotions": 0,
+    "new_native_model_calls": 0,
+    "new_accepted_native_sources": 0
+  },
+  "tests": {
+    "unique_cases": 1537,
+    "new_cases": 8,
+    "passed": 1535,
+    "failed": 0,
+    "skipped": 2,
+    "formal_five_video_e2e_enabled": true,
+    "initial_subset_environment_issue": "Direct handoff subset used inaccessible sandbox-default TEMP:75 tests reported26 setup/cleanup errors. Complete suite uses project-owned TEMP and covers the same cases successfully; no product code was changed for this issue.",
+    "full_suite_outer_exit_code": 1,
+    "junction_retry_outer_exit_code": 0,
+    "runner_caveat": "Full log OK/successful=true with zero failures/errors, but outer exit1 persists; cause unresolved. Retry exit0. Report does not assert full invocation exited0.",
+    "full_suite_ref": {
+      "path": "analysis_results/g2_native_comparison_20261030_01/verified_suite/test_results.json",
+      "sha256": "4ad0a0d512bea36d2d702715b4e87df9b7db291e5c2a35405656cc7fa2e7bd73"
+    },
+    "junction_retry_ref": {
+      "path": "analysis_results/g2_native_comparison_20261030_01/verified_suite/junction_retry/test_results.json",
+      "sha256": "7888bcb1060159be5b7b5473d330f34276aa971f5f41ba8cd48f8c61bfeb2b20"
+    }
+  },
+  "new_detector_or_rtmpose_calls": 0,
+  "raw_gt_models_tracking_old_quality_gates_changed": false,
+  "boundary_rules_retuned": false,
+  "numeric_mvp_acceptance_unchanged": true,
+  "source_refs": [
+    {
+      "path": "src/pitch_analysis/analysis/native_similarity_comparison.py",
+      "sha256": "186cd49f3f56db167bebbc200c155c6d27d0822a0528b70c25607ec1617375e2"
+    },
+    {
+      "path": "src/pitch_analysis/analysis/native_similarity_dtw.py",
+      "sha256": "331922f5a40950088b12dc082c81fca80993fe0a8783bb8b0b6b8ff0aa1a64a6"
+    },
+    {
+      "path": "src/pitch_analysis/query/comparison.py",
+      "sha256": "103f88c66fda126bf400532d3e4b41a76ae654e3f4e1aecb6f3c2a50865953a6"
+    },
+    {
+      "path": "config/handoff_pitchers.json",
+      "sha256": "d15146f7e493fa75f447b02e7df1b09900538c177661b10e26c3335fff49782f"
+    }
+  ],
+  "next": "Offline source review for20 proposed reference candidates; use adopted seeded skeleton flow only after actual input/subject decisions. Reuse existing9 accepted native clips, assess Yamamoto extra source for novelty, no fake human acceptance."
+}

@@ -9,7 +9,12 @@
 **Phase 1 = PASSED；Native interface integration = PASSED；Phase 2 自動可靠性仍 NOT PASSED。**
 **Phase3第一個描述性曲線交付 = COMPLETE；Phase3整體尚未驗收。**
 
-**最新G1邊界工作：** 已完成一次凍結規則的附加判讀，新增boundaries.json與保存query的唯讀續算入口。五片中兩片得到前後脈絡支持（新交右投候選0–155、山本005候選0–90），三片未解；這不是準確率或退片結論。訊號不足以穩定確認完整性，依規則停止追加調參，只保留附加證據，不改原窗口／距離或增加拒絕。[本輪規則與結果](g1_motion_boundary_revision1.md)。G1仍IN PROGRESS；比較與六人庫是否先行正向使用者確認，未確認前不改順序，完整性保留為正式發佈待解項。
+**已核准的新順序：先推進G2動作比較與G3六人資料庫，完整性保留為正式發佈阻斷項。** 不改品質／數值驗收門檻，G1不宣告通過；不再追加這組邊界訊號規則。
+
+**G2技術基線完成；G3已完成新候選匯入。** 比較結果補齊六組證據與全部九支參考來源，兩支續算的數值保持；原DTW必要組漏檢已修正。後四人新增26候選、6591格，26成功／0拒收，重跑26全跳過，本地共8批44候選。已排出各五球共20球原片覆核與6備選；全部仍pending、未跑新骨架、未正式提升。[G3原片覆核說明](native_reference_database.md)。
+本輪新增8項測試，完整1537項suite含junction補跑後**1535 passed／0 failed／2 skipped**，含正式五球E2E；兩項為檔案symlink限制。完整報告OK但外層退出1的既有異常仍保留；junction補跑退出0。[本輪結果與證據](dataset_selections/g2_g3_checkpoint_20261030.json)。一次直接handoff子集測試遇到沙箱預設TEMP權限錯誤；完整suite改用專案內TEMP後涵蓋同批案例且全數通過，沒有因此修改產品碼。
+
+**G1邊界工作已收束：** 完成一次凍結規則的附加判讀，新增boundaries.json與保存query的唯讀續算入口。五片中兩片有前後脈絡支持，三片未解；不是準確率或退片結論。只保留附加證據，不改原窗口／距離或增加拒絕。[規則與結果](g1_motion_boundary_revision1.md)。
 新增14項測試，完整1529項suite含八項junction補跑後**1527 passed／0 failed／2 skipped**，含正式五球E2E；兩項為檔案symlink能力限制。完整報告OK／successful=true，但外層仍退出1，原因未解；補跑退出0。[本輪來源與測試紀錄](dataset_selections/g1_motion_boundary_revision1_20261030.json)。
 
 ## 目前：六投手資料庫與全自動相似度主計畫
@@ -21,12 +26,12 @@
 
 [PROJECT_PLAN](PROJECT_PLAN.md)已寫定 G0–G6、12/15 目標、11/7 自動路徑檢查點、
 11/21 方法／測試清單凍結、12＋8 獨立輸入與十八題有限盲評，以及不達標的停止／變更規則。
-G0 COMPLETE；G1 IN PROGRESS；G2–G6 尚未開始。[G1入口](automatic_query.md)已實作MP4-only完整技術檢查、全畫面偵測、自動初始化與幾何追蹤，並接上RTMPose原生17點、overlay、自動投球側與活動窗口。
+G0 COMPLETE；G1完整性未解；G2技術基線完成；G3素材覆核中；G4–G6尚未開始。[G1入口](automatic_query.md)已實作MP4-only完整技術檢查、全畫面偵測、自動初始化與幾何追蹤，並接上RTMPose原生17點、overlay、自動投球側與活動窗口。
 九片2161格技術檢查9/9；八片1840格完整候選重放8/8起始框與先前接受相同，軌跡框差異0。
 大谷002舊人物候選帶人工crop，拒絕作全自動重放證據。這輪新模型呼叫0，不算陌生片完整query驗收。
 10/29山本005 cold實跑101格，各101次人物偵測／pose，118.110秒；自動判右投、活動窗口0–100格、101格overlay生成。歷史軌跡只在自動決策後核對，選框差異0、來源SHA保持；抽看九格仍在投手附近，不當逐點GT或整片人工接受。
 新入口run-automatic-query只收MP4與輸出位置，獨立automatic_unreviewed封套不偽造人工接受。狀態motion_prepared而非compared；窗口觸邊、完整性仍未知。
-下一段仍是G1：動作完整性及左投／左右投自拍開發資格檢查；初步距離已在下段接通，不能用人工seed或review補成自動通過。
+目前先完善G2比較結果與G3參考候選，G1完整性仍阻擋正式發佈；不能用人工seed或review把查詢補成自動通過。
 六人庫尚未完成；自拍適用性、相似度與全自動仍待實作及驗收，不能沿用既有人工接受來宣稱已通過。
 
 G0規劃檢查點沒有修改產品碼或重跑suite。後續G1新增獨立query模組與CLI；既有模型、追蹤政策、gate、raw與GT不變。

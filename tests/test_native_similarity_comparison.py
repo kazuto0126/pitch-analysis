@@ -1,6 +1,7 @@
 """Common-mask, complete-roster native similarity aggregation without file access."""
 from copy import deepcopy
 from hashlib import sha256
+from fractions import Fraction
 import unittest
 from unittest.mock import patch
 
@@ -201,6 +202,64 @@ class NativeComparisonValidationTests(unittest.TestCase):
         refs[3]["features"]["source_video_sha256"] = refs[0]["source_video_sha256"]
         with self.assertRaisesRegex(ValueError, "duplicate"):
             compare_native_query(features(), refs, roster())
+
+
+    def test_featureless_excluded_reference_is_visible_without_changing_distances(self):
+        refs=complete_references()
+        original=compare_native_query(features(),refs,roster())
+        refs.append({'pitcher_id':'p0','pitch_id':'no_window','throwing_side':'RIGHT',
+                     'source_video_sha256':digest('no_window'),'features':None,
+                     'status':'excluded','reason_codes':['multiple_activity_windows']})
+        result=compare_native_query(features(),refs,roster())
+        self.assertEqual(result['counts']['total_references'],19)
+        self.assertEqual(result['counts']['missing_feature_references'],1)
+        self.assertEqual(result['pitchers'][0]['reference_count'],4)
+        self.assertEqual(result['pitchers'][0]['feature_ready_reference_count'],3)
+        self.assertEqual(result['pitchers'][0]['valid_reference_count'],3)
+        self.assertEqual(result['ranking'],original['ranking'])
+        self.assertEqual(result['pitchers'][0]['distance'],original['pitchers'][0]['distance'])
+        excluded=result['reference_comparisons'][-1]
+        self.assertIsNone(excluded['alignment'])
+        self.assertIsNone(excluded['feature_evidence'])
+        self.assertIn('multiple_activity_windows',excluded['reason_codes'])
+
+    def test_accidental_feature_absence_is_not_silently_ignored(self):
+        for change in ({'features':None},{'features':None,'status':'excluded','reason_codes':[]}):
+            refs=complete_references();refs[0].update(change)
+            with self.subTest(change=change),self.assertRaisesRegex(ValueError,'absent features'):
+                compare_native_query(features(),refs,roster())
+
+    def test_four_group_comparison_still_explains_all_six_groups(self):
+        result=compare_native_query(features(eligible=['shoulder','elbow','hip','knee']),complete_references(),roster())
+        self.assertEqual(result['status'],'compared')
+        self.assertEqual(set(result['common_group_evidence']),set(GROUPS))
+        for row in result['pitchers']:
+            self.assertEqual(set(row['per_group_evidence']),set(GROUPS))
+        excluded=result['pitchers'][0]['per_group_evidence']['wrist']
+        self.assertIsNone(excluded['median_distance'])
+        self.assertEqual(excluded['status'],'excluded_from_common_mask')
+        self.assertIn('query_group_coverage_insufficient',excluded['reason_codes'])
+        self.assertEqual(result['pitchers'][3]['per_group_evidence']['wrist']['reason_codes'],['different_throwing_side'])
+
+    def test_resampled_duplicates_cannot_become_raw_coverage_denominator(self):
+        query=features()
+        order=[0,1,2,2,3,4]
+        sample=deepcopy(query['samples'][0])
+        query.update(original_frame_count=5,fps_fraction='24/1',sample_count=6,unique_sampled_source_frames=5,
+                     window={'start_frame':0,'end_frame':4,'end_inclusive':True,'raw_frame_count':5,'duration_seconds':1/6},
+                     groups={group:{'raw_coordinate_frames':4,'normalized_raw_frames':4,'raw_frame_denominator':5,
+                                    'coordinate_coverage':.8,'normalized_coverage':.8} for group in GROUPS})
+        query['samples']=[{**deepcopy(sample),'sample_index':i,'source_frame_index':frame,
+                           'timestamp_seconds':float(Fraction(frame,24))} for i,frame in enumerate(order)]
+        result=compare_native_query(query,complete_references(),roster())
+        evidence=result['query_feature_evidence']
+        self.assertEqual(evidence['comparison_sample_count'],6)
+        self.assertEqual(evidence['unique_sampled_source_frames'],5)
+        self.assertEqual(evidence['window']['duration_seconds'],1/6)
+        self.assertEqual(evidence['groups']['wrist']['raw_frame_denominator'],5)
+        self.assertEqual(evidence['groups']['wrist']['normalized_coverage'],.8)
+        # Minimal mathematical fixtures have no measured original denominators.
+        self.assertIsNone(result['reference_comparisons'][0]['feature_evidence']['groups']['wrist']['raw_frame_denominator'])
 
     def test_duplicate_pitch_identity_is_rejected(self):
         refs = complete_references()

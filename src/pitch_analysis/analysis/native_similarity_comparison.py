@@ -41,6 +41,25 @@ def _validate_comparison_features(features: dict, label: str) -> None:
         raise ValueError(f"{label}: eligible_groups must be unique canonical groups")
 
 
+def _feature_evidence(features: dict | None) -> dict | None:
+    """Expose original denominators; never reconstruct coverage from samples."""
+    if features is None:
+        return None
+    stats = features.get("groups", {})
+    return {"status": features["status"], "fps_fraction": features.get("fps_fraction"),
+            "original_frame_count": features.get("original_frame_count"),
+            "window": deepcopy(features.get("window")),
+            "comparison_sample_count": features.get("sample_count"),
+            "unique_sampled_source_frames": features.get("unique_sampled_source_frames"),
+            "coordinate_presence_is_accuracy": False,
+            "groups": {group: {
+                "eligible": group in features["eligible_groups"],
+                **{key: stats.get(group, {}).get(key) for key in (
+                    "raw_coordinate_frames", "normalized_raw_frames", "raw_frame_denominator",
+                    "coordinate_coverage", "normalized_coverage")}}
+                for group in GROUPS}}
+
+
 def _validate_inputs(query: dict, references: list[dict], roster: list[dict]) -> dict[str, dict]:
     _validate_comparison_features(query, "query")
     if not isinstance(roster, list) or len(roster) != 6:
@@ -67,10 +86,16 @@ def _validate_inputs(query: dict, references: list[dict], roster: list[dict]) ->
         source = reference.get("source_video_sha256")
         if side != people[reference["pitcher_id"]]["throws"] or not _sha(source):
             raise ValueError(f"{label}: roster throwing side and valid source SHA256 are required")
-        _validate_comparison_features(reference.get("features"), f"{label}.features")
-        if (reference["features"]["throwing_side"] != side
-                or reference["features"]["source_video_sha256"] != source):
-            raise ValueError(f"{label}: reference provenance must match its feature provenance")
+        features = reference.get("features")
+        if features is None:
+            reasons = reference.get("reason_codes")
+            if (reference.get("status") != "excluded" or not isinstance(reasons, list)
+                    or not reasons or not all(_text(reason) for reason in reasons)):
+                raise ValueError(f"{label}: absent features require an explicit excluded source and reasons")
+        else:
+            _validate_comparison_features(features, f"{label}.features")
+            if features["throwing_side"] != side or features["source_video_sha256"] != source:
+                raise ValueError(f"{label}: reference provenance must match its feature provenance")
         identity = reference["pitcher_id"], reference["pitch_id"]
         if source in sources or identity in pitches:
             raise ValueError(f"{label}: duplicate reference source SHA256 or pitcher/pitch identity")
@@ -97,6 +122,8 @@ def compare_native_query(query_features: dict, references: list[dict], roster: l
             status, reasons = "not_applicable", ["different_throwing_side"]
         elif reference["source_video_sha256"] == query_features["source_video_sha256"]:
             status, reasons = "excluded", ["same_source_as_query"]
+        elif reference.get("features") is None:
+            status, reasons = "excluded", ["reference_features_unavailable", *reference["reason_codes"]]
         elif reference["features"]["status"] != "features_prepared":
             status, reasons = "unavailable", ["reference_features_not_prepared"]
         else:
@@ -105,12 +132,27 @@ def compare_native_query(query_features: dict, references: list[dict], roster: l
         records.append({key: reference[key] for key in
                         ("pitcher_id", "pitch_id", "throwing_side", "source_video_sha256")})
         records[-1].update(status=status, reason_codes=reasons, alignment=None,
+                           feature_evidence=_feature_evidence(reference.get("features")),
+                           source_frame_count=reference.get("frame_count", (reference.get("features") or {}).get("original_frame_count")),
+                           source_fps_fraction=reference.get("fps_fraction", (reference.get("features") or {}).get("fps_fraction")),
+                           source_exclusion_reason_codes=list(reference.get("reason_codes", [])),
                            pointwise_reliability="unknown", usable_for_analysis=None)
 
     common = set(query_features["eligible_groups"])
     for reference in ready:
         common.intersection_update(reference["features"]["eligible_groups"])
     global_groups = [group for group in GROUPS if group in common]
+    common_group_evidence = {}
+    for group in GROUPS:
+        missing = [{"pitcher_id": row["pitcher_id"], "pitch_id": row["pitch_id"]} for row in ready
+                   if group not in row["features"]["eligible_groups"]]
+        excluded_reasons = ([] if group in query_features["eligible_groups"]
+                            else ["query_group_coverage_insufficient"])
+        if missing:
+            excluded_reasons.append("reference_group_coverage_insufficient")
+        common_group_evidence[group] = {"included": group in global_groups,
+                                       "reason_codes": excluded_reasons,
+                                       "ineligible_references": missing}
     reasons = []
     if query_features["status"] != "features_prepared":
         reasons.append("query_features_not_prepared")
@@ -141,13 +183,29 @@ def compare_native_query(query_features: dict, references: list[dict], roster: l
             denominators[group] = len(values)
         status = ("not_applicable" if not applicable else
                   "compared" if enough else "insufficient_reference_pitches")
+        group_evidence = {}
+        for group in GROUPS:
+            group_status = ("not_applicable" if not applicable else
+                            "excluded_from_common_mask" if group not in global_groups else
+                            "compared" if enough and denominators[group] else
+                            "insufficient_reference_pitches" if denominators[group] else "no_aligned_group_samples")
+            group_evidence[group] = {"status": group_status,
+                "median_distance": distances.get(group), "valid_reference_count": denominators.get(group, 0),
+                "total_reference_count": len(assigned), "included_in_common_mask": group in global_groups,
+                "reason_codes": (["different_throwing_side"] if not applicable else
+                    [] if group_status == "compared" else
+                    common_group_evidence[group]["reason_codes"] or [group_status])}
         pitchers.append({"pitcher_id": person["id"], "display_name": person["display_name"],
                          "throwing_side": person["throws"], "status": status,
                          "reference_count": len(assigned), "valid_reference_count": len(valid),
+                         "feature_reference_count": sum(row["feature_evidence"] is not None for row in assigned),
+                         "feature_ready_reference_count": sum(row["feature_evidence"] is not None and
+                             row["feature_evidence"]["status"] == "features_prepared" for row in assigned),
                          "minimum_reference_pitches": MIN_REFERENCE_PITCHES,
                          "distance": median([alignment["distance"] for alignment in valid]) if enough else None,
                          "per_group_median_distances": distances,
                          "per_group_valid_reference_counts": denominators, "rank": None,
+                         "per_group_evidence": group_evidence,
                          "reason_codes": ([] if enough else ["different_throwing_side"] if not applicable
                                           else ["insufficient_reference_pitches"]),
                          "pointwise_reliability": "unknown", "usable_for_analysis": None})
@@ -174,14 +232,19 @@ def compare_native_query(query_features: dict, references: list[dict], roster: l
               "alignment_attempts": sum(record["alignment"] is not None for record in records),
               "self_source_exclusions": sum("same_source_as_query" in record["reason_codes"] for record in records),
               "other_side_references": sum(record["status"] == "not_applicable" for record in records),
-              "unprepared_references": sum("reference_features_not_prepared" in record["reason_codes"] for record in records),
+              "unprepared_references": sum(record["feature_evidence"] is None or
+                  record["feature_evidence"]["status"] != "features_prepared" for record in records),
+              "missing_feature_references": sum(record["feature_evidence"] is None for record in records),
               "unalignable_references": sum(record["alignment"] is not None and record["status"] == "unavailable"
                                              for record in records),
               "same_side_pitchers": len(peers), "compared_pitchers": sum(person["status"] == "compared" for person in peers)}
     return {"schema_version": "native-similarity-comparison-v1",
+            "evidence_contract_version": "native-comparison-evidence-v1",
             "status": "compared" if complete else "incomplete_reference_coverage" if evidence_available else "insufficient_evidence",
             "reason_codes": reasons, "policy": deepcopy(POLICY), "query_throwing_side": side,
             "query_source_video_sha256": query_features["source_video_sha256"],
+            "query_feature_evidence": _feature_evidence(query_features),
+            "common_group_evidence": common_group_evidence,
             "global_groups": global_groups, "counts": counts, "reference_comparisons": records,
             "exclusions": [{key: record[key] for key in ("pitcher_id", "pitch_id", "status", "reason_codes")}
                            for record in records if record["status"] in ("excluded", "not_applicable")

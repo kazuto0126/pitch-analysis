@@ -50,6 +50,19 @@ class NativeDtwMathTests(unittest.TestCase):
         self.assertAlmostEqual(result["sum_cost"], 2)
         self.assertAlmostEqual(result["distance"], 2 / 3)
 
+    def test_all_complete_groups_keep_hand_computed_weighted_distance(self):
+        left, right = features([0, 3]), features([0, 1, 4])
+        for sequence in (left, right):
+            for sample in sequence["samples"]:
+                for multiplier, group in enumerate(GROUPS, start=1):
+                    for point in sample["groups"][group]:
+                        point[0] *= multiplier
+        result = align_native_features(left, right, groups=list(GROUPS))
+        self.assertEqual(pairs(result), [(0, 0), (0, 1), (1, 2)])
+        self.assertEqual([step["local_cost"] for step in result["path"]], [0, 3.5, 3.5])
+        self.assertEqual(result["sum_cost"], 7)
+        self.assertAlmostEqual(result["distance"], 7 / 3)
+
     def test_group_cost_is_two_joint_rms_and_groups_have_equal_weight(self):
         left, right = features([0]), features([0])
         right["samples"][0]["groups"]["shoulder"] = [[3, 4], [0, 0]]
@@ -87,15 +100,47 @@ class NativeDtwMathTests(unittest.TestCase):
 
 class NativeDtwMissingTests(unittest.TestCase):
     def test_exactly_four_shared_groups_are_usable_and_missing_stays_missing(self):
-        left, right = features([0, 1]), features([0, 2])
-        for sample in left["samples"]:
-            sample["groups"]["wrist"] = sample["groups"]["ankle"] = None
-        before = deepcopy(left)
+        for missing_arm in ("elbow", "wrist"):
+            with self.subTest(missing_arm=missing_arm):
+                left, right = features([0, 1]), features([0, 2])
+                for sample in left["samples"]:
+                    sample["groups"][missing_arm] = sample["groups"]["ankle"] = None
+                before = deepcopy(left)
+                result = align_native_features(left, right, groups=list(GROUPS))
+                self.assertEqual(result["status"], "aligned")
+                self.assertEqual(result["distance"], .5)
+                self.assertEqual(left, before)
+                self.assertTrue(all(len(step["shared_groups"]) == 4 for step in result["path"]))
+                self.assertEqual(result["group_summaries"][missing_arm],
+                                 {"cost_sum": 0, "valid_path_steps": 0,
+                                  "total_path_steps": 2, "mean_distance": None})
+
+    def test_missing_required_group_cannot_be_replaced_by_other_shared_groups(self):
+        for missing in (("shoulder",), ("hip",), ("knee",), ("elbow", "wrist")):
+            for side in ("left", "right"):
+                with self.subTest(missing=missing, side=side):
+                    left, right = features([0, 1, 2]), features([0, 1, 2])
+                    sequence = left if side == "left" else right
+                    for group in missing:
+                        sequence["samples"][1]["groups"][group] = None
+                    result = align_native_features(left, right, groups=list(GROUPS))
+                    self.assertEqual(result["status"], "unavailable")
+                    self.assertEqual(result["reason_codes"], ["insufficient_alignment"])
+                    self.assertIsNone(result["distance"])
+                    self.assertIsNone(result["sum_cost"])
+                    self.assertEqual((result["path_length"], result["path"]), (0, []))
+
+    def test_path_detours_around_four_shared_groups_without_elbow_or_wrist(self):
+        left, right = features([0, 0, 0]), features([0, 0, 0])
+        left["samples"][1]["groups"]["wrist"] = None
+        right["samples"][1]["groups"]["elbow"] = None
         result = align_native_features(left, right, groups=list(GROUPS))
         self.assertEqual(result["status"], "aligned")
-        self.assertEqual(left, before)
-        self.assertEqual(result["group_summaries"]["wrist"],
-                         {"cost_sum": 0, "valid_path_steps": 0, "total_path_steps": 2, "mean_distance": None})
+        self.assertEqual(result["distance"], 0)
+        self.assertEqual(pairs(result), [(0, 0), (0, 1), (1, 2), (2, 2)])
+        for step in result["path"]:
+            self.assertTrue({"shoulder", "hip", "knee"} <= set(step["shared_groups"]))
+            self.assertTrue({"elbow", "wrist"} & set(step["shared_groups"]))
 
     def test_group_denominators_count_only_path_steps_where_group_is_shared(self):
         left, right = features([0, 0]), features([1, 1])

@@ -18,6 +18,22 @@ import test_query_workflow as workflow_fixtures
 
 
 class QueryDistanceTests(unittest.TestCase):
+    def test_featureless_bank_source_remains_visible_in_comparison_denominators(self):
+        self.bank['records']=[{**comparison_fixtures.reference(0,index),'status':'ready','reason_codes':[]}
+                              for index in range(3)]
+        self.bank['records'].append({'pitcher_id':'p0','pitch_id':'no_window','throwing_side':'RIGHT',
+            'source_video_sha256':comparison_fixtures.digest('no_window'),'features':None,
+            'status':'excluded','reason_codes':['multiple_activity_windows']})
+        result=self.run_distances()
+        self.assertEqual(result['status'],'initial_distances_prepared',result.get('error'))
+        compared=read_json(self.output/'comparison.json')
+        self.assertEqual(compared['counts']['total_references'],4)
+        self.assertEqual(compared['counts']['missing_feature_references'],1)
+        self.assertEqual(compared['pitchers'][0]['reference_count'],4)
+        self.assertEqual(compared['pitchers'][0]['valid_reference_count'],3)
+        self.assertIn('multiple_activity_windows',compared['reference_comparisons'][-1]['reason_codes'])
+        self.assertIsNone(compared['ranking'])
+
     def setUp(self):
         cache = Path(__file__).resolve().parents[1] / ".cache"
         cache.mkdir(exist_ok=True)

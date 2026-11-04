@@ -2,6 +2,10 @@
   "schema": "handoff-pitcher-map-v1",
   "pitchers": {
     "Yoshinobu Yamamoto": "yoshinobu_yamamoto",
-    "Shohei Ohtani": "shohei_ohtani"
+    "Shohei Ohtani": "shohei_ohtani",
+    "Tyler Glasnow": "tyler_glasnow",
+    "Blake Snell": "blake_snell",
+    "Clayton Kershaw": "clayton_kershaw",
+    "Tarik Skubal": "tarik_skubal"
   }
 }

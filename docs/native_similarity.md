@@ -44,4 +44,21 @@ pitch-analysis run-automatic-query <single_pitch.mp4> --development-reference-ba
 缺三人完整覆蓋保留 incomplete_reference_coverage；無可比較距離回 insufficient_evidence；資料／環境錯誤回 failed。
 CLI只有對應的中間步驟完成時退出0，其餘退出1，JSON保留實際原因。
 
-下一步仍依G1完成動作完整性及左右投自拍開發檢查，再進入G2／G3；不因本文件新增驗收輪次。
+現行順序依主計畫2026-10-30的使用者核准：G2／G3先行，完整性保留為正式發佈阻斷項；不新增驗收輪次。
+
+## G2 比較與結果基線完成（2026-10-30）
+
+使用者已核准比較與六人庫先行，完整性保留為正式發佈阻斷項。G2技術基線完成不代表相似度準確性或MVP驗收通過。
+
+comparison.json新增evidence_contract_version=native-comparison-evidence-v1，原數值政策與欄位保持：
+
+- query_feature_evidence及逐球feature_evidence帶原窗口、秒數、來源格數、比較樣本數、唯一來源格數，六組原格座標／正規化覆蓋與分母。不從重複選樣回推原格覆蓋；沒有量測的欄位保持null。
+- common_group_evidence與每位per_group_evidence始終列六組；未納入共同mask、異側、未足三球或沒有對齊樣本都有明確原因，不把缺值當0距離。
+- 未產生窗口的來源不再從比較輸入消失。reference_count為全部來源，另列feature_reference_count、feature_ready_reference_count與valid_reference_count；排除原因、原影片格數／FPS仍保留。
+- 修正DTW局部cell的既有規則漏實作：每格也必須有肩／髖／膝與肘或腕，不能只靠其他四／五組湊數。門檻、成本、帶寬與同成本處理不變；缺必要點時路徑改道或無法對齊。
+
+兩支新交付query唯讀續算，新輸出保存在analysis_results/g2_native_comparison_20261030_01/：來源由舊輸出的7支補列為實際9支，7支可對齊／2支無窗口。山本為總4／有效3、大谷總5／有效4；右投中位距離0.27470035119479386、0.5016436902508011及各組距離／有效分母與舊輸出完全相同。左投仍因沒有左投參考而insufficient_evidence，不做跨側比較。
+另核對先前四份比較中的14條路徑、2512個cell，全部滿足已寫定的必要組條件，因此這次局部修正未影響其已保存路徑。舊輸出保持，不覆寫。
+產品排名仍關閉；release_blockers明列motion_completeness_unresolved與reference_bank_not_released。新邊界候選窗口不混入本版比較。
+
+新增8項回歸測試；完整1537項suite含八項junction補跑後1535 passed／0 failed／2 skipped，含原MediaPipe正式五球E2E。兩項skip為檔案symlink能力限制。完整報告OK／successful=true但外層仍退出1，原因未解；補跑退出0。[程式、資料與測試證據](dataset_selections/g2_g3_checkpoint_20261030.json)。原生新模型呼叫0。
