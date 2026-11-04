@@ -2,7 +2,7 @@
 
 更新：2026-11-04（台灣）。[唯一主計畫與下一步](PROJECT_PLAN.md)；[既有描述性成果](MOTION_ANALYSIS_V1.md)；[完整歷史紀錄](current_status.md)。
 
-**11/4：Glasnow G01–G05原片覆核完成。** 依HSU「全部都正確」保存35筆項目紀錄，未延伸到其他投手。五球來源綁定工作副本與metadata已完成；既有流程各做首格偵測一次，共5次、pose0次，等待逐片投手框號確認。其餘21支新候選仍pending；所有素材仍candidate、完整新骨架與正式提升0。未修改產品碼或重跑同一完整suite。[目前G3進度](native_reference_database.md)／[來源與覆核紀錄](dataset_selections/g3_glasnow_preparation_20261104.json)。
+**11/4：Glasnow五球overlay已產生；Snell五球已完成原片覆核與首格準備。** Glasnow沿用HSU確認的1／1／1／7／1框，共1609格、1604次新人物偵測、977次pose；G01／G02／G04分別從194／191／120格中斷，G02第188格抽樣還有骨架偏到捕手。G03／G05全程有骨架，待HSU整片覆核；沒有把程式完成當品質通過。Snell依HSU「N01–N05 七項全部符合」保存35筆項目紀錄，904格原片及五張首格候選已準備，pose0、待選框。26新候選中10球輸入覆核完成、16球pending，整片骨架接受與正式提升0。產品碼／模型／門檻／GT保持，沒有重跑相同suite。[目前G3進度](native_reference_database.md)／[最新來源及結果](dataset_selections/g3_glasnow_skeleton_snell_preparation_20261104.json)。
 
 **後續補片規則：先建立需求檔，由使用者交給其他程式取得；本專案不自行搜尋或下載額外影片。** 已取得素材保留，現有開發順序不變，詳見[主計畫第9節](PROJECT_PLAN.md#9-外部資料與人力依賴)。
 

@@ -2,7 +2,28 @@
 
 Updated: 2026-11-04 (Asia/Taipei)
 
-Latest G3 source review: HSU replied "全部都正確" after the explicit G01-G05
+Latest G3 outputs: HSU confirmed Glasnow seed display numbers1/1/1/7/1. All5
+clips were processed once on the adopted runtime:1609 source frames,1604 new
+detector calls plus5 saved frame0 detections,977 pose calls,632 missing frames.
+Five full-timeline native outputs and H.264 overlays are technically verified;
+this is not skeleton-quality or reference acceptance. G01/G02/G04 break at
+frames194/191/120 respectively. Additional sampled visual inspection shows
+G02's skeleton on catcher area at188, returning to pitcher at189 despite linked
+status. G03/G05 have full coordinate timelines and await HSU full-overlay review.
+All remain candidates; no failed source is silently repaired or admitted.
+
+HSU separately answered "N01–N05 七項全部符合". Snell5 source reviews (35 items),
+SHA-identical working copies,LEFT/season2026 metadata and5 first-frame detections
+are saved;904 frames at30000/1001,0 pose calls,0 seeds and0 promotions. Of the26
+new candidates,10 have completed input reviews and16 remain pending/unchanged.
+The source-only Yamamoto fifth-reference helper is ready (4 active +8 candidate
+originals), but novelty is unconfirmed because active-source original IDs/times
+are unavailable;003 remains excluded. No new model calls for that helper.
+Product code,models,thresholds,raw andGT unchanged; existing9 accepted skeletons
+were not re-inferred. No duplicate full-suite run;10/30 results/caveat remain.
+[Current G3 outputs and review evidence](dataset_selections/g3_glasnow_skeleton_snell_preparation_20261104.json).
+
+Earlier11/4 source-review checkpoint: HSU replied "全部都正確" after the explicit G01-G05
 viewing request. Only these five Glasnow clips are transcribed:35 input-review
 records, with raw response/scope/recording-time provenance archived. Their
 source-bound working MP4 copies and pitch-input-v1 metadata are valid; seasons

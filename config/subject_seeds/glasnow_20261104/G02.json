@@ -1,0 +1,33 @@
+{
+  "schema_version": "native-subject-seed-v1",
+  "status": "operator_confirmed",
+  "ground_truth": false,
+  "pitch_id": "glasnow_g02",
+  "frame_index": 0,
+  "display_number": 1,
+  "selected_output_index": 0,
+  "selected_bbox_xyxy_px": [
+    444.16473388671875,
+    197.65025329589844,
+    539.7859497070312,
+    630.4536743164062
+  ],
+  "source_video_ref": {
+    "path": "input/g3_reference_candidates_20261104/tyler_glasnow/glasnow_g02.mp4",
+    "sha256": "95ac8b68322b084411c8f8494d67ae1846ec693c7109c6a3eba7420d709f0451"
+  },
+  "saved_detection_ref": {
+    "path": "analysis_results/g3_glasnow_preparation_20261104_01/G02/first_frame_candidates.json",
+    "sha256": "a420145b303c819a93feac273634ea9efab285a1f2566c77e70a55475325e88d"
+  },
+  "decoded_bgr_sha256": "51a9df6849bc61e0f3da5e7f6d5ec788731fc8d8ea4092c125065eb1fa160ab3",
+  "reviewer": "HSU",
+  "reviewed_at_utc": "2026-11-04T07:02:47.442292Z",
+  "user_reply": "都對",
+  "scope": "HSU confirmed displayed G01=1,G02=1,G03=1,G04=7,G05=1; first-frame subject operation only, not whole-overlay or pointwise GT.",
+  "review_time_basis": "Time chat confirmation was recorded; exact viewing time not supplied.",
+  "displayed_sheet_ref": {
+    "path": "analysis_results/g3_glasnow_preparation_20261104_01/seed_candidates_all.png",
+    "sha256": "3f39e0f88db500ba090039bc6f93080e3d1250c554773792388c4482325ee9bd"
+  }
+}

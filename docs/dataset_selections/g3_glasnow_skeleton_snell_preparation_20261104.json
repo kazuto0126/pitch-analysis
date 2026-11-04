@@ -1,0 +1,714 @@
+{
+  "schema_version": "g3-native-skeleton-and-source-preparation-checkpoint-v1",
+  "date": "2026-11-04",
+  "parent_commit": "dafc539",
+  "glasnow": {
+    "operator_reply": "都對",
+    "display_numbers": {
+      "G01": 1,
+      "G02": 1,
+      "G03": 1,
+      "G04": 7,
+      "G05": 1
+    },
+    "cohort_config_ref": {
+      "path": "config/pilots/glasnow_seeded_skeleton_20261104.json",
+      "sha256": "8e5ff38a14ddb581cced3f54e4ae6dc99b8996254cda6b6d703c72b129f922b0"
+    },
+    "execution_results_ref": {
+      "path": "analysis_results/g3_glasnow_skeleton_20261104_01/cohort_execution_results.json",
+      "sha256": "75221f040e36fb8a649bf8b5e3a281f5a208760366f69eb261157e220a3e3dc2"
+    },
+    "technical_outputs_completed": 5,
+    "execution_failures": 0,
+    "source_frames": 1609,
+    "new_detector_calls": 1604,
+    "reused_first_frame_detector_calls": 5,
+    "new_pose_calls": 977,
+    "missing_pose_frames": 632,
+    "automatic_retries": 0,
+    "interpolated_coordinates": 0,
+    "wall_seconds": 1325.502,
+    "parallel_independent_clips": 2,
+    "timing_is_query_cold_run_benchmark": false,
+    "clips": [
+      {
+        "alias": "G01",
+        "pitch_id": "glasnow_g01",
+        "status": "completed",
+        "total_frames": 317,
+        "track_status_counts": {
+          "seeded": 1,
+          "linked": 193,
+          "track_break_non_mutual": 1,
+          "after_track_break": 122
+        },
+        "first_break_frame": 194,
+        "native_pose_frames": 194,
+        "new_detector_calls": 316,
+        "pose_calls": 194,
+        "elapsed_seconds_with_parallel_execution": 547.91,
+        "joint_coordinate_evidence": {
+          "RIGHT_SHOULDER": {
+            "model_observed_coordinates": 194,
+            "missing_coordinates": 123,
+            "coordinate_availability_ratio": 0.61198738170347,
+            "longest_missing_span_frames": 123,
+            "interpolated_coordinates": 0
+          },
+          "RIGHT_ELBOW": {
+            "model_observed_coordinates": 194,
+            "missing_coordinates": 123,
+            "coordinate_availability_ratio": 0.61198738170347,
+            "longest_missing_span_frames": 123,
+            "interpolated_coordinates": 0
+          },
+          "RIGHT_WRIST": {
+            "model_observed_coordinates": 194,
+            "missing_coordinates": 123,
+            "coordinate_availability_ratio": 0.61198738170347,
+            "longest_missing_span_frames": 123,
+            "interpolated_coordinates": 0
+          },
+          "LEFT_HIP": {
+            "model_observed_coordinates": 194,
+            "missing_coordinates": 123,
+            "coordinate_availability_ratio": 0.61198738170347,
+            "longest_missing_span_frames": 123,
+            "interpolated_coordinates": 0
+          },
+          "LEFT_KNEE": {
+            "model_observed_coordinates": 194,
+            "missing_coordinates": 123,
+            "coordinate_availability_ratio": 0.61198738170347,
+            "longest_missing_span_frames": 123,
+            "interpolated_coordinates": 0
+          },
+          "LEFT_ANKLE": {
+            "model_observed_coordinates": 194,
+            "missing_coordinates": 123,
+            "coordinate_availability_ratio": 0.61198738170347,
+            "longest_missing_span_frames": 123,
+            "interpolated_coordinates": 0
+          }
+        },
+        "sampled_frame_indices": [
+          0,
+          29,
+          57,
+          86,
+          115,
+          144,
+          172,
+          201,
+          230,
+          259,
+          287,
+          316
+        ],
+        "receipt_ref": {
+          "path": "analysis_results/g3_glasnow_skeleton_20261104_01/G01/run_receipt.json",
+          "sha256": "76456bad30531b4eda1461c0c682127c483d2e0bd2bc0080821b808e3b9ad900"
+        },
+        "summary_ref": {
+          "path": "analysis_results/g3_glasnow_skeleton_20261104_01/G01/seeded_skeleton_summary.json",
+          "sha256": "54624fa69d2ba6a52cd8412f162f08e99ec08539251004adaa53f2b77587ffc4"
+        },
+        "manifest_ref": {
+          "path": "analysis_results/g3_glasnow_skeleton_20261104_01/G01/rtmpose/glasnow_g01/native_pose_manifest.json",
+          "sha256": "52c34744202f6f91fbad53f2fa9be1444606537609f37364dc2383ca070f642e"
+        },
+        "keypoints_ref": {
+          "path": "analysis_results/g3_glasnow_skeleton_20261104_01/G01/rtmpose/glasnow_g01/native_keypoints.jsonl",
+          "sha256": "0c9b5dee9b7923b8a83d020999cc335a2a4c2a8790bcdd1d461dea849134a390"
+        },
+        "track_ref": {
+          "path": "analysis_results/g3_glasnow_skeleton_20261104_01/G01/subject_track.jsonl",
+          "sha256": "e92c588e5735e041efa7bc347c5351ee6feb80d4f6272772129d55b8b1fdbb08"
+        },
+        "pose_summary_ref": {
+          "path": "analysis_results/g3_glasnow_skeleton_20261104_01/G01/rtmpose/glasnow_g01/native_pose_summary.json",
+          "sha256": "2ed9c81321a377e6094897725a2d42fa94ad0b6155993ff59389469935770c33"
+        },
+        "overlay_ref": {
+          "path": "analysis_results/g3_glasnow_skeleton_20261104_01/G01/rtmpose/glasnow_g01/overlay_native.mp4",
+          "sha256": "4d7d73d667dbd92a1e4b0fadebd80e4cb36791a17be9f4fd160f8982eaf26e7d"
+        },
+        "comparison_sheet_ref": {
+          "path": "analysis_results/g3_glasnow_skeleton_20261104_01/review/G01_comparison.jpg",
+          "sha256": "344170cd4e9aed75fee8746087ed367f00d9279fe949d5015a91c40322b45a70"
+        },
+        "quality_status": "not_calibrated",
+        "pointwise_reliability": "unknown",
+        "human_overlay_acceptance": null,
+        "formal_reference": false,
+        "missing_spans_inclusive": [
+          [
+            194,
+            316
+          ]
+        ],
+        "overlay_validation_ref": {
+          "path": "analysis_results/g3_glasnow_skeleton_20261104_01/G01/rtmpose/glasnow_g01/overlay_validation.json",
+          "sha256": "b6d44b64d8dc1f2fc1b7aa24d67533b6b2f5aa7897408527922ec5843b393e23"
+        }
+      },
+      {
+        "alias": "G02",
+        "pitch_id": "glasnow_g02",
+        "status": "completed",
+        "total_frames": 365,
+        "track_status_counts": {
+          "seeded": 1,
+          "linked": 190,
+          "track_break_no_overlap": 1,
+          "after_track_break": 173
+        },
+        "first_break_frame": 191,
+        "native_pose_frames": 191,
+        "new_detector_calls": 364,
+        "pose_calls": 191,
+        "elapsed_seconds_with_parallel_execution": 623.685,
+        "joint_coordinate_evidence": {
+          "RIGHT_SHOULDER": {
+            "model_observed_coordinates": 191,
+            "missing_coordinates": 174,
+            "coordinate_availability_ratio": 0.5232876712328767,
+            "longest_missing_span_frames": 174,
+            "interpolated_coordinates": 0
+          },
+          "RIGHT_ELBOW": {
+            "model_observed_coordinates": 191,
+            "missing_coordinates": 174,
+            "coordinate_availability_ratio": 0.5232876712328767,
+            "longest_missing_span_frames": 174,
+            "interpolated_coordinates": 0
+          },
+          "RIGHT_WRIST": {
+            "model_observed_coordinates": 191,
+            "missing_coordinates": 174,
+            "coordinate_availability_ratio": 0.5232876712328767,
+            "longest_missing_span_frames": 174,
+            "interpolated_coordinates": 0
+          },
+          "LEFT_HIP": {
+            "model_observed_coordinates": 191,
+            "missing_coordinates": 174,
+            "coordinate_availability_ratio": 0.5232876712328767,
+            "longest_missing_span_frames": 174,
+            "interpolated_coordinates": 0
+          },
+          "LEFT_KNEE": {
+            "model_observed_coordinates": 191,
+            "missing_coordinates": 174,
+            "coordinate_availability_ratio": 0.5232876712328767,
+            "longest_missing_span_frames": 174,
+            "interpolated_coordinates": 0
+          },
+          "LEFT_ANKLE": {
+            "model_observed_coordinates": 191,
+            "missing_coordinates": 174,
+            "coordinate_availability_ratio": 0.5232876712328767,
+            "longest_missing_span_frames": 174,
+            "interpolated_coordinates": 0
+          }
+        },
+        "sampled_frame_indices": [
+          0,
+          33,
+          66,
+          99,
+          132,
+          165,
+          199,
+          232,
+          265,
+          298,
+          331,
+          364
+        ],
+        "receipt_ref": {
+          "path": "analysis_results/g3_glasnow_skeleton_20261104_01/G02/run_receipt.json",
+          "sha256": "e9f8fd1fbb56cce28392b3a6029c89c9531814a508c274d9068ad44dff10f14c"
+        },
+        "summary_ref": {
+          "path": "analysis_results/g3_glasnow_skeleton_20261104_01/G02/seeded_skeleton_summary.json",
+          "sha256": "4cd238f5b4d3e343f2d49069ae35a69b49d0720b8bf160dd026e13a05c88ea8f"
+        },
+        "manifest_ref": {
+          "path": "analysis_results/g3_glasnow_skeleton_20261104_01/G02/rtmpose/glasnow_g02/native_pose_manifest.json",
+          "sha256": "a9197f536866e80bd22017bd52010dcf4982cbff56586cc6c396773fe6ac3238"
+        },
+        "keypoints_ref": {
+          "path": "analysis_results/g3_glasnow_skeleton_20261104_01/G02/rtmpose/glasnow_g02/native_keypoints.jsonl",
+          "sha256": "3e7cdfbc98afb75be7a102c7c7caa82e9ed42c2ba861d3e61b0b1b9983565166"
+        },
+        "track_ref": {
+          "path": "analysis_results/g3_glasnow_skeleton_20261104_01/G02/subject_track.jsonl",
+          "sha256": "c207ef34cce6b0de6d3f756d52a54861a68817772c5adfde8e46d951e0d6aaca"
+        },
+        "pose_summary_ref": {
+          "path": "analysis_results/g3_glasnow_skeleton_20261104_01/G02/rtmpose/glasnow_g02/native_pose_summary.json",
+          "sha256": "c3db34986d70a949d2ad6fb2465def7f686562bdc2aaa47bf9bd14cebf79e262"
+        },
+        "overlay_ref": {
+          "path": "analysis_results/g3_glasnow_skeleton_20261104_01/G02/rtmpose/glasnow_g02/overlay_native.mp4",
+          "sha256": "a3f420f18f123806516aa54a6ebb1b6a198dc2764080ed75af742271203fc69f"
+        },
+        "comparison_sheet_ref": {
+          "path": "analysis_results/g3_glasnow_skeleton_20261104_01/review/G02_comparison.jpg",
+          "sha256": "e67195e2cba0825d58fd19accbdee97714e3a7518903ae080f1cf1df6435538c"
+        },
+        "quality_status": "not_calibrated",
+        "pointwise_reliability": "unknown",
+        "human_overlay_acceptance": null,
+        "formal_reference": false,
+        "missing_spans_inclusive": [
+          [
+            191,
+            364
+          ]
+        ],
+        "overlay_validation_ref": {
+          "path": "analysis_results/g3_glasnow_skeleton_20261104_01/G02/rtmpose/glasnow_g02/overlay_validation.json",
+          "sha256": "9aed47209e6f296396cf517af030adcb46c61dcae39ec3d1759340b769e3a1e9"
+        }
+      },
+      {
+        "alias": "G03",
+        "pitch_id": "glasnow_g03",
+        "status": "completed",
+        "total_frames": 350,
+        "track_status_counts": {
+          "seeded": 1,
+          "linked": 349
+        },
+        "first_break_frame": null,
+        "native_pose_frames": 350,
+        "new_detector_calls": 349,
+        "pose_calls": 350,
+        "elapsed_seconds_with_parallel_execution": 571.308,
+        "joint_coordinate_evidence": {
+          "RIGHT_SHOULDER": {
+            "model_observed_coordinates": 350,
+            "missing_coordinates": 0,
+            "coordinate_availability_ratio": 1.0,
+            "longest_missing_span_frames": 0,
+            "interpolated_coordinates": 0
+          },
+          "RIGHT_ELBOW": {
+            "model_observed_coordinates": 350,
+            "missing_coordinates": 0,
+            "coordinate_availability_ratio": 1.0,
+            "longest_missing_span_frames": 0,
+            "interpolated_coordinates": 0
+          },
+          "RIGHT_WRIST": {
+            "model_observed_coordinates": 350,
+            "missing_coordinates": 0,
+            "coordinate_availability_ratio": 1.0,
+            "longest_missing_span_frames": 0,
+            "interpolated_coordinates": 0
+          },
+          "LEFT_HIP": {
+            "model_observed_coordinates": 350,
+            "missing_coordinates": 0,
+            "coordinate_availability_ratio": 1.0,
+            "longest_missing_span_frames": 0,
+            "interpolated_coordinates": 0
+          },
+          "LEFT_KNEE": {
+            "model_observed_coordinates": 350,
+            "missing_coordinates": 0,
+            "coordinate_availability_ratio": 1.0,
+            "longest_missing_span_frames": 0,
+            "interpolated_coordinates": 0
+          },
+          "LEFT_ANKLE": {
+            "model_observed_coordinates": 350,
+            "missing_coordinates": 0,
+            "coordinate_availability_ratio": 1.0,
+            "longest_missing_span_frames": 0,
+            "interpolated_coordinates": 0
+          }
+        },
+        "sampled_frame_indices": [
+          0,
+          32,
+          63,
+          95,
+          127,
+          159,
+          190,
+          222,
+          254,
+          286,
+          317,
+          349
+        ],
+        "receipt_ref": {
+          "path": "analysis_results/g3_glasnow_skeleton_20261104_01/G03/run_receipt.json",
+          "sha256": "d8d16cd3c61bfc4f5487dc165eae00f52afa1c723ab85bcb37c7bd158494846f"
+        },
+        "summary_ref": {
+          "path": "analysis_results/g3_glasnow_skeleton_20261104_01/G03/seeded_skeleton_summary.json",
+          "sha256": "0da2ea1763d58ae797f386a7394c2934c25cd724da8eeed89ac855e38a9fdf19"
+        },
+        "manifest_ref": {
+          "path": "analysis_results/g3_glasnow_skeleton_20261104_01/G03/rtmpose/glasnow_g03/native_pose_manifest.json",
+          "sha256": "39cd2b49080d5f13d46ea03c4aa393e0f4e02b29695ec4050d41c60729a1f15a"
+        },
+        "keypoints_ref": {
+          "path": "analysis_results/g3_glasnow_skeleton_20261104_01/G03/rtmpose/glasnow_g03/native_keypoints.jsonl",
+          "sha256": "8297121415c47ace3c5821683db57094c8b286d8d99fc7978376edea8be84c37"
+        },
+        "track_ref": {
+          "path": "analysis_results/g3_glasnow_skeleton_20261104_01/G03/subject_track.jsonl",
+          "sha256": "3534be467580942a432b40351029396261a9d1390956ac22c2445eb894124310"
+        },
+        "pose_summary_ref": {
+          "path": "analysis_results/g3_glasnow_skeleton_20261104_01/G03/rtmpose/glasnow_g03/native_pose_summary.json",
+          "sha256": "2741e1839029b555d151bd63576e0588ced5847d24867ff0e266bdd8ceb534dd"
+        },
+        "overlay_ref": {
+          "path": "analysis_results/g3_glasnow_skeleton_20261104_01/G03/rtmpose/glasnow_g03/overlay_native.mp4",
+          "sha256": "9ff2973f5115b3b152969ec534f9df4e81fd56f41c5993f612d2af36fe01285f"
+        },
+        "comparison_sheet_ref": {
+          "path": "analysis_results/g3_glasnow_skeleton_20261104_01/review/G03_comparison.jpg",
+          "sha256": "e1342f8528135b7aacd8d5b50fac50f66de6ee008f20a4ca86ff25ce75ebf23c"
+        },
+        "quality_status": "not_calibrated",
+        "pointwise_reliability": "unknown",
+        "human_overlay_acceptance": null,
+        "formal_reference": false,
+        "missing_spans_inclusive": [],
+        "overlay_validation_ref": {
+          "path": "analysis_results/g3_glasnow_skeleton_20261104_01/G03/rtmpose/glasnow_g03/overlay_validation.json",
+          "sha256": "4563ab9dab8cc4640af0a874d326da325047083e10bc024a8fe57b3bbebf637a"
+        }
+      },
+      {
+        "alias": "G04",
+        "pitch_id": "glasnow_g04",
+        "status": "completed",
+        "total_frames": 455,
+        "track_status_counts": {
+          "seeded": 1,
+          "linked": 119,
+          "track_break_non_mutual": 1,
+          "after_track_break": 334
+        },
+        "first_break_frame": 120,
+        "native_pose_frames": 120,
+        "new_detector_calls": 454,
+        "pose_calls": 120,
+        "elapsed_seconds_with_parallel_execution": 701.789,
+        "joint_coordinate_evidence": {
+          "RIGHT_SHOULDER": {
+            "model_observed_coordinates": 120,
+            "missing_coordinates": 335,
+            "coordinate_availability_ratio": 0.26373626373626374,
+            "longest_missing_span_frames": 335,
+            "interpolated_coordinates": 0
+          },
+          "RIGHT_ELBOW": {
+            "model_observed_coordinates": 120,
+            "missing_coordinates": 335,
+            "coordinate_availability_ratio": 0.26373626373626374,
+            "longest_missing_span_frames": 335,
+            "interpolated_coordinates": 0
+          },
+          "RIGHT_WRIST": {
+            "model_observed_coordinates": 120,
+            "missing_coordinates": 335,
+            "coordinate_availability_ratio": 0.26373626373626374,
+            "longest_missing_span_frames": 335,
+            "interpolated_coordinates": 0
+          },
+          "LEFT_HIP": {
+            "model_observed_coordinates": 120,
+            "missing_coordinates": 335,
+            "coordinate_availability_ratio": 0.26373626373626374,
+            "longest_missing_span_frames": 335,
+            "interpolated_coordinates": 0
+          },
+          "LEFT_KNEE": {
+            "model_observed_coordinates": 120,
+            "missing_coordinates": 335,
+            "coordinate_availability_ratio": 0.26373626373626374,
+            "longest_missing_span_frames": 335,
+            "interpolated_coordinates": 0
+          },
+          "LEFT_ANKLE": {
+            "model_observed_coordinates": 120,
+            "missing_coordinates": 335,
+            "coordinate_availability_ratio": 0.26373626373626374,
+            "longest_missing_span_frames": 335,
+            "interpolated_coordinates": 0
+          }
+        },
+        "sampled_frame_indices": [
+          0,
+          41,
+          83,
+          124,
+          165,
+          206,
+          248,
+          289,
+          330,
+          371,
+          413,
+          454
+        ],
+        "receipt_ref": {
+          "path": "analysis_results/g3_glasnow_skeleton_20261104_01/G04/run_receipt.json",
+          "sha256": "242c398298fd9d07c811299e431edfdb9a2cc249c0a61dd480cfdfa25e5f2ee3"
+        },
+        "summary_ref": {
+          "path": "analysis_results/g3_glasnow_skeleton_20261104_01/G04/seeded_skeleton_summary.json",
+          "sha256": "726d69cd2e35fc1ef9729ae4c3641e51006fa7eed95376fa61094e0b016ece82"
+        },
+        "manifest_ref": {
+          "path": "analysis_results/g3_glasnow_skeleton_20261104_01/G04/rtmpose/glasnow_g04/native_pose_manifest.json",
+          "sha256": "e051cb1e42a9ed2c9c95f9b85a3c2bda8ddf7427cb73f2231b17cc905bedf313"
+        },
+        "keypoints_ref": {
+          "path": "analysis_results/g3_glasnow_skeleton_20261104_01/G04/rtmpose/glasnow_g04/native_keypoints.jsonl",
+          "sha256": "bbff4c403628ff25285c9872db0e57cb36620afeac7b943ec7c1eb9bbbf47ea7"
+        },
+        "track_ref": {
+          "path": "analysis_results/g3_glasnow_skeleton_20261104_01/G04/subject_track.jsonl",
+          "sha256": "d4a99d55e8e9ec588997e26094c5114ec3042914404cb969b5c030ed9ed1b228"
+        },
+        "pose_summary_ref": {
+          "path": "analysis_results/g3_glasnow_skeleton_20261104_01/G04/rtmpose/glasnow_g04/native_pose_summary.json",
+          "sha256": "0ebbf37780ba43ab683f7ddb5892aeab44971ad4fe0d7364dabc7b532313faf5"
+        },
+        "overlay_ref": {
+          "path": "analysis_results/g3_glasnow_skeleton_20261104_01/G04/rtmpose/glasnow_g04/overlay_native.mp4",
+          "sha256": "dd4784807b65ba5a19166a1b576599267eb437c77f9333b388593b0d4c241557"
+        },
+        "comparison_sheet_ref": {
+          "path": "analysis_results/g3_glasnow_skeleton_20261104_01/review/G04_comparison.jpg",
+          "sha256": "0e2c44454ed7f107de07ad7f3f5c56b7fe27b7288b08560cd67df410b187fa93"
+        },
+        "quality_status": "not_calibrated",
+        "pointwise_reliability": "unknown",
+        "human_overlay_acceptance": null,
+        "formal_reference": false,
+        "missing_spans_inclusive": [
+          [
+            120,
+            454
+          ]
+        ],
+        "overlay_validation_ref": {
+          "path": "analysis_results/g3_glasnow_skeleton_20261104_01/G04/rtmpose/glasnow_g04/overlay_validation.json",
+          "sha256": "4d78710b3a7a160df3cda318d3c748b4f4405e2b039f7e96bf6ff3e13df6a926"
+        }
+      },
+      {
+        "alias": "G05",
+        "pitch_id": "glasnow_g05",
+        "status": "completed",
+        "total_frames": 122,
+        "track_status_counts": {
+          "seeded": 1,
+          "linked": 121
+        },
+        "first_break_frame": null,
+        "native_pose_frames": 122,
+        "new_detector_calls": 121,
+        "pose_calls": 122,
+        "elapsed_seconds_with_parallel_execution": 172.839,
+        "joint_coordinate_evidence": {
+          "RIGHT_SHOULDER": {
+            "model_observed_coordinates": 122,
+            "missing_coordinates": 0,
+            "coordinate_availability_ratio": 1.0,
+            "longest_missing_span_frames": 0,
+            "interpolated_coordinates": 0
+          },
+          "RIGHT_ELBOW": {
+            "model_observed_coordinates": 122,
+            "missing_coordinates": 0,
+            "coordinate_availability_ratio": 1.0,
+            "longest_missing_span_frames": 0,
+            "interpolated_coordinates": 0
+          },
+          "RIGHT_WRIST": {
+            "model_observed_coordinates": 122,
+            "missing_coordinates": 0,
+            "coordinate_availability_ratio": 1.0,
+            "longest_missing_span_frames": 0,
+            "interpolated_coordinates": 0
+          },
+          "LEFT_HIP": {
+            "model_observed_coordinates": 122,
+            "missing_coordinates": 0,
+            "coordinate_availability_ratio": 1.0,
+            "longest_missing_span_frames": 0,
+            "interpolated_coordinates": 0
+          },
+          "LEFT_KNEE": {
+            "model_observed_coordinates": 122,
+            "missing_coordinates": 0,
+            "coordinate_availability_ratio": 1.0,
+            "longest_missing_span_frames": 0,
+            "interpolated_coordinates": 0
+          },
+          "LEFT_ANKLE": {
+            "model_observed_coordinates": 122,
+            "missing_coordinates": 0,
+            "coordinate_availability_ratio": 1.0,
+            "longest_missing_span_frames": 0,
+            "interpolated_coordinates": 0
+          }
+        },
+        "sampled_frame_indices": [
+          0,
+          11,
+          22,
+          33,
+          44,
+          55,
+          66,
+          77,
+          88,
+          99,
+          110,
+          121
+        ],
+        "receipt_ref": {
+          "path": "analysis_results/g3_glasnow_skeleton_20261104_01/G05/run_receipt.json",
+          "sha256": "9ebffde35570c7306349a9715ba631ed09002104e4d73bab5216473f347abef5"
+        },
+        "summary_ref": {
+          "path": "analysis_results/g3_glasnow_skeleton_20261104_01/G05/seeded_skeleton_summary.json",
+          "sha256": "f200b9308a3bd2f2eea7e0728ea10e6ed3ac81d61d321c910ff6ed5659ad0e6f"
+        },
+        "manifest_ref": {
+          "path": "analysis_results/g3_glasnow_skeleton_20261104_01/G05/rtmpose/glasnow_g05/native_pose_manifest.json",
+          "sha256": "b2a4925627f8f312786df6643a2bbebe2f60a9dd28bd38321d5e64312d928304"
+        },
+        "keypoints_ref": {
+          "path": "analysis_results/g3_glasnow_skeleton_20261104_01/G05/rtmpose/glasnow_g05/native_keypoints.jsonl",
+          "sha256": "a7b04f5e9098039b11bced16b7d63d1940ac88d9e97e2ca5f67d4ffbf5d87fdd"
+        },
+        "track_ref": {
+          "path": "analysis_results/g3_glasnow_skeleton_20261104_01/G05/subject_track.jsonl",
+          "sha256": "2ebb1b41b294aaf8723126d741a118ef63f66bab24acb20aa55b4142d7b95dbd"
+        },
+        "pose_summary_ref": {
+          "path": "analysis_results/g3_glasnow_skeleton_20261104_01/G05/rtmpose/glasnow_g05/native_pose_summary.json",
+          "sha256": "4da6935dd13a86527f277c04bd0f1c9dbd6448feba914e0fbfa6dcbf31c9b567"
+        },
+        "overlay_ref": {
+          "path": "analysis_results/g3_glasnow_skeleton_20261104_01/G05/rtmpose/glasnow_g05/overlay_native.mp4",
+          "sha256": "04178c4ed82b0495644314766c3a9e9c1fd67550f0c90587ef85cb025a2b8fcf"
+        },
+        "comparison_sheet_ref": {
+          "path": "analysis_results/g3_glasnow_skeleton_20261104_01/review/G05_comparison.jpg",
+          "sha256": "254b49ab34d76696fb188562f116b41e2e723e29a6433f2f190b6084b5847af3"
+        },
+        "quality_status": "not_calibrated",
+        "pointwise_reliability": "unknown",
+        "human_overlay_acceptance": null,
+        "formal_reference": false,
+        "missing_spans_inclusive": [],
+        "overlay_validation_ref": {
+          "path": "analysis_results/g3_glasnow_skeleton_20261104_01/G05/rtmpose/glasnow_g05/overlay_validation.json",
+          "sha256": "7de8abe2f0c50b2810921dfc6bccb165bd08a1bcb7f0d0684b11d161ead58a4d"
+        }
+      }
+    ],
+    "sampled_visual_inspection_ref": {
+      "path": "analysis_results/g3_glasnow_skeleton_20261104_01/sampled_visual_inspection.json",
+      "sha256": "65cc440ffe2352ce93efb912c3de44254c43d656f4d1297d9b8c2f8311bfca1b"
+    },
+    "review_page_ref": {
+      "path": "analysis_results/g3_glasnow_skeleton_20261104_01/review/index.html",
+      "sha256": "2024206bd093face87ed1c9b2ab2f90f2b213dd66e2cefd5588185046cd03811"
+    },
+    "human_overlay_acceptances": 0,
+    "formal_promotions": 0,
+    "next": "HSU full-overlay review of G03/G05; G01/G02/G04 retained as incomplete/problem outputs, not directly admitted or silently repaired."
+  },
+  "snell": {
+    "operator_raw_reply": "N01–N05 七項全部符合",
+    "reviewed_inputs": 5,
+    "human_input_item_records": 35,
+    "source_frames": 904,
+    "throws": "LEFT",
+    "season": 2026,
+    "fps_fraction": "30000/1001",
+    "review_context_ref": {
+      "path": "annotations/input_reviews/blake_snell/HSU_20261104/review_context.json",
+      "sha256": "61ecf05b9703c1d2a7b0da2c0acb95f5d8ca3f0cebb19de1cdc1885ef037ca8b"
+    },
+    "source_mapping_ref": {
+      "path": "input/g3_reference_candidates_20261104/blake_snell/source_mapping.json",
+      "sha256": "1894dc6b5e4961461ca51bde5325c6bcaf79b2312d1b1c4f3d28d7318dd3e595"
+    },
+    "review_receipt_ref": {
+      "path": "analysis_results/g3_snell_preparation_20261104_01/review_receipt.json",
+      "sha256": "fd4727f2681905f201047736ecf5c4fe8e0fbd467363a560fbcdac9b4caf285a"
+    },
+    "preparation_summary_ref": {
+      "path": "analysis_results/g3_snell_preparation_20261104_01/preparation_summary.json",
+      "sha256": "b8037946dbe4a91b31e916a94d977ac8885bec77f35059362b0e813d1fa2eb40"
+    },
+    "verification_ref": {
+      "path": "analysis_results/g3_snell_preparation_20261104_01/verification.json",
+      "sha256": "9e64553312292238742885e13e958bec0b46ad88ab479c7b175f7d12e13e7a5b"
+    },
+    "seed_sheet_ref": {
+      "path": "analysis_results/g3_snell_preparation_20261104_01/seed_candidates_all.png",
+      "sha256": "26a73fec234bfc42d864db5bc487b04eb337ee2570f8544d84685e16d94cc8d1"
+    },
+    "first_frame_detector_calls": 5,
+    "pose_calls": 0,
+    "operator_seeds": 0,
+    "formal_promotions": 0,
+    "next": "HSU selects each first-frame pitcher number before skeleton extraction."
+  },
+  "yamamoto_fifth_source": {
+    "source_only_review_helper_ref": {
+      "path": "analysis_results/g3_yamamoto_reference_completion_20261104_01/index.html",
+      "sha256": "0beebc35c916fe39d6c2ecdd739e0163070416f210ddf2b4bea03f542ab4f81b"
+    },
+    "source_inventory_ref": {
+      "path": "analysis_results/g3_yamamoto_reference_completion_20261104_01/source_inventory.json",
+      "sha256": "8eced916d6ae48c5e1a569a778592eff198157a8740c302e9c359a4164564ca3"
+    },
+    "active_sources": 4,
+    "unreviewed_candidates": 8,
+    "model_calls": 0,
+    "human_conclusions": 0,
+    "novelty_certified": false,
+    "reason": "Original active sources lack source video/time mapping; different file SHA cannot certify distinct pitching action.003 stays excluded."
+  },
+  "input_reviews_for_26_new_candidates": {
+    "review_complete": 10,
+    "pending_unchanged": 16,
+    "human_item_records": 70
+  },
+  "original_local_video_json_provenance_sha_unchanged": 78,
+  "approved_runtime_source_refs_verified_unchanged": 12,
+  "product_code_models_tracking_thresholds_raw_gt_changed": false,
+  "formal_reference_promotions": 0,
+  "existing_nine_accepted_native_sources_reinferred": false,
+  "tests": {
+    "new_test_run": false,
+    "reason": "Only existing runtime executed on new candidates plus human input/seed records, local review helper and docs; product code unchanged.",
+    "last_full_suite_passed": 1535,
+    "last_full_suite_failed": 0,
+    "last_full_suite_skipped": 2,
+    "last_full_suite_outer_exit_anomaly_remains": true
+  },
+  "g3_status": "IN_PROGRESS_reference_curation_and_skeleton_review",
+  "g1_completeness_release_blocker_remains": true,
+  "mvp_passed": false
+}
