@@ -1,0 +1,61 @@
+{
+  "schema_version": "g3-source-review-context-v1",
+  "reviewer": "HSU",
+  "recorded_at_utc": "2026-11-05T10:52:12.352804Z",
+  "review_time_basis": "Time chat confirmation was transcribed; exact viewing time not separately supplied.",
+  "raw_answer": "正確",
+  "scope": [
+    "p01"
+  ],
+  "analysis_alias": "Y01",
+  "planned_pitch_id": "yamamoto_y01",
+  "scope_basis": "Immediately preceding request linked p01 and explicitly listed Yamamoto identity, nonduplicate versus active four, single complete pitch, continuous rear view, no cut/replay/slow motion/mirror, full body, preparation and follow-through. Do not extend to p02-p08.",
+  "displayed_checklist": [
+    "pitcher_identity",
+    "pitch_delivery_visible",
+    "not_replay_or_slow_motion",
+    "not_mirrored",
+    "full_body_in_frame",
+    "preparation_complete",
+    "follow_through_complete"
+  ],
+  "source_video_ref": {
+    "path": "data/intake/handoff/candidates/h_04fe41071f8a42ffc430d856cee75c0bd4875e4daff0f6018b71d49da5519789/source/20261006T114959Z_Q8Bl2X4VKuw_p01.mp4",
+    "sha256": "cc92424a47768c1bd7dd72b70be7738bff20c3e6c6f1ac71fbb8eea700533e75"
+  },
+  "source_inventory_ref": {
+    "path": "analysis_results/g3_yamamoto_reference_completion_20261104_01/source_inventory.json",
+    "sha256": "8eced916d6ae48c5e1a569a778592eff198157a8740c302e9c359a4164564ca3"
+  },
+  "published_delivery_ref": {
+    "path": "analysis_results/g3_yamamoto_fifth_preparation_20261105_01/github_release_receipt.json",
+    "sha256": "6696d2b4eafd6ab1d1dc1ff387ad8841ed9b303bfd543ef6115d14bd3006a2ae"
+  },
+  "distinct_from_active_sources": {
+    "conclusion": "pass",
+    "basis": "HSU qualitative source review confirmation; original game/session IDs for the four old clips remain unknown.",
+    "active_video_refs": [
+      {
+        "path": "input/yoshinobu_yamamoto/phase1_final/pitch_001.mp4",
+        "sha256": "7c9fe20e39c1b5358aa8e13b739222aebb6bf3ebfadf3569ccb3042c64f10190"
+      },
+      {
+        "path": "input/yoshinobu_yamamoto/phase1_final/pitch_002.mp4",
+        "sha256": "b38258e682370349d085d0b43683f183afc632f682dc85b758604c9d1489f01a"
+      },
+      {
+        "path": "input/yoshinobu_yamamoto/phase1_final/pitch_004.mp4",
+        "sha256": "e5a57bfc2e0746bb19af2a073d94abb7265d8dfb9ad37de06cee1de29f63d11a"
+      },
+      {
+        "path": "input/yoshinobu_yamamoto/phase1_final/pitch_005.mp4",
+        "sha256": "e289cb1159e5863583f85915214123d6afe03baa6f32ac6040040878093c873b"
+      }
+    ],
+    "raw_answer": "正確"
+  },
+  "input_review_only": true,
+  "skeleton_acceptance": false,
+  "formal_promotion": false,
+  "pointwise_ground_truth_created": false
+}

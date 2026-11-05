@@ -1,0 +1,77 @@
+{
+  "schema_version": "g3-yamamoto-fifth-reviewed-source-preparation-v1",
+  "date": "2026-11-05",
+  "parent_commit": "255990abcab509594d0043c2c338f0fa6b111fb7",
+  "human_raw_reply": "正確",
+  "source_review_scope": "p01 seven input conditions and distinct pitch relative to active001/002/004/005 only; not a seed choice or skeleton acceptance.",
+  "source_review_context_ref": {
+    "path": "annotations/input_reviews/yoshinobu_yamamoto/HSU_20261105/review_context.json",
+    "sha256": "7e3d8deef29c236acd995d737b2fcf6673a1613c92c234921fb140c5b05d2b9c"
+  },
+  "source_mapping_ref": {
+    "path": "input/g3_reference_candidates_20261105/yoshinobu_yamamoto/source_mapping.json",
+    "sha256": "20a472bfa14a7cc23b13d9b5ba2225c71e88c5205ccbe2e557125950fd1b07c9"
+  },
+  "review_receipt_ref": {
+    "path": "analysis_results/g3_yamamoto_fifth_source_acceptance_20261105_01/review_receipt.json",
+    "sha256": "a809c515df1b301ff5f8e6c4e9ce76d6dea8c2abe275dd451ea9824f1cd3f727"
+  },
+  "preparation_summary_ref": {
+    "path": "analysis_results/g3_yamamoto_fifth_source_acceptance_20261105_01/preparation_summary.json",
+    "sha256": "e0a49c24690b92c8497c037f22fa33cd183280be5a6c1dd7c1ffc3095ec70ea8"
+  },
+  "preparation_ref": {
+    "path": "analysis_results/g3_yamamoto_fifth_source_acceptance_20261105_01/Y01/preparation.json",
+    "sha256": "2a34bffd23c0545f3a355d654d685ce3e8ddb0781032a61c10d717ad6862f1fd"
+  },
+  "preparation_execution_ref": {
+    "path": "analysis_results/g3_yamamoto_fifth_source_acceptance_20261105_01/Y01/prepare_receipt.json",
+    "sha256": "15da314f3a37620d97e37b6f4b372bda2ef4c84a822b6f1ea214a2434caf2915"
+  },
+  "seed_candidates_ref": {
+    "path": "analysis_results/g3_yamamoto_fifth_source_acceptance_20261105_01/Y01/seed_candidates.png",
+    "sha256": "5e042a179f891316cab6202e65328494de7262190abd0fc525da9a1f0c2dfd31"
+  },
+  "review_archive_ref": {
+    "path": "annotations/input_reviews/yoshinobu_yamamoto/HSU_20261105/Y01.json",
+    "sha256": "6aa53039721318373c959a4807948fd6250a5be1f5b4a42b85b7bd0bcc07aaec"
+  },
+  "previous_pending_review_archive_ref": {
+    "path": "annotations/input_reviews/yoshinobu_yamamoto/HSU_20261105/p01_before_review.json",
+    "sha256": "3c586c0275f6c9686030d64cbb25a2b33fe2bd7674f3827449a59d769204f917"
+  },
+  "source_review_items_recorded": 7,
+  "separate_novelty_confirmation_recorded": true,
+  "working_pitch_id": "yamamoto_y01",
+  "analysis_alias": "Y01",
+  "source_review_alias": "p01",
+  "frame_count": 449,
+  "fps_fraction": "60000/1001",
+  "pitch_input_v1_valid": true,
+  "source_video_identical_copy": true,
+  "raw_video_metadata_provenance_timeline_unchanged": true,
+  "authorized_review_changes": [
+    "data/intake/handoff/candidates/h_04fe41071f8a42ffc430d856cee75c0bd4875e4daff0f6018b71d49da5519789/review.json"
+  ],
+  "other_inventory_source_refs_unchanged": 39,
+  "unknown_team_pitch_type_session_preserved_as_null": true,
+  "unknown_opponent_game_id_preserved_in_mapping": true,
+  "new_detector_calls": 1,
+  "new_pose_calls": 0,
+  "eligible_person_boxes": 14,
+  "initial_seed_selected": false,
+  "human_overlay_acceptance": null,
+  "formal_promotions": 0,
+  "new_pointwise_gt_labels": 0,
+  "accepted_native_clips": 29,
+  "accepted_native_frames": 6775,
+  "bank_sources": 29,
+  "bank_ready": 21,
+  "bank_excluded": 8,
+  "active_pitch_003_restored": false,
+  "product_core_models_thresholds_gt_changed": false,
+  "plan_section7_unchanged": true,
+  "new_full_suite_run": false,
+  "next": "HSU confirm displayed initial pitcher box (proposed display1), then one449frame seeded skeleton extraction with saved frame0 reuse; overlay acceptance remains separate.",
+  "unique_checkpoint_refs_verified": 9
+}

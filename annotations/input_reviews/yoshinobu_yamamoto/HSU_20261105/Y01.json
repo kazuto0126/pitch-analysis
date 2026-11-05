@@ -1,0 +1,123 @@
+{
+  "schema": "handoff-input-review-v1",
+  "internal_pitch_id": "h_04fe41071f8a42ffc430d856cee75c0bd4875e4daff0f6018b71d49da5519789",
+  "original_pitch_id": "20261006T114959Z_Q8Bl2X4VKuw_p01",
+  "original_batch_id": "20261006T114959Z_Q8Bl2X4VKuw",
+  "source_video_sha256": "cc92424a47768c1bd7dd72b70be7738bff20c3e6c6f1ac71fbb8eea700533e75",
+  "source_json_sha256": "a2cfce445813f9deeb4de90e8daf2791959f965b8a441b3efc9ff508e1e5a0ce",
+  "overall_status": "review_complete",
+  "items": {
+    "pitch_delivery_visible": {
+      "history": [
+        {
+          "reviewer": "HSU",
+          "reviewed_at_utc": "2026-11-05T10:52:12.352804Z",
+          "conclusion": "pass",
+          "note": "HSU於p01原片及身分／不重複／單球／連續後方／無切鏡重播慢動作鏡像／全身準備收尾清單後回覆「正確」。僅轉錄p01的pitch_delivery_visible；非骨架接受或逐點GT，時間為轉錄時間。"
+        }
+      ],
+      "latest": {
+        "reviewer": "HSU",
+        "reviewed_at_utc": "2026-11-05T10:52:12.352804Z",
+        "conclusion": "pass",
+        "note": "HSU於p01原片及身分／不重複／單球／連續後方／無切鏡重播慢動作鏡像／全身準備收尾清單後回覆「正確」。僅轉錄p01的pitch_delivery_visible；非骨架接受或逐點GT，時間為轉錄時間。"
+      }
+    },
+    "not_replay_or_slow_motion": {
+      "history": [
+        {
+          "reviewer": "HSU",
+          "reviewed_at_utc": "2026-11-05T10:52:12.352804Z",
+          "conclusion": "pass",
+          "note": "HSU於p01原片及身分／不重複／單球／連續後方／無切鏡重播慢動作鏡像／全身準備收尾清單後回覆「正確」。僅轉錄p01的not_replay_or_slow_motion；非骨架接受或逐點GT，時間為轉錄時間。"
+        }
+      ],
+      "latest": {
+        "reviewer": "HSU",
+        "reviewed_at_utc": "2026-11-05T10:52:12.352804Z",
+        "conclusion": "pass",
+        "note": "HSU於p01原片及身分／不重複／單球／連續後方／無切鏡重播慢動作鏡像／全身準備收尾清單後回覆「正確」。僅轉錄p01的not_replay_or_slow_motion；非骨架接受或逐點GT，時間為轉錄時間。"
+      }
+    },
+    "not_mirrored": {
+      "history": [
+        {
+          "reviewer": "HSU",
+          "reviewed_at_utc": "2026-11-05T10:52:12.352804Z",
+          "conclusion": "pass",
+          "note": "HSU於p01原片及身分／不重複／單球／連續後方／無切鏡重播慢動作鏡像／全身準備收尾清單後回覆「正確」。僅轉錄p01的not_mirrored；非骨架接受或逐點GT，時間為轉錄時間。"
+        }
+      ],
+      "latest": {
+        "reviewer": "HSU",
+        "reviewed_at_utc": "2026-11-05T10:52:12.352804Z",
+        "conclusion": "pass",
+        "note": "HSU於p01原片及身分／不重複／單球／連續後方／無切鏡重播慢動作鏡像／全身準備收尾清單後回覆「正確」。僅轉錄p01的not_mirrored；非骨架接受或逐點GT，時間為轉錄時間。"
+      }
+    },
+    "full_body_in_frame": {
+      "history": [
+        {
+          "reviewer": "HSU",
+          "reviewed_at_utc": "2026-11-05T10:52:12.352804Z",
+          "conclusion": "pass",
+          "note": "HSU於p01原片及身分／不重複／單球／連續後方／無切鏡重播慢動作鏡像／全身準備收尾清單後回覆「正確」。僅轉錄p01的full_body_in_frame；非骨架接受或逐點GT，時間為轉錄時間。"
+        }
+      ],
+      "latest": {
+        "reviewer": "HSU",
+        "reviewed_at_utc": "2026-11-05T10:52:12.352804Z",
+        "conclusion": "pass",
+        "note": "HSU於p01原片及身分／不重複／單球／連續後方／無切鏡重播慢動作鏡像／全身準備收尾清單後回覆「正確」。僅轉錄p01的full_body_in_frame；非骨架接受或逐點GT，時間為轉錄時間。"
+      }
+    },
+    "pitcher_identity": {
+      "history": [
+        {
+          "reviewer": "HSU",
+          "reviewed_at_utc": "2026-11-05T10:52:12.352804Z",
+          "conclusion": "pass",
+          "note": "HSU於p01原片及身分／不重複／單球／連續後方／無切鏡重播慢動作鏡像／全身準備收尾清單後回覆「正確」。僅轉錄p01的pitcher_identity；非骨架接受或逐點GT，時間為轉錄時間。"
+        }
+      ],
+      "latest": {
+        "reviewer": "HSU",
+        "reviewed_at_utc": "2026-11-05T10:52:12.352804Z",
+        "conclusion": "pass",
+        "note": "HSU於p01原片及身分／不重複／單球／連續後方／無切鏡重播慢動作鏡像／全身準備收尾清單後回覆「正確」。僅轉錄p01的pitcher_identity；非骨架接受或逐點GT，時間為轉錄時間。"
+      }
+    },
+    "preparation_complete": {
+      "history": [
+        {
+          "reviewer": "HSU",
+          "reviewed_at_utc": "2026-11-05T10:52:12.352804Z",
+          "conclusion": "pass",
+          "note": "HSU於p01原片及身分／不重複／單球／連續後方／無切鏡重播慢動作鏡像／全身準備收尾清單後回覆「正確」。僅轉錄p01的preparation_complete；非骨架接受或逐點GT，時間為轉錄時間。"
+        }
+      ],
+      "latest": {
+        "reviewer": "HSU",
+        "reviewed_at_utc": "2026-11-05T10:52:12.352804Z",
+        "conclusion": "pass",
+        "note": "HSU於p01原片及身分／不重複／單球／連續後方／無切鏡重播慢動作鏡像／全身準備收尾清單後回覆「正確」。僅轉錄p01的preparation_complete；非骨架接受或逐點GT，時間為轉錄時間。"
+      }
+    },
+    "follow_through_complete": {
+      "history": [
+        {
+          "reviewer": "HSU",
+          "reviewed_at_utc": "2026-11-05T10:52:12.352804Z",
+          "conclusion": "pass",
+          "note": "HSU於p01原片及身分／不重複／單球／連續後方／無切鏡重播慢動作鏡像／全身準備收尾清單後回覆「正確」。僅轉錄p01的follow_through_complete；非骨架接受或逐點GT，時間為轉錄時間。"
+        }
+      ],
+      "latest": {
+        "reviewer": "HSU",
+        "reviewed_at_utc": "2026-11-05T10:52:12.352804Z",
+        "conclusion": "pass",
+        "note": "HSU於p01原片及身分／不重複／單球／連續後方／無切鏡重播慢動作鏡像／全身準備收尾清單後回覆「正確」。僅轉錄p01的follow_through_complete；非骨架接受或逐點GT，時間為轉錄時間。"
+      }
+    }
+  }
+}

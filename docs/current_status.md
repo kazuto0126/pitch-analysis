@@ -2,7 +2,25 @@
 
 Updated: 2026-11-05 (Asia/Taipei)
 
-Latest G3 source delivery: the user explicitly approved public upload of these
+Latest G3 source review and first-frame preparation: HSU replied "正確" after
+the p01 source and explicit review checklist. Each of the seven source items now
+has one pass record; the separate non-duplicate confirmation is also saved.
+p01 maps to analysis alias Y01 / pitch_id yamamoto_y01. A valid pitch-input-v1
+working copy is under input/g3_reference_candidates_20261105/yoshinobu_yamamoto/;
+the previous pending record is archived under
+annotations/input_reviews/yoshinobu_yamamoto/HSU_20261105/p01_before_review.json.
+Original MP4/JSON/provenance/timeline remain unchanged. Existing prepare-skeleton
+completed one first-frame person detection (1 attempted / 1 completed), with
+449 source frames, 14 eligible candidates, 0 pose calls and no operator seed.
+State is awaiting_operator_seed. Next, HSU must confirm candidate 1 as the initial
+pitcher before the fixed single-clip skeleton flow reuses the first frame.
+No whole-clip skeleton has run; source acceptance does not grant overlay
+acceptance or formal admission. Accepted native remains 29 clips / 6775 frames,
+v4 bank remains 29 / 21 / 8, and Yamamoto 003 stays excluded. Phase 2 automatic
+reliability, MVP and all release blockers remain unchanged; no core/raw/GT changes
+or repeated suite. [Source acceptance and preparation record](dataset_selections/g3_yamamoto_fifth_source_acceptance_20261105.json).
+
+Previous G3 source delivery (source review was pending at this checkpoint): the user explicitly approved public upload of these
 three attachments ("核准這三份附件公開上傳"). The original p01 MP4 and two contact
 sheets are now published on the [GitHub source-review release](https://github.com/kazuto0126/pitch-analysis/releases/tag/g3-yamamoto-fifth-source-review-20261105-01).
 The upload-consent blocker is resolved; source acceptance remains pending.

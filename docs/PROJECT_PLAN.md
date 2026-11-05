@@ -231,6 +231,8 @@ G1 是關鍵檢查：若 11/7 仍需人工選人或補事件、自拍或左投�
 
 ## 11. 執行狀態與變更紀錄
 
+2026-11-05山本Y01來源接受與首格準備：HSU在p01原片及明確條件清單後回覆「正確」，已保存七項來源覆核各一筆pass，另存不重複確認；來源p01映射為分析別名Y01／pitch_id yamamoto_y01。前一pending紀錄另存annotations/input_reviews/yoshinobu_yamamoto/HSU_20261105/p01_before_review.json，原MP4／JSON／provenance／timeline保持。依實際覆核建立input/g3_reference_candidates_20261105/yoshinobu_yamamoto/工作副本及合法pitch-input-v1；season為2025，team／pitch_type／session與未知場次不猜填。既有prepare-skeleton成功，449格、首格人物偵測attempted／completed各1、pose0、14個候選，狀態awaiting_operator_seed；尚未選框。下一步只待HSU確認候選圖1號投手初始化，再沿用固定單球逐格流程並重用首格；本輪未提前執行整片骨架。來源接受不等於整片overlay接受或正式入庫，accepted仍29球／6775格、v4bank29來源／21有特徵／8排除，003排除、Phase2自動可靠性NOT_PASSED、MVP NOT_EVALUATED與所有發佈阻斷及第7節保持。未改核心、raw或GT，未重跑suite。[本輪來源接受與首格證據](dataset_selections/g3_yamamoto_fifth_source_acceptance_20261105.json)。
+
 2026-11-05山本p01原片交付：使用者明確回覆「核准這三份附件公開上傳」，原MP4與兩張對照圖已成功發布至[GitHub來源覆核頁](https://github.com/kazuto0126/pitch-analysis/releases/tag/g3-yamamoto-fifth-source-review-20261105-01)；先前公開上傳的授權阻擋已解決，以下拒絕紀錄保留為歷史。p01為449格、60000/1001 FPS、1280×720、H.264／yuv420p；既有timeline最大PTS差0.000666667 ms，第0格仍為0，未以container_start平移。發布僅供觀看，HSU對p01身分、不重複及七項來源條件的覆核仍pending；未建立pitch-input-v1、未跑人物偵測或pose、未選seed，須完成必要來源覆核後再沿用既有骨架入口。accepted仍29球／6775格、v4bank仍29來源／21有特徵／8排除，山本003維持排除；Phase2自動可靠性NOT_PASSED、MVP NOT_EVALUATED、G1完整性及未發布bank阻斷與第7節不變。本輪僅交付、技術紀錄及文件更新，原程式與資料保持，未重跑相同suite。[本輪交付紀錄](dataset_selections/g3_yamamoto_fifth_delivery_20261105.json)。
 
 2026-11-05山本第五球準備：從既有八候選依來源順序先提議p01，449格／60000/1001 FPS；原片位元相同副本與兩張對照圖已準備，40份來源SHA保持，模型呼叫0。舊四球原場次／時間對照未建立，p01不重複與輸入完整性仍待人工確認，沒有新增seed、整片接受或素材提升。公開GitHub上傳遭自動審核擋下，因先前核准只涵蓋十球overlay ZIP；新原片與圖的三份附件需明確核准，尚未上傳。accepted29球／6775格、v4bank29來源／21有特徵／8排除及第7節保持。[準備紀錄](dataset_selections/g3_yamamoto_fifth_preparation_20261105.json)。
