@@ -1,0 +1,47 @@
+{
+  "schema_version": "seeded-skeleton-cohort-v1",
+  "status": "operator_confirmed",
+  "pitcher_id": "yoshinobu_yamamoto",
+  "user_reply": "1號框正確，繼續處理 p01",
+  "recorded_at_utc": "2026-11-05T10:58:58.753540Z",
+  "runtime_ref": {
+    "path": "config/seeded_skeleton_runtime.json",
+    "sha256": "842ede08119844684dbee3b49e3978af85e777f87b7cb785ba2a63209927ca80"
+  },
+  "sources": [
+    {
+      "alias": "Y01",
+      "review_alias": "p01",
+      "pitch_id": "yamamoto_y01",
+      "preparation_ref": {
+        "path": "analysis_results/g3_yamamoto_fifth_source_acceptance_20261105_01/Y01/preparation.json",
+        "sha256": "2a34bffd23c0545f3a355d654d685ce3e8ddb0781032a61c10d717ad6862f1fd"
+      },
+      "seed_ref": {
+        "path": "config/subject_seeds/yamamoto_fifth_20261105/Y01.json",
+        "sha256": "fc321e0fba1f97ba21c13abbd93725aa606288f45025d7f208cc861a79648d15"
+      },
+      "source_video_ref": {
+        "path": "input/g3_reference_candidates_20261105/yoshinobu_yamamoto/yamamoto_y01.mp4",
+        "sha256": "cc92424a47768c1bd7dd72b70be7738bff20c3e6c6f1ac71fbb8eea700533e75"
+      },
+      "metadata_ref": {
+        "path": "input/g3_reference_candidates_20261105/yoshinobu_yamamoto/yamamoto_y01.json",
+        "sha256": "d63b75711f3049dbe3a53f860b201f85f677d328caebf597abe704ee022bc3e4"
+      },
+      "frame_count": 449,
+      "fps_fraction": "60000/1001",
+      "max_new_detector_calls": 448,
+      "max_pose_calls": 449,
+      "candidate_status": "candidate",
+      "formal_promotion": false,
+      "output": "analysis_results/g3_yamamoto_fifth_skeleton_20261105_01/Y01"
+    }
+  ],
+  "parallel_independent_clips": 1,
+  "automatic_retries": false,
+  "max_new_detector_calls": 448,
+  "max_pose_calls": 449,
+  "formal_promotions": 0,
+  "human_overlay_acceptance_recorded": false
+}

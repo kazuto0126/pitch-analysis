@@ -2,7 +2,15 @@
 
 更新2026-11-05。使用者已核准比較與資料庫先行，完整性仍阻擋正式發佈。
 
-## 最新進度：山本Y01來源接受，首格待人工選投手
+## 最新進度：山本Y01骨架完成，等待整片覆核
+
+HSU明確回覆「1號框正確，繼續處理 p01」，已保存來源綁定的1號初始化種子。Y01沿用固定runtime、模型、預處理與追蹤政策各格執行一次，449格／448次新人物偵測／449次pose，首格偵測重用1次，447.184秒；追蹤seeded1／linked448，中斷及missing0，插值0。這是追蹤與座標產生紀錄，不是逐點位置或可見性GT。
+
+完整H.264／yuv420p、1280×720、60000/1001 FPS overlay與12格原片／骨架對照已生成。本機觀看頁位於analysis_results/g3_yamamoto_fifth_skeleton_20261105_01/review/index.html；4個資源引用有效，449格來源像素／時間及overlay時間皆核對，最大時間差9.094947017729282e-13 ms，第0格0／shift0。後處理新增推論0。RIGHT肩／肘／腕與LEFT髖／膝／踝各449格有座標、0缺值，僅表示模型座標可用性，可靠性仍unknown。[本輪骨架與覆核證據](dataset_selections/g3_yamamoto_fifth_skeleton_20261105.json)。
+
+HSU整片overlay接受尚未填，未接入accepted native或開發bank。新overlay與對照圖尚未公開上傳，待這次產物的明確核准；先前原片三附件公開授權不延伸為新骨架發布或接受。accepted仍29球／6775格、v4bank29來源／21有特徵／8排除，山本003保持排除；Phase2自動可靠性NOT_PASSED、MVP NOT_EVALUATED、完整性及未發布bank阻斷保持。既有來源、core、模型／政策與GT保持，未重跑suite。
+
+## 前一檢查點：山本Y01來源接受，首格待人工選投手
 
 HSU在p01原片及身分、不重複與完整來源條件清單後回覆「正確」，已在原candidate review保存七項各一筆pass，另存獨立不重複確認。前一pending紀錄另存annotations/input_reviews/yoshinobu_yamamoto/HSU_20261105/p01_before_review.json；原MP4／JSON／provenance／timeline保持。舊四球原影片ID／場次／起訖仍未知，未用人工確認猜填這些欄位。
 

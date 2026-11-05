@@ -2,7 +2,24 @@
 
 Updated: 2026-11-05 (Asia/Taipei)
 
-Latest G3 source review and first-frame preparation: HSU replied "正確" after
+Latest G3 skeleton output: HSU explicitly replied "1號框正確，繼續處理 p01".
+The fixed Y01 flow ran once over 449 source frames in 447.184 seconds, with
+448 new person detections, 449 pose calls and the saved first-frame detection reused.
+Tracking reports seeded 1 / linked 448, no break or missing frames, and no
+interpolation. The complete H.264/yuv420p overlay, 12-frame source/overlay sheet
+and local review page are ready. All 449 source pixel/time and overlay-time
+records were verified with zero-origin timestamps and no shift; all 4 page
+resource references resolve. Postprocessing performed no new inference.
+The seed confirmation does not grant whole-overlay acceptance; HSU review is
+still pending, with no native admission or bank update. The new overlay and
+comparison sheet have not been publicly uploaded and need explicit approval;
+the original three-attachment authorization does not cover these new outputs.
+Accepted native remains 29 clips / 6775 frames and v4 bank remains 29 / 21 / 8.
+Yamamoto 003, Phase 2 automatic reliability, MVP and all release blockers remain
+unchanged. Existing sources, core, models/policies and GT are unchanged; no
+repeated suite. [Skeleton output and review record](dataset_selections/g3_yamamoto_fifth_skeleton_20261105.json).
+
+Previous G3 source review and first-frame preparation: HSU replied "正確" after
 the p01 source and explicit review checklist. Each of the seven source items now
 has one pass record; the separate non-duplicate confirmation is also saved.
 p01 maps to analysis alias Y01 / pitch_id yamamoto_y01. A valid pitch-input-v1

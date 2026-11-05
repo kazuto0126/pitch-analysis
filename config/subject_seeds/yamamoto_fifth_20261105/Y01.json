@@ -1,0 +1,33 @@
+{
+  "schema_version": "native-subject-seed-v1",
+  "status": "operator_confirmed",
+  "ground_truth": false,
+  "pitch_id": "yamamoto_y01",
+  "frame_index": 0,
+  "display_number": 1,
+  "selected_output_index": 0,
+  "selected_bbox_xyxy_px": [
+    492.1972351074219,
+    321.1649169921875,
+    584.7517700195312,
+    601.88525390625
+  ],
+  "source_video_ref": {
+    "path": "input/g3_reference_candidates_20261105/yoshinobu_yamamoto/yamamoto_y01.mp4",
+    "sha256": "cc92424a47768c1bd7dd72b70be7738bff20c3e6c6f1ac71fbb8eea700533e75"
+  },
+  "saved_detection_ref": {
+    "path": "analysis_results/g3_yamamoto_fifth_source_acceptance_20261105_01/Y01/first_frame_candidates.json",
+    "sha256": "3038b4ee1f4050e54ca1015959a26094aedc379518d89afa7b24e8ff98ad1102"
+  },
+  "decoded_bgr_sha256": "56bc702631a29b32ef9b3f435875be9a7db46e6891bb8cf4c95c32362a805d59",
+  "reviewer": "HSU",
+  "reviewed_at_utc": "2026-11-05T10:58:58.753540Z",
+  "user_reply": "1號框正確，繼續處理 p01",
+  "scope": "HSU explicitly confirmed displayed yellow1 for source p01 / analysisY01. Initial subject selection only; no whole-overlay acceptance or pointwise GT.",
+  "review_time_basis": "Time chat confirmation was transcribed; exact viewing time not separately supplied.",
+  "displayed_sheet_ref": {
+    "path": "analysis_results/g3_yamamoto_fifth_source_acceptance_20261105_01/Y01/seed_candidates.png",
+    "sha256": "5e042a179f891316cab6202e65328494de7262190abd0fc525da9a1f0c2dfd31"
+  }
+}

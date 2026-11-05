@@ -1,0 +1,227 @@
+{
+  "schema_version": "g3-yamamoto-fifth-seeded-skeleton-rollout-v1",
+  "date": "2026-11-05",
+  "recorded_at_utc": "2026-11-05T11:08:28.641990+00:00",
+  "parent_commit": "c5093a6d72b0ecc76a7aa18d54e625194ac59882",
+  "user_seed_reply": "1號框正確，繼續處理 p01",
+  "source_alias": "p01",
+  "analysis_alias": "Y01",
+  "pitch_id": "yamamoto_y01",
+  "seed_ref": {
+    "path": "config/subject_seeds/yamamoto_fifth_20261105/Y01.json",
+    "sha256": "fc321e0fba1f97ba21c13abbd93725aa606288f45025d7f208cc861a79648d15"
+  },
+  "pilot_config_ref": {
+    "path": "config/pilots/yamamoto_fifth_seeded_skeleton_20261105.json",
+    "sha256": "455cec785eddf464d3db63fc734d55ea4bfcffec0b34e566a5ac1b92c804fee6"
+  },
+  "execution_ref": {
+    "path": "analysis_results/g3_yamamoto_fifth_skeleton_20261105_01/cohort_execution_results.json",
+    "sha256": "81d974ff9ce0b02c7e858a178a5919d3a41f8f7b57b32017bfbae7382aeace2c"
+  },
+  "output_review_summary_ref": {
+    "path": "analysis_results/g3_yamamoto_fifth_skeleton_20261105_01/output_review_summary.json",
+    "sha256": "9be8bd4026d1fc5dafd15ad6619ca90b37dda0c9da5044eb137e1bfb77acff1f"
+  },
+  "sampled_visual_inspection_ref": {
+    "path": "analysis_results/g3_yamamoto_fifth_skeleton_20261105_01/sampled_visual_inspection.json",
+    "sha256": "a6d4f2002b46b39c399a9d9d829ef2e57485dccd126daf093abfa5c6565522f1"
+  },
+  "clip": {
+    "alias": "Y01",
+    "pitch_id": "yamamoto_y01",
+    "status": "completed",
+    "total_frames": 449,
+    "track_status_counts": {
+      "seeded": 1,
+      "linked": 448
+    },
+    "first_break_frame": null,
+    "missing_frame_indices": [],
+    "native_pose_frames": 449,
+    "new_detector_calls": 448,
+    "pose_calls": 449,
+    "elapsed_seconds_with_parallel_execution": 447.184,
+    "overlay_validation": {
+      "schema_version": "native-overlay-review-v1",
+      "path": "D:\\project\\pitch-analysis\\analysis_results\\g3_yamamoto_fifth_skeleton_20261105_01\\Y01\\rtmpose\\yamamoto_y01\\overlay_native.mp4",
+      "sha256": "a2988214a192562670cf589655650d58212fea40f15680a5e9e385374b04edcb",
+      "source_video_sha256": "cc92424a47768c1bd7dd72b70be7738bff20c3e6c6f1ac71fbb8eea700533e75",
+      "source_pixel_sha_verified_frames": 449,
+      "source_timestamps_verified_frames": 449,
+      "max_source_timestamp_rounding_difference_ms": 9.094947017729282e-13,
+      "timestamp_semantics": "frame_index * 1000 / fractional_fps; zero origin",
+      "saved_timestamps_preserved": true,
+      "source_timestamp_shift_ms": 0,
+      "quality_status": "not_calibrated",
+      "usable_for_analysis": null,
+      "topology": "coco_17",
+      "new_inference_calls": 0,
+      "interpolated_coordinates": 0,
+      "decoded_frame_count": 449,
+      "width": 1280,
+      "height": 720,
+      "fps": 59.94005994005994,
+      "codec": "h264",
+      "encoder": "libx264",
+      "pixel_format": "yuv420p",
+      "overlay_timestamps_verified_frames": 449,
+      "max_overlay_timestamp_rounding_difference_ms": 9.094947017729282e-13,
+      "source_inference_mode": "live_stateless_roi",
+      "fps_fraction": "60000/1001",
+      "timestamp_validation_tolerance_ms_exclusive": 1.0,
+      "max_source_timestamp_difference_ms": 9.094947017729282e-13,
+      "max_overlay_timestamp_difference_ms": 9.094947017729282e-13,
+      "new_inference_calls_scope": "overlay rendering only; source live inference is described by the manifest"
+    },
+    "joint_coordinate_evidence": {
+      "RIGHT_SHOULDER": {
+        "model_observed_coordinates": 449,
+        "missing_coordinates": 0,
+        "coordinate_availability_ratio": 1.0,
+        "longest_missing_span_frames": 0,
+        "interpolated_coordinates": 0
+      },
+      "RIGHT_ELBOW": {
+        "model_observed_coordinates": 449,
+        "missing_coordinates": 0,
+        "coordinate_availability_ratio": 1.0,
+        "longest_missing_span_frames": 0,
+        "interpolated_coordinates": 0
+      },
+      "RIGHT_WRIST": {
+        "model_observed_coordinates": 449,
+        "missing_coordinates": 0,
+        "coordinate_availability_ratio": 1.0,
+        "longest_missing_span_frames": 0,
+        "interpolated_coordinates": 0
+      },
+      "LEFT_HIP": {
+        "model_observed_coordinates": 449,
+        "missing_coordinates": 0,
+        "coordinate_availability_ratio": 1.0,
+        "longest_missing_span_frames": 0,
+        "interpolated_coordinates": 0
+      },
+      "LEFT_KNEE": {
+        "model_observed_coordinates": 449,
+        "missing_coordinates": 0,
+        "coordinate_availability_ratio": 1.0,
+        "longest_missing_span_frames": 0,
+        "interpolated_coordinates": 0
+      },
+      "LEFT_ANKLE": {
+        "model_observed_coordinates": 449,
+        "missing_coordinates": 0,
+        "coordinate_availability_ratio": 1.0,
+        "longest_missing_span_frames": 0,
+        "interpolated_coordinates": 0
+      }
+    },
+    "sampled_frame_indices": [
+      0,
+      41,
+      81,
+      122,
+      163,
+      204,
+      244,
+      285,
+      326,
+      367,
+      407,
+      448
+    ],
+    "receipt_ref": {
+      "path": "analysis_results/g3_yamamoto_fifth_skeleton_20261105_01/Y01/run_receipt.json",
+      "sha256": "66bac5c09b87517fa8d1c086125d0884f955a2f329095b533255e579c02befae"
+    },
+    "summary_ref": {
+      "path": "analysis_results/g3_yamamoto_fifth_skeleton_20261105_01/Y01/seeded_skeleton_summary.json",
+      "sha256": "535428ebbf3d3f11280f8f4c348dbca522519760fdb9ca9808e8df5f793c292b"
+    },
+    "manifest_ref": {
+      "path": "analysis_results/g3_yamamoto_fifth_skeleton_20261105_01/Y01/rtmpose/yamamoto_y01/native_pose_manifest.json",
+      "sha256": "389f70375761ac4887b10d2bde783706fe3753451d6546d4b2dd0f8c9a0d342a"
+    },
+    "keypoints_ref": {
+      "path": "analysis_results/g3_yamamoto_fifth_skeleton_20261105_01/Y01/rtmpose/yamamoto_y01/native_keypoints.jsonl",
+      "sha256": "a17914d749ce0de4957640786f153acdd53a709c588db52c7889c9bf248e94f8"
+    },
+    "track_ref": {
+      "path": "analysis_results/g3_yamamoto_fifth_skeleton_20261105_01/Y01/subject_track.jsonl",
+      "sha256": "836a8998acf4a5c4ac008e30e8a799de89595db794115987be99d25770fa417e"
+    },
+    "pose_summary_ref": {
+      "path": "analysis_results/g3_yamamoto_fifth_skeleton_20261105_01/Y01/rtmpose/yamamoto_y01/native_pose_summary.json",
+      "sha256": "91ce54196c47cff39df16cd3677142c5483fbe47eee23f6eae3dea745a1ae709"
+    },
+    "overlay_ref": {
+      "path": "analysis_results/g3_yamamoto_fifth_skeleton_20261105_01/Y01/rtmpose/yamamoto_y01/overlay_native.mp4",
+      "sha256": "a2988214a192562670cf589655650d58212fea40f15680a5e9e385374b04edcb"
+    },
+    "comparison_sheet_ref": {
+      "path": "analysis_results/g3_yamamoto_fifth_skeleton_20261105_01/review/Y01_comparison.jpg",
+      "sha256": "6fbad4ccebaae641dc22ebc075ee95195b31a11e73aea07ce1dec0eb3c2c7db4"
+    },
+    "quality_status": "not_calibrated",
+    "pointwise_reliability": "unknown",
+    "human_overlay_acceptance": null,
+    "formal_reference": false
+  },
+  "source_frames": 449,
+  "new_detector_calls": 448,
+  "saved_frame0_detections_reused": 1,
+  "pose_calls": 449,
+  "wall_seconds": 447.184,
+  "automatic_retries": 0,
+  "human_overlay_acceptance": null,
+  "pointwise_reliability": "unknown",
+  "formal_promotions": 0,
+  "new_pointwise_gt_labels": 0,
+  "accepted_native_clips": 29,
+  "accepted_native_frames": 6775,
+  "baseline_bank_manifest_ref": {
+    "path": "analysis_results/g3_kershaw_skubal_admission_20261105_01/development_bank/native_reference_manifest.json",
+    "sha256": "ee29a69bb82898bccb08314fdece21105d27180d7a1dc65df09aa4bf43d1c76a"
+  },
+  "baseline_bank_unchanged": true,
+  "baseline_bank_source_count": 29,
+  "baseline_bank_ready_count": 21,
+  "baseline_bank_excluded_count": 8,
+  "prepared_mobile_assets": [
+    {
+      "source_ref": {
+        "path": "analysis_results/g3_yamamoto_fifth_skeleton_20261105_01/Y01/rtmpose/yamamoto_y01/overlay_native.mp4",
+        "sha256": "a2988214a192562670cf589655650d58212fea40f15680a5e9e385374b04edcb"
+      },
+      "mobile_asset_ref": {
+        "path": "analysis_results/g3_yamamoto_fifth_skeleton_20261105_01/mobile/yamamoto_y01_overlay.mp4",
+        "sha256": "a2988214a192562670cf589655650d58212fea40f15680a5e9e385374b04edcb"
+      },
+      "bytes": 2715064,
+      "public_upload_authorized": false
+    },
+    {
+      "source_ref": {
+        "path": "analysis_results/g3_yamamoto_fifth_skeleton_20261105_01/review/Y01_comparison.jpg",
+        "sha256": "6fbad4ccebaae641dc22ebc075ee95195b31a11e73aea07ce1dec0eb3c2c7db4"
+      },
+      "mobile_asset_ref": {
+        "path": "analysis_results/g3_yamamoto_fifth_skeleton_20261105_01/mobile/yamamoto_y01_comparison.jpg",
+        "sha256": "6fbad4ccebaae641dc22ebc075ee95195b31a11e73aea07ce1dec0eb3c2c7db4"
+      },
+      "bytes": 542968,
+      "public_upload_authorized": false
+    }
+  ],
+  "new_overlay_public_upload_status": "pending_explicit_permission_for_new_payload",
+  "previous_publication_scope": "Only original p01 MP4 and two original-source comparison images; it did not authorize these newly generated overlay assets.",
+  "raw_prediction_and_gt_modified": false,
+  "core_models_tracking_thresholds_changed": false,
+  "plan_section7_unchanged": true,
+  "new_full_suite_run": false,
+  "active_pitch_003_restored": false,
+  "next": "Ask explicit public-upload permission for the two prepared overlay assets, then HSU whole-overlay review; native admission and thirty-reference completion remain separate.",
+  "checkpoint_bound_refs_verified": 17
+}
