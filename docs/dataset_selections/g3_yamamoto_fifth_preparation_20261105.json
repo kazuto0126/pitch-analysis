@@ -1,0 +1,79 @@
+{
+  "schema_version": "g3-yamamoto-fifth-source-preparation-v1",
+  "date": "2026-11-05",
+  "recorded_at_utc": "2026-11-05T06:44:09.595148+00:00",
+  "parent_commit": "6c06dca0c04efa30eed3a8e77be1b8bac1899554",
+  "source_inventory_ref": {
+    "path": "analysis_results/g3_yamamoto_reference_completion_20261104_01/source_inventory.json",
+    "sha256": "8eced916d6ae48c5e1a569a778592eff198157a8740c302e9c359a4164564ca3"
+  },
+  "candidate_alias": "p01",
+  "candidate_pitch_id": "20261006T114959Z_Q8Bl2X4VKuw_p01",
+  "candidate_source_ref": {
+    "path": "data/intake/handoff/candidates/h_04fe41071f8a42ffc430d856cee75c0bd4875e4daff0f6018b71d49da5519789/source/20261006T114959Z_Q8Bl2X4VKuw_p01.mp4",
+    "sha256": "cc92424a47768c1bd7dd72b70be7738bff20c3e6c6f1ac71fbb8eea700533e75"
+  },
+  "candidate_metadata_ref": {
+    "path": "data/intake/handoff/candidates/h_04fe41071f8a42ffc430d856cee75c0bd4875e4daff0f6018b71d49da5519789/source/20261006T114959Z_Q8Bl2X4VKuw_p01.json",
+    "sha256": "a2cfce445813f9deeb4de90e8daf2791959f965b8a441b3efc9ff508e1e5a0ce"
+  },
+  "candidate_provenance_ref": {
+    "path": "data/intake/handoff/candidates/h_04fe41071f8a42ffc430d856cee75c0bd4875e4daff0f6018b71d49da5519789/provenance.json",
+    "sha256": "3a3c0401ce5e39c57494790f83a3e32b063402986dbee65f5fe9fc6973ca3ded"
+  },
+  "fps_fraction": "60000/1001",
+  "frame_count": 449,
+  "review_assets": [
+    {
+      "path": "analysis_results/g3_yamamoto_fifth_preparation_20261105_01/yamamoto_p01_candidate_source.mp4",
+      "sha256": "cc92424a47768c1bd7dd72b70be7738bff20c3e6c6f1ac71fbb8eea700533e75"
+    },
+    {
+      "path": "analysis_results/g3_yamamoto_fifth_preparation_20261105_01/active_and_candidates.jpg",
+      "sha256": "0a77e83dfaa08c70824317e31d9fe8b6bf91380b0acc8ba8fd115e1bb144fde6"
+    },
+    {
+      "path": "analysis_results/g3_yamamoto_fifth_preparation_20261105_01/p01_source_contact_sheet.jpg",
+      "sha256": "969e4d1a61f2cab61b30cb9e7eba22e20acaa893f7559afb912da3ac177c6981"
+    }
+  ],
+  "source_copy_bytes": 2329150,
+  "source_copy_identical": true,
+  "proposal_basis": "First source-order candidate. Preliminary visual context shows different uniform/batter combinations from the active-source thumbnails; not a quality rank or semantic-novelty certification.",
+  "active_source_original_video_ids_and_times": "not_established",
+  "semantic_novelty_vs_active_four": "pending_human_review",
+  "candidate_input_review": "pending",
+  "initial_pitcher_seed": null,
+  "human_overlay_acceptance": null,
+  "source_frames_sampled": [
+    0,
+    41,
+    81,
+    122,
+    163,
+    204,
+    244,
+    285,
+    326,
+    367,
+    407,
+    448
+  ],
+  "review_asset_scope": "One unchanged original MP4 and two contact sheets; no skeleton inference or point annotations.",
+  "github_upload_status": "not_executed_requires_explicit_payload_approval",
+  "approval_review_rejection": "Prior authorization covered ten overlay ZIP; new original-video and comparison-image payload needs explicit public-GitHub upload authorization.",
+  "github_release_url": null,
+  "protected_source_files_unchanged": 40,
+  "new_model_calls": 0,
+  "new_gt_labels": 0,
+  "formal_promotions": 0,
+  "active_pitch_003_restored": false,
+  "accepted_native_clips": 29,
+  "accepted_native_frames": 6775,
+  "development_bank_sources": 29,
+  "development_bank_ready": 21,
+  "development_bank_excluded": 8,
+  "product_code_models_thresholds_raw_gt_changed": false,
+  "new_full_suite_run": false,
+  "next": "Obtain explicit approval for public upload of these3prepared review assets, then HSU full-source/novelty review. Do not infer acceptance or run skeleton before required source review."
+}

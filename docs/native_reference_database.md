@@ -2,6 +2,12 @@
 
 更新2026-11-05。使用者已核准比較與資料庫先行，完整性仍阻擋正式發佈。
 
+## 下一步：山本p01原片已備妥，等待來源覆核
+
+八支既有山本候選尚待輸入覆核；先依原來源順序提議p01，不建立品質排名。已準備449格／60000/1001 FPS的原片位元相同副本（約2.2 MiB）、舊四球與候選首格總覽、p01十二格抽樣對照；影片內仍無新骨架。初看球衣／打者組合與舊素材不同，但舊四球沒有原影片ID／起訖／場次對照，不能只靠不同SHA或抽樣圖宣稱不重複。仍需HSU完整觀看後確認投手、不同投球、連續單球後方鏡頭、無明顯重播／慢動作、未鏡像、全身及準備／收尾完整。
+
+手機用三份附件位於analysis_results/g3_yamamoto_fifth_preparation_20261105_01/。公開上傳尚未執行：自動審核指出先前授權只涵蓋十球overlay ZIP，新增原片與對照圖需要明確核准。原40份來源SHA保持，模型／GT／門檻不變；accepted仍29球／6775格，山本003不恢復，也未自動接受p01。[本輪準備紀錄](dataset_selections/g3_yamamoto_fifth_preparation_20261105.json)。
+
 ## 最新進度：Kershaw／Skubal十球人工接受並接入原生入口
 
 HSU完整觀看[GitHub手機ZIP](https://github.com/kazuto0126/pitch-analysis/releases/tag/g3-kershaw-skubal-overlay-review-20261105-01)的K01–K05、S01–S05十支overlay後回覆「都正確」，接受範圍僅為這十球整片定性骨架，不建立逐格XY、可見性或可靠性GT。兩份來源綁定接受紀錄位於annotations/skeleton_reviews/HSU_20261105/kershaw_shared_skeleton_acceptance.json及skubal_shared_skeleton_acceptance.json。

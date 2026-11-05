@@ -231,6 +231,8 @@ G1 是關鍵檢查：若 11/7 仍需人工選人或補事件、自拍或左投�
 
 ## 11. 執行狀態與變更紀錄
 
+2026-11-05山本第五球準備：從既有八候選依來源順序先提議p01，449格／60000/1001 FPS；原片位元相同副本與兩張對照圖已準備，40份來源SHA保持，模型呼叫0。舊四球原場次／時間對照未建立，p01不重複與輸入完整性仍待人工確認，沒有新增seed、整片接受或素材提升。公開GitHub上傳遭自動審核擋下，因先前核准只涵蓋十球overlay ZIP；新原片與圖的三份附件需明確核准，尚未上傳。accepted29球／6775格、v4bank29來源／21有特徵／8排除及第7節保持。[準備紀錄](dataset_selections/g3_yamamoto_fifth_preparation_20261105.json)。
+
 2026-11-05十球接受與接入：HSU完整觀看GitHub手機ZIP的Kershaw K01–K05、Skubal S01–S05十支overlay後回覆「都正確」，接受範圍為這十球整片定性骨架，不建立逐點XY／可見性／可靠性GT。2689原格／45713原生關節槽沿用既有嚴格native loader接入，分析輸入分別位於analysis_results/g3_kershaw_native_input_20261105_01/與analysis_results/g3_skubal_native_input_20261105_01/，設定為config/analysis_inputs/kershaw_seeded_20261105.json及skubal_seeded_20261105.json。已接受native共29球／6775格（山本4、大谷5、Glasnow5、Snell5、Kershaw5、Skubal5）；山本003保持排除，仍缺一顆不重複補球。development bank v4為29來源／21有特徵／8排除，各投手有特徵數為山本3、大谷4、Glasnow3、Snell4、Kershaw4、Skubal3；K05及S01／S03因多活動窗口排除，舊19球動作／特徵與排除狀態保持。兩份保存query續算皆exit0、numerical_coverage_status=compared，六組共同mask保持；右投10球、左投11球對齊，左右各三位現可取得開發工程距離，原三位右投及Snell距離／各組分母不變。Kershaw中位工程距離0.2859691671447331（4球）、Skubal0.330621121664863（3球）。145個來源綁定refs的SHA比對通過；產品ranking=null、product_ranking_available=false、formal_acceptance=false，正式六人庫發布與素材提升仍未啟用。G1完整性及未發布bank阻斷、Phase2自動可靠性NOT_PASSED、MVP NOT_EVALUATED保持。新模型呼叫與追蹤重放0，產品碼／模型／追蹤／門檻／raw／GT／人工事件及第7節保持，不重跑相同完整suite。[本輪紀錄](dataset_selections/g3_kershaw_skubal_admission_20261105.json)。
 
 2026-11-05十球骨架：HSU「都正確」確認K01–K05初始框1／1／2／2／1、S01–S05初始框1／1／1／2／1，未擴張為整片接受。兩組各五球依既有固定流程各跑一次，共2689格／2679新人物偵測／2689pose，十份首格重用，追蹤紀錄無中斷／missing，插值及自動重試0。十支完整overlay及120組抽樣對照已準備，等待HSU整片覆核；已接受native仍19球／4086格，bank19來源／14有特徵／5排除保持。舊來源綁定SHA、產品碼／模型／門檻／raw／GT及第7節數字保持，未重跑相同suite；山本缺一球及完整性阻斷保留。[本輪紀錄](dataset_selections/g3_kershaw_skubal_skeleton_20261105.json)。

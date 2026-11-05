@@ -2,6 +2,17 @@
 
 Updated: 2026-11-05 (Asia/Taipei)
 
+Latest G3 source preparation: existing Yamamoto p01 proposed in source order,
+not by a quality rank. Unchanged MP4 copy2329150bytes/449frames/60000/1001FPS plus
+two contact sheets prepared for mobile review. Active four source IDs/ranges are
+still unknown; preliminary uniform/batter context is not a novelty certification.
+HSU source/novelty review and initial pitcher seed remain pending; modelcalls0.
+Public GitHub upload was not executed: automatic approval review rejected the new
+original-video/image payload because earlier authorization covered the ten-overlay
+ZIP only. Explicit approval for these3assets is needed before public upload.
+40existing source refs unchanged; accepted native29/6775 and v4bank29/21/8 remain.
+[Prepared review assets and scope](dataset_selections/g3_yamamoto_fifth_preparation_20261105.json).
+
 Latest G3 admission: after fully watching all ten Kershaw K01-K05 and Skubal
 S01-S05 overlays from the GitHub mobile ZIP, HSU replied "都正確". This records
 whole-overlay qualitative acceptance only; pointwise XY, visibility and reliability
