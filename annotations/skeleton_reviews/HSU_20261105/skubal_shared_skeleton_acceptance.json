@@ -1,0 +1,206 @@
+{
+  "schema_version": "skeleton-overlay-review-v1",
+  "reviewer": "HSU",
+  "recorded_at_utc": "2026-11-05T06:20:41.011450Z",
+  "original_user_statement": "都正確",
+  "review_context": "Response after the GitHub mobile ZIP download and explicit complete-overlay review request for K01-K05 and S01-S05. This record covers only skubal S01,S02,S03,S04,S05.",
+  "review_time_basis": "Time the chat acceptance was transcribed; exact viewing times not separately supplied.",
+  "review_method": "human whole-clip qualitative acceptance in conversation after mobile overlay delivery",
+  "judgment_scope": "clip-level overall visual acceptance only; no new per-frame XY, visibility, reliability or calibrated-score GT",
+  "source_rollout_ref": {
+    "path": "docs/dataset_selections/g3_kershaw_skubal_skeleton_20261105.json",
+    "sha256": "3ff0ba256f0a17227ca4b695bda6d51ed8d52c09ac39e64d373511785240d5ba"
+  },
+  "review_page_ref": {
+    "path": "analysis_results/g3_skubal_skeleton_20261105_01/review/index.html",
+    "sha256": "a2d9569170fb75ce98a355f51ebe218be310266c9701b6e6720981faf65585a6"
+  },
+  "source_mapping_ref": {
+    "path": "input/g3_reference_candidates_20261104/tarik_skubal/source_mapping.json",
+    "sha256": "09d67371f7d919c63d6764da110ce50c56e2c02d12c1d60de8f5d822f9c3ce58"
+  },
+  "mobile_delivery_receipt_ref": {
+    "path": "analysis_results/g3_kershaw_skubal_phone_20261105_01/github_release_receipt.json",
+    "sha256": "02909e58df3ed9e7bf85d1e09ae5b0947ebfc5dfdfbb1cf2e2ea9785a52643e8"
+  },
+  "reviewed_mobile_zip_ref": {
+    "path": "analysis_results/g3_kershaw_skubal_overlay_only_20261105_01.zip",
+    "sha256": "6696101b7c216febfcab28f600b590ef30f1ca63ce623f4ea39ed9bb4a637ba0"
+  },
+  "mobile_zip_overlays_sha256_equal_saved_overlays": true,
+  "clips": [
+    {
+      "pitch_id": "skubal_s01",
+      "review_alias": "S01",
+      "frame_count": 154,
+      "video_ref": {
+        "path": "input/g3_reference_candidates_20261104/tarik_skubal/skubal_s01.mp4",
+        "sha256": "ecdb36281368cfab7b27a1cf6ba6040cafef6b9954d731bf42ade8b228ac7cd5"
+      },
+      "metadata_ref": {
+        "path": "input/g3_reference_candidates_20261104/tarik_skubal/skubal_s01.json",
+        "sha256": "c08007f76ad76658daabb85f8630b1d59b8920c15e89e37b1e8ad891f86a461a"
+      },
+      "overlay_ref": {
+        "path": "analysis_results/g3_skubal_skeleton_20261105_01/S01/rtmpose/skubal_s01/overlay_native.mp4",
+        "sha256": "76d886416818c532c55efc414940675067540b768fccc76882751902a6dd2d5a"
+      },
+      "native_manifest_ref": {
+        "path": "analysis_results/g3_skubal_skeleton_20261105_01/S01/rtmpose/skubal_s01/native_pose_manifest.json",
+        "sha256": "05b485046988113ce3098a789aa93519ab58c09d23205d1fbfeabe9a14cfcb54"
+      },
+      "native_keypoints_ref": {
+        "path": "analysis_results/g3_skubal_skeleton_20261105_01/S01/rtmpose/skubal_s01/native_keypoints.jsonl",
+        "sha256": "e9a20c452b6eb0fc7b455b207dde005372fb9601e570123814ca274ef1842b52"
+      },
+      "track_ref": {
+        "path": "analysis_results/g3_skubal_skeleton_20261105_01/S01/subject_track.jsonl",
+        "sha256": "49991fd710f2849e24f4bf0b9c421c3838bac1eb0e8ba1fdfd78e7a92f27271f"
+      },
+      "human_overlay_review": "accepted_by_HSU",
+      "overall_joint_alignment_review": "accepted_by_HSU",
+      "candidate_status": "candidate",
+      "quantitative_coordinate_error": null
+    },
+    {
+      "pitch_id": "skubal_s02",
+      "review_alias": "S02",
+      "frame_count": 221,
+      "video_ref": {
+        "path": "input/g3_reference_candidates_20261104/tarik_skubal/skubal_s02.mp4",
+        "sha256": "4a1ed11d2e7f5e02bb4e38e6e14ea8ad56e2156b8610b83c8ff1620da9bdb3a7"
+      },
+      "metadata_ref": {
+        "path": "input/g3_reference_candidates_20261104/tarik_skubal/skubal_s02.json",
+        "sha256": "517d3cd415c17fbd1b0e044b3a137b3d0429a3445270dee77a2df5f22860d9a2"
+      },
+      "overlay_ref": {
+        "path": "analysis_results/g3_skubal_skeleton_20261105_01/S02/rtmpose/skubal_s02/overlay_native.mp4",
+        "sha256": "bd2829a034f35419a4136cb84dabfecf99667c3e79725ebe175a5ec99f60075e"
+      },
+      "native_manifest_ref": {
+        "path": "analysis_results/g3_skubal_skeleton_20261105_01/S02/rtmpose/skubal_s02/native_pose_manifest.json",
+        "sha256": "9c63cde6694c87113fd9a2211b34d4521a562a1676d1a38499b43749129ac8e1"
+      },
+      "native_keypoints_ref": {
+        "path": "analysis_results/g3_skubal_skeleton_20261105_01/S02/rtmpose/skubal_s02/native_keypoints.jsonl",
+        "sha256": "07a39321d9eb7fb97df060f183c36afe3a3b819262e4c4b0cc447edaf1a1b681"
+      },
+      "track_ref": {
+        "path": "analysis_results/g3_skubal_skeleton_20261105_01/S02/subject_track.jsonl",
+        "sha256": "4dfc235e91f8ae8997a8e134beb397533eeab6b1edcf7480f002feec69671c9b"
+      },
+      "human_overlay_review": "accepted_by_HSU",
+      "overall_joint_alignment_review": "accepted_by_HSU",
+      "candidate_status": "candidate",
+      "quantitative_coordinate_error": null
+    },
+    {
+      "pitch_id": "skubal_s03",
+      "review_alias": "S03",
+      "frame_count": 185,
+      "video_ref": {
+        "path": "input/g3_reference_candidates_20261104/tarik_skubal/skubal_s03.mp4",
+        "sha256": "2d0601d810503214b016c83e2759ec4e525695ca07e7c4d52ace9cf952654aa0"
+      },
+      "metadata_ref": {
+        "path": "input/g3_reference_candidates_20261104/tarik_skubal/skubal_s03.json",
+        "sha256": "0b800e739065fa929647af0a56be7a37dd138133e045724574ca2fdc8f2a20db"
+      },
+      "overlay_ref": {
+        "path": "analysis_results/g3_skubal_skeleton_20261105_01/S03/rtmpose/skubal_s03/overlay_native.mp4",
+        "sha256": "74b10b336cf6db7942997ba9b1113df5cf60fb0415148af2a382f52f6cb8a256"
+      },
+      "native_manifest_ref": {
+        "path": "analysis_results/g3_skubal_skeleton_20261105_01/S03/rtmpose/skubal_s03/native_pose_manifest.json",
+        "sha256": "729635c8dc03acbcf18f656ff63b0b675f678d79b0ac1181185f49e266a110b4"
+      },
+      "native_keypoints_ref": {
+        "path": "analysis_results/g3_skubal_skeleton_20261105_01/S03/rtmpose/skubal_s03/native_keypoints.jsonl",
+        "sha256": "0dbcdd16236301aafac37a7caff0a2b5ba674a05ea1cd7a28f2bafe99cc73748"
+      },
+      "track_ref": {
+        "path": "analysis_results/g3_skubal_skeleton_20261105_01/S03/subject_track.jsonl",
+        "sha256": "521d5f1b9211d066704cfbe327df0fef8586e92aa22ae7743d71643cd24cc778"
+      },
+      "human_overlay_review": "accepted_by_HSU",
+      "overall_joint_alignment_review": "accepted_by_HSU",
+      "candidate_status": "candidate",
+      "quantitative_coordinate_error": null
+    },
+    {
+      "pitch_id": "skubal_s04",
+      "review_alias": "S04",
+      "frame_count": 287,
+      "video_ref": {
+        "path": "input/g3_reference_candidates_20261104/tarik_skubal/skubal_s04.mp4",
+        "sha256": "1928d3739b9c3e27dd6c289eb7d3874497dcc3f04da3d96461eb923038ccff60"
+      },
+      "metadata_ref": {
+        "path": "input/g3_reference_candidates_20261104/tarik_skubal/skubal_s04.json",
+        "sha256": "88ce2b753491c23f4f8e61b345ca4d9fa8f7d931aab5b4c671cfb9a75317dcba"
+      },
+      "overlay_ref": {
+        "path": "analysis_results/g3_skubal_skeleton_20261105_01/S04/rtmpose/skubal_s04/overlay_native.mp4",
+        "sha256": "f336379bccddc9eda4208a77b284375194729797ae3300276022f98fc052cbc8"
+      },
+      "native_manifest_ref": {
+        "path": "analysis_results/g3_skubal_skeleton_20261105_01/S04/rtmpose/skubal_s04/native_pose_manifest.json",
+        "sha256": "b1a44831172b1c3624c741cad5825f9072d44ab0aee3ee28b4370962165588b5"
+      },
+      "native_keypoints_ref": {
+        "path": "analysis_results/g3_skubal_skeleton_20261105_01/S04/rtmpose/skubal_s04/native_keypoints.jsonl",
+        "sha256": "b09df7f43d7a143a0a5895ba48d6ed3d621906475e653b361e259b878eb075f9"
+      },
+      "track_ref": {
+        "path": "analysis_results/g3_skubal_skeleton_20261105_01/S04/subject_track.jsonl",
+        "sha256": "ba255350de91b0246f25a80ac07248294bea8b9e72876f1e563742985886328d"
+      },
+      "human_overlay_review": "accepted_by_HSU",
+      "overall_joint_alignment_review": "accepted_by_HSU",
+      "candidate_status": "candidate",
+      "quantitative_coordinate_error": null
+    },
+    {
+      "pitch_id": "skubal_s05",
+      "review_alias": "S05",
+      "frame_count": 140,
+      "video_ref": {
+        "path": "input/g3_reference_candidates_20261104/tarik_skubal/skubal_s05.mp4",
+        "sha256": "f069f42ac4458e0a3c611e9e3330d662238b9dcb2b9ab3a8d9d481b838b1b230"
+      },
+      "metadata_ref": {
+        "path": "input/g3_reference_candidates_20261104/tarik_skubal/skubal_s05.json",
+        "sha256": "28457eae04658ef927d9452d736a8b44a7a400337ad00d7a67b1fbb9caf26344"
+      },
+      "overlay_ref": {
+        "path": "analysis_results/g3_skubal_skeleton_20261105_01/S05/rtmpose/skubal_s05/overlay_native.mp4",
+        "sha256": "a02f01c550bd3d1c3e9ceae471bdfd1b3d71499fd7e0773febedceb396aae11c"
+      },
+      "native_manifest_ref": {
+        "path": "analysis_results/g3_skubal_skeleton_20261105_01/S05/rtmpose/skubal_s05/native_pose_manifest.json",
+        "sha256": "81d58de497ae7986286167288805bbf478e0196c3110ff331b9527259a657c8c"
+      },
+      "native_keypoints_ref": {
+        "path": "analysis_results/g3_skubal_skeleton_20261105_01/S05/rtmpose/skubal_s05/native_keypoints.jsonl",
+        "sha256": "468f57031d55c57b5325d900f3e6cf7d563bed7d01a3b993719a29a38721e611"
+      },
+      "track_ref": {
+        "path": "analysis_results/g3_skubal_skeleton_20261105_01/S05/subject_track.jsonl",
+        "sha256": "26827a4fe1a661f724e23a93d5620d1f561713bddb2428064e34c153b6bc7057"
+      },
+      "human_overlay_review": "accepted_by_HSU",
+      "overall_joint_alignment_review": "accepted_by_HSU",
+      "candidate_status": "candidate",
+      "quantitative_coordinate_error": null
+    }
+  ],
+  "cohort_human_overlay_review": "ACCEPTED_5_OF_5",
+  "cohort_frames": 987,
+  "new_inference_calls": 0,
+  "new_ground_truth_labels": 0,
+  "formal_source_replacements": 0,
+  "formal_reference_release": false,
+  "pointwise_reliability_established": false,
+  "phase2_automatic_reliability": "NOT_PASSED"
+}

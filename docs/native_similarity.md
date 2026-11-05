@@ -48,6 +48,21 @@ CLI只有對應的中間步驟完成時退出0，其餘退出1，JSON保留實�
 
 ## G2 比較與結果基線完成（2026-10-30）
 
+2026-11-05最新資料更新：HSU完整觀看手機ZIP的Kershaw K01–K05、Skubal S01–S05十支overlay後回覆「都正確」，2689原格／45713原生關節槽沿用既有嚴格native loader接入，已接受native共29球／6775格。新設定為config/native_similarity/development_references_v4_left_cohort_20261105.json；development bank v4與兩份保存query的固定規則續算已完成，輸出位於analysis_results/g3_kershaw_skubal_admission_20261105_01/。v4為29來源／21有特徵／8排除，各投手有特徵數為山本3、大谷4、Glasnow3、Snell4、Kershaw4、Skubal3。K01–K04、S02／S04／S05有特徵；K05、S01／S03皆以no_single_automatic_activity_window及multiple_activity_windows排除，舊19球動作／特徵及排除狀態／原因保持。六位皆達至少三球特徵只表示開發數值覆蓋條件，不構成正式發布或MVP通過。整片定性接受不建立逐點GT；未修改窗口／特徵／距離方法、補人工事件或重跑模型，產品排名仍關閉。素材仍candidate、正式提升0，山本003仍排除且缺第五球；G1完整性與未發布bank阻斷、Phase2自動可靠性NOT_PASSED、MVP NOT_EVALUATED保持。[接受與比較證據](dataset_selections/g3_kershaw_skubal_admission_20261105.json)。
+
+兩份保存query唯讀續算皆exit0、job_status=initial_distances_prepared、numerical_coverage_status=compared。right_001完成10次對齊，left_001完成11次對齊；六組共同mask保持，左右各三位現可取得開發工程距離。以下按固定名單列數值，沒有產品排名：
+
+| 保存query | 同側參考投手 | 有效對齊球數 | 中位工程距離 |
+|---|---|---:|---:|
+| right_001 | 山本由伸 | 3 | 0.27470035119479386 |
+| right_001 | 大谷翔平 | 4 | 0.5016436902508011 |
+| right_001 | Tyler Glasnow | 3 | 0.4731811117367792 |
+| left_001 | Blake Snell | 4 | 0.29409971523662265 |
+| left_001 | Clayton Kershaw | 4 | 0.2859691671447331 |
+| left_001 | Tarik Skubal | 3 | 0.330621121664863 |
+
+原三位右投及Snell距離／各組有效分母均保持，原19球動作／特徵保持，145個來源綁定refs通過SHA比對。產品ranking=null、product_ranking_available=false、formal_acceptance=false；motion_completeness_unresolved與reference_bank_not_released仍阻擋正式發佈。下步從既有候選補山本不同的第5球，003不恢復，不新增搜片或調整規則。以下保留v3及較早檢查點。
+
 2026-11-05資料更新：Glasnow五球已獲HSU整片接受，新增config/native_similarity/development_references_v3_glasnow_20261105.json；bank位於analysis_results/g3_glasnow_admission_20261105_01/development_bank/。共19來源／14有特徵／5排除；Glasnow G03／G05／G08可比較，G06／G07多窗口排除。保存右投query首次對齊三位右投共10球，中位工程距離為山本0.27470035119479386（3球）、大谷0.5016436902508011（4球）、Glasnow0.4731811117367792（3球）；山本／大谷原數值及各組分母保持。底層numerical_coverage_status=compared，對外仍development_diagnostic、ranking=null，完整性未解與bank未發布的阻斷保持。這不是已驗收的相似度或產品排名；未改方法、補人工事件或重跑模型。[接受與比較證據](dataset_selections/g3_glasnow_admission_20261105.json)。
 
 2026-11-04資料更新：Snell五球已獲HSU整片接受，新config為config/native_similarity/development_references_v2_snell_20261104.json；bank位於analysis_results/g3_snell_admission_20261104_01/development_bank/。14來源中11有特徵／3排除，Snell4有特徵、N03因多窗口排除。保存左投query與四球對齊，中位工程距離0.29409971523662265；尚缺兩位左投參考，產品排名為null，不當相似度百分比。原方法、舊九球特徵及右投距離不變，沒有新推論、調參或人工事件。canonical source_video_id仍null，已知供片sourceID／原時間另由來源綁定sidecar保存，不冒充session。[本輪接受與比較證據](dataset_selections/g3_snell_admission_20261104.json)。

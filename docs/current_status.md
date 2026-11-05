@@ -2,7 +2,45 @@
 
 Updated: 2026-11-05 (Asia/Taipei)
 
-Latest G3 output: HSU's "都正確" confirmed initial pitcher choices only:
+Latest G3 admission: after fully watching all ten Kershaw K01-K05 and Skubal
+S01-S05 overlays from the GitHub mobile ZIP, HSU replied "都正確". This records
+whole-overlay qualitative acceptance only; pointwise XY, visibility and reliability
+GT remain unestablished. Strict native inputs retain 2689 original frames and
+45713 native landmark slots; accepted native now totals 29 clips / 6775 frames
+(Yamamoto 4, Ohtani 5, Glasnow 5, Snell 5, Kershaw 5, Skubal 5). Inputs are under
+analysis_results/g3_kershaw_native_input_20261105_01/ and
+analysis_results/g3_skubal_native_input_20261105_01/; cohort configs are
+config/analysis_inputs/kershaw_seeded_20261105.json and skubal_seeded_20261105.json.
+The fixed-rule development bank v4 contains 29 sources / 21 ready / 8 excluded.
+Ready counts are Yamamoto 3, Ohtani 4, Glasnow 3, Snell 4, Kershaw 4 and Skubal 3.
+K01-K04 and S02/S04/S05 are ready; K05 and S01/S03 are excluded with both
+no_single_automatic_activity_window and multiple_activity_windows. All original
+19 sources retain their motion/features, status and reasons. The bank and two
+saved-query comparisons are under
+analysis_results/g3_kershaw_skubal_admission_20261105_01/. Both comparisons exit 0
+with numerical_coverage_status=compared and all six common groups unchanged.
+right_001 aligns 10 references: Yamamoto 3 (median 0.27470035119479386), Ohtani 4
+(0.5016436902508011) and Glasnow 3 (0.4731811117367792). left_001 aligns 11:
+Snell 4 (0.29409971523662265), Kershaw 4 (0.2859691671447331) and Skubal 3
+(0.330621121664863). Both sides now have engineering distances for three pitchers;
+these are development diagnostics. All previous right-pitcher and Snell distances
+and per-group denominators remain unchanged. 145 unique source-bound refs pass
+SHA verification. ranking=null, product_ranking_available=false and
+formal_acceptance=false; motion_completeness_unresolved and
+reference_bank_not_released remain. All materials remain
+candidates with zero formal promotions. Product rankings and release stay disabled;
+G1 completeness and unreleased-bank blockers remain. Yamamoto 003 stays excluded
+and a distinct fifth reference is still missing. Next, complete that fifth ball
+from existing candidates, with no new footage search/download or rule tuning.
+Phase 2 automatic reliability remains NOT_PASSED and MVP remains NOT_EVALUATED. New model calls and track replay
+are zero; product code, models, tracking, thresholds, raw, GT and manual events
+remain unchanged. No repeated full suite; prior 1535 passed / 0 failed / 2 skipped
+and outer exit 1 caveat remain the 10/30 record.
+[Acceptance and native admission evidence](dataset_selections/g3_kershaw_skubal_admission_20261105.json).
+
+The following same-day output checkpoint predates that complete-overlay acceptance.
+
+Previous G3 output: HSU's "都正確" confirmed initial pitcher choices only:
 K01-K05=1/1/2/2/1;S01-S05=1/1/1/2/1. Ten sources ran once, two cohorts parallel
 with one worker each: Kershaw1702frames/1697new detector/1702pose, Skubal987frames/
 982new detector/987pose,ten saved frame0detections reused. All2689timeline frames

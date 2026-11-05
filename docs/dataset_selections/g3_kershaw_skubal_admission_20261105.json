@@ -1,0 +1,808 @@
+{
+  "schema_version": "g3-human-accepted-native-reference-admission-v1",
+  "cohorts": [
+    {
+      "pitcher_id": "clayton_kershaw",
+      "aliases": [
+        "K01",
+        "K02",
+        "K03",
+        "K04",
+        "K05"
+      ],
+      "source_frames": 1702,
+      "review_ref": {
+        "path": "annotations/skeleton_reviews/HSU_20261105/kershaw_shared_skeleton_acceptance.json",
+        "sha256": "842b8f3a27e394ab3c302a74201a7762265e6fb17046a65d096649473def1b8f"
+      },
+      "analysis_input_config_ref": {
+        "path": "config/analysis_inputs/kershaw_seeded_20261105.json",
+        "sha256": "7a91db28a5c9da9397f736af2a2479830ecbb4096cccc0b76cb261504942a35c"
+      },
+      "source_mapping_ref": {
+        "path": "input/g3_reference_candidates_20261104/clayton_kershaw/source_mapping.json",
+        "sha256": "ebe0795ab60e00279e185a0c80db62166c8889f1d288a1b9d34e4c8c86b2d93c"
+      },
+      "bundles": [
+        {
+          "alias": "K01",
+          "pitch_id": "kershaw_k01",
+          "frame_count": 422,
+          "candidate_status": "candidate",
+          "native_dir": "analysis_results/g3_kershaw_skeleton_20261105_01/K01/rtmpose/kershaw_k01",
+          "analysis_input_ref": {
+            "path": "analysis_results/g3_kershaw_native_input_20261105_01/K01/native_analysis_input.json",
+            "sha256": "e60c1c5bc68536022a3b57d1685104288988bbb266be19d3fee659f4c5ebfa6e"
+          },
+          "usage_summary_ref": {
+            "path": "analysis_results/g3_kershaw_native_input_20261105_01/K01/usage_summary.json",
+            "sha256": "280e0deb60caff3d1f0e80f2cd9fcab5793b5bf515df9fc6034ffb21beff2d0e"
+          },
+          "review_ref": {
+            "path": "annotations/skeleton_reviews/HSU_20261105/kershaw_shared_skeleton_acceptance.json",
+            "sha256": "842b8f3a27e394ab3c302a74201a7762265e6fb17046a65d096649473def1b8f"
+          },
+          "metadata_ref": {
+            "path": "input/g3_reference_candidates_20261104/clayton_kershaw/kershaw_k01.json",
+            "sha256": "bfb72c31417ab5ead4ae97dfe6d39986154632cc4756c2f0133b51e072d4edaf"
+          },
+          "source_video_ref": {
+            "path": "input/g3_reference_candidates_20261104/clayton_kershaw/kershaw_k01.mp4",
+            "sha256": "88e3efb0b62cb188753a1a9357febae248d3e21383d1d145d8f987d2d7e8c284"
+          },
+          "native_manifest_ref": {
+            "path": "analysis_results/g3_kershaw_skeleton_20261105_01/K01/rtmpose/kershaw_k01/native_pose_manifest.json",
+            "sha256": "a75219cc53e30b38d4bb75fdb709337374990a3d2a658a3dca0aaa276230ffb9"
+          },
+          "native_keypoints_ref": {
+            "path": "analysis_results/g3_kershaw_skeleton_20261105_01/K01/rtmpose/kershaw_k01/native_keypoints.jsonl",
+            "sha256": "988ab9ea883040c0cab4d12adf5eb154c496f5cedd43a6fe526bd3b7644718a5"
+          },
+          "track_ref": {
+            "path": "analysis_results/g3_kershaw_skeleton_20261105_01/K01/subject_track.jsonl",
+            "sha256": "9e5fab4c40ff1cd99cdd4d2f621d8d6d8f2aed40201cacd58f988e44065e970d"
+          },
+          "overlay_ref": {
+            "path": "analysis_results/g3_kershaw_skeleton_20261105_01/K01/rtmpose/kershaw_k01/overlay_native.mp4",
+            "sha256": "088357a8a1257b0ad5005a761610879c388790ffa21f53041f4131a967e6b857"
+          }
+        },
+        {
+          "alias": "K02",
+          "pitch_id": "kershaw_k02",
+          "frame_count": 329,
+          "candidate_status": "candidate",
+          "native_dir": "analysis_results/g3_kershaw_skeleton_20261105_01/K02/rtmpose/kershaw_k02",
+          "analysis_input_ref": {
+            "path": "analysis_results/g3_kershaw_native_input_20261105_01/K02/native_analysis_input.json",
+            "sha256": "a5191a6e830109a622ff4b4249f322d08e12f98692fe463f10357b67be5ea654"
+          },
+          "usage_summary_ref": {
+            "path": "analysis_results/g3_kershaw_native_input_20261105_01/K02/usage_summary.json",
+            "sha256": "4062652d4111127cabde092fe412ca9fd19653e8eaed7e4bbaafa64558979cbf"
+          },
+          "review_ref": {
+            "path": "annotations/skeleton_reviews/HSU_20261105/kershaw_shared_skeleton_acceptance.json",
+            "sha256": "842b8f3a27e394ab3c302a74201a7762265e6fb17046a65d096649473def1b8f"
+          },
+          "metadata_ref": {
+            "path": "input/g3_reference_candidates_20261104/clayton_kershaw/kershaw_k02.json",
+            "sha256": "bf062519871aac85cacbd674f81c908ce872afe3dc9948ab3f71c3639e94eebb"
+          },
+          "source_video_ref": {
+            "path": "input/g3_reference_candidates_20261104/clayton_kershaw/kershaw_k02.mp4",
+            "sha256": "f49d93e036ccaf889c210ea075ccf009d104f4ee970c7183dd6040913573661c"
+          },
+          "native_manifest_ref": {
+            "path": "analysis_results/g3_kershaw_skeleton_20261105_01/K02/rtmpose/kershaw_k02/native_pose_manifest.json",
+            "sha256": "a3c332dc7578be62fe3a95fb2c2965847b6cfc2452b86dbc4a0dfabbcbaa0d43"
+          },
+          "native_keypoints_ref": {
+            "path": "analysis_results/g3_kershaw_skeleton_20261105_01/K02/rtmpose/kershaw_k02/native_keypoints.jsonl",
+            "sha256": "edb023904487c8b24cf2054e2fd4dad1163611d78c9aa94c766dff2b0fa3b049"
+          },
+          "track_ref": {
+            "path": "analysis_results/g3_kershaw_skeleton_20261105_01/K02/subject_track.jsonl",
+            "sha256": "318a4ba34c68a90883e066aed291e74bce8600d187695c3e5ba3ed825e299fac"
+          },
+          "overlay_ref": {
+            "path": "analysis_results/g3_kershaw_skeleton_20261105_01/K02/rtmpose/kershaw_k02/overlay_native.mp4",
+            "sha256": "77df088ee8627def0534318c65fd0f57751940c0b73361ff5427bca0a9410e96"
+          }
+        },
+        {
+          "alias": "K03",
+          "pitch_id": "kershaw_k03",
+          "frame_count": 323,
+          "candidate_status": "candidate",
+          "native_dir": "analysis_results/g3_kershaw_skeleton_20261105_01/K03/rtmpose/kershaw_k03",
+          "analysis_input_ref": {
+            "path": "analysis_results/g3_kershaw_native_input_20261105_01/K03/native_analysis_input.json",
+            "sha256": "c098e6d848204c7a98956897f0c76422ef5cb990b12c094711cf482b06b16c8e"
+          },
+          "usage_summary_ref": {
+            "path": "analysis_results/g3_kershaw_native_input_20261105_01/K03/usage_summary.json",
+            "sha256": "57c5adb78771d140eaf39fb67e1149e3ffb002589dd82c80f1f8d1c1bbc14668"
+          },
+          "review_ref": {
+            "path": "annotations/skeleton_reviews/HSU_20261105/kershaw_shared_skeleton_acceptance.json",
+            "sha256": "842b8f3a27e394ab3c302a74201a7762265e6fb17046a65d096649473def1b8f"
+          },
+          "metadata_ref": {
+            "path": "input/g3_reference_candidates_20261104/clayton_kershaw/kershaw_k03.json",
+            "sha256": "fae30f6225b16182e927172ba64325b9c4adc67d799a72742cc05c97464d1f70"
+          },
+          "source_video_ref": {
+            "path": "input/g3_reference_candidates_20261104/clayton_kershaw/kershaw_k03.mp4",
+            "sha256": "2af724595b21634911145070b27cd22ece8f452a1e8742cbb2deafeb33fdc4b7"
+          },
+          "native_manifest_ref": {
+            "path": "analysis_results/g3_kershaw_skeleton_20261105_01/K03/rtmpose/kershaw_k03/native_pose_manifest.json",
+            "sha256": "df44fecfa9c9ba1bcbd22fdd84b034ab27618fe4859df6f71cd4ef195cb3123f"
+          },
+          "native_keypoints_ref": {
+            "path": "analysis_results/g3_kershaw_skeleton_20261105_01/K03/rtmpose/kershaw_k03/native_keypoints.jsonl",
+            "sha256": "f55ab2675d1e2279fedfa244770dc8df69920288cd735bacc9201c4e7ef5914d"
+          },
+          "track_ref": {
+            "path": "analysis_results/g3_kershaw_skeleton_20261105_01/K03/subject_track.jsonl",
+            "sha256": "79f10b4a878aaebb7b078bbfbdb5eacb1c8ff929156634852bb7177eec37552f"
+          },
+          "overlay_ref": {
+            "path": "analysis_results/g3_kershaw_skeleton_20261105_01/K03/rtmpose/kershaw_k03/overlay_native.mp4",
+            "sha256": "86d079642271c781caed71a72a07326966239c0ed2066800e8f0feeffd6986e0"
+          }
+        },
+        {
+          "alias": "K04",
+          "pitch_id": "kershaw_k04",
+          "frame_count": 305,
+          "candidate_status": "candidate",
+          "native_dir": "analysis_results/g3_kershaw_skeleton_20261105_01/K04/rtmpose/kershaw_k04",
+          "analysis_input_ref": {
+            "path": "analysis_results/g3_kershaw_native_input_20261105_01/K04/native_analysis_input.json",
+            "sha256": "88e88a2af179e5ae64b24c31ac33af2572e5050af30a872975ae20c198b2913b"
+          },
+          "usage_summary_ref": {
+            "path": "analysis_results/g3_kershaw_native_input_20261105_01/K04/usage_summary.json",
+            "sha256": "f351ab8849d580bf64d9c808c0ddb182081d878e6b87555876a67907869b640b"
+          },
+          "review_ref": {
+            "path": "annotations/skeleton_reviews/HSU_20261105/kershaw_shared_skeleton_acceptance.json",
+            "sha256": "842b8f3a27e394ab3c302a74201a7762265e6fb17046a65d096649473def1b8f"
+          },
+          "metadata_ref": {
+            "path": "input/g3_reference_candidates_20261104/clayton_kershaw/kershaw_k04.json",
+            "sha256": "e947c1e7548bbf2fdf95dd16b146a5f492c4d77ab10f1ab5b0cf00168de7fd66"
+          },
+          "source_video_ref": {
+            "path": "input/g3_reference_candidates_20261104/clayton_kershaw/kershaw_k04.mp4",
+            "sha256": "4695402b2e56f7b2285a62b290db58e588d96795ac98d5acd9c0dbb6aadc08ab"
+          },
+          "native_manifest_ref": {
+            "path": "analysis_results/g3_kershaw_skeleton_20261105_01/K04/rtmpose/kershaw_k04/native_pose_manifest.json",
+            "sha256": "658a3dc1d7426ff6b612bc6e6d04098eb6fae108a35e28399887fae4c5b1d9ca"
+          },
+          "native_keypoints_ref": {
+            "path": "analysis_results/g3_kershaw_skeleton_20261105_01/K04/rtmpose/kershaw_k04/native_keypoints.jsonl",
+            "sha256": "c7ac8cee7a85911bde15473444b81d3764dc21d6305613e253fb5b63ce4a2712"
+          },
+          "track_ref": {
+            "path": "analysis_results/g3_kershaw_skeleton_20261105_01/K04/subject_track.jsonl",
+            "sha256": "eed0b6de1c518e1bd940bcf73110248d68bfae8813fcc4ed4ae6e816601bea26"
+          },
+          "overlay_ref": {
+            "path": "analysis_results/g3_kershaw_skeleton_20261105_01/K04/rtmpose/kershaw_k04/overlay_native.mp4",
+            "sha256": "48191b386cf7a1f7cd3a120249f87845bedad9b4a47c6eca7410897ffd83e4b2"
+          }
+        },
+        {
+          "alias": "K05",
+          "pitch_id": "kershaw_k05",
+          "frame_count": 323,
+          "candidate_status": "candidate",
+          "native_dir": "analysis_results/g3_kershaw_skeleton_20261105_01/K05/rtmpose/kershaw_k05",
+          "analysis_input_ref": {
+            "path": "analysis_results/g3_kershaw_native_input_20261105_01/K05/native_analysis_input.json",
+            "sha256": "74e9cffb34d5063014bf195e9459379c4033242b8ba68e47c4d1d05f74e468f9"
+          },
+          "usage_summary_ref": {
+            "path": "analysis_results/g3_kershaw_native_input_20261105_01/K05/usage_summary.json",
+            "sha256": "1ce3fd03190a00ac12f0d8c6a4b5d063b40268b87ae3b3144bf102ba3a02b523"
+          },
+          "review_ref": {
+            "path": "annotations/skeleton_reviews/HSU_20261105/kershaw_shared_skeleton_acceptance.json",
+            "sha256": "842b8f3a27e394ab3c302a74201a7762265e6fb17046a65d096649473def1b8f"
+          },
+          "metadata_ref": {
+            "path": "input/g3_reference_candidates_20261104/clayton_kershaw/kershaw_k05.json",
+            "sha256": "1c9ce1d7a94f337904a952d9d4c0f743448306df58d04eb5794e048c6866b61c"
+          },
+          "source_video_ref": {
+            "path": "input/g3_reference_candidates_20261104/clayton_kershaw/kershaw_k05.mp4",
+            "sha256": "8dc22ee2309f0453dd2d1e22dfe440687613e1738827156d2f1e54153837f453"
+          },
+          "native_manifest_ref": {
+            "path": "analysis_results/g3_kershaw_skeleton_20261105_01/K05/rtmpose/kershaw_k05/native_pose_manifest.json",
+            "sha256": "97143f9904989f203995c783239fc51bc747c1181a2321055cd11cae29416e89"
+          },
+          "native_keypoints_ref": {
+            "path": "analysis_results/g3_kershaw_skeleton_20261105_01/K05/rtmpose/kershaw_k05/native_keypoints.jsonl",
+            "sha256": "218725bc682c74d5530df68be2da0e69f69ba4012570ad774047b075b2a2ee94"
+          },
+          "track_ref": {
+            "path": "analysis_results/g3_kershaw_skeleton_20261105_01/K05/subject_track.jsonl",
+            "sha256": "8b047cd794e0730b8b3bef8e897f65c33c4e6e12c726eae3211a1e99162b5dd1"
+          },
+          "overlay_ref": {
+            "path": "analysis_results/g3_kershaw_skeleton_20261105_01/K05/rtmpose/kershaw_k05/overlay_native.mp4",
+            "sha256": "ace42a1221b02ca67c60848aa246cddc51c9bb4a4b55b48fa3cd17f180a42c23"
+          }
+        }
+      ]
+    },
+    {
+      "pitcher_id": "tarik_skubal",
+      "aliases": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05"
+      ],
+      "source_frames": 987,
+      "review_ref": {
+        "path": "annotations/skeleton_reviews/HSU_20261105/skubal_shared_skeleton_acceptance.json",
+        "sha256": "22d178b5c7a06f959d19825185864c84e0e5d2e543b772fa0ba230b735fb7c47"
+      },
+      "analysis_input_config_ref": {
+        "path": "config/analysis_inputs/skubal_seeded_20261105.json",
+        "sha256": "c29cd63c4bdc4b38344ae5c75e364b93da95c6afec09973a29f8855fe7141a30"
+      },
+      "source_mapping_ref": {
+        "path": "input/g3_reference_candidates_20261104/tarik_skubal/source_mapping.json",
+        "sha256": "09d67371f7d919c63d6764da110ce50c56e2c02d12c1d60de8f5d822f9c3ce58"
+      },
+      "bundles": [
+        {
+          "alias": "S01",
+          "pitch_id": "skubal_s01",
+          "frame_count": 154,
+          "candidate_status": "candidate",
+          "native_dir": "analysis_results/g3_skubal_skeleton_20261105_01/S01/rtmpose/skubal_s01",
+          "analysis_input_ref": {
+            "path": "analysis_results/g3_skubal_native_input_20261105_01/S01/native_analysis_input.json",
+            "sha256": "4c3c1de6e161c1da3fe3aa296b5d3fe0ef97305643d311310ac51cfcf40950f0"
+          },
+          "usage_summary_ref": {
+            "path": "analysis_results/g3_skubal_native_input_20261105_01/S01/usage_summary.json",
+            "sha256": "c7fc1d9ad2dc52c19dde6c8233f7148d0533c7386093faa282a57ad63964a28d"
+          },
+          "review_ref": {
+            "path": "annotations/skeleton_reviews/HSU_20261105/skubal_shared_skeleton_acceptance.json",
+            "sha256": "22d178b5c7a06f959d19825185864c84e0e5d2e543b772fa0ba230b735fb7c47"
+          },
+          "metadata_ref": {
+            "path": "input/g3_reference_candidates_20261104/tarik_skubal/skubal_s01.json",
+            "sha256": "c08007f76ad76658daabb85f8630b1d59b8920c15e89e37b1e8ad891f86a461a"
+          },
+          "source_video_ref": {
+            "path": "input/g3_reference_candidates_20261104/tarik_skubal/skubal_s01.mp4",
+            "sha256": "ecdb36281368cfab7b27a1cf6ba6040cafef6b9954d731bf42ade8b228ac7cd5"
+          },
+          "native_manifest_ref": {
+            "path": "analysis_results/g3_skubal_skeleton_20261105_01/S01/rtmpose/skubal_s01/native_pose_manifest.json",
+            "sha256": "05b485046988113ce3098a789aa93519ab58c09d23205d1fbfeabe9a14cfcb54"
+          },
+          "native_keypoints_ref": {
+            "path": "analysis_results/g3_skubal_skeleton_20261105_01/S01/rtmpose/skubal_s01/native_keypoints.jsonl",
+            "sha256": "e9a20c452b6eb0fc7b455b207dde005372fb9601e570123814ca274ef1842b52"
+          },
+          "track_ref": {
+            "path": "analysis_results/g3_skubal_skeleton_20261105_01/S01/subject_track.jsonl",
+            "sha256": "49991fd710f2849e24f4bf0b9c421c3838bac1eb0e8ba1fdfd78e7a92f27271f"
+          },
+          "overlay_ref": {
+            "path": "analysis_results/g3_skubal_skeleton_20261105_01/S01/rtmpose/skubal_s01/overlay_native.mp4",
+            "sha256": "76d886416818c532c55efc414940675067540b768fccc76882751902a6dd2d5a"
+          }
+        },
+        {
+          "alias": "S02",
+          "pitch_id": "skubal_s02",
+          "frame_count": 221,
+          "candidate_status": "candidate",
+          "native_dir": "analysis_results/g3_skubal_skeleton_20261105_01/S02/rtmpose/skubal_s02",
+          "analysis_input_ref": {
+            "path": "analysis_results/g3_skubal_native_input_20261105_01/S02/native_analysis_input.json",
+            "sha256": "761f7f140aec37bcae2bbf08290058ec8bb573fe84969d3267536cae6cb4a9fa"
+          },
+          "usage_summary_ref": {
+            "path": "analysis_results/g3_skubal_native_input_20261105_01/S02/usage_summary.json",
+            "sha256": "b614b85e6cf56350f850ef4a9993c2a6447ffe4882dd7286be02dc66201a18bc"
+          },
+          "review_ref": {
+            "path": "annotations/skeleton_reviews/HSU_20261105/skubal_shared_skeleton_acceptance.json",
+            "sha256": "22d178b5c7a06f959d19825185864c84e0e5d2e543b772fa0ba230b735fb7c47"
+          },
+          "metadata_ref": {
+            "path": "input/g3_reference_candidates_20261104/tarik_skubal/skubal_s02.json",
+            "sha256": "517d3cd415c17fbd1b0e044b3a137b3d0429a3445270dee77a2df5f22860d9a2"
+          },
+          "source_video_ref": {
+            "path": "input/g3_reference_candidates_20261104/tarik_skubal/skubal_s02.mp4",
+            "sha256": "4a1ed11d2e7f5e02bb4e38e6e14ea8ad56e2156b8610b83c8ff1620da9bdb3a7"
+          },
+          "native_manifest_ref": {
+            "path": "analysis_results/g3_skubal_skeleton_20261105_01/S02/rtmpose/skubal_s02/native_pose_manifest.json",
+            "sha256": "9c63cde6694c87113fd9a2211b34d4521a562a1676d1a38499b43749129ac8e1"
+          },
+          "native_keypoints_ref": {
+            "path": "analysis_results/g3_skubal_skeleton_20261105_01/S02/rtmpose/skubal_s02/native_keypoints.jsonl",
+            "sha256": "07a39321d9eb7fb97df060f183c36afe3a3b819262e4c4b0cc447edaf1a1b681"
+          },
+          "track_ref": {
+            "path": "analysis_results/g3_skubal_skeleton_20261105_01/S02/subject_track.jsonl",
+            "sha256": "4dfc235e91f8ae8997a8e134beb397533eeab6b1edcf7480f002feec69671c9b"
+          },
+          "overlay_ref": {
+            "path": "analysis_results/g3_skubal_skeleton_20261105_01/S02/rtmpose/skubal_s02/overlay_native.mp4",
+            "sha256": "bd2829a034f35419a4136cb84dabfecf99667c3e79725ebe175a5ec99f60075e"
+          }
+        },
+        {
+          "alias": "S03",
+          "pitch_id": "skubal_s03",
+          "frame_count": 185,
+          "candidate_status": "candidate",
+          "native_dir": "analysis_results/g3_skubal_skeleton_20261105_01/S03/rtmpose/skubal_s03",
+          "analysis_input_ref": {
+            "path": "analysis_results/g3_skubal_native_input_20261105_01/S03/native_analysis_input.json",
+            "sha256": "bd8eb2ee518811cdadc5217529dbbb95e934ada1fe9407e20cd2f4c191f0e274"
+          },
+          "usage_summary_ref": {
+            "path": "analysis_results/g3_skubal_native_input_20261105_01/S03/usage_summary.json",
+            "sha256": "1005bb99953aa11545be046043184d4ff98e3757e36de92f883deeb4ac9cc2f5"
+          },
+          "review_ref": {
+            "path": "annotations/skeleton_reviews/HSU_20261105/skubal_shared_skeleton_acceptance.json",
+            "sha256": "22d178b5c7a06f959d19825185864c84e0e5d2e543b772fa0ba230b735fb7c47"
+          },
+          "metadata_ref": {
+            "path": "input/g3_reference_candidates_20261104/tarik_skubal/skubal_s03.json",
+            "sha256": "0b800e739065fa929647af0a56be7a37dd138133e045724574ca2fdc8f2a20db"
+          },
+          "source_video_ref": {
+            "path": "input/g3_reference_candidates_20261104/tarik_skubal/skubal_s03.mp4",
+            "sha256": "2d0601d810503214b016c83e2759ec4e525695ca07e7c4d52ace9cf952654aa0"
+          },
+          "native_manifest_ref": {
+            "path": "analysis_results/g3_skubal_skeleton_20261105_01/S03/rtmpose/skubal_s03/native_pose_manifest.json",
+            "sha256": "729635c8dc03acbcf18f656ff63b0b675f678d79b0ac1181185f49e266a110b4"
+          },
+          "native_keypoints_ref": {
+            "path": "analysis_results/g3_skubal_skeleton_20261105_01/S03/rtmpose/skubal_s03/native_keypoints.jsonl",
+            "sha256": "0dbcdd16236301aafac37a7caff0a2b5ba674a05ea1cd7a28f2bafe99cc73748"
+          },
+          "track_ref": {
+            "path": "analysis_results/g3_skubal_skeleton_20261105_01/S03/subject_track.jsonl",
+            "sha256": "521d5f1b9211d066704cfbe327df0fef8586e92aa22ae7743d71643cd24cc778"
+          },
+          "overlay_ref": {
+            "path": "analysis_results/g3_skubal_skeleton_20261105_01/S03/rtmpose/skubal_s03/overlay_native.mp4",
+            "sha256": "74b10b336cf6db7942997ba9b1113df5cf60fb0415148af2a382f52f6cb8a256"
+          }
+        },
+        {
+          "alias": "S04",
+          "pitch_id": "skubal_s04",
+          "frame_count": 287,
+          "candidate_status": "candidate",
+          "native_dir": "analysis_results/g3_skubal_skeleton_20261105_01/S04/rtmpose/skubal_s04",
+          "analysis_input_ref": {
+            "path": "analysis_results/g3_skubal_native_input_20261105_01/S04/native_analysis_input.json",
+            "sha256": "c36afc8b028fa15568d737cc8979cd30384c6df68bcf0a4cc2a52bacec92c5c4"
+          },
+          "usage_summary_ref": {
+            "path": "analysis_results/g3_skubal_native_input_20261105_01/S04/usage_summary.json",
+            "sha256": "e8808af9714c0c07be63a65f089f898784649a19f50ad37c8fbb80b6b6806ec6"
+          },
+          "review_ref": {
+            "path": "annotations/skeleton_reviews/HSU_20261105/skubal_shared_skeleton_acceptance.json",
+            "sha256": "22d178b5c7a06f959d19825185864c84e0e5d2e543b772fa0ba230b735fb7c47"
+          },
+          "metadata_ref": {
+            "path": "input/g3_reference_candidates_20261104/tarik_skubal/skubal_s04.json",
+            "sha256": "88ce2b753491c23f4f8e61b345ca4d9fa8f7d931aab5b4c671cfb9a75317dcba"
+          },
+          "source_video_ref": {
+            "path": "input/g3_reference_candidates_20261104/tarik_skubal/skubal_s04.mp4",
+            "sha256": "1928d3739b9c3e27dd6c289eb7d3874497dcc3f04da3d96461eb923038ccff60"
+          },
+          "native_manifest_ref": {
+            "path": "analysis_results/g3_skubal_skeleton_20261105_01/S04/rtmpose/skubal_s04/native_pose_manifest.json",
+            "sha256": "b1a44831172b1c3624c741cad5825f9072d44ab0aee3ee28b4370962165588b5"
+          },
+          "native_keypoints_ref": {
+            "path": "analysis_results/g3_skubal_skeleton_20261105_01/S04/rtmpose/skubal_s04/native_keypoints.jsonl",
+            "sha256": "b09df7f43d7a143a0a5895ba48d6ed3d621906475e653b361e259b878eb075f9"
+          },
+          "track_ref": {
+            "path": "analysis_results/g3_skubal_skeleton_20261105_01/S04/subject_track.jsonl",
+            "sha256": "ba255350de91b0246f25a80ac07248294bea8b9e72876f1e563742985886328d"
+          },
+          "overlay_ref": {
+            "path": "analysis_results/g3_skubal_skeleton_20261105_01/S04/rtmpose/skubal_s04/overlay_native.mp4",
+            "sha256": "f336379bccddc9eda4208a77b284375194729797ae3300276022f98fc052cbc8"
+          }
+        },
+        {
+          "alias": "S05",
+          "pitch_id": "skubal_s05",
+          "frame_count": 140,
+          "candidate_status": "candidate",
+          "native_dir": "analysis_results/g3_skubal_skeleton_20261105_01/S05/rtmpose/skubal_s05",
+          "analysis_input_ref": {
+            "path": "analysis_results/g3_skubal_native_input_20261105_01/S05/native_analysis_input.json",
+            "sha256": "b01c19bc56e2fd7339f88348b023475ec51be6b974e2b249535a772d06d8791b"
+          },
+          "usage_summary_ref": {
+            "path": "analysis_results/g3_skubal_native_input_20261105_01/S05/usage_summary.json",
+            "sha256": "bccf8736ee6a4083539cb63cbde275a7df2d5b4dd1367a6d16e54108b6a37290"
+          },
+          "review_ref": {
+            "path": "annotations/skeleton_reviews/HSU_20261105/skubal_shared_skeleton_acceptance.json",
+            "sha256": "22d178b5c7a06f959d19825185864c84e0e5d2e543b772fa0ba230b735fb7c47"
+          },
+          "metadata_ref": {
+            "path": "input/g3_reference_candidates_20261104/tarik_skubal/skubal_s05.json",
+            "sha256": "28457eae04658ef927d9452d736a8b44a7a400337ad00d7a67b1fbb9caf26344"
+          },
+          "source_video_ref": {
+            "path": "input/g3_reference_candidates_20261104/tarik_skubal/skubal_s05.mp4",
+            "sha256": "f069f42ac4458e0a3c611e9e3330d662238b9dcb2b9ab3a8d9d481b838b1b230"
+          },
+          "native_manifest_ref": {
+            "path": "analysis_results/g3_skubal_skeleton_20261105_01/S05/rtmpose/skubal_s05/native_pose_manifest.json",
+            "sha256": "81d58de497ae7986286167288805bbf478e0196c3110ff331b9527259a657c8c"
+          },
+          "native_keypoints_ref": {
+            "path": "analysis_results/g3_skubal_skeleton_20261105_01/S05/rtmpose/skubal_s05/native_keypoints.jsonl",
+            "sha256": "468f57031d55c57b5325d900f3e6cf7d563bed7d01a3b993719a29a38721e611"
+          },
+          "track_ref": {
+            "path": "analysis_results/g3_skubal_skeleton_20261105_01/S05/subject_track.jsonl",
+            "sha256": "26827a4fe1a661f724e23a93d5620d1f561713bddb2428064e34c153b6bc7057"
+          },
+          "overlay_ref": {
+            "path": "analysis_results/g3_skubal_skeleton_20261105_01/S05/rtmpose/skubal_s05/overlay_native.mp4",
+            "sha256": "a02f01c550bd3d1c3e9ceae471bdfd1b3d71499fd7e0773febedceb396aae11c"
+          }
+        }
+      ]
+    }
+  ],
+  "accepted_clip_count": 10,
+  "source_frames": 2689,
+  "unchanged_raw_frame_comparisons": 2689,
+  "native_landmark_slots_retained": 45713,
+  "new_inference_calls": 0,
+  "new_tracking_replays": 0,
+  "new_pointwise_ground_truth_labels": 0,
+  "formal_material_promotions": 0,
+  "bank_config_ref": {
+    "path": "config/native_similarity/development_references_v4_left_cohort_20261105.json",
+    "sha256": "fd472c37e788aabe98cf0ac6a9b1e751c98b005bf619bbe48edae7ca872e114d"
+  },
+  "bank_manifest_ref": {
+    "path": "analysis_results/g3_kershaw_skubal_admission_20261105_01/development_bank/native_reference_manifest.json",
+    "sha256": "ee29a69bb82898bccb08314fdece21105d27180d7a1dc65df09aa4bf43d1c76a"
+  },
+  "bank_source_count": 29,
+  "bank_ready_count": 21,
+  "bank_excluded_count": 8,
+  "bank_ready_counts_by_pitcher": {
+    "yoshinobu_yamamoto": 3,
+    "shohei_ohtani": 4,
+    "tyler_glasnow": 3,
+    "blake_snell": 4,
+    "clayton_kershaw": 4,
+    "tarik_skubal": 3
+  },
+  "old_nineteen_feature_motion_records_unchanged": true,
+  "protected_source_files_unchanged": 80,
+  "bank_source_video_id_limitation": "Canonical source_video_id/session provenance remain unestablished; known supplier IDs, batch/pitch IDs, ranges and seasons remain in bound source mappings, never guessed or patched.",
+  "old_problem_aliases_not_accepted": [
+    "yamamoto_pitch_003",
+    "G01",
+    "G02",
+    "G04"
+  ],
+  "accepted_native_total_clips": 29,
+  "accepted_native_total_frames": 6775,
+  "product_code_models_tracking_thresholds_raw_gt_changed": false,
+  "g3_status": "IN_PROGRESS",
+  "formal_reference_release": false,
+  "product_ranking_available": false,
+  "mobile_delivery_receipt_ref": {
+    "path": "analysis_results/g3_kershaw_skubal_phone_20261105_01/github_release_receipt.json",
+    "sha256": "02909e58df3ed9e7bf85d1e09ae5b0947ebfc5dfdfbb1cf2e2ea9785a52643e8"
+  },
+  "mobile_zip_hash_matched_ten_saved_overlays": true,
+  "comparisons": [
+    {
+      "alias": "right_001",
+      "job_ref": {
+        "path": "analysis_results/g3_kershaw_skubal_admission_20261105_01/comparisons/right_001/job.json",
+        "sha256": "9ecb96ed0944cbec00a891422cd436b54d96254378d0de2612a29343e2664ca0"
+      },
+      "comparison_ref": {
+        "path": "analysis_results/g3_kershaw_skubal_admission_20261105_01/comparisons/right_001/comparison.json",
+        "sha256": "1529e3b6b2c78d9ea72c70c6cc486400faf849bb63f3483636e8f935ed879cf2"
+      },
+      "job_status": "initial_distances_prepared",
+      "numerical_coverage_status": "compared",
+      "counts": {
+        "total_references": 29,
+        "same_side_references": 14,
+        "ready_nonself_references": 10,
+        "aligned_references": 10,
+        "alignment_attempts": 10,
+        "self_source_exclusions": 0,
+        "other_side_references": 15,
+        "unprepared_references": 8,
+        "missing_feature_references": 8,
+        "unalignable_references": 0,
+        "same_side_pitchers": 3,
+        "compared_pitchers": 3
+      },
+      "global_groups": [
+        "shoulder",
+        "elbow",
+        "wrist",
+        "hip",
+        "knee",
+        "ankle"
+      ],
+      "common_groups_unchanged": true,
+      "prior_pitcher_distances_and_group_denominators_unchanged": {
+        "yoshinobu_yamamoto": true,
+        "shohei_ohtani": true,
+        "tyler_glasnow": true
+      },
+      "release_blockers": [
+        "motion_completeness_unresolved",
+        "reference_bank_not_released"
+      ],
+      "pitcher_distances": [
+        {
+          "pitcher_id": "yoshinobu_yamamoto",
+          "reference_count": 4,
+          "valid_reference_count": 3,
+          "distance": 0.27470035119479386,
+          "status": "compared"
+        },
+        {
+          "pitcher_id": "shohei_ohtani",
+          "reference_count": 5,
+          "valid_reference_count": 4,
+          "distance": 0.5016436902508011,
+          "status": "compared"
+        },
+        {
+          "pitcher_id": "tyler_glasnow",
+          "reference_count": 5,
+          "valid_reference_count": 3,
+          "distance": 0.4731811117367792,
+          "status": "compared"
+        },
+        {
+          "pitcher_id": "blake_snell",
+          "reference_count": 5,
+          "valid_reference_count": 0,
+          "distance": null,
+          "status": "not_applicable"
+        },
+        {
+          "pitcher_id": "clayton_kershaw",
+          "reference_count": 5,
+          "valid_reference_count": 0,
+          "distance": null,
+          "status": "not_applicable"
+        },
+        {
+          "pitcher_id": "tarik_skubal",
+          "reference_count": 5,
+          "valid_reference_count": 0,
+          "distance": null,
+          "status": "not_applicable"
+        }
+      ]
+    },
+    {
+      "alias": "left_001",
+      "job_ref": {
+        "path": "analysis_results/g3_kershaw_skubal_admission_20261105_01/comparisons/left_001/job.json",
+        "sha256": "f9b934bf07b49b3a804ebe5c42f36439d6e57e903e4bc647bfba1f73b87c5d35"
+      },
+      "comparison_ref": {
+        "path": "analysis_results/g3_kershaw_skubal_admission_20261105_01/comparisons/left_001/comparison.json",
+        "sha256": "0821ffc24ebb98e8c1cefd8dbc943c742ed96daca216267bbb7c41cdc9c5517d"
+      },
+      "job_status": "initial_distances_prepared",
+      "numerical_coverage_status": "compared",
+      "counts": {
+        "total_references": 29,
+        "same_side_references": 15,
+        "ready_nonself_references": 11,
+        "aligned_references": 11,
+        "alignment_attempts": 11,
+        "self_source_exclusions": 0,
+        "other_side_references": 14,
+        "unprepared_references": 8,
+        "missing_feature_references": 8,
+        "unalignable_references": 0,
+        "same_side_pitchers": 3,
+        "compared_pitchers": 3
+      },
+      "global_groups": [
+        "shoulder",
+        "elbow",
+        "wrist",
+        "hip",
+        "knee",
+        "ankle"
+      ],
+      "common_groups_unchanged": true,
+      "prior_pitcher_distances_and_group_denominators_unchanged": {
+        "blake_snell": true
+      },
+      "release_blockers": [
+        "motion_completeness_unresolved",
+        "reference_bank_not_released"
+      ],
+      "pitcher_distances": [
+        {
+          "pitcher_id": "yoshinobu_yamamoto",
+          "reference_count": 4,
+          "valid_reference_count": 0,
+          "distance": null,
+          "status": "not_applicable"
+        },
+        {
+          "pitcher_id": "shohei_ohtani",
+          "reference_count": 5,
+          "valid_reference_count": 0,
+          "distance": null,
+          "status": "not_applicable"
+        },
+        {
+          "pitcher_id": "tyler_glasnow",
+          "reference_count": 5,
+          "valid_reference_count": 0,
+          "distance": null,
+          "status": "not_applicable"
+        },
+        {
+          "pitcher_id": "blake_snell",
+          "reference_count": 5,
+          "valid_reference_count": 4,
+          "distance": 0.29409971523662265,
+          "status": "compared"
+        },
+        {
+          "pitcher_id": "clayton_kershaw",
+          "reference_count": 5,
+          "valid_reference_count": 4,
+          "distance": 0.2859691671447331,
+          "status": "compared"
+        },
+        {
+          "pitcher_id": "tarik_skubal",
+          "reference_count": 5,
+          "valid_reference_count": 3,
+          "distance": 0.330621121664863,
+          "status": "compared"
+        }
+      ]
+    }
+  ],
+  "date": "2026-11-05",
+  "parent_commit": "6f04e22ad1104c464f6f7ef478f5c7fe0812f4cd",
+  "admission_results_ref": {
+    "path": "analysis_results/g3_kershaw_skubal_admission_20261105_01/admission_results.json",
+    "sha256": "39f13bf9ba637a9cddc96d65baf05cda55d68ebe0711028bdc26d67ea503132b"
+  },
+  "human_raw_reply": "都正確",
+  "new_cohort_feature_statuses": [
+    {
+      "pitcher_id": "clayton_kershaw",
+      "pitch_id": "kershaw_k01",
+      "status": "ready",
+      "reason_codes": []
+    },
+    {
+      "pitcher_id": "clayton_kershaw",
+      "pitch_id": "kershaw_k02",
+      "status": "ready",
+      "reason_codes": []
+    },
+    {
+      "pitcher_id": "clayton_kershaw",
+      "pitch_id": "kershaw_k03",
+      "status": "ready",
+      "reason_codes": []
+    },
+    {
+      "pitcher_id": "clayton_kershaw",
+      "pitch_id": "kershaw_k04",
+      "status": "ready",
+      "reason_codes": []
+    },
+    {
+      "pitcher_id": "clayton_kershaw",
+      "pitch_id": "kershaw_k05",
+      "status": "excluded",
+      "reason_codes": [
+        "no_single_automatic_activity_window",
+        "multiple_activity_windows"
+      ]
+    },
+    {
+      "pitcher_id": "tarik_skubal",
+      "pitch_id": "skubal_s01",
+      "status": "excluded",
+      "reason_codes": [
+        "no_single_automatic_activity_window",
+        "multiple_activity_windows"
+      ]
+    },
+    {
+      "pitcher_id": "tarik_skubal",
+      "pitch_id": "skubal_s02",
+      "status": "ready",
+      "reason_codes": []
+    },
+    {
+      "pitcher_id": "tarik_skubal",
+      "pitch_id": "skubal_s03",
+      "status": "excluded",
+      "reason_codes": [
+        "no_single_automatic_activity_window",
+        "multiple_activity_windows"
+      ]
+    },
+    {
+      "pitcher_id": "tarik_skubal",
+      "pitch_id": "skubal_s04",
+      "status": "ready",
+      "reason_codes": []
+    },
+    {
+      "pitcher_id": "tarik_skubal",
+      "pitch_id": "skubal_s05",
+      "status": "ready",
+      "reason_codes": []
+    }
+  ],
+  "plan_section7_unchanged": true,
+  "plan_section7_sha256": "50fe853bfbc8cbb678189f98c65f262087a500a0862fed3f834548c8c14685ed",
+  "tests": {
+    "new_suite_run": false,
+    "reason": "No product code changes; existing strict native loader/builder,2689 raw-frame comparisons,19 prior motion/feature comparisons and two saved-query comparisons executed on accepted data.",
+    "last_full_suite_evidence_ref": {
+      "path": "docs/dataset_selections/g2_g3_checkpoint_20261030.json",
+      "sha256": "5d9756400ebdae7b1e22c46af5b8c3ebb3720b6eb40c0755039bd7f99ecbd0a6"
+    },
+    "last_full_suite_passed": 1535,
+    "last_full_suite_failed": 0,
+    "last_full_suite_skipped": 2,
+    "last_full_suite_outer_exit_anomaly_remains": true
+  },
+  "g1_completeness_release_blocker_remains": true,
+  "phase2_automatic_reliability": "NOT_PASSED",
+  "mvp_status": "NOT_EVALUATED",
+  "next": "Complete one distinct fifth Yamamoto reference from existing candidates; no automatic restoration of003 or new footage download. Preserve release blockers and fixed comparison rules.",
+  "previous_admission_bound_refs_verified": 51,
+  "checkpoint_unique_bound_refs_verified": 145
+}

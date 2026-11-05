@@ -2,7 +2,18 @@
 
 更新2026-11-05。使用者已核准比較與資料庫先行，完整性仍阻擋正式發佈。
 
-## 最新進度：Kershaw／Skubal十球骨架完成，等待整片覆核
+## 最新進度：Kershaw／Skubal十球人工接受並接入原生入口
+
+HSU完整觀看[GitHub手機ZIP](https://github.com/kazuto0126/pitch-analysis/releases/tag/g3-kershaw-skubal-overlay-review-20261105-01)的K01–K05、S01–S05十支overlay後回覆「都正確」，接受範圍僅為這十球整片定性骨架，不建立逐格XY、可見性或可靠性GT。兩份來源綁定接受紀錄位於annotations/skeleton_reviews/HSU_20261105/kershaw_shared_skeleton_acceptance.json及skubal_shared_skeleton_acceptance.json。
+
+2689原格／45713原生關節槽沿用既有嚴格native loader接入；輸入分別位於analysis_results/g3_kershaw_native_input_20261105_01/及analysis_results/g3_skubal_native_input_20261105_01/，設定為config/analysis_inputs/kershaw_seeded_20261105.json及skubal_seeded_20261105.json。已接受native共29球／6775格：山本4、大谷5、Glasnow5、Snell5、Kershaw5、Skubal5。山本003保持排除，仍缺一顆已確認不重複的第五球。
+
+新development bank v4設定為config/native_similarity/development_references_v4_left_cohort_20261105.json，bank及兩份保存query續算結果集中於analysis_results/g3_kershaw_skubal_admission_20261105_01/。v4共29來源／21有特徵／8排除，舊19球的動作／特徵及排除狀態與原因均保持。K01–K04、S02／S04／S05有特徵；K05、S01／S03皆以no_single_automatic_activity_window及multiple_activity_windows排除，不以人工接受覆蓋自動窗口結果。各投手有特徵數為山本3、大谷4、Glasnow3、Snell4、Kershaw4、Skubal3。沿用固定窗口與比較規則，不補人工事件、不調參；素材仍candidate，正式提升0，產品排名與正式六人庫發布保持關閉。G1完整性及未發布bank阻斷、Phase2自動可靠性NOT_PASSED、MVP NOT_EVALUATED保持。新模型呼叫與追蹤重放0，產品碼／模型／追蹤／門檻／raw／GT保持，未重跑相同完整suite；最近1535 passed／0 failed／2 skipped與外層退出1的既有異常沿用10/30紀錄。
+
+兩份保存query唯讀續算皆exit0、numerical_coverage_status=compared，六組共同mask保持：right_001對齊山本3／大谷4／Glasnow3共10球，left_001對齊Snell4／Kershaw4／Skubal3共11球。左右各三位現可取得開發工程距離；原三位右投及Snell中位距離／各組有效分母保持。左投中位工程距離依名單順序為Snell0.29409971523662265、Kershaw0.2859691671447331、Skubal0.330621121664863，不能當成已驗收的相似度或正式排名。產品ranking=null、product_ranking_available=false、formal_acceptance=false；motion_completeness_unresolved及reference_bank_not_released保持。145個來源綁定refs的SHA比對通過。下步從既有候選補山本一顆已確認不同的第5球，003不恢復，不新增搜片或調整規則。
+[本輪接受、來源與比較證據](dataset_selections/g3_kershaw_skubal_admission_20261105.json)。
+
+## 前一檢查點：Kershaw／Skubal十球骨架完成，等待整片覆核
 
 HSU對兩張首格候選圖回覆「都正確」，確認K01–K05＝1／1／2／2／1、S01–S05＝1／1／1／2／1。已保存十份來源綁定seed及兩份cohort設定；這次只確認初始投手，不延伸為整片接受或逐點GT。
 
@@ -100,8 +111,8 @@ HSU在要求觀看G01–G05後回覆「全部都正確」，已依頁面七項�
 | 大谷翔平 | 10 | 5 | 沿用已接受五球，不重跑 |
 | Tyler Glasnow | 8 | 5 | G03／G05／G06–G08已接受及native接入；3球有特徵、G06／G07多窗口排除；舊三球問題保留 |
 | Blake Snell | 6 | 5 | N01–N05已接受及native接入；4球有特徵、N03排除；另1球備選 |
-| Clayton Kershaw | 7 | 0 | K01–K05已完成1702格骨架／overlay，待整片接受；另2球備選，索引另3球未匯入 |
-| Tarik Skubal | 5 | 0 | S01–S05已完成987格骨架／overlay，待整片接受 |
+| Clayton Kershaw | 7 | 5 | K01–K05已整片接受及native接入；K01–K04有特徵、K05多窗口排除；另2球備選，索引另3球未匯入 |
+| Tarik Skubal | 5 | 5 | S01–S05已整片接受及native接入；S02／S04／S05有特徵，S01／S03多窗口排除 |
 
 兩個數量欄不是相加的獨立影片數；既有骨架與候選來源可能重疊。
 本次五個索引批次新增26候選、6591來源格，26成功／0拒收；ledger從3批18球增至8批44球。重跑26全跳過，批次／球數維持8／44。
@@ -124,7 +135,7 @@ Glasnow需兩批4球湊可供五球覆核的來源；Kershaw先取單批7球。�
 既有山本四球與大谷五球直接讀保存結果；只處理新加入或缺少輸出的來源，不重跑完整舊骨架。
 每位至少五顆接受來源才算六人版完成，左右各三人，不新增投手或改變模型政策。
 
-26球皆仍是candidate；其中23球輸入覆核完成，N06／K06／K07仍pending。Glasnow八支、Snell五支、Kershaw五支及Skubal五支已有完整時間軸輸出；Glasnow原三支有缺口，其中一支有錯人影格，保留排除。Glasnow新五球組與Snell五球已人工接受及native接入；Kershaw／Skubal十球待完整overlay接受。正式素材提升仍0，沒有自動猜填人工結論。
+26球皆仍是candidate；其中23球輸入覆核完成，N06／K06／K07仍pending。Glasnow八支、Snell五支、Kershaw五支及Skubal五支已有完整時間軸輸出；Glasnow原三支有缺口，其中一支有錯人影格，保留排除。Glasnow新五球組、Snell五球及Kershaw／Skubal十球均已人工接受及native接入。正式素材提升仍0，沒有自動猜填人工結論。
 六人庫尚未完成；原Yamamoto Phase1檔案、舊GT、raw及003排除決策保持。
 
 本機證據：analysis_results/g3_native_reference_intake_20261030_01/的inventory.json、import_result.json、dedup_check.json及review_queue.json。

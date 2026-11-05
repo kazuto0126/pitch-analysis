@@ -2,7 +2,9 @@
 
 更新：2026-11-05（台灣）。[唯一主計畫與下一步](PROJECT_PLAN.md)；[既有描述性成果](MOTION_ANALYSIS_V1.md)；[完整歷史紀錄](current_status.md)。
 
-**11/5最新：Kershaw／Skubal十球完整骨架已產生，等待整片覆核。** HSU「都正確」只保存為兩組初始投手框確認；Kershaw1702格、Skubal987格各跑一次，共2679次新偵測／2689次pose，十份首格偵測重用，追蹤紀錄無中斷／missing，插值0。完整H.264 overlay及120組原片／骨架抽樣對照已檢查，抽樣未見明顯整體換人；不當逐點GT或整片接受。原19球及開發bank來源SHA保持，已接受native仍19球／4086格，等待這十球完整觀看及山本補一球。產品碼／模型／門檻／raw／GT不變，未重跑相同suite；完整性仍阻擋發布。[十球結果與觀看入口紀錄](dataset_selections/g3_kershaw_skubal_skeleton_20261105.json)。
+**11/5最新接受：Kershaw／Skubal十球已完整觀看並獲HSU接受。** HSU觀看GitHub手機ZIP的K01–K05、S01–S05十支overlay後回覆「都正確」，已記整片定性接受，沒有新增逐點GT。2689原格／45713原生關節槽沿用嚴格native loader接入，已接受native共29球／6775格（山本4、其餘五人各5）；山本003仍排除且缺第五球。新development bank v4有29來源／21有特徵／8排除；Kershaw4、Skubal3有特徵，K05及S01／S03因多活動窗口排除，舊19球保持。兩份保存query續算皆exit0、numerical_coverage_status=compared，六組共同mask保持；右投10球／左投11球對齊，左右各三位已具開發工程距離。原三位右投及Snell距離／各組分母不變；Kershaw中位距離0.2859691671447331（4球）、Skubal0.330621121664863（3球）。145個來源綁定refs通過SHA比對，產品ranking=null、product_ranking_available=false、formal_acceptance=false，正式發布保持關閉。素材仍candidate、正式提升0，G1完整性及未發布bank阻斷、Phase2自動可靠性NOT_PASSED、MVP NOT_EVALUATED保持。新模型呼叫與追蹤重放0，產品碼／模型／追蹤／門檻／raw／GT／人工事件不變，未重跑相同完整suite。下步從既有候選補山本不同的第5球，003不恢復，不新增搜片或調規則。[接受與接入證據](dataset_selections/g3_kershaw_skubal_admission_20261105.json)。以下同日骨架產生紀錄保留為接受前歷史。
+
+**11/5前一檢查點：Kershaw／Skubal十球完整骨架已產生，等待整片覆核。** HSU「都正確」只保存為兩組初始投手框確認；Kershaw1702格、Skubal987格各跑一次，共2679次新偵測／2689次pose，十份首格偵測重用，追蹤紀錄無中斷／missing，插值0。完整H.264 overlay及120組原片／骨架抽樣對照已檢查，抽樣未見明顯整體換人；不當逐點GT或整片接受。原19球及開發bank來源SHA保持，已接受native仍19球／4086格，等待這十球完整觀看及山本補一球。產品碼／模型／門檻／raw／GT不變，未重跑相同suite；完整性仍阻擋發布。[十球結果與觀看入口紀錄](dataset_selections/g3_kershaw_skubal_skeleton_20261105.json)。
 
 **11/5前一檢查點：Glasnow五球人工接受，已接入新版開發庫。** HSU「都正確」保存為G03／G05／G06／G07／G08整片定性接受，1021原格／17357關節槽逐值保持，沒有新增逐點GT或推論。已接受native共19球／4086格；bank v3有19來源／14有特徵／5排除，Glasnow G06／G07因多活動窗口排除，G03／G05／G08可比較。右投保存query首次與三位投手共10球對齊，舊山本／大谷數字不變；產品排名與正式發布仍關閉。山本仍缺第五顆，完整性仍阻擋發布。產品碼／模型／門檻／raw／GT保持，未重跑相同suite。[最新進度](native_reference_database.md)／[接受與比較證據](dataset_selections/g3_glasnow_admission_20261105.json)。
 

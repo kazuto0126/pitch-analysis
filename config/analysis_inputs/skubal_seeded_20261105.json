@@ -1,0 +1,234 @@
+{
+  "schema_version": "native-analysis-input-cohort-v1",
+  "scope": "g3_accepted_native_data_access",
+  "pitcher_id": "tarik_skubal",
+  "status": "human_overlay_accepted_5_of_5",
+  "source_frames": 987,
+  "source_mapping_ref": {
+    "path": "input/g3_reference_candidates_20261104/tarik_skubal/source_mapping.json",
+    "sha256": "09d67371f7d919c63d6764da110ce50c56e2c02d12c1d60de8f5d822f9c3ce58"
+  },
+  "review_ref": {
+    "path": "annotations/skeleton_reviews/HSU_20261105/skubal_shared_skeleton_acceptance.json",
+    "sha256": "22d178b5c7a06f959d19825185864c84e0e5d2e543b772fa0ba230b735fb7c47"
+  },
+  "sources": [
+    {
+      "alias": "S01",
+      "pitch_id": "skubal_s01",
+      "frame_count": 154,
+      "candidate_status": "candidate",
+      "native_dir": "analysis_results/g3_skubal_skeleton_20261105_01/S01/rtmpose/skubal_s01",
+      "analysis_input_ref": {
+        "path": "analysis_results/g3_skubal_native_input_20261105_01/S01/native_analysis_input.json",
+        "sha256": "4c3c1de6e161c1da3fe3aa296b5d3fe0ef97305643d311310ac51cfcf40950f0"
+      },
+      "usage_summary_ref": {
+        "path": "analysis_results/g3_skubal_native_input_20261105_01/S01/usage_summary.json",
+        "sha256": "c7fc1d9ad2dc52c19dde6c8233f7148d0533c7386093faa282a57ad63964a28d"
+      },
+      "review_ref": {
+        "path": "annotations/skeleton_reviews/HSU_20261105/skubal_shared_skeleton_acceptance.json",
+        "sha256": "22d178b5c7a06f959d19825185864c84e0e5d2e543b772fa0ba230b735fb7c47"
+      },
+      "metadata_ref": {
+        "path": "input/g3_reference_candidates_20261104/tarik_skubal/skubal_s01.json",
+        "sha256": "c08007f76ad76658daabb85f8630b1d59b8920c15e89e37b1e8ad891f86a461a"
+      },
+      "source_video_ref": {
+        "path": "input/g3_reference_candidates_20261104/tarik_skubal/skubal_s01.mp4",
+        "sha256": "ecdb36281368cfab7b27a1cf6ba6040cafef6b9954d731bf42ade8b228ac7cd5"
+      },
+      "native_manifest_ref": {
+        "path": "analysis_results/g3_skubal_skeleton_20261105_01/S01/rtmpose/skubal_s01/native_pose_manifest.json",
+        "sha256": "05b485046988113ce3098a789aa93519ab58c09d23205d1fbfeabe9a14cfcb54"
+      },
+      "native_keypoints_ref": {
+        "path": "analysis_results/g3_skubal_skeleton_20261105_01/S01/rtmpose/skubal_s01/native_keypoints.jsonl",
+        "sha256": "e9a20c452b6eb0fc7b455b207dde005372fb9601e570123814ca274ef1842b52"
+      },
+      "track_ref": {
+        "path": "analysis_results/g3_skubal_skeleton_20261105_01/S01/subject_track.jsonl",
+        "sha256": "49991fd710f2849e24f4bf0b9c421c3838bac1eb0e8ba1fdfd78e7a92f27271f"
+      },
+      "overlay_ref": {
+        "path": "analysis_results/g3_skubal_skeleton_20261105_01/S01/rtmpose/skubal_s01/overlay_native.mp4",
+        "sha256": "76d886416818c532c55efc414940675067540b768fccc76882751902a6dd2d5a"
+      }
+    },
+    {
+      "alias": "S02",
+      "pitch_id": "skubal_s02",
+      "frame_count": 221,
+      "candidate_status": "candidate",
+      "native_dir": "analysis_results/g3_skubal_skeleton_20261105_01/S02/rtmpose/skubal_s02",
+      "analysis_input_ref": {
+        "path": "analysis_results/g3_skubal_native_input_20261105_01/S02/native_analysis_input.json",
+        "sha256": "761f7f140aec37bcae2bbf08290058ec8bb573fe84969d3267536cae6cb4a9fa"
+      },
+      "usage_summary_ref": {
+        "path": "analysis_results/g3_skubal_native_input_20261105_01/S02/usage_summary.json",
+        "sha256": "b614b85e6cf56350f850ef4a9993c2a6447ffe4882dd7286be02dc66201a18bc"
+      },
+      "review_ref": {
+        "path": "annotations/skeleton_reviews/HSU_20261105/skubal_shared_skeleton_acceptance.json",
+        "sha256": "22d178b5c7a06f959d19825185864c84e0e5d2e543b772fa0ba230b735fb7c47"
+      },
+      "metadata_ref": {
+        "path": "input/g3_reference_candidates_20261104/tarik_skubal/skubal_s02.json",
+        "sha256": "517d3cd415c17fbd1b0e044b3a137b3d0429a3445270dee77a2df5f22860d9a2"
+      },
+      "source_video_ref": {
+        "path": "input/g3_reference_candidates_20261104/tarik_skubal/skubal_s02.mp4",
+        "sha256": "4a1ed11d2e7f5e02bb4e38e6e14ea8ad56e2156b8610b83c8ff1620da9bdb3a7"
+      },
+      "native_manifest_ref": {
+        "path": "analysis_results/g3_skubal_skeleton_20261105_01/S02/rtmpose/skubal_s02/native_pose_manifest.json",
+        "sha256": "9c63cde6694c87113fd9a2211b34d4521a562a1676d1a38499b43749129ac8e1"
+      },
+      "native_keypoints_ref": {
+        "path": "analysis_results/g3_skubal_skeleton_20261105_01/S02/rtmpose/skubal_s02/native_keypoints.jsonl",
+        "sha256": "07a39321d9eb7fb97df060f183c36afe3a3b819262e4c4b0cc447edaf1a1b681"
+      },
+      "track_ref": {
+        "path": "analysis_results/g3_skubal_skeleton_20261105_01/S02/subject_track.jsonl",
+        "sha256": "4dfc235e91f8ae8997a8e134beb397533eeab6b1edcf7480f002feec69671c9b"
+      },
+      "overlay_ref": {
+        "path": "analysis_results/g3_skubal_skeleton_20261105_01/S02/rtmpose/skubal_s02/overlay_native.mp4",
+        "sha256": "bd2829a034f35419a4136cb84dabfecf99667c3e79725ebe175a5ec99f60075e"
+      }
+    },
+    {
+      "alias": "S03",
+      "pitch_id": "skubal_s03",
+      "frame_count": 185,
+      "candidate_status": "candidate",
+      "native_dir": "analysis_results/g3_skubal_skeleton_20261105_01/S03/rtmpose/skubal_s03",
+      "analysis_input_ref": {
+        "path": "analysis_results/g3_skubal_native_input_20261105_01/S03/native_analysis_input.json",
+        "sha256": "bd8eb2ee518811cdadc5217529dbbb95e934ada1fe9407e20cd2f4c191f0e274"
+      },
+      "usage_summary_ref": {
+        "path": "analysis_results/g3_skubal_native_input_20261105_01/S03/usage_summary.json",
+        "sha256": "1005bb99953aa11545be046043184d4ff98e3757e36de92f883deeb4ac9cc2f5"
+      },
+      "review_ref": {
+        "path": "annotations/skeleton_reviews/HSU_20261105/skubal_shared_skeleton_acceptance.json",
+        "sha256": "22d178b5c7a06f959d19825185864c84e0e5d2e543b772fa0ba230b735fb7c47"
+      },
+      "metadata_ref": {
+        "path": "input/g3_reference_candidates_20261104/tarik_skubal/skubal_s03.json",
+        "sha256": "0b800e739065fa929647af0a56be7a37dd138133e045724574ca2fdc8f2a20db"
+      },
+      "source_video_ref": {
+        "path": "input/g3_reference_candidates_20261104/tarik_skubal/skubal_s03.mp4",
+        "sha256": "2d0601d810503214b016c83e2759ec4e525695ca07e7c4d52ace9cf952654aa0"
+      },
+      "native_manifest_ref": {
+        "path": "analysis_results/g3_skubal_skeleton_20261105_01/S03/rtmpose/skubal_s03/native_pose_manifest.json",
+        "sha256": "729635c8dc03acbcf18f656ff63b0b675f678d79b0ac1181185f49e266a110b4"
+      },
+      "native_keypoints_ref": {
+        "path": "analysis_results/g3_skubal_skeleton_20261105_01/S03/rtmpose/skubal_s03/native_keypoints.jsonl",
+        "sha256": "0dbcdd16236301aafac37a7caff0a2b5ba674a05ea1cd7a28f2bafe99cc73748"
+      },
+      "track_ref": {
+        "path": "analysis_results/g3_skubal_skeleton_20261105_01/S03/subject_track.jsonl",
+        "sha256": "521d5f1b9211d066704cfbe327df0fef8586e92aa22ae7743d71643cd24cc778"
+      },
+      "overlay_ref": {
+        "path": "analysis_results/g3_skubal_skeleton_20261105_01/S03/rtmpose/skubal_s03/overlay_native.mp4",
+        "sha256": "74b10b336cf6db7942997ba9b1113df5cf60fb0415148af2a382f52f6cb8a256"
+      }
+    },
+    {
+      "alias": "S04",
+      "pitch_id": "skubal_s04",
+      "frame_count": 287,
+      "candidate_status": "candidate",
+      "native_dir": "analysis_results/g3_skubal_skeleton_20261105_01/S04/rtmpose/skubal_s04",
+      "analysis_input_ref": {
+        "path": "analysis_results/g3_skubal_native_input_20261105_01/S04/native_analysis_input.json",
+        "sha256": "c36afc8b028fa15568d737cc8979cd30384c6df68bcf0a4cc2a52bacec92c5c4"
+      },
+      "usage_summary_ref": {
+        "path": "analysis_results/g3_skubal_native_input_20261105_01/S04/usage_summary.json",
+        "sha256": "e8808af9714c0c07be63a65f089f898784649a19f50ad37c8fbb80b6b6806ec6"
+      },
+      "review_ref": {
+        "path": "annotations/skeleton_reviews/HSU_20261105/skubal_shared_skeleton_acceptance.json",
+        "sha256": "22d178b5c7a06f959d19825185864c84e0e5d2e543b772fa0ba230b735fb7c47"
+      },
+      "metadata_ref": {
+        "path": "input/g3_reference_candidates_20261104/tarik_skubal/skubal_s04.json",
+        "sha256": "88ce2b753491c23f4f8e61b345ca4d9fa8f7d931aab5b4c671cfb9a75317dcba"
+      },
+      "source_video_ref": {
+        "path": "input/g3_reference_candidates_20261104/tarik_skubal/skubal_s04.mp4",
+        "sha256": "1928d3739b9c3e27dd6c289eb7d3874497dcc3f04da3d96461eb923038ccff60"
+      },
+      "native_manifest_ref": {
+        "path": "analysis_results/g3_skubal_skeleton_20261105_01/S04/rtmpose/skubal_s04/native_pose_manifest.json",
+        "sha256": "b1a44831172b1c3624c741cad5825f9072d44ab0aee3ee28b4370962165588b5"
+      },
+      "native_keypoints_ref": {
+        "path": "analysis_results/g3_skubal_skeleton_20261105_01/S04/rtmpose/skubal_s04/native_keypoints.jsonl",
+        "sha256": "b09df7f43d7a143a0a5895ba48d6ed3d621906475e653b361e259b878eb075f9"
+      },
+      "track_ref": {
+        "path": "analysis_results/g3_skubal_skeleton_20261105_01/S04/subject_track.jsonl",
+        "sha256": "ba255350de91b0246f25a80ac07248294bea8b9e72876f1e563742985886328d"
+      },
+      "overlay_ref": {
+        "path": "analysis_results/g3_skubal_skeleton_20261105_01/S04/rtmpose/skubal_s04/overlay_native.mp4",
+        "sha256": "f336379bccddc9eda4208a77b284375194729797ae3300276022f98fc052cbc8"
+      }
+    },
+    {
+      "alias": "S05",
+      "pitch_id": "skubal_s05",
+      "frame_count": 140,
+      "candidate_status": "candidate",
+      "native_dir": "analysis_results/g3_skubal_skeleton_20261105_01/S05/rtmpose/skubal_s05",
+      "analysis_input_ref": {
+        "path": "analysis_results/g3_skubal_native_input_20261105_01/S05/native_analysis_input.json",
+        "sha256": "b01c19bc56e2fd7339f88348b023475ec51be6b974e2b249535a772d06d8791b"
+      },
+      "usage_summary_ref": {
+        "path": "analysis_results/g3_skubal_native_input_20261105_01/S05/usage_summary.json",
+        "sha256": "bccf8736ee6a4083539cb63cbde275a7df2d5b4dd1367a6d16e54108b6a37290"
+      },
+      "review_ref": {
+        "path": "annotations/skeleton_reviews/HSU_20261105/skubal_shared_skeleton_acceptance.json",
+        "sha256": "22d178b5c7a06f959d19825185864c84e0e5d2e543b772fa0ba230b735fb7c47"
+      },
+      "metadata_ref": {
+        "path": "input/g3_reference_candidates_20261104/tarik_skubal/skubal_s05.json",
+        "sha256": "28457eae04658ef927d9452d736a8b44a7a400337ad00d7a67b1fbb9caf26344"
+      },
+      "source_video_ref": {
+        "path": "input/g3_reference_candidates_20261104/tarik_skubal/skubal_s05.mp4",
+        "sha256": "f069f42ac4458e0a3c611e9e3330d662238b9dcb2b9ab3a8d9d481b838b1b230"
+      },
+      "native_manifest_ref": {
+        "path": "analysis_results/g3_skubal_skeleton_20261105_01/S05/rtmpose/skubal_s05/native_pose_manifest.json",
+        "sha256": "81d58de497ae7986286167288805bbf478e0196c3110ff331b9527259a657c8c"
+      },
+      "native_keypoints_ref": {
+        "path": "analysis_results/g3_skubal_skeleton_20261105_01/S05/rtmpose/skubal_s05/native_keypoints.jsonl",
+        "sha256": "468f57031d55c57b5325d900f3e6cf7d563bed7d01a3b993719a29a38721e611"
+      },
+      "track_ref": {
+        "path": "analysis_results/g3_skubal_skeleton_20261105_01/S05/subject_track.jsonl",
+        "sha256": "26827a4fe1a661f724e23a93d5620d1f561713bddb2428064e34c153b6bc7057"
+      },
+      "overlay_ref": {
+        "path": "analysis_results/g3_skubal_skeleton_20261105_01/S05/rtmpose/skubal_s05/overlay_native.mp4",
+        "sha256": "a02f01c550bd3d1c3e9ceae471bdfd1b3d71499fd7e0773febedceb396aae11c"
+      }
+    }
+  ],
+  "new_inference_calls": 0,
+  "formal_release": false
+}
