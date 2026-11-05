@@ -1,0 +1,33 @@
+{
+  "schema_version": "native-subject-seed-v1",
+  "status": "operator_confirmed",
+  "ground_truth": false,
+  "pitch_id": "skubal_s03",
+  "frame_index": 0,
+  "display_number": 1,
+  "selected_output_index": 0,
+  "selected_bbox_xyxy_px": [
+    562.3273315429688,
+    277.00213623046875,
+    660.0515747070312,
+    583.0211181640625
+  ],
+  "source_video_ref": {
+    "path": "input/g3_reference_candidates_20261104/tarik_skubal/skubal_s03.mp4",
+    "sha256": "2d0601d810503214b016c83e2759ec4e525695ca07e7c4d52ace9cf952654aa0"
+  },
+  "saved_detection_ref": {
+    "path": "analysis_results/g3_skubal_preparation_20261104_01/S03/first_frame_candidates.json",
+    "sha256": "144914511c0876852778b56d34ba54d0792fc09e2f03af6e8af5c7d1c690c3d2"
+  },
+  "decoded_bgr_sha256": "f862dbb040c083412133761278f481519077d1df24e613fa5a40b2772ecac0d7",
+  "reviewer": "HSU",
+  "reviewed_at_utc": "2026-11-05T03:14:12.562840Z",
+  "user_reply": "都正確",
+  "scope": "HSU explicitly confirmed displayed first-frame Skubal choices S01=1,S02=1,S03=1,S04=2,S05=1 with 都正確. Initial subject selection only; no claimed whole-video or pointwise correctness.",
+  "review_time_basis": "Time chat confirmation was recorded; exact viewing time not supplied.",
+  "displayed_sheet_ref": {
+    "path": "analysis_results/g3_skubal_preparation_20261104_01/seed_candidates_all.png",
+    "sha256": "a237dcc60476d383d1d90ff99c6d70d41df5e4b508577e6976041e90f97107f4"
+  }
+}

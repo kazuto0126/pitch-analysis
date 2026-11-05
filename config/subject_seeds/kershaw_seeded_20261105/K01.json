@@ -1,0 +1,33 @@
+{
+  "schema_version": "native-subject-seed-v1",
+  "status": "operator_confirmed",
+  "ground_truth": false,
+  "pitch_id": "kershaw_k01",
+  "frame_index": 0,
+  "display_number": 1,
+  "selected_output_index": 0,
+  "selected_bbox_xyxy_px": [
+    397.2046203613281,
+    265.18505859375,
+    533.1281127929688,
+    602.8139038085938
+  ],
+  "source_video_ref": {
+    "path": "input/g3_reference_candidates_20261104/clayton_kershaw/kershaw_k01.mp4",
+    "sha256": "88e3efb0b62cb188753a1a9357febae248d3e21383d1d145d8f987d2d7e8c284"
+  },
+  "saved_detection_ref": {
+    "path": "analysis_results/g3_kershaw_preparation_20261104_01/K01/first_frame_candidates.json",
+    "sha256": "76ab29fee6931a4ec85fe773d0d10e0a6283a9cc5a4ad8e9e561b3c01867f804"
+  },
+  "decoded_bgr_sha256": "6a9ae5db33dc06b4c627965e9ab463ce08230bd927ecb31f46de7606a75101e3",
+  "reviewer": "HSU",
+  "reviewed_at_utc": "2026-11-05T03:13:39.227904Z",
+  "user_reply": "都正確",
+  "scope": "HSU replied 都正確 to the two displayed Kershaw/Skubal initial-box sheets and proposed choices. Kershaw K01=1,K02=1,K03=2,K04=2,K05=1 only. Initial subject choice confirmation; not whole-overlay acceptance or pointwise GT.",
+  "review_time_basis": "Time chat confirmation was recorded; exact viewing time not supplied.",
+  "displayed_sheet_ref": {
+    "path": "analysis_results/g3_kershaw_preparation_20261104_01/seed_candidates_all.png",
+    "sha256": "d0983fa944328aafd568c89662766e5b66078d201fa1f52e5cd0603f65d15746"
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "schema_version": "seeded-skeleton-cohort-v1",
+  "status": "operator_confirmed",
+  "pitcher_id": "clayton_kershaw",
+  "user_reply": "都正確",
+  "recorded_at_utc": "2026-11-05T03:13:39.227904Z",
+  "runtime_ref": {
+    "path": "config/seeded_skeleton_runtime.json",
+    "sha256": "842ede08119844684dbee3b49e3978af85e777f87b7cb785ba2a63209927ca80"
+  },
+  "sources": [
+    {
+      "alias": "K01",
+      "pitch_id": "kershaw_k01",
+      "preparation_ref": {
+        "path": "analysis_results/g3_kershaw_preparation_20261104_01/K01/preparation.json",
+        "sha256": "798624125796807abb8d134f3af4b53c87ef6f5ac0b10b0bacfd26a62786020e"
+      },
+      "seed_ref": {
+        "path": "config/subject_seeds/kershaw_seeded_20261105/K01.json",
+        "sha256": "74a8e45a6544b591217ca7eda3bef0722047b0a599d44b99b9a30f7ee76bb393"
+      },
+      "source_video_ref": {
+        "path": "input/g3_reference_candidates_20261104/clayton_kershaw/kershaw_k01.mp4",
+        "sha256": "88e3efb0b62cb188753a1a9357febae248d3e21383d1d145d8f987d2d7e8c284"
+      },
+      "metadata_ref": {
+        "path": "input/g3_reference_candidates_20261104/clayton_kershaw/kershaw_k01.json",
+        "sha256": "bfb72c31417ab5ead4ae97dfe6d39986154632cc4756c2f0133b51e072d4edaf"
+      },
+      "frame_count": 422,
+      "fps_fraction": "60000/1001",
+      "max_new_detector_calls": 421,
+      "max_pose_calls": 422,
+      "candidate_status": "candidate",
+      "formal_promotion": false,
+      "output": "analysis_results/g3_kershaw_skeleton_20261105_01/K01"
+    },
+    {
+      "alias": "K02",
+      "pitch_id": "kershaw_k02",
+      "preparation_ref": {
+        "path": "analysis_results/g3_kershaw_preparation_20261104_01/K02/preparation.json",
+        "sha256": "2323d045b17d9a871d086a8d138f65b5aa32c24daa772ab0bc4a7b8031f21362"
+      },
+      "seed_ref": {
+        "path": "config/subject_seeds/kershaw_seeded_20261105/K02.json",
+        "sha256": "1a2f245411ef7999e78f79354e9005e7e519e17859ec78620fd6b8528ed15c16"
+      },
+      "source_video_ref": {
+        "path": "input/g3_reference_candidates_20261104/clayton_kershaw/kershaw_k02.mp4",
+        "sha256": "f49d93e036ccaf889c210ea075ccf009d104f4ee970c7183dd6040913573661c"
+      },
+      "metadata_ref": {
+        "path": "input/g3_reference_candidates_20261104/clayton_kershaw/kershaw_k02.json",
+        "sha256": "bf062519871aac85cacbd674f81c908ce872afe3dc9948ab3f71c3639e94eebb"
+      },
+      "frame_count": 329,
+      "fps_fraction": "60000/1001",
+      "max_new_detector_calls": 328,
+      "max_pose_calls": 329,
+      "candidate_status": "candidate",
+      "formal_promotion": false,
+      "output": "analysis_results/g3_kershaw_skeleton_20261105_01/K02"
+    },
+    {
+      "alias": "K03",
+      "pitch_id": "kershaw_k03",
+      "preparation_ref": {
+        "path": "analysis_results/g3_kershaw_preparation_20261104_01/K03/preparation.json",
+        "sha256": "ae9cdb8d1dde15d06da48e1361885db98b5ff33e422320caed1a805f848220b0"
+      },
+      "seed_ref": {
+        "path": "config/subject_seeds/kershaw_seeded_20261105/K03.json",
+        "sha256": "bc3ac85578acde137135b5002b385e4e31bdcc74cd1de9d0e1753f68fbf07e2a"
+      },
+      "source_video_ref": {
+        "path": "input/g3_reference_candidates_20261104/clayton_kershaw/kershaw_k03.mp4",
+        "sha256": "2af724595b21634911145070b27cd22ece8f452a1e8742cbb2deafeb33fdc4b7"
+      },
+      "metadata_ref": {
+        "path": "input/g3_reference_candidates_20261104/clayton_kershaw/kershaw_k03.json",
+        "sha256": "fae30f6225b16182e927172ba64325b9c4adc67d799a72742cc05c97464d1f70"
+      },
+      "frame_count": 323,
+      "fps_fraction": "60000/1001",
+      "max_new_detector_calls": 322,
+      "max_pose_calls": 323,
+      "candidate_status": "candidate",
+      "formal_promotion": false,
+      "output": "analysis_results/g3_kershaw_skeleton_20261105_01/K03"
+    },
+    {
+      "alias": "K04",
+      "pitch_id": "kershaw_k04",
+      "preparation_ref": {
+        "path": "analysis_results/g3_kershaw_preparation_20261104_01/K04/preparation.json",
+        "sha256": "2dfbff243d225bc277c42c7282dfdf1ac91c2cf8f89950142d47ad3baf5576ac"
+      },
+      "seed_ref": {
+        "path": "config/subject_seeds/kershaw_seeded_20261105/K04.json",
+        "sha256": "91e6882d33e5c9f72232c08a99ff23a1192ea08a86858289aa81c39e4e2101fd"
+      },
+      "source_video_ref": {
+        "path": "input/g3_reference_candidates_20261104/clayton_kershaw/kershaw_k04.mp4",
+        "sha256": "4695402b2e56f7b2285a62b290db58e588d96795ac98d5acd9c0dbb6aadc08ab"
+      },
+      "metadata_ref": {
+        "path": "input/g3_reference_candidates_20261104/clayton_kershaw/kershaw_k04.json",
+        "sha256": "e947c1e7548bbf2fdf95dd16b146a5f492c4d77ab10f1ab5b0cf00168de7fd66"
+      },
+      "frame_count": 305,
+      "fps_fraction": "60000/1001",
+      "max_new_detector_calls": 304,
+      "max_pose_calls": 305,
+      "candidate_status": "candidate",
+      "formal_promotion": false,
+      "output": "analysis_results/g3_kershaw_skeleton_20261105_01/K04"
+    },
+    {
+      "alias": "K05",
+      "pitch_id": "kershaw_k05",
+      "preparation_ref": {
+        "path": "analysis_results/g3_kershaw_preparation_20261104_01/K05/preparation.json",
+        "sha256": "c004eaaf749b605ff6fbb3f19a408275c460d383c2b8451bc06931366d565aea"
+      },
+      "seed_ref": {
+        "path": "config/subject_seeds/kershaw_seeded_20261105/K05.json",
+        "sha256": "e8ceaad2d854e713e799d71a326b908fe5fcbacb674989a73c23fa025393325b"
+      },
+      "source_video_ref": {
+        "path": "input/g3_reference_candidates_20261104/clayton_kershaw/kershaw_k05.mp4",
+        "sha256": "8dc22ee2309f0453dd2d1e22dfe440687613e1738827156d2f1e54153837f453"
+      },
+      "metadata_ref": {
+        "path": "input/g3_reference_candidates_20261104/clayton_kershaw/kershaw_k05.json",
+        "sha256": "1c9ce1d7a94f337904a952d9d4c0f743448306df58d04eb5794e048c6866b61c"
+      },
+      "frame_count": 323,
+      "fps_fraction": "60000/1001",
+      "max_new_detector_calls": 322,
+      "max_pose_calls": 323,
+      "candidate_status": "candidate",
+      "formal_promotion": false,
+      "output": "analysis_results/g3_kershaw_skeleton_20261105_01/K05"
+    }
+  ],
+  "parallel_independent_clips": 1,
+  "automatic_retries": false,
+  "max_new_detector_calls": 1697,
+  "max_pose_calls": 1702,
+  "formal_promotions": 0,
+  "human_overlay_acceptance_recorded": false
+}

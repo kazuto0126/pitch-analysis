@@ -1,0 +1,154 @@
+{
+  "schema_version": "seeded-skeleton-cohort-v1",
+  "status": "operator_confirmed",
+  "pitcher_id": "tarik_skubal",
+  "user_reply": "都正確",
+  "recorded_at_utc": "2026-11-05T03:14:12.562840Z",
+  "runtime_ref": {
+    "path": "config/seeded_skeleton_runtime.json",
+    "sha256": "842ede08119844684dbee3b49e3978af85e777f87b7cb785ba2a63209927ca80"
+  },
+  "sources": [
+    {
+      "alias": "S01",
+      "pitch_id": "skubal_s01",
+      "preparation_ref": {
+        "path": "analysis_results/g3_skubal_preparation_20261104_01/S01/preparation.json",
+        "sha256": "07e260f733970e7672147bcaf53d760ef52a6e7210760a2a5f1cd45fcfeb6b1e"
+      },
+      "seed_ref": {
+        "path": "config/subject_seeds/skubal_seeded_20261105/S01.json",
+        "sha256": "661f3edef38f90b2bc7edcb6c63d359259ab1c14b46151e3652c7f06f2db51de"
+      },
+      "source_video_ref": {
+        "path": "input/g3_reference_candidates_20261104/tarik_skubal/skubal_s01.mp4",
+        "sha256": "ecdb36281368cfab7b27a1cf6ba6040cafef6b9954d731bf42ade8b228ac7cd5"
+      },
+      "metadata_ref": {
+        "path": "input/g3_reference_candidates_20261104/tarik_skubal/skubal_s01.json",
+        "sha256": "c08007f76ad76658daabb85f8630b1d59b8920c15e89e37b1e8ad891f86a461a"
+      },
+      "frame_count": 154,
+      "fps_fraction": "30000/1001",
+      "max_new_detector_calls": 153,
+      "max_pose_calls": 154,
+      "candidate_status": "candidate",
+      "formal_promotion": false,
+      "output": "analysis_results/g3_skubal_skeleton_20261105_01/S01"
+    },
+    {
+      "alias": "S02",
+      "pitch_id": "skubal_s02",
+      "preparation_ref": {
+        "path": "analysis_results/g3_skubal_preparation_20261104_01/S02/preparation.json",
+        "sha256": "db4780c453ca3d001d36953bb3facd03b505170b62db9adc42be2efa66fe5e3d"
+      },
+      "seed_ref": {
+        "path": "config/subject_seeds/skubal_seeded_20261105/S02.json",
+        "sha256": "37865ab855ebef661848c1e1cdee40eb28a31966a53cbf8164c5e2dfac657cd1"
+      },
+      "source_video_ref": {
+        "path": "input/g3_reference_candidates_20261104/tarik_skubal/skubal_s02.mp4",
+        "sha256": "4a1ed11d2e7f5e02bb4e38e6e14ea8ad56e2156b8610b83c8ff1620da9bdb3a7"
+      },
+      "metadata_ref": {
+        "path": "input/g3_reference_candidates_20261104/tarik_skubal/skubal_s02.json",
+        "sha256": "517d3cd415c17fbd1b0e044b3a137b3d0429a3445270dee77a2df5f22860d9a2"
+      },
+      "frame_count": 221,
+      "fps_fraction": "30000/1001",
+      "max_new_detector_calls": 220,
+      "max_pose_calls": 221,
+      "candidate_status": "candidate",
+      "formal_promotion": false,
+      "output": "analysis_results/g3_skubal_skeleton_20261105_01/S02"
+    },
+    {
+      "alias": "S03",
+      "pitch_id": "skubal_s03",
+      "preparation_ref": {
+        "path": "analysis_results/g3_skubal_preparation_20261104_01/S03/preparation.json",
+        "sha256": "47932fee32f5efc5a3c83e5c67ae1c3104c9294a10b46448cc8f5d98141bebc6"
+      },
+      "seed_ref": {
+        "path": "config/subject_seeds/skubal_seeded_20261105/S03.json",
+        "sha256": "64c8ceb898400c1f90976a7ffb47a7c113d5f2fc440be7d4957c630e43b55065"
+      },
+      "source_video_ref": {
+        "path": "input/g3_reference_candidates_20261104/tarik_skubal/skubal_s03.mp4",
+        "sha256": "2d0601d810503214b016c83e2759ec4e525695ca07e7c4d52ace9cf952654aa0"
+      },
+      "metadata_ref": {
+        "path": "input/g3_reference_candidates_20261104/tarik_skubal/skubal_s03.json",
+        "sha256": "0b800e739065fa929647af0a56be7a37dd138133e045724574ca2fdc8f2a20db"
+      },
+      "frame_count": 185,
+      "fps_fraction": "30000/1001",
+      "max_new_detector_calls": 184,
+      "max_pose_calls": 185,
+      "candidate_status": "candidate",
+      "formal_promotion": false,
+      "output": "analysis_results/g3_skubal_skeleton_20261105_01/S03"
+    },
+    {
+      "alias": "S04",
+      "pitch_id": "skubal_s04",
+      "preparation_ref": {
+        "path": "analysis_results/g3_skubal_preparation_20261104_01/S04/preparation.json",
+        "sha256": "b2bd6263205be5a1eca247c027751147a3fad60b4ba67f392717d251483dc04c"
+      },
+      "seed_ref": {
+        "path": "config/subject_seeds/skubal_seeded_20261105/S04.json",
+        "sha256": "25a10be4cea82ef895fc40569e921f0a7ebb244c879b6a74ec050ee211eeb5f1"
+      },
+      "source_video_ref": {
+        "path": "input/g3_reference_candidates_20261104/tarik_skubal/skubal_s04.mp4",
+        "sha256": "1928d3739b9c3e27dd6c289eb7d3874497dcc3f04da3d96461eb923038ccff60"
+      },
+      "metadata_ref": {
+        "path": "input/g3_reference_candidates_20261104/tarik_skubal/skubal_s04.json",
+        "sha256": "88ce2b753491c23f4f8e61b345ca4d9fa8f7d931aab5b4c671cfb9a75317dcba"
+      },
+      "frame_count": 287,
+      "fps_fraction": "30000/1001",
+      "max_new_detector_calls": 286,
+      "max_pose_calls": 287,
+      "candidate_status": "candidate",
+      "formal_promotion": false,
+      "output": "analysis_results/g3_skubal_skeleton_20261105_01/S04"
+    },
+    {
+      "alias": "S05",
+      "pitch_id": "skubal_s05",
+      "preparation_ref": {
+        "path": "analysis_results/g3_skubal_preparation_20261104_01/S05/preparation.json",
+        "sha256": "6b3a52eecb96ca460fdefe4dae4f77af80732bd0e10f7f4261ad3ff4b832d9ab"
+      },
+      "seed_ref": {
+        "path": "config/subject_seeds/skubal_seeded_20261105/S05.json",
+        "sha256": "a30151cdba56b2f1891d25910b0e7d9b6a2e56479b26ef94644d92a07190c78e"
+      },
+      "source_video_ref": {
+        "path": "input/g3_reference_candidates_20261104/tarik_skubal/skubal_s05.mp4",
+        "sha256": "f069f42ac4458e0a3c611e9e3330d662238b9dcb2b9ab3a8d9d481b838b1b230"
+      },
+      "metadata_ref": {
+        "path": "input/g3_reference_candidates_20261104/tarik_skubal/skubal_s05.json",
+        "sha256": "28457eae04658ef927d9452d736a8b44a7a400337ad00d7a67b1fbb9caf26344"
+      },
+      "frame_count": 140,
+      "fps_fraction": "30000/1001",
+      "max_new_detector_calls": 139,
+      "max_pose_calls": 140,
+      "candidate_status": "candidate",
+      "formal_promotion": false,
+      "output": "analysis_results/g3_skubal_skeleton_20261105_01/S05"
+    }
+  ],
+  "parallel_independent_clips": 1,
+  "automatic_retries": false,
+  "max_new_detector_calls": 982,
+  "max_pose_calls": 987,
+  "formal_promotions": 0,
+  "human_overlay_acceptance_recorded": false
+}

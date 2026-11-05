@@ -2,7 +2,24 @@
 
 Updated: 2026-11-05 (Asia/Taipei)
 
-Latest G3 admission: HSU's "都正確" accepts Glasnow G03/G05/G06/G07/G08 complete
+Latest G3 output: HSU's "都正確" confirmed initial pitcher choices only:
+K01-K05=1/1/2/2/1;S01-S05=1/1/1/2/1. Ten sources ran once, two cohorts parallel
+with one worker each: Kershaw1702frames/1697new detector/1702pose, Skubal987frames/
+982new detector/987pose,ten saved frame0detections reused. All2689timeline frames
+and ten full H.264 overlays validated; no track breaks,missing,interpolation or
+automatic retries. Codex inspected12source/overlay pairs perclip,total120pairs,
+with no obvious whole-skeleton subject transfer in these samples. Every-frame
+identity/joint accuracy and HSU full-overlay acceptance remain unfilled.
+Combined review:analysis_results/g3_kershaw_skubal_review_20261105_01/index.html,
+40media/image links validated. Accepted native remains19clips/4086frames and
+bankv3 remains19sources/14ready/5excluded; old bound source/bank refs verified.
+No new model/policy/threshold/core/raw/GT changes or redundant fullsuite. Unknown
+Kershaw season staysnull; left throwing/right lead joints preserved. Next is
+complete-overlay review,then strict native admission; Yamamoto still needs one
+distinct fifth reference and completeness remains a formal release blocker.
+[Ten-clip execution and review evidence](dataset_selections/g3_kershaw_skubal_skeleton_20261105.json).
+
+Earlier G3 admission: HSU's "都正確" accepts Glasnow G03/G05/G06/G07/G08 complete
 overlays only; old G01/G02/G04 remain excluded. Strict native inputs retain1021
 raw frames/17357 landmark slots unchanged; clip-level acceptance is not pointGT.
 Accepted native total19clips/4086frames. Bankv3 has19sources/14ready/5excluded;
