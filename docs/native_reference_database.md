@@ -8,7 +8,7 @@ HSU明確回覆「1號框正確，繼續處理 p01」，已保存來源綁定的
 
 完整H.264／yuv420p、1280×720、60000/1001 FPS overlay與12格原片／骨架對照已生成。本機觀看頁位於analysis_results/g3_yamamoto_fifth_skeleton_20261105_01/review/index.html；4個資源引用有效，449格來源像素／時間及overlay時間皆核對，最大時間差9.094947017729282e-13 ms，第0格0／shift0。後處理新增推論0。RIGHT肩／肘／腕與LEFT髖／膝／踝各449格有座標、0缺值，僅表示模型座標可用性，可靠性仍unknown。[本輪骨架與覆核證據](dataset_selections/g3_yamamoto_fifth_skeleton_20261105.json)。
 
-HSU整片overlay接受尚未填，未接入accepted native或開發bank。新overlay與對照圖尚未公開上傳，待這次產物的明確核准；先前原片三附件公開授權不延伸為新骨架發布或接受。accepted仍29球／6775格、v4bank29來源／21有特徵／8排除，山本003保持排除；Phase2自動可靠性NOT_PASSED、MVP NOT_EVALUATED、完整性及未發布bank阻斷保持。既有來源、core、模型／政策與GT保持，未重跑suite。
+HSU整片overlay接受尚未填，未接入accepted native或開發bank。HSU後續選擇「不上傳，改用電腦本機觀看」，新overlay與對照圖採本機覆核；此選擇不代表整片骨架接受。accepted仍29球／6775格、v4bank29來源／21有特徵／8排除，山本003保持排除；Phase2自動可靠性NOT_PASSED、MVP NOT_EVALUATED、完整性及未發布bank阻斷保持。既有來源、core、模型／政策與GT保持，未重跑suite。
 
 ## 前一檢查點：山本Y01來源接受，首格待人工選投手
 

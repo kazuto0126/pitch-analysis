@@ -2,7 +2,7 @@
 
 更新：2026-11-05（台灣）。[唯一主計畫與下一步](PROJECT_PLAN.md)；[既有描述性成果](MOTION_ANALYSIS_V1.md)；[完整歷史紀錄](current_status.md)。
 
-**11/5最新：山本Y01完整骨架已產生，等待整片覆核。** HSU回覆「1號框正確，繼續處理 p01」後，固定流程各格執行一次，共449格／448次新人物偵測／449次pose，首格重用，447.184秒。追蹤seeded1／linked448，中斷／missing／插值0；完整H.264 overlay、12格對照及本機觀看頁完成，449格來源像素與時間核對，4個頁面資源引用有效，後處理推論0。這是技術紀錄，HSU尚未接受整片骨架；新overlay及對照圖待明確公開上傳核准，未借用原片三附件授權。accepted仍29球／6775格、v4bank29來源／21有特徵／8排除，003排除、Phase2／MVP與發佈阻斷保持。既有來源、core、模型／政策及GT不變，未重跑suite。[骨架結果與待覆核範圍](dataset_selections/g3_yamamoto_fifth_skeleton_20261105.json)。
+**11/5最新：山本Y01完整骨架已產生，等待整片覆核。** HSU回覆「1號框正確，繼續處理 p01」後，固定流程各格執行一次，共449格／448次新人物偵測／449次pose，首格重用，447.184秒。追蹤seeded1／linked448，中斷／missing／插值0；完整H.264 overlay、12格對照及本機觀看頁完成，449格來源像素與時間核對，4個頁面資源引用有效，後處理推論0。這是技術紀錄，HSU尚未接受整片骨架；HSU後續選擇「不上傳，改用電腦本機觀看」，這兩份新附件改採本機覆核。accepted仍29球／6775格、v4bank29來源／21有特徵／8排除，003排除、Phase2／MVP與發佈阻斷保持。既有來源、core、模型／政策及GT不變，未重跑suite。[骨架結果與待覆核範圍](dataset_selections/g3_yamamoto_fifth_skeleton_20261105.json)。
 
 **11/5前一檢查點：山本Y01來源接受，14個首格候選待選。** HSU在p01原片與明確條件清單後回覆「正確」，七項來源覆核各記一筆pass，獨立不重複確認另存；p01→Y01／yamamoto_y01。依覆核建立合法pitch-input-v1工作副本，前一pending紀錄另行封存，原MP4／JSON／provenance／timeline保持。既有prepare成功：449格、首格人物偵測1次完成、pose0、seed未選，狀態awaiting_operator_seed。下步只待HSU確認候選圖1號投手初始化，再依固定流程處理單球並重用首格；尚未跑整片骨架。accepted仍29球／6775格、v4bank29來源／21有特徵／8排除，003排除、Phase2／MVP及發佈阻斷保持。未改核心、raw或GT，未重跑suite。[來源接受與首格證據](dataset_selections/g3_yamamoto_fifth_source_acceptance_20261105.json)。
 

@@ -1,0 +1,25 @@
+{
+  "schema_version": "review-delivery-preference-v1",
+  "reviewer": "HSU",
+  "recorded_at_utc": "2026-11-05T11:12:51.777270+00:00",
+  "raw_answer": "不上傳，改用電腦本機觀看",
+  "scope": "Only newly generated Y01 overlay and source/overlay comparison image.",
+  "delivery_mode": "local_computer",
+  "public_upload_status": "declined_by_user",
+  "assets": [
+    {
+      "path": "analysis_results/g3_yamamoto_fifth_skeleton_20261105_01/mobile/yamamoto_y01_overlay.mp4",
+      "sha256": "a2988214a192562670cf589655650d58212fea40f15680a5e9e385374b04edcb"
+    },
+    {
+      "path": "analysis_results/g3_yamamoto_fifth_skeleton_20261105_01/mobile/yamamoto_y01_comparison.jpg",
+      "sha256": "6fbad4ccebaae641dc22ebc075ee95195b31a11e73aea07ce1dec0eb3c2c7db4"
+    }
+  ],
+  "local_review_page_ref": {
+    "path": "analysis_results/g3_yamamoto_fifth_skeleton_20261105_01/review/index.html",
+    "sha256": "6795d76d47e46e131a37accb10526e98a41e1b2265bc14fbed3d9057daedb270"
+  },
+  "human_overlay_acceptance": null,
+  "new_inference_calls": 0
+}

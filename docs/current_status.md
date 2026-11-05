@@ -11,9 +11,8 @@ and local review page are ready. All 449 source pixel/time and overlay-time
 records were verified with zero-origin timestamps and no shift; all 4 page
 resource references resolve. Postprocessing performed no new inference.
 The seed confirmation does not grant whole-overlay acceptance; HSU review is
-still pending, with no native admission or bank update. The new overlay and
-comparison sheet have not been publicly uploaded and need explicit approval;
-the original three-attachment authorization does not cover these new outputs.
+still pending, with no native admission or bank update. HSU then selected "不上傳，改用電腦本機觀看": the new overlay and comparison
+sheet use local-computer review. This delivery choice does not accept the skeleton.
 Accepted native remains 29 clips / 6775 frames and v4 bank remains 29 / 21 / 8.
 Yamamoto 003, Phase 2 automatic reliability, MVP and all release blockers remain
 unchanged. Existing sources, core, models/policies and GT are unchanged; no
