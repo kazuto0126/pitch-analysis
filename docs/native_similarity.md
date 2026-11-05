@@ -48,6 +48,8 @@ CLI只有對應的中間步驟完成時退出0，其餘退出1，JSON保留實�
 
 ## G2 比較與結果基線完成（2026-10-30）
 
+2026-11-05資料更新：Glasnow五球已獲HSU整片接受，新增config/native_similarity/development_references_v3_glasnow_20261105.json；bank位於analysis_results/g3_glasnow_admission_20261105_01/development_bank/。共19來源／14有特徵／5排除；Glasnow G03／G05／G08可比較，G06／G07多窗口排除。保存右投query首次對齊三位右投共10球，中位工程距離為山本0.27470035119479386（3球）、大谷0.5016436902508011（4球）、Glasnow0.4731811117367792（3球）；山本／大谷原數值及各組分母保持。底層numerical_coverage_status=compared，對外仍development_diagnostic、ranking=null，完整性未解與bank未發布的阻斷保持。這不是已驗收的相似度或產品排名；未改方法、補人工事件或重跑模型。[接受與比較證據](dataset_selections/g3_glasnow_admission_20261105.json)。
+
 2026-11-04資料更新：Snell五球已獲HSU整片接受，新config為config/native_similarity/development_references_v2_snell_20261104.json；bank位於analysis_results/g3_snell_admission_20261104_01/development_bank/。14來源中11有特徵／3排除，Snell4有特徵、N03因多窗口排除。保存左投query與四球對齊，中位工程距離0.29409971523662265；尚缺兩位左投參考，產品排名為null，不當相似度百分比。原方法、舊九球特徵及右投距離不變，沒有新推論、調參或人工事件。canonical source_video_id仍null，已知供片sourceID／原時間另由來源綁定sidecar保存，不冒充session。[本輪接受與比較證據](dataset_selections/g3_snell_admission_20261104.json)。
 
 使用者已核准比較與六人庫先行，完整性保留為正式發佈阻斷項。G2技術基線完成不代表相似度準確性或MVP驗收通過。

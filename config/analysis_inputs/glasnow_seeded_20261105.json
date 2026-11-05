@@ -1,0 +1,234 @@
+{
+  "schema_version": "native-analysis-input-cohort-v1",
+  "scope": "g3_accepted_native_data_access",
+  "pitcher_id": "tyler_glasnow",
+  "status": "human_overlay_accepted_5_of_5",
+  "source_frames": 1021,
+  "source_mapping_ref": {
+    "path": "analysis_results/g3_glasnow_admission_20261105_01/source_mapping.json",
+    "sha256": "15a17960c40aa0215e6c647845a40f54d2eee6555dac0523734eacd98f6586f9"
+  },
+  "review_ref": {
+    "path": "annotations/skeleton_reviews/HSU_20261105/glasnow_shared_skeleton_acceptance.json",
+    "sha256": "35398888b64946c47b856eab846548f9595c4897cbac26eeada35b0c201dac7d"
+  },
+  "sources": [
+    {
+      "alias": "G03",
+      "pitch_id": "glasnow_g03",
+      "frame_count": 350,
+      "candidate_status": "candidate",
+      "native_dir": "analysis_results/g3_glasnow_skeleton_20261104_01/G03/rtmpose/glasnow_g03",
+      "analysis_input_ref": {
+        "path": "analysis_results/g3_glasnow_native_input_20261105_01/G03/native_analysis_input.json",
+        "sha256": "a2221a190165c81a18147d26535d70356e9823d321c5720b08a35a6aac833cdc"
+      },
+      "usage_summary_ref": {
+        "path": "analysis_results/g3_glasnow_native_input_20261105_01/G03/usage_summary.json",
+        "sha256": "2ce3e1b14bb9aa0bd9d041f8a8a1686549691dde32a172f0760fae840facb19d"
+      },
+      "review_ref": {
+        "path": "annotations/skeleton_reviews/HSU_20261105/glasnow_shared_skeleton_acceptance.json",
+        "sha256": "35398888b64946c47b856eab846548f9595c4897cbac26eeada35b0c201dac7d"
+      },
+      "metadata_ref": {
+        "path": "input/g3_reference_candidates_20261104/tyler_glasnow/glasnow_g03.json",
+        "sha256": "2cc1a50dd1920c09aa57950525b16ed126aa9019ac0f9e41d53568474606ddbe"
+      },
+      "source_video_ref": {
+        "path": "input/g3_reference_candidates_20261104/tyler_glasnow/glasnow_g03.mp4",
+        "sha256": "40198e425325371d98d0b42be493c95319549f6c9c77bf0a0a697896f0aa4774"
+      },
+      "native_manifest_ref": {
+        "path": "analysis_results/g3_glasnow_skeleton_20261104_01/G03/rtmpose/glasnow_g03/native_pose_manifest.json",
+        "sha256": "39cd2b49080d5f13d46ea03c4aa393e0f4e02b29695ec4050d41c60729a1f15a"
+      },
+      "native_keypoints_ref": {
+        "path": "analysis_results/g3_glasnow_skeleton_20261104_01/G03/rtmpose/glasnow_g03/native_keypoints.jsonl",
+        "sha256": "8297121415c47ace3c5821683db57094c8b286d8d99fc7978376edea8be84c37"
+      },
+      "track_ref": {
+        "path": "analysis_results/g3_glasnow_skeleton_20261104_01/G03/subject_track.jsonl",
+        "sha256": "3534be467580942a432b40351029396261a9d1390956ac22c2445eb894124310"
+      },
+      "overlay_ref": {
+        "path": "analysis_results/g3_glasnow_skeleton_20261104_01/G03/rtmpose/glasnow_g03/overlay_native.mp4",
+        "sha256": "9ff2973f5115b3b152969ec534f9df4e81fd56f41c5993f612d2af36fe01285f"
+      }
+    },
+    {
+      "alias": "G05",
+      "pitch_id": "glasnow_g05",
+      "frame_count": 122,
+      "candidate_status": "candidate",
+      "native_dir": "analysis_results/g3_glasnow_skeleton_20261104_01/G05/rtmpose/glasnow_g05",
+      "analysis_input_ref": {
+        "path": "analysis_results/g3_glasnow_native_input_20261105_01/G05/native_analysis_input.json",
+        "sha256": "6a6daeb0c8234cb7489c303b3b30a9ff1dc16c5db879df8a6eb8e462804f7b39"
+      },
+      "usage_summary_ref": {
+        "path": "analysis_results/g3_glasnow_native_input_20261105_01/G05/usage_summary.json",
+        "sha256": "78f6bfa250cfec1dc782b9e319d3b5e55a21a0162aac7e35120f4edd7fc49a89"
+      },
+      "review_ref": {
+        "path": "annotations/skeleton_reviews/HSU_20261105/glasnow_shared_skeleton_acceptance.json",
+        "sha256": "35398888b64946c47b856eab846548f9595c4897cbac26eeada35b0c201dac7d"
+      },
+      "metadata_ref": {
+        "path": "input/g3_reference_candidates_20261104/tyler_glasnow/glasnow_g05.json",
+        "sha256": "ddc9ce1cb321416e529d4e3331e892cf98fed5067907aa088067b74f35848adc"
+      },
+      "source_video_ref": {
+        "path": "input/g3_reference_candidates_20261104/tyler_glasnow/glasnow_g05.mp4",
+        "sha256": "005c75db7802ef0e9e300e21b50da696eba4dc34e485f3dcc40ffe07fb8d949c"
+      },
+      "native_manifest_ref": {
+        "path": "analysis_results/g3_glasnow_skeleton_20261104_01/G05/rtmpose/glasnow_g05/native_pose_manifest.json",
+        "sha256": "b2a4925627f8f312786df6643a2bbebe2f60a9dd28bd38321d5e64312d928304"
+      },
+      "native_keypoints_ref": {
+        "path": "analysis_results/g3_glasnow_skeleton_20261104_01/G05/rtmpose/glasnow_g05/native_keypoints.jsonl",
+        "sha256": "a7b04f5e9098039b11bced16b7d63d1940ac88d9e97e2ca5f67d4ffbf5d87fdd"
+      },
+      "track_ref": {
+        "path": "analysis_results/g3_glasnow_skeleton_20261104_01/G05/subject_track.jsonl",
+        "sha256": "2ebb1b41b294aaf8723126d741a118ef63f66bab24acb20aa55b4142d7b95dbd"
+      },
+      "overlay_ref": {
+        "path": "analysis_results/g3_glasnow_skeleton_20261104_01/G05/rtmpose/glasnow_g05/overlay_native.mp4",
+        "sha256": "04178c4ed82b0495644314766c3a9e9c1fd67550f0c90587ef85cb025a2b8fcf"
+      }
+    },
+    {
+      "alias": "G06",
+      "pitch_id": "glasnow_g06",
+      "frame_count": 164,
+      "candidate_status": "candidate",
+      "native_dir": "analysis_results/g3_glasnow_spares_skeleton_20261105_01/G06/rtmpose/glasnow_g06",
+      "analysis_input_ref": {
+        "path": "analysis_results/g3_glasnow_native_input_20261105_01/G06/native_analysis_input.json",
+        "sha256": "3df227614d2cc7e7853381965191b5b0d237d218d2167c4858daa938d2818433"
+      },
+      "usage_summary_ref": {
+        "path": "analysis_results/g3_glasnow_native_input_20261105_01/G06/usage_summary.json",
+        "sha256": "8a75328f30df8151e64b0228ec893b10cd307262e2486cdf64da297401b79cb3"
+      },
+      "review_ref": {
+        "path": "annotations/skeleton_reviews/HSU_20261105/glasnow_shared_skeleton_acceptance.json",
+        "sha256": "35398888b64946c47b856eab846548f9595c4897cbac26eeada35b0c201dac7d"
+      },
+      "metadata_ref": {
+        "path": "input/g3_reference_candidates_20261104/tyler_glasnow_spares/glasnow_g06.json",
+        "sha256": "4148139d524396f40b577f54eded41d5dc5482930cf4c01b35f493efbcd098c8"
+      },
+      "source_video_ref": {
+        "path": "input/g3_reference_candidates_20261104/tyler_glasnow_spares/glasnow_g06.mp4",
+        "sha256": "17f45332f1bdf56ecd83a11d13439b606ad4c9a78080b64c9e155d0c4187d760"
+      },
+      "native_manifest_ref": {
+        "path": "analysis_results/g3_glasnow_spares_skeleton_20261105_01/G06/rtmpose/glasnow_g06/native_pose_manifest.json",
+        "sha256": "325c0863ad1e48542e3ddcb5b069212d572405977abeafb67a0b070a4d0b3ba8"
+      },
+      "native_keypoints_ref": {
+        "path": "analysis_results/g3_glasnow_spares_skeleton_20261105_01/G06/rtmpose/glasnow_g06/native_keypoints.jsonl",
+        "sha256": "a457f1a568ada4994610dcc4b6bd365a72a8d76280dc503f0cd318dc2a8625a3"
+      },
+      "track_ref": {
+        "path": "analysis_results/g3_glasnow_spares_skeleton_20261105_01/G06/subject_track.jsonl",
+        "sha256": "814c104d9b72f02528ebe80b24b594bfff123ccc9f37ea60ffc8f10dd90f5ee9"
+      },
+      "overlay_ref": {
+        "path": "analysis_results/g3_glasnow_spares_skeleton_20261105_01/G06/rtmpose/glasnow_g06/overlay_native.mp4",
+        "sha256": "45cfe6e89fc1c758468b56e50fd0e387f5efb8fca5156b53ec97b46b051371c1"
+      }
+    },
+    {
+      "alias": "G07",
+      "pitch_id": "glasnow_g07",
+      "frame_count": 215,
+      "candidate_status": "candidate",
+      "native_dir": "analysis_results/g3_glasnow_spares_skeleton_20261105_01/G07/rtmpose/glasnow_g07",
+      "analysis_input_ref": {
+        "path": "analysis_results/g3_glasnow_native_input_20261105_01/G07/native_analysis_input.json",
+        "sha256": "86e699262866443991cafbad01572f1294702aebdd33b8143dedbf24a37f068d"
+      },
+      "usage_summary_ref": {
+        "path": "analysis_results/g3_glasnow_native_input_20261105_01/G07/usage_summary.json",
+        "sha256": "317c66c1d12015d0a85d4123bb341d6cab4571ae878ecaa87fef9644181281ab"
+      },
+      "review_ref": {
+        "path": "annotations/skeleton_reviews/HSU_20261105/glasnow_shared_skeleton_acceptance.json",
+        "sha256": "35398888b64946c47b856eab846548f9595c4897cbac26eeada35b0c201dac7d"
+      },
+      "metadata_ref": {
+        "path": "input/g3_reference_candidates_20261104/tyler_glasnow_spares/glasnow_g07.json",
+        "sha256": "c97d58052775e2a63639cc07d79f88b2ec704abbc21b417a82df12314cb28687"
+      },
+      "source_video_ref": {
+        "path": "input/g3_reference_candidates_20261104/tyler_glasnow_spares/glasnow_g07.mp4",
+        "sha256": "eab39e3c0a4b754de4f0a46f68904d098cea82920e4f544442fca1160cbe227c"
+      },
+      "native_manifest_ref": {
+        "path": "analysis_results/g3_glasnow_spares_skeleton_20261105_01/G07/rtmpose/glasnow_g07/native_pose_manifest.json",
+        "sha256": "55b2a6bce2d1be4a0f3e3dc3a82e3db6d5489e140a0407cc85165639f803f403"
+      },
+      "native_keypoints_ref": {
+        "path": "analysis_results/g3_glasnow_spares_skeleton_20261105_01/G07/rtmpose/glasnow_g07/native_keypoints.jsonl",
+        "sha256": "a878e7f6ed526510bd7ddfc56cd2756a44341d7568ed0d424754a2067cf4df02"
+      },
+      "track_ref": {
+        "path": "analysis_results/g3_glasnow_spares_skeleton_20261105_01/G07/subject_track.jsonl",
+        "sha256": "7d9ec1a978e5724b6e1d1cc55ea6c6a2ba59a76bbf98131d8e675c058a54f4f8"
+      },
+      "overlay_ref": {
+        "path": "analysis_results/g3_glasnow_spares_skeleton_20261105_01/G07/rtmpose/glasnow_g07/overlay_native.mp4",
+        "sha256": "c04a066737d6ef1ae24769e6aca210a28557e53e56af918915fa73d2679cf1e1"
+      }
+    },
+    {
+      "alias": "G08",
+      "pitch_id": "glasnow_g08",
+      "frame_count": 170,
+      "candidate_status": "candidate",
+      "native_dir": "analysis_results/g3_glasnow_spares_skeleton_20261105_01/G08/rtmpose/glasnow_g08",
+      "analysis_input_ref": {
+        "path": "analysis_results/g3_glasnow_native_input_20261105_01/G08/native_analysis_input.json",
+        "sha256": "74bd7ba28cf7f7e64dd0720e0ec30d89f4f398c9bc1e793a69449dd8a1f8c95c"
+      },
+      "usage_summary_ref": {
+        "path": "analysis_results/g3_glasnow_native_input_20261105_01/G08/usage_summary.json",
+        "sha256": "d11252ba2ab15eb4c01957e2c10efd9b9886fb83fa2728094879e37e2b3681c0"
+      },
+      "review_ref": {
+        "path": "annotations/skeleton_reviews/HSU_20261105/glasnow_shared_skeleton_acceptance.json",
+        "sha256": "35398888b64946c47b856eab846548f9595c4897cbac26eeada35b0c201dac7d"
+      },
+      "metadata_ref": {
+        "path": "input/g3_reference_candidates_20261104/tyler_glasnow_spares/glasnow_g08.json",
+        "sha256": "7451730ded41ea7921155f5824724db77da6330d93c0d3cecdd3d2b794398c1c"
+      },
+      "source_video_ref": {
+        "path": "input/g3_reference_candidates_20261104/tyler_glasnow_spares/glasnow_g08.mp4",
+        "sha256": "beac7ed02e8bad6c736eb900c746c74772eda188b2f34c13bcdc1d35b31318cf"
+      },
+      "native_manifest_ref": {
+        "path": "analysis_results/g3_glasnow_spares_skeleton_20261105_01/G08/rtmpose/glasnow_g08/native_pose_manifest.json",
+        "sha256": "915bd71e847076473a41b10ede305e2ef03cbd7eccfa1e922046d83101ab5127"
+      },
+      "native_keypoints_ref": {
+        "path": "analysis_results/g3_glasnow_spares_skeleton_20261105_01/G08/rtmpose/glasnow_g08/native_keypoints.jsonl",
+        "sha256": "bb1c1b2d5c0b7dba00cc6d5e43648f96857456793897d532919b31d962ab1a50"
+      },
+      "track_ref": {
+        "path": "analysis_results/g3_glasnow_spares_skeleton_20261105_01/G08/subject_track.jsonl",
+        "sha256": "8c4680dd98d4df87f124771cbec7f2f61d718076c0b465a1504ced3c8d068c9c"
+      },
+      "overlay_ref": {
+        "path": "analysis_results/g3_glasnow_spares_skeleton_20261105_01/G08/rtmpose/glasnow_g08/overlay_native.mp4",
+        "sha256": "f72e42eedf0d29b3335b56fa1653ff9dc0223f30fbacb63e4b5ee11d61ee8137"
+      }
+    }
+  ],
+  "new_inference_calls": 0,
+  "formal_release": false
+}

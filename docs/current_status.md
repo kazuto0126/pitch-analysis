@@ -2,7 +2,20 @@
 
 Updated: 2026-11-05 (Asia/Taipei)
 
-Latest G3 output: user replied "繼續" immediately after the proposed G06=1/G07=5/
+Latest G3 admission: HSU's "都正確" accepts Glasnow G03/G05/G06/G07/G08 complete
+overlays only; old G01/G02/G04 remain excluded. Strict native inputs retain1021
+raw frames/17357 landmark slots unchanged; clip-level acceptance is not pointGT.
+Accepted native total19clips/4086frames. Bankv3 has19sources/14ready/5excluded;
+GlasnowG03/G05/G08ready,G06/G07excluded for multiple activity windows unchanged.
+Saved right query now alignsYamamoto3/Ohtani4/Glasnow3references across all6groups,
+first three-right-pitcher numerical coverage; oldYamamoto/Ohtani distances/counts
+unchanged. Ranking/productsuccess/formalrelease remain disabled; G1 completeness
+and unreleasedbank blockers remain. No new inference,track replay,pointGT,formal
+material promotion or core/model/threshold/raw/GT changes; no redundant fullsuite.
+Kershaw/Skubal10clips await operator seeds; Yamamoto still needs a distinct fifth.
+[Acceptance and comparison evidence](dataset_selections/g3_glasnow_admission_20261105.json).
+
+Earlier G3 output: user replied "繼續" immediately after the proposed G06=1/G07=5/
 G08=3 initial-box configuration. Raw instruction and operational interpretation
 are preserved; this is not whole-overlay acceptance or pointwise GT.
 The3 spares ran once:549frames,546new detector calls,549pose calls,3saved frame0

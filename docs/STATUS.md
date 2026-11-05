@@ -2,7 +2,7 @@
 
 更新：2026-11-05（台灣）。[唯一主計畫與下一步](PROJECT_PLAN.md)；[既有描述性成果](MOTION_ANALYSIS_V1.md)；[完整歷史紀錄](current_status.md)。
 
-**11/5最新：Glasnow三備選已完成，五球合併等待覆核。** 依初始化提案後的「繼續」指令使用G06＝1／G07＝5／G08＝3，各跑一次共549格、546次新人物偵測／549次pose；三球皆無追蹤中斷／missing，未重試或改門檻。沿用G03／G05後，五球共1021格已整理完整overlay；新三球各抽看12格未見明顯整體換人，仍待HSU整片接受，不轉成逐點GT。舊三球21份問題輸出及Snell開發bank SHA保持。已接受native仍14球／3065格，Kershaw／Skubal十球待選框，正式提升0，完整性仍阻擋發布。產品碼／模型／raw／GT保持，未重跑相同suite。[最新進度](native_reference_database.md)／[本輪證據](dataset_selections/g3_glasnow_spares_skeleton_20261105.json)。
+**11/5最新：Glasnow五球人工接受，已接入新版開發庫。** HSU「都正確」保存為G03／G05／G06／G07／G08整片定性接受，1021原格／17357關節槽逐值保持，沒有新增逐點GT或推論。已接受native共19球／4086格；bank v3有19來源／14有特徵／5排除，Glasnow G06／G07因多活動窗口排除，G03／G05／G08可比較。右投保存query首次與三位投手共10球對齊，舊山本／大谷數字不變；產品排名與正式發布仍關閉。Kershaw／Skubal十球待選框，山本仍缺第五顆，完整性仍阻擋發布。產品碼／模型／門檻／raw／GT保持，未重跑相同suite。[最新進度](native_reference_database.md)／[接受與比較證據](dataset_selections/g3_glasnow_admission_20261105.json)。
 
 **11/4最新：Snell五球人工接受，已接入分析與開發庫。** HSU「都正確」只記N01–N05整片定性接受，904原格／15368關節槽原值保持，逐點可靠性仍unknown。新bank14來源／11有特徵／3排除；Snell4球可比較，N03因多個活動窗口排除，規則不變。保存左投query首次與四球對齊，中位工程距離0.29409971523662265，僅1／3左投參考、排名關閉；右投原距離／各組分母不變。這輪推論0，已接受native共14球／3065格，正式六人庫未發布。其餘13球待選框、Glasnow舊問題與G03／G05待覆核保持，產品碼／模型／門檻／raw／GT不變，未重跑相同suite。[目前G3進度](native_reference_database.md)／[接受與比較證據](dataset_selections/g3_snell_admission_20261104.json)。
 
