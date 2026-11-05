@@ -1,0 +1,234 @@
+{
+  "schema_version": "native-analysis-input-cohort-v1",
+  "scope": "g3_accepted_native_data_access",
+  "pitcher_id": "blake_snell",
+  "status": "human_overlay_accepted_5_of_5",
+  "source_frames": 904,
+  "source_mapping_ref": {
+    "path": "input/g3_reference_candidates_20261104/blake_snell/source_mapping.json",
+    "sha256": "1894dc6b5e4961461ca51bde5325c6bcaf79b2312d1b1c4f3d28d7318dd3e595"
+  },
+  "review_ref": {
+    "path": "annotations/skeleton_reviews/HSU_20261104/snell_shared_skeleton_acceptance.json",
+    "sha256": "b7dcdf4d8c8b47b20d5002ed76280b3ab80dee30e0acbf9475a7812be0e57044"
+  },
+  "sources": [
+    {
+      "alias": "N01",
+      "pitch_id": "snell_n01",
+      "frame_count": 182,
+      "candidate_status": "candidate",
+      "native_dir": "analysis_results/g3_snell_skeleton_20261104_01/N01/rtmpose/snell_n01",
+      "analysis_input_ref": {
+        "path": "analysis_results/g3_snell_native_input_20261104_01/N01/native_analysis_input.json",
+        "sha256": "57a9f656c43f05e0188952f373f809266e46967ff91f686f919eb8314439d8f4"
+      },
+      "usage_summary_ref": {
+        "path": "analysis_results/g3_snell_native_input_20261104_01/N01/usage_summary.json",
+        "sha256": "8d098045dbcda24450dd7eb2d6b2c553bc06b3529e4c0f4d839ae20ac11fe7e7"
+      },
+      "review_ref": {
+        "path": "annotations/skeleton_reviews/HSU_20261104/snell_shared_skeleton_acceptance.json",
+        "sha256": "b7dcdf4d8c8b47b20d5002ed76280b3ab80dee30e0acbf9475a7812be0e57044"
+      },
+      "metadata_ref": {
+        "path": "input/g3_reference_candidates_20261104/blake_snell/snell_n01.json",
+        "sha256": "abfec8d8debcd09a7ac937347c9543bc561a3a0209d469664020a4af1e4f734b"
+      },
+      "source_video_ref": {
+        "path": "input/g3_reference_candidates_20261104/blake_snell/snell_n01.mp4",
+        "sha256": "c6d8e2caf92a65ebf04dcf2030b7492d4abec5e5b21139235e92fa6b5783c373"
+      },
+      "native_manifest_ref": {
+        "path": "analysis_results/g3_snell_skeleton_20261104_01/N01/rtmpose/snell_n01/native_pose_manifest.json",
+        "sha256": "e89ef5168c53eccbc6a889325fb033d5699601bec1efea008ebb00d6e0591c48"
+      },
+      "native_keypoints_ref": {
+        "path": "analysis_results/g3_snell_skeleton_20261104_01/N01/rtmpose/snell_n01/native_keypoints.jsonl",
+        "sha256": "e9175ada6813929a8d2c1a592a9409b2bcac1c2f2d615a3b1276efbafb7d5a2f"
+      },
+      "track_ref": {
+        "path": "analysis_results/g3_snell_skeleton_20261104_01/N01/subject_track.jsonl",
+        "sha256": "16ee4c059314c1147e6d43a0e0b2882f81964112920e7182b8537077b7d92476"
+      },
+      "overlay_ref": {
+        "path": "analysis_results/g3_snell_skeleton_20261104_01/N01/rtmpose/snell_n01/overlay_native.mp4",
+        "sha256": "f69099fe2ce9bfdd1af8473a2815bbefe0cf6d06128763c1716cde83feaa1eff"
+      }
+    },
+    {
+      "alias": "N02",
+      "pitch_id": "snell_n02",
+      "frame_count": 185,
+      "candidate_status": "candidate",
+      "native_dir": "analysis_results/g3_snell_skeleton_20261104_01/N02/rtmpose/snell_n02",
+      "analysis_input_ref": {
+        "path": "analysis_results/g3_snell_native_input_20261104_01/N02/native_analysis_input.json",
+        "sha256": "7826e783e8812847d6631f1a6c2642d0b887089aaab73597efadca92e56c31b3"
+      },
+      "usage_summary_ref": {
+        "path": "analysis_results/g3_snell_native_input_20261104_01/N02/usage_summary.json",
+        "sha256": "ca34ec692228d54712c427abcab371e4268dc50b53c403e85ad689d1c646cd22"
+      },
+      "review_ref": {
+        "path": "annotations/skeleton_reviews/HSU_20261104/snell_shared_skeleton_acceptance.json",
+        "sha256": "b7dcdf4d8c8b47b20d5002ed76280b3ab80dee30e0acbf9475a7812be0e57044"
+      },
+      "metadata_ref": {
+        "path": "input/g3_reference_candidates_20261104/blake_snell/snell_n02.json",
+        "sha256": "dbb355ed8e41c1fd62a471a52654a84449b90664d07afec749512fbbf50a2edd"
+      },
+      "source_video_ref": {
+        "path": "input/g3_reference_candidates_20261104/blake_snell/snell_n02.mp4",
+        "sha256": "7a0de83fa13bd27ab2633124ea7648dcb90977487ae9653c4114da389ac1a645"
+      },
+      "native_manifest_ref": {
+        "path": "analysis_results/g3_snell_skeleton_20261104_01/N02/rtmpose/snell_n02/native_pose_manifest.json",
+        "sha256": "434e3a98069cd14b118d885f6da60a943ccd7dc666f7ccb6679c5e8c8d1b5cd1"
+      },
+      "native_keypoints_ref": {
+        "path": "analysis_results/g3_snell_skeleton_20261104_01/N02/rtmpose/snell_n02/native_keypoints.jsonl",
+        "sha256": "6e19d8b045ea72f5ee784b9498dfcaa4f0fa709eea031fb477b3265c15719e52"
+      },
+      "track_ref": {
+        "path": "analysis_results/g3_snell_skeleton_20261104_01/N02/subject_track.jsonl",
+        "sha256": "ac91145392a4de98aae7e8f6c27c6077c57a69640be5ff689ba581e8ddd64103"
+      },
+      "overlay_ref": {
+        "path": "analysis_results/g3_snell_skeleton_20261104_01/N02/rtmpose/snell_n02/overlay_native.mp4",
+        "sha256": "e498e8ed2d0e96e0d1a6ce36370510e3faafc448ad07007b270d2a6497f7148f"
+      }
+    },
+    {
+      "alias": "N03",
+      "pitch_id": "snell_n03",
+      "frame_count": 221,
+      "candidate_status": "candidate",
+      "native_dir": "analysis_results/g3_snell_skeleton_20261104_01/N03/rtmpose/snell_n03",
+      "analysis_input_ref": {
+        "path": "analysis_results/g3_snell_native_input_20261104_01/N03/native_analysis_input.json",
+        "sha256": "6669791078e8d8b13ed14eccc9b257af988f8e7853f2a3d458ea2923b8b2244d"
+      },
+      "usage_summary_ref": {
+        "path": "analysis_results/g3_snell_native_input_20261104_01/N03/usage_summary.json",
+        "sha256": "6c7ee6a6ce9cb00d7c133620d3886ece4a7314576ef619dce14484b4794431a6"
+      },
+      "review_ref": {
+        "path": "annotations/skeleton_reviews/HSU_20261104/snell_shared_skeleton_acceptance.json",
+        "sha256": "b7dcdf4d8c8b47b20d5002ed76280b3ab80dee30e0acbf9475a7812be0e57044"
+      },
+      "metadata_ref": {
+        "path": "input/g3_reference_candidates_20261104/blake_snell/snell_n03.json",
+        "sha256": "c1dfee5242ff426437eb824000a70a7e025b3ab0ac724570050b8b29dbfdc28e"
+      },
+      "source_video_ref": {
+        "path": "input/g3_reference_candidates_20261104/blake_snell/snell_n03.mp4",
+        "sha256": "285f715a8d4310bb8afac8ea452cdf1b49b5acf92304d9c6daed23daa1b819d3"
+      },
+      "native_manifest_ref": {
+        "path": "analysis_results/g3_snell_skeleton_20261104_01/N03/rtmpose/snell_n03/native_pose_manifest.json",
+        "sha256": "4b91b5c2e43329d561442d5e07abc57c0242c572765ea8f8fdf4888e2b21e641"
+      },
+      "native_keypoints_ref": {
+        "path": "analysis_results/g3_snell_skeleton_20261104_01/N03/rtmpose/snell_n03/native_keypoints.jsonl",
+        "sha256": "c670f4cad7a89596bb1ad9c17a01dcde0f87a37da32bdbcacf2e4341b32cc141"
+      },
+      "track_ref": {
+        "path": "analysis_results/g3_snell_skeleton_20261104_01/N03/subject_track.jsonl",
+        "sha256": "917aec70a6f0dd807476af20321d0975833f496271fe0064e62f48bc01b8f0bd"
+      },
+      "overlay_ref": {
+        "path": "analysis_results/g3_snell_skeleton_20261104_01/N03/rtmpose/snell_n03/overlay_native.mp4",
+        "sha256": "ca7a37f18745e1ec91314f3509a9d4b07d0535dbf7f13c10ef915586484ef425"
+      }
+    },
+    {
+      "alias": "N04",
+      "pitch_id": "snell_n04",
+      "frame_count": 161,
+      "candidate_status": "candidate",
+      "native_dir": "analysis_results/g3_snell_skeleton_20261104_01/N04/rtmpose/snell_n04",
+      "analysis_input_ref": {
+        "path": "analysis_results/g3_snell_native_input_20261104_01/N04/native_analysis_input.json",
+        "sha256": "f3dfa1249c81ad2e72b253a9b52d66daadb675d7ef71c7a54021de1fb63057b5"
+      },
+      "usage_summary_ref": {
+        "path": "analysis_results/g3_snell_native_input_20261104_01/N04/usage_summary.json",
+        "sha256": "f70c8ecef097e5b0603efdd1250ce3c238921d5785b5f9caea50a5cb00853f85"
+      },
+      "review_ref": {
+        "path": "annotations/skeleton_reviews/HSU_20261104/snell_shared_skeleton_acceptance.json",
+        "sha256": "b7dcdf4d8c8b47b20d5002ed76280b3ab80dee30e0acbf9475a7812be0e57044"
+      },
+      "metadata_ref": {
+        "path": "input/g3_reference_candidates_20261104/blake_snell/snell_n04.json",
+        "sha256": "5a20d2bd1cd2a107dd8e16ee4f428694e9834502cc70710abf1d80a6ff486fb5"
+      },
+      "source_video_ref": {
+        "path": "input/g3_reference_candidates_20261104/blake_snell/snell_n04.mp4",
+        "sha256": "59cd5c22830cd4dff4dded3fbce9ac78168fa3528d86a47a32c88e74fffe46ce"
+      },
+      "native_manifest_ref": {
+        "path": "analysis_results/g3_snell_skeleton_20261104_01/N04/rtmpose/snell_n04/native_pose_manifest.json",
+        "sha256": "c789e04b8c334350c44739a0a5cb16983b761798d7426e6de3bcdda68b40385a"
+      },
+      "native_keypoints_ref": {
+        "path": "analysis_results/g3_snell_skeleton_20261104_01/N04/rtmpose/snell_n04/native_keypoints.jsonl",
+        "sha256": "b658e74f32c9c6016051a43206f60fe9a2e357366d2c7d11e64124b6fe8e8606"
+      },
+      "track_ref": {
+        "path": "analysis_results/g3_snell_skeleton_20261104_01/N04/subject_track.jsonl",
+        "sha256": "4f2d9a6f16afbd8a1620c55eff852399d73a5eca8d28d7653a2ab763d38d8444"
+      },
+      "overlay_ref": {
+        "path": "analysis_results/g3_snell_skeleton_20261104_01/N04/rtmpose/snell_n04/overlay_native.mp4",
+        "sha256": "aeebcfcf87379997f3fdafc2293fbd153a856103c0c69c84b065cafe516111e1"
+      }
+    },
+    {
+      "alias": "N05",
+      "pitch_id": "snell_n05",
+      "frame_count": 155,
+      "candidate_status": "candidate",
+      "native_dir": "analysis_results/g3_snell_skeleton_20261104_01/N05/rtmpose/snell_n05",
+      "analysis_input_ref": {
+        "path": "analysis_results/g3_snell_native_input_20261104_01/N05/native_analysis_input.json",
+        "sha256": "abed1fefc12762d022d0046f4841b645e5aaeb38b7170a26a03051636572098d"
+      },
+      "usage_summary_ref": {
+        "path": "analysis_results/g3_snell_native_input_20261104_01/N05/usage_summary.json",
+        "sha256": "8faf1ca1d7ed961e0445d845b9339be11e68c7a4a58fcda76c9472ccbf585b0d"
+      },
+      "review_ref": {
+        "path": "annotations/skeleton_reviews/HSU_20261104/snell_shared_skeleton_acceptance.json",
+        "sha256": "b7dcdf4d8c8b47b20d5002ed76280b3ab80dee30e0acbf9475a7812be0e57044"
+      },
+      "metadata_ref": {
+        "path": "input/g3_reference_candidates_20261104/blake_snell/snell_n05.json",
+        "sha256": "8320b64fd19719bd338cc1a28b882376766daefcfba9f0c051b7c9c629232a25"
+      },
+      "source_video_ref": {
+        "path": "input/g3_reference_candidates_20261104/blake_snell/snell_n05.mp4",
+        "sha256": "3911d81d0e99b5b076cb51ef0279ed6f91b4c533e5027d5bd6fddda469cb3937"
+      },
+      "native_manifest_ref": {
+        "path": "analysis_results/g3_snell_skeleton_20261104_01/N05/rtmpose/snell_n05/native_pose_manifest.json",
+        "sha256": "075f24450cc3e6c77096528d287160fa7b48787beae65d2361c721cab1d47548"
+      },
+      "native_keypoints_ref": {
+        "path": "analysis_results/g3_snell_skeleton_20261104_01/N05/rtmpose/snell_n05/native_keypoints.jsonl",
+        "sha256": "bf86c8914d4a3cd4cf5674c8fc3af70465e10d7b46701e2e2de29e8e324cfe94"
+      },
+      "track_ref": {
+        "path": "analysis_results/g3_snell_skeleton_20261104_01/N05/subject_track.jsonl",
+        "sha256": "f50d956ded6f8ee3dc7d7a52d1fea37e0009084d8f0b6bdbfb7738df8e81e778"
+      },
+      "overlay_ref": {
+        "path": "analysis_results/g3_snell_skeleton_20261104_01/N05/rtmpose/snell_n05/overlay_native.mp4",
+        "sha256": "775ea94e027e8842796fe556262be053efe58f4555b2375b5c5b033f7817027f"
+      }
+    }
+  ],
+  "new_inference_calls": 0,
+  "formal_release": false
+}

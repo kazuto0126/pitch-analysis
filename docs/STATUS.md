@@ -2,7 +2,7 @@
 
 更新：2026-11-04（台灣）。[唯一主計畫與下一步](PROJECT_PLAN.md)；[既有描述性成果](MOTION_ANALYSIS_V1.md)；[完整歷史紀錄](current_status.md)。
 
-**11/4最新：Snell五球骨架完成；其餘13球已準備首格。** N01–N05為182／185／221／161／155格，共904格，899次新人物偵測、904次pose，無追蹤中斷／missing，五支overlay技術驗證完成。每片抽看12格未見明顯整體換人，HSU整片覆核仍待填，不把座標存在當準確率。Kershaw五球、Skubal五球、Glasnow三備選原片七項確認已保存，新增91筆紀錄／13次首格偵測，pose0、待選框；Kershaw球季未知保持null。26新候選中23球輸入覆核完成、3球pending，161筆人工項目紀錄；新整片骨架接受與正式提升0。Glasnow原三球中斷／錯人問題及G03／G05待覆核狀態保持。產品碼／模型／門檻／GT保持，未重跑相同suite。[目前G3進度](native_reference_database.md)／[最新結果與來源](dataset_selections/g3_snell_skeleton_remaining_preparations_20261104.json)。
+**11/4最新：Snell五球人工接受，已接入分析與開發庫。** HSU「都正確」只記N01–N05整片定性接受，904原格／15368關節槽原值保持，逐點可靠性仍unknown。新bank14來源／11有特徵／3排除；Snell4球可比較，N03因多個活動窗口排除，規則不變。保存左投query首次與四球對齊，中位工程距離0.29409971523662265，僅1／3左投參考、排名關閉；右投原距離／各組分母不變。這輪推論0，已接受native共14球／3065格，正式六人庫未發布。其餘13球待選框、Glasnow舊問題與G03／G05待覆核保持，產品碼／模型／門檻／raw／GT不變，未重跑相同suite。[目前G3進度](native_reference_database.md)／[接受與比較證據](dataset_selections/g3_snell_admission_20261104.json)。
 
 **後續補片規則：先建立需求檔，由使用者交給其他程式取得；本專案不自行搜尋或下載額外影片。** 已取得素材保留，現有開發順序不變，詳見[主計畫第9節](PROJECT_PLAN.md#9-外部資料與人力依賴)。
 

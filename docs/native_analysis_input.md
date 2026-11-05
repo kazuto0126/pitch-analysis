@@ -3,6 +3,8 @@
 本入口把已保存的 RTMPose 原生17點、逐格人物追蹤及人工 overlay 接受紀錄，
 交給後續 Python 流程讀取。它使用既有資料，不執行人物偵測或 pose 推論。
 
+2026-11-04：HSU已接受Snell N01–N05整片overlay；新輸入位於analysis_results/g3_snell_native_input_20261104_01/N01–N05，設定為config/analysis_inputs/snell_seeded_20261104.json。904格／15368原生關節槽逐值保持，推論0，整片接受不轉為逐點可靠性。新開發bank沿用原窗口方法；N03因多活動窗口排除特徵，不修改入口或補人工事件。[接受與接入紀錄](dataset_selections/g3_snell_admission_20261104.json)。
+
 ## 使用方法
 
 從專案根目錄執行，例如大谷第001球：

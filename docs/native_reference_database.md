@@ -2,7 +2,17 @@
 
 更新2026-11-04。使用者已核准比較與資料庫先行，完整性仍阻擋正式發佈。
 
-## 最新進度：Snell五球骨架完成，其他13球待選框
+## 最新進度：Snell五球人工接受並接入開發庫
+
+HSU在完整觀看N01–N05 overlay的請求後回覆「都正確」，已保存獨立skeleton-overlay-review-v1：annotations/skeleton_reviews/HSU_20261104/snell_shared_skeleton_acceptance.json。這是五球整片定性接受，不建立逐格XY、可見性或可靠性GT；Glasnow G03／G05不在此次接受範圍。
+五球共904格透過既有嚴格native loader建立分析輸入，逐格原始資料一致，保留15368個原生關節槽及unknown/null語義；人物偵測、pose、追蹤重放皆0。輸入位於analysis_results/g3_snell_native_input_20261104_01/N01–N05，設定為config/analysis_inputs/snell_seeded_20261104.json。
+新開發庫g3_development_native_v2_20261104_snell沿用原九球及固定六人roster，增加Snell五球，共14來源／11支有特徵／3支排除。Snell N01／N02／N04／N05可比較；N03因multiple_activity_windows保留排除，不借人工事件或改窗口。舊九球方法／特徵與原兩支排除保持；資料庫為development_only，素材仍candidate，未發布正式六人版。
+保存左投query首次與Snell四球對齊，中位工程距離0.29409971523662265；僅1／3左投參考、排名關閉。既有右投query的山本／大谷距離及各組有效分母完全不變。這不是相似度百分比、準確率或完整性驗收。新bank與續算位於analysis_results/g3_snell_admission_20261104_01/；初次選錯外層工作紀錄遭入口拒絕的紀錄亦保留，其後依query_ref取正確內層query續算，沒有放寬檢查或重跑推論。
+canonical builder的source_video_id仍為null；已知供片ID、原球號／批次、原片時間與球季在來源綁定source_mapping及本輪紀錄保存，不猜session或手改manifest。
+已接受原生骨架合計14球／3065格（山本4、大谷5、Snell5）；舊描述性報告仍為原九球，未新增profile。Kershaw／Skubal／Glasnow備選13球仍待選框；Glasnow舊問題、G03／G05待整片覆核及完整性發佈阻斷保持。
+[本輪接受與比較證據](dataset_selections/g3_snell_admission_20261104.json)。產品碼／模型／門檻／raw／GT保持，未重跑相同完整suite。
+
+## 前一檢查點：Snell輸出與其餘13球首格準備
 
 HSU已確認Snell首格框號1／3／1／1／1，N01–N05各執行既有流程一次。五球分別182／185／221／161／155格，共904來源格；899次新人物偵測、5次既有首格沿用、904次pose，完整時間軸、原片SHA、五支H.264 overlay及20個觀看頁資源皆驗證完成。無追蹤中斷或缺值，沒有自動重試、插值、改動模型或門檻。
 Codex每球抽看12格原片／overlay，共60組，抽樣骨架維持投手附近，未見明顯整體換人；未逐格驗證身分或關節準確率。LEFT投球側使用左肩／肘／腕與右髖／膝／踝，座標存在不代表關節可見或正確。HSU的整片overlay接受仍未填，不自動入庫。
@@ -46,7 +56,7 @@ HSU在要求觀看G01–G05後回覆「全部都正確」，已依頁面七項�
 | 山本由伸 | 8 | 4 | 從既有候選補1顆，另查是否與四球重複；003不恢復 |
 | 大谷翔平 | 10 | 5 | 沿用已接受五球，不重跑 |
 | Tyler Glasnow | 8 | 0 | G03／G05待整片覆核，原三球有問題；G06–G08原片覆核及首格完成、待選框 |
-| Blake Snell | 6 | 0 | N01–N05骨架完整、待整片覆核；另1球備選 |
+| Blake Snell | 6 | 5 | N01–N05已接受及native接入；4球有特徵、N03排除；另1球備選 |
 | Clayton Kershaw | 7 | 0 | K01–K05原片覆核及首格完成、待選框；另2球備選，索引另3球未匯入 |
 | Tarik Skubal | 5 | 0 | S01–S05原片覆核及首格完成、待選框 |
 
@@ -71,7 +81,7 @@ Glasnow需兩批4球湊可供五球覆核的來源；Kershaw先取單批7球。�
 既有山本四球與大谷五球直接讀保存結果；只處理新加入或缺少輸出的來源，不重跑完整舊骨架。
 每位至少五顆接受來源才算六人版完成，左右各三人，不新增投手或改變模型政策。
 
-26球皆仍是candidate；其中23球的輸入覆核已依HSU明確回答完成，N06／K06／K07仍pending。十支Glasnow／Snell已有完整時間軸輸出；Glasnow三支骨架有缺口，其中一支有錯人影格；Snell五球全程有座標，但人工整片接受與正式提升仍0。另13球待人工選首格投手；沒有自動猜填人工結論。
+26球皆仍是candidate；其中23球輸入覆核完成，N06／K06／K07仍pending。十支Glasnow／Snell已有完整時間軸輸出；Glasnow三支有缺口，其中一支有錯人影格；Snell五球整片接受及native接入完成。另13球待人工選首格投手；正式素材提升仍0，沒有自動猜填人工結論。
 六人庫尚未完成；原Yamamoto Phase1檔案、舊GT、raw及003排除決策保持。
 
 本機證據：analysis_results/g3_native_reference_intake_20261030_01/的inventory.json、import_result.json、dedup_check.json及review_queue.json。

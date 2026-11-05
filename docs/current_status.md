@@ -2,7 +2,24 @@
 
 Updated: 2026-11-04 (Asia/Taipei)
 
-Latest G3 outputs: HSU confirmed Snell seed display numbers1/3/1/1/1. N01-N05
+Latest G3 admission: HSU's "都正確" accepts all5 Snell N01-N05 complete overlays,
+not Glasnow or pointwise GT. Source-bound review archived; strict native inputs
+retain904 original frames/15368 landmark slots unchanged, qualityunknown/null.
+No new model calls or track replay. Accepted native total14clips/3065frames.
+Development bankv2 has14sources/11ready/3excluded;SnellN01/N02/N04/N05 ready,
+N03 excluded for multiple activity windows without manualevents or policy changes.
+Original9 motion/features and exclusions remain. Saved left query now aligns4
+Snell references,median engineering distance0.29409971523662265;only1of3left
+pitchers available,ranking/formal release disabled. Right query's old medians and
+group counts unchanged. One initially misselected outer-workflow job was refused;
+the corrected query_ref inner query was resumed,without weakened checks or inference.
+Known delivery source IDs/ranges remain in bound sidecar;canonical bank still has
+source_video_idnull and unestablished session provenance. Six-person bank/G1
+completeness release blockers,GlasnowG03/G05 review and13pending seeds remain.
+Product code/models/thresholds/raw/GT unchanged;no redundant suite run.
+[Latest acceptance and comparison evidence](dataset_selections/g3_snell_admission_20261104.json).
+
+Earlier G3 outputs: HSU confirmed Snell seed display numbers1/3/1/1/1. N01-N05
 completed once:182/185/221/161/155 frames,total904;899 new detector calls plus5
 reused frame0 detections,904 pose calls,0 missing/track breaks/retries/interpolation.
 Five full-timeline H.264 overlays,904 original frame/time/SHA bindings and20 page
