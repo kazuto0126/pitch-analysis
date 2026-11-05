@@ -3,6 +3,8 @@
 本入口把已保存的 RTMPose 原生17點、逐格人物追蹤及人工 overlay 接受紀錄，
 交給後續 Python 流程讀取。它使用既有資料，不執行人物偵測或 pose 推論。
 
+2026-11-05三十球接入：HSU對本機Y01完整overlay回覆「正確」，新輸入analysis_results/g3_yamamoto_fifth_native_input_20261105_01/Y01/及設定config/analysis_inputs/yamamoto_fifth_seeded_20261105.json已保存。449原格／7633原生槽逐值一致，六位各5球，共30球／7224格；原29球不重跑，逐點unknown/null及003排除保持。v5開發bank30來源／22有特徵／8排除，Y01 ready；資料接受與正式參考版本發布仍分開，沒有翻轉formal_release。[本輪證據](dataset_selections/g3_thirty_reference_admission_20261105.json)。以下是前輪歷史。
+
 2026-11-05最新：HSU完整觀看GitHub手機ZIP的Kershaw K01–K05、Skubal S01–S05十支overlay後回覆「都正確」，整片定性接受不轉為逐點GT。2689原格／45713原生關節槽沿用嚴格native loader接入，輸入分別位於analysis_results/g3_kershaw_native_input_20261105_01/與analysis_results/g3_skubal_native_input_20261105_01/，設定為config/analysis_inputs/kershaw_seeded_20261105.json及skubal_seeded_20261105.json。已接受native共29球／6775格（山本4、大谷5、Glasnow5、Snell5、Kershaw5、Skubal5），逐點unknown/null保持，新增模型呼叫與追蹤重放0。下游bank v4有29來源／21有特徵／8排除；K01–K04、S02／S04／S05有特徵，K05及S01／S03多活動窗口排除不影響已接受native的保存。兩份保存query唯讀續算已完成右投10球／左投11球對齊，左右各三位均有開發工程距離，產品ranking=null、formal_acceptance=false；原三位右投及Snell距離／各組分母保持。145個來源綁定refs通過SHA比對。素材仍candidate、正式提升0；山本003排除與第五球缺口、G1完整性及未發布bank阻斷保持；下步僅從既有候選補山本不同的第5球，不新增搜片或調規則。[接受與接入紀錄](dataset_selections/g3_kershaw_skubal_admission_20261105.json)。以下保留前輪檢查點。
 
 2026-11-05：HSU已接受Glasnow G03／G05／G06／G07／G08整片overlay，新輸入位於analysis_results/g3_glasnow_native_input_20261105_01/，設定為config/analysis_inputs/glasnow_seeded_20261105.json。1021格／17357原生關節槽逐值保持，推論與追蹤重放0，逐點unknown/null保持。已接受native共19球／4086格；下游G06／G07多活動窗口排除不影響保存原生資料。[接受與接入紀錄](dataset_selections/g3_glasnow_admission_20261105.json)。

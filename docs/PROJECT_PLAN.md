@@ -231,6 +231,8 @@ G1 是關鍵檢查：若 11/7 仍需人工選人或補事件、自拍或左投�
 
 ## 11. 執行狀態與變更紀錄
 
+2026-11-05三十球接入：HSU於本機Y01完整overlay覆核後回覆「正確」，新449格／7633原生槽原值保持；六位各5球，共30球／7224格，人工接受與原生接入完成。v5開發bank30來源／22有特徵／8排除，山本4、大谷4、Glasnow3、Snell4、Kershaw4、Skubal3，Y01 ready，舊29球動作／特徵保持。G3正式manifest與固定版本發布資格仍未評估，不能將formal_release=false翻為已正式發布；下一步依§4 A4–5完成該項，不追加逐格GT、模型實驗或5球皆features-ready條件。完整suite1535 passed／0 failed／2 skipped含五片E2E；完整程序退出-1073741816原因未解，junction補跑退出0；Node22項及34斷言通過。003排除、G1完整性、排名關閉及第7節保持。[本輪證據](dataset_selections/g3_thirty_reference_admission_20261105.json)。
+
 2026-11-05山本Y01骨架完成：HSU明確回覆「1號框正確，繼續處理 p01」，已保存該片初始化種子，依既有固定流程各格執行一次。449來源格共448次新人物偵測／449次pose，首格偵測重用1次，447.184秒；追蹤為seeded1／linked448，中斷及missing0，插值0。完整H.264／yuv420p overlay、12格原片／骨架對照及本機觀看頁已生成，449格來源像素／時間及overlay時間核對完成，第0格0／shift0；後處理新增推論0，頁面4個資源引用均已核對。HSU的確認只涵蓋初始框，整片overlay接受仍未填，未接入accepted native或開發bank。HSU後續選擇「不上傳，改用電腦本機觀看」，新overlay與對照圖採本機覆核；未改寫為整片骨架接受。accepted仍29球／6775格、v4bank29來源／21有特徵／8排除，003排除、Phase2自動可靠性NOT_PASSED、MVP NOT_EVALUATED、完整性及未發布bank阻斷與第7節保持。既有來源／core／模型／政策／GT保持，未重跑suite。[本輪骨架與覆核證據](dataset_selections/g3_yamamoto_fifth_skeleton_20261105.json)。
 
 2026-11-05山本Y01來源接受與首格準備：HSU在p01原片及明確條件清單後回覆「正確」，已保存七項來源覆核各一筆pass，另存不重複確認；來源p01映射為分析別名Y01／pitch_id yamamoto_y01。前一pending紀錄另存annotations/input_reviews/yoshinobu_yamamoto/HSU_20261105/p01_before_review.json，原MP4／JSON／provenance／timeline保持。依實際覆核建立input/g3_reference_candidates_20261105/yoshinobu_yamamoto/工作副本及合法pitch-input-v1；season為2025，team／pitch_type／session與未知場次不猜填。既有prepare-skeleton成功，449格、首格人物偵測attempted／completed各1、pose0、14個候選，狀態awaiting_operator_seed；尚未選框。下一步只待HSU確認候選圖1號投手初始化，再沿用固定單球逐格流程並重用首格；本輪未提前執行整片骨架。來源接受不等於整片overlay接受或正式入庫，accepted仍29球／6775格、v4bank29來源／21有特徵／8排除，003排除、Phase2自動可靠性NOT_PASSED、MVP NOT_EVALUATED與所有發佈阻斷及第7節保持。未改核心、raw或GT，未重跑suite。[本輪來源接受與首格證據](dataset_selections/g3_yamamoto_fifth_source_acceptance_20261105.json)。
@@ -260,7 +262,7 @@ G1 是關鍵檢查：若 11/7 仍需人工選人或補事件、自拍或左投�
 | G0 | COMPLETE（本計畫） | 六人、同慣用手比較與全自動範圍已由使用者確認 |
 | G1 | IN PROGRESS | 原生距離與唯讀續算已接通；新交左右投兩片各自動跑一次，共363格骨架並判側，詳 g1_delivered_queries_20261030.json。窗口仍觸尾、完整性unknown，來源限制保留；不得沿用人工query種子 |
 | G2 | BASELINE COMPLETE | 六組證據、全部參考／排除分母、來源時間與DTW必要組修正完成；兩片唯讀續算距離不變，完整性仍是發佈阻斷項，尚非相似度驗收通過 |
-| G3 | IN PROGRESS | 已接受native29球／6775格，Kershaw／Skubal十球已獲HSU整片接受並接入；development bank v4為29來源／21有特徵／8排除，左右各三位均有至少三球特徵；兩份保存query已完成右投10球／左投11球對齊，左右各三位已有開發工程距離、排名關閉。下步從既有候選補山本不同的第5球，003不恢復，不新增搜片或調規則。26候選中23原片覆核完成／3pending，正式提升0，完整性及未發布bank阻斷保持 |
+| G3 | IN PROGRESS（30球人工接受／開發接入完成） | 六位各5球，共30球／7224格；v5bank30來源／22有特徵／8排除。尚待獨立正式manifest／固定版本發布資格，不能把development_only當已發布。完整suite1535／0／2但外層退出異常保留；003排除及G1完整性阻斷保持 |
 | G4 | NOT STARTED | 等查詢與比較輸出可接線 |
 | G5 | NOT STARTED | 尚無凍結最終測試清單／盲評結果 |
 | G6 | NOT STARTED | 等驗收數字，僅目標日期已定 |

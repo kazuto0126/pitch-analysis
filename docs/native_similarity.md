@@ -48,7 +48,24 @@ CLI只有對應的中間步驟完成時退出0，其餘退出1，JSON保留實�
 
 ## G2 比較與結果基線完成（2026-10-30）
 
-2026-11-05最新資料更新：HSU完整觀看手機ZIP的Kershaw K01–K05、Skubal S01–S05十支overlay後回覆「都正確」，2689原格／45713原生關節槽沿用既有嚴格native loader接入，已接受native共29球／6775格。新設定為config/native_similarity/development_references_v4_left_cohort_20261105.json；development bank v4與兩份保存query的固定規則續算已完成，輸出位於analysis_results/g3_kershaw_skubal_admission_20261105_01/。v4為29來源／21有特徵／8排除，各投手有特徵數為山本3、大谷4、Glasnow3、Snell4、Kershaw4、Skubal3。K01–K04、S02／S04／S05有特徵；K05、S01／S03皆以no_single_automatic_activity_window及multiple_activity_windows排除，舊19球動作／特徵及排除狀態／原因保持。六位皆達至少三球特徵只表示開發數值覆蓋條件，不構成正式發布或MVP通過。整片定性接受不建立逐點GT；未修改窗口／特徵／距離方法、補人工事件或重跑模型，產品排名仍關閉。素材仍candidate、正式提升0，山本003仍排除且缺第五球；G1完整性與未發布bank阻斷、Phase2自動可靠性NOT_PASSED、MVP NOT_EVALUATED保持。[接受與比較證據](dataset_selections/g3_kershaw_skubal_admission_20261105.json)。
+2026-11-05三十球更新：新Y01整片已獲HSU接受，449原格原值保持；v5設定config/native_similarity/development_references_v5_thirty_20261105.json、bank位於analysis_results/g3_thirty_reference_admission_20261105_01/development_bank/。六位各5來源，總30來源／22有特徵／8排除；山本4、大谷4、Glasnow3、Snell4、Kershaw4、Skubal3，Y01 ready，舊29球動作／特徵／排除原因不變。方法／窗口／共同組門檻保持，沒有新推論或GT。三十球資料接入完成不等於正式manifest／固定發布版本完成；formal_release=false、reference_release_qualification=not_evaluated，產品排名與G1完整性阻斷保持。[新接入與比較證據](dataset_selections/g3_thirty_reference_admission_20261105.json)。
+
+v5兩份保存query皆退出0、job_status=initial_distances_prepared，左右投各完成11球對齊，分別涵蓋三位同慣用手投手；六組共同mask保持。山本加入Y01後有效球數從3增至4，中位距離相應改變，其餘五位的距離與分母保持。以下按固定名單列出開發工程距離，沒有相似度百分比或產品排名：
+
+| 保存query | 同側參考投手 | 有效對齊球數 | 中位工程距離 |
+|---|---|---:|---:|
+| right_001 | 山本由伸 | 4 | 0.27675594646044305 |
+| right_001 | 大谷翔平 | 4 | 0.5016436902508011 |
+| right_001 | Tyler Glasnow | 3 | 0.4731811117367792 |
+| left_001 | Blake Snell | 4 | 0.29409971523662265 |
+| left_001 | Clayton Kershaw | 4 | 0.2859691671447331 |
+| left_001 | Tarik Skubal | 3 | 0.330621121664863 |
+
+ranking=null、product_ranking_available=false、formal_acceptance=false。完整性未解與參考版本未發布仍阻擋正式交付；下一步完成原計畫中的固定參考版本與manifest。
+
+### 歷史檢查點：v4（加入Y01之前）
+
+2026-11-05前一資料更新：HSU完整觀看手機ZIP的Kershaw K01–K05、Skubal S01–S05十支overlay後回覆「都正確」，2689原格／45713原生關節槽沿用既有嚴格native loader接入，已接受native共29球／6775格。新設定為config/native_similarity/development_references_v4_left_cohort_20261105.json；development bank v4與兩份保存query的固定規則續算已完成，輸出位於analysis_results/g3_kershaw_skubal_admission_20261105_01/。v4為29來源／21有特徵／8排除，各投手有特徵數為山本3、大谷4、Glasnow3、Snell4、Kershaw4、Skubal3。K01–K04、S02／S04／S05有特徵；K05、S01／S03皆以no_single_automatic_activity_window及multiple_activity_windows排除，舊19球動作／特徵及排除狀態／原因保持。六位皆達至少三球特徵只表示開發數值覆蓋條件，不構成正式發布或MVP通過。整片定性接受不建立逐點GT；未修改窗口／特徵／距離方法、補人工事件或重跑模型，產品排名仍關閉。素材仍candidate、正式提升0，山本003仍排除且缺第五球；G1完整性與未發布bank阻斷、Phase2自動可靠性NOT_PASSED、MVP NOT_EVALUATED保持。[接受與比較證據](dataset_selections/g3_kershaw_skubal_admission_20261105.json)。
 
 兩份保存query唯讀續算皆exit0、job_status=initial_distances_prepared、numerical_coverage_status=compared。right_001完成10次對齊，left_001完成11次對齊；六組共同mask保持，左右各三位現可取得開發工程距離。以下按固定名單列數值，沒有產品排名：
 

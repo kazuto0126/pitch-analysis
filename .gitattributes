@@ -137,3 +137,9 @@ tests/test_query*.py text eol=lf
 docs/dataset_selections/g1_automatic_query_*.json text eol=lf
 scripts/export_native_pose_review.py text eol=lf
 tests/test_native_pose*.py text eol=lf
+
+# Keep this checkpoint's SHA-bound JSON bytes stable across Windows checkouts.
+annotations/skeleton_reviews/HSU_20261105/yamamoto_fifth_shared_skeleton_acceptance.json text eol=lf
+config/analysis_inputs/yamamoto_fifth_seeded_20261105.json text eol=lf
+config/native_similarity/development_references_v5_thirty_20261105.json text eol=lf
+docs/dataset_selections/g3_thirty_reference_admission_20261105.json text eol=lf

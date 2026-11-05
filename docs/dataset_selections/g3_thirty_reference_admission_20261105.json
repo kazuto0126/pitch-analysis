@@ -1,0 +1,493 @@
+{
+  "schema_version": "g3-thirty-human-accepted-reference-admission-v1",
+  "review_ref": {
+    "path": "annotations/skeleton_reviews/HSU_20261105/yamamoto_fifth_shared_skeleton_acceptance.json",
+    "sha256": "16b67289ba868f7e5bbf4e9e639156ac08ede51c985115427ef8f1bc9cc05fc4"
+  },
+  "analysis_input_config_ref": {
+    "path": "config/analysis_inputs/yamamoto_fifth_seeded_20261105.json",
+    "sha256": "5d5ffad6e68015b0129cb0ba506df8f1bed4b8db74da3cbe7793ba8966d9c0c2"
+  },
+  "source_mapping_ref": {
+    "path": "input/g3_reference_candidates_20261105/yoshinobu_yamamoto/source_mapping.json",
+    "sha256": "20a472bfa14a7cc23b13d9b5ba2225c71e88c5205ccbe2e557125950fd1b07c9"
+  },
+  "bundle": {
+    "alias": "Y01",
+    "source_review_alias": "p01",
+    "pitch_id": "yamamoto_y01",
+    "frame_count": 449,
+    "candidate_status": "candidate",
+    "analysis_input_ref": {
+      "path": "analysis_results/g3_yamamoto_fifth_native_input_20261105_01/Y01/native_analysis_input.json",
+      "sha256": "c1c5d78c43fdee1561cbe769a99ab3b876e92d115a3027593eaa06d153b664e5"
+    },
+    "usage_summary_ref": {
+      "path": "analysis_results/g3_yamamoto_fifth_native_input_20261105_01/Y01/usage_summary.json",
+      "sha256": "98122ebfccf58662d40773115557959339938b88e3ab634c0cfff69120d7d78d"
+    },
+    "review_ref": {
+      "path": "annotations/skeleton_reviews/HSU_20261105/yamamoto_fifth_shared_skeleton_acceptance.json",
+      "sha256": "16b67289ba868f7e5bbf4e9e639156ac08ede51c985115427ef8f1bc9cc05fc4"
+    },
+    "metadata_ref": {
+      "path": "input/g3_reference_candidates_20261105/yoshinobu_yamamoto/yamamoto_y01.json",
+      "sha256": "d63b75711f3049dbe3a53f860b201f85f677d328caebf597abe704ee022bc3e4"
+    },
+    "source_video_ref": {
+      "path": "input/g3_reference_candidates_20261105/yoshinobu_yamamoto/yamamoto_y01.mp4",
+      "sha256": "cc92424a47768c1bd7dd72b70be7738bff20c3e6c6f1ac71fbb8eea700533e75"
+    },
+    "native_manifest_ref": {
+      "path": "analysis_results/g3_yamamoto_fifth_skeleton_20261105_01/Y01/rtmpose/yamamoto_y01/native_pose_manifest.json",
+      "sha256": "389f70375761ac4887b10d2bde783706fe3753451d6546d4b2dd0f8c9a0d342a"
+    },
+    "native_keypoints_ref": {
+      "path": "analysis_results/g3_yamamoto_fifth_skeleton_20261105_01/Y01/rtmpose/yamamoto_y01/native_keypoints.jsonl",
+      "sha256": "a17914d749ce0de4957640786f153acdd53a709c588db52c7889c9bf248e94f8"
+    },
+    "track_ref": {
+      "path": "analysis_results/g3_yamamoto_fifth_skeleton_20261105_01/Y01/subject_track.jsonl",
+      "sha256": "836a8998acf4a5c4ac008e30e8a799de89595db794115987be99d25770fa417e"
+    },
+    "overlay_ref": {
+      "path": "analysis_results/g3_yamamoto_fifth_skeleton_20261105_01/Y01/rtmpose/yamamoto_y01/overlay_native.mp4",
+      "sha256": "a2988214a192562670cf589655650d58212fea40f15680a5e9e385374b04edcb"
+    }
+  },
+  "new_accepted_clips": 1,
+  "new_source_frames": 449,
+  "unchanged_raw_frame_comparisons": 449,
+  "native_landmark_slots_retained": 7633,
+  "accepted_native_total_clips": 30,
+  "accepted_native_total_frames": 7224,
+  "source_counts_by_pitcher": {
+    "yoshinobu_yamamoto": 5,
+    "shohei_ohtani": 5,
+    "blake_snell": 5,
+    "tyler_glasnow": 5,
+    "clayton_kershaw": 5,
+    "tarik_skubal": 5
+  },
+  "bank_config_ref": {
+    "path": "config/native_similarity/development_references_v5_thirty_20261105.json",
+    "sha256": "0e79ac78a45beaddae25787d5bab63cb68f9973a3919bd459dcf25289c8beebb"
+  },
+  "bank_manifest_ref": {
+    "path": "analysis_results/g3_thirty_reference_admission_20261105_01/development_bank/native_reference_manifest.json",
+    "sha256": "01fa7faf5d9f954ead29104c9dba7da4d1209c976f2635a6cc645f25bb093395"
+  },
+  "bank_source_count": 30,
+  "bank_ready_count": 22,
+  "bank_excluded_count": 8,
+  "bank_ready_counts_by_pitcher": {
+    "yoshinobu_yamamoto": 4,
+    "shohei_ohtani": 4,
+    "tyler_glasnow": 3,
+    "blake_snell": 4,
+    "clayton_kershaw": 4,
+    "tarik_skubal": 3
+  },
+  "new_source_feature_status": {
+    "pitch_id": "yamamoto_y01",
+    "status": "ready",
+    "reason_codes": []
+  },
+  "old_twenty_nine_motion_features_and_statuses_unchanged": true,
+  "new_model_calls": 0,
+  "new_tracking_replays": 0,
+  "new_pointwise_gt_labels": 0,
+  "formal_material_promotions": 0,
+  "new_overlay_publication": false,
+  "formal_reference_release": false,
+  "product_ranking_available": false,
+  "bank_source_video_id_limitation": "Canonical source_video_id remains null; known supplier IDs/ranges/seasons remain in bound sidecars, old four Yamamoto source/session IDs remain unknown. No guessed source/session independence.",
+  "active_pitch_003_restored": false,
+  "core_models_tracking_thresholds_raw_gt_changed": false,
+  "thirty_clip_human_acceptance": "COMPLETE",
+  "g3_formal_reference_publication": "NOT_EVALUATED",
+  "comparisons": [
+    {
+      "alias": "right_001",
+      "job_ref": {
+        "path": "analysis_results/g3_thirty_reference_admission_20261105_01/comparisons/right_001/job.json",
+        "sha256": "56cd0a0d73a11715a057b9568d2730ce1a032f5e049d0515a31ae7c8c9a96254"
+      },
+      "comparison_ref": {
+        "path": "analysis_results/g3_thirty_reference_admission_20261105_01/comparisons/right_001/comparison.json",
+        "sha256": "77086eca1f47cd5d6e7a6b3aca52b5bb5c12a31150d1ad17401bf433b8b958e4"
+      },
+      "job_status": "initial_distances_prepared",
+      "numerical_coverage_status": "compared",
+      "counts": {
+        "total_references": 30,
+        "same_side_references": 15,
+        "ready_nonself_references": 11,
+        "aligned_references": 11,
+        "alignment_attempts": 11,
+        "self_source_exclusions": 0,
+        "other_side_references": 15,
+        "unprepared_references": 8,
+        "missing_feature_references": 8,
+        "unalignable_references": 0,
+        "same_side_pitchers": 3,
+        "compared_pitchers": 3
+      },
+      "global_groups": [
+        "shoulder",
+        "elbow",
+        "wrist",
+        "hip",
+        "knee",
+        "ankle"
+      ],
+      "common_groups_unchanged": true,
+      "prior_pitcher_numeric_comparison": {
+        "yoshinobu_yamamoto": {
+          "numerics_and_denominators_unchanged": false,
+          "old_distance": 0.27470035119479386,
+          "new_distance": 0.27675594646044305,
+          "old_valid_reference_count": 3,
+          "new_valid_reference_count": 4
+        },
+        "shohei_ohtani": {
+          "numerics_and_denominators_unchanged": true,
+          "old_distance": 0.5016436902508011,
+          "new_distance": 0.5016436902508011,
+          "old_valid_reference_count": 4,
+          "new_valid_reference_count": 4
+        },
+        "tyler_glasnow": {
+          "numerics_and_denominators_unchanged": true,
+          "old_distance": 0.4731811117367792,
+          "new_distance": 0.4731811117367792,
+          "old_valid_reference_count": 3,
+          "new_valid_reference_count": 3
+        },
+        "blake_snell": {
+          "numerics_and_denominators_unchanged": true,
+          "old_distance": null,
+          "new_distance": null,
+          "old_valid_reference_count": 0,
+          "new_valid_reference_count": 0
+        },
+        "clayton_kershaw": {
+          "numerics_and_denominators_unchanged": true,
+          "old_distance": null,
+          "new_distance": null,
+          "old_valid_reference_count": 0,
+          "new_valid_reference_count": 0
+        },
+        "tarik_skubal": {
+          "numerics_and_denominators_unchanged": true,
+          "old_distance": null,
+          "new_distance": null,
+          "old_valid_reference_count": 0,
+          "new_valid_reference_count": 0
+        }
+      },
+      "release_blockers": [
+        "motion_completeness_unresolved",
+        "reference_bank_not_released"
+      ],
+      "pitcher_distances": [
+        {
+          "pitcher_id": "yoshinobu_yamamoto",
+          "reference_count": 5,
+          "valid_reference_count": 4,
+          "distance": 0.27675594646044305,
+          "status": "compared"
+        },
+        {
+          "pitcher_id": "shohei_ohtani",
+          "reference_count": 5,
+          "valid_reference_count": 4,
+          "distance": 0.5016436902508011,
+          "status": "compared"
+        },
+        {
+          "pitcher_id": "tyler_glasnow",
+          "reference_count": 5,
+          "valid_reference_count": 3,
+          "distance": 0.4731811117367792,
+          "status": "compared"
+        },
+        {
+          "pitcher_id": "blake_snell",
+          "reference_count": 5,
+          "valid_reference_count": 0,
+          "distance": null,
+          "status": "not_applicable"
+        },
+        {
+          "pitcher_id": "clayton_kershaw",
+          "reference_count": 5,
+          "valid_reference_count": 0,
+          "distance": null,
+          "status": "not_applicable"
+        },
+        {
+          "pitcher_id": "tarik_skubal",
+          "reference_count": 5,
+          "valid_reference_count": 0,
+          "distance": null,
+          "status": "not_applicable"
+        }
+      ]
+    },
+    {
+      "alias": "left_001",
+      "job_ref": {
+        "path": "analysis_results/g3_thirty_reference_admission_20261105_01/comparisons/left_001/job.json",
+        "sha256": "a1bded3208eb797e9695adbb3fe051e66d1c6adcb5a3a969e2d31dc8e4f499bc"
+      },
+      "comparison_ref": {
+        "path": "analysis_results/g3_thirty_reference_admission_20261105_01/comparisons/left_001/comparison.json",
+        "sha256": "6d0e5aa29d7af61dfa62658d292408e11a0a91ea976be95aaa10ce9f1c6d646c"
+      },
+      "job_status": "initial_distances_prepared",
+      "numerical_coverage_status": "compared",
+      "counts": {
+        "total_references": 30,
+        "same_side_references": 15,
+        "ready_nonself_references": 11,
+        "aligned_references": 11,
+        "alignment_attempts": 11,
+        "self_source_exclusions": 0,
+        "other_side_references": 15,
+        "unprepared_references": 8,
+        "missing_feature_references": 8,
+        "unalignable_references": 0,
+        "same_side_pitchers": 3,
+        "compared_pitchers": 3
+      },
+      "global_groups": [
+        "shoulder",
+        "elbow",
+        "wrist",
+        "hip",
+        "knee",
+        "ankle"
+      ],
+      "common_groups_unchanged": true,
+      "prior_pitcher_numeric_comparison": {
+        "yoshinobu_yamamoto": {
+          "numerics_and_denominators_unchanged": true,
+          "old_distance": null,
+          "new_distance": null,
+          "old_valid_reference_count": 0,
+          "new_valid_reference_count": 0
+        },
+        "shohei_ohtani": {
+          "numerics_and_denominators_unchanged": true,
+          "old_distance": null,
+          "new_distance": null,
+          "old_valid_reference_count": 0,
+          "new_valid_reference_count": 0
+        },
+        "tyler_glasnow": {
+          "numerics_and_denominators_unchanged": true,
+          "old_distance": null,
+          "new_distance": null,
+          "old_valid_reference_count": 0,
+          "new_valid_reference_count": 0
+        },
+        "blake_snell": {
+          "numerics_and_denominators_unchanged": true,
+          "old_distance": 0.29409971523662265,
+          "new_distance": 0.29409971523662265,
+          "old_valid_reference_count": 4,
+          "new_valid_reference_count": 4
+        },
+        "clayton_kershaw": {
+          "numerics_and_denominators_unchanged": true,
+          "old_distance": 0.2859691671447331,
+          "new_distance": 0.2859691671447331,
+          "old_valid_reference_count": 4,
+          "new_valid_reference_count": 4
+        },
+        "tarik_skubal": {
+          "numerics_and_denominators_unchanged": true,
+          "old_distance": 0.330621121664863,
+          "new_distance": 0.330621121664863,
+          "old_valid_reference_count": 3,
+          "new_valid_reference_count": 3
+        }
+      },
+      "release_blockers": [
+        "motion_completeness_unresolved",
+        "reference_bank_not_released"
+      ],
+      "pitcher_distances": [
+        {
+          "pitcher_id": "yoshinobu_yamamoto",
+          "reference_count": 5,
+          "valid_reference_count": 0,
+          "distance": null,
+          "status": "not_applicable"
+        },
+        {
+          "pitcher_id": "shohei_ohtani",
+          "reference_count": 5,
+          "valid_reference_count": 0,
+          "distance": null,
+          "status": "not_applicable"
+        },
+        {
+          "pitcher_id": "tyler_glasnow",
+          "reference_count": 5,
+          "valid_reference_count": 0,
+          "distance": null,
+          "status": "not_applicable"
+        },
+        {
+          "pitcher_id": "blake_snell",
+          "reference_count": 5,
+          "valid_reference_count": 4,
+          "distance": 0.29409971523662265,
+          "status": "compared"
+        },
+        {
+          "pitcher_id": "clayton_kershaw",
+          "reference_count": 5,
+          "valid_reference_count": 4,
+          "distance": 0.2859691671447331,
+          "status": "compared"
+        },
+        {
+          "pitcher_id": "tarik_skubal",
+          "reference_count": 5,
+          "valid_reference_count": 3,
+          "distance": 0.330621121664863,
+          "status": "compared"
+        }
+      ]
+    }
+  ],
+  "integration_test_summary_ref": {
+    "path": "analysis_results/g3_thirty_reference_tests_20261105_01/integration_test_summary.json",
+    "sha256": "46664cbb520cf1287007e46c42c90633572084b7c1d4b1a16faa6aa3cb2ea95a"
+  },
+  "date": "2026-11-05",
+  "parent_commit": "5bb93bff5df17c1a53933d88dcea986061dba7a7",
+  "human_raw_reply": "正確",
+  "admission_results_ref": {
+    "path": "analysis_results/g3_thirty_reference_admission_20261105_01/admission_results.json",
+    "sha256": "962bdbf7abfa9a19be49d7e0741773b8f3bea138858976b177a6b312f444504d"
+  },
+  "tests": {
+    "schema_version": "g3-thirty-reference-integration-tests-v1",
+    "unique_cases": 1537,
+    "passed": 1535,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 2,
+    "full_suite_command": ".venv-analysis/Scripts/python.exe -B analysis_results/g3_thirty_reference_tests_20261105_01/run_full_suite.py",
+    "full_suite_ref": {
+      "path": "analysis_results/g3_thirty_reference_tests_20261105_01/verified_suite/test_results.json",
+      "sha256": "2af06ea9ee54ee7622d6abeec5ff8eac980333ac1c98de26ee970351808d2e56"
+    },
+    "full_suite_log_ref": {
+      "path": "analysis_results/g3_thirty_reference_tests_20261105_01/verified_suite/full_suite.log",
+      "sha256": "c84295772cacfcd44ec7616362926c8866c22ed57c5c553c975807749cfe567b"
+    },
+    "full_suite_outer_exit_code": -1073741816,
+    "full_suite_outer_invocation_log_ref": {
+      "path": "analysis_results/g3_thirty_reference_tests_20261105_01/outer_invocation.log",
+      "sha256": "b5021dd34675b384b1b1bbadd1a35bd9807d6c689b76f2f6e460ce3625d587b5"
+    },
+    "full_suite_outer_exit_ref": {
+      "path": "analysis_results/g3_thirty_reference_tests_20261105_01/outer_exit_code.txt",
+      "sha256": "4d06262d10e34df2c5b2d812646e6944e015b52537221a85381136183ea3ab70"
+    },
+    "junction_retry_command": ".venv-analysis/Scripts/python.exe -B analysis_results/g3_thirty_reference_tests_20261105_01/run_junction_retry.py",
+    "junction_retry_ref": {
+      "path": "analysis_results/g3_thirty_reference_tests_20261105_01/verified_suite/junction_retry/test_results.json",
+      "sha256": "495f1515ff9167810336e9a7bf1f191160ee92a5e33ccdfe2c22e4be67d8b15d"
+    },
+    "junction_retry_outer_exit_code": 0,
+    "remaining_skips": [
+      {
+        "test_id": "test_handoff_paths.HandoffPathTests.test_dangling_snapshot_file_link_cannot_create_external_target_when_supported",
+        "reason": "file symlink creation is unavailable"
+      },
+      {
+        "test_id": "test_handoff_review.HandoffReviewTests.test_source_symlink_outside_candidate_is_rejected_when_supported",
+        "reason": "creating symbolic links is unavailable"
+      }
+    ],
+    "formal_five_video_e2e_executed": true,
+    "formal_five_video_e2e_records": [
+      {
+        "pitch_id": "pitch_001",
+        "status": "evaluated_development_evidence",
+        "source_frames": 87,
+        "review_frames_non_seed": 2
+      },
+      {
+        "pitch_id": "pitch_002",
+        "status": "evaluated_development_evidence",
+        "source_frames": 175,
+        "review_frames_non_seed": 0
+      },
+      {
+        "pitch_id": "pitch_003",
+        "status": "evaluated_development_evidence",
+        "source_frames": 115,
+        "review_frames_non_seed": 19
+      },
+      {
+        "pitch_id": "pitch_004",
+        "status": "evaluated_development_evidence",
+        "source_frames": 114,
+        "review_frames_non_seed": 5
+      },
+      {
+        "pitch_id": "pitch_005",
+        "status": "evaluated_development_evidence",
+        "source_frames": 101,
+        "review_frames_non_seed": 3
+      }
+    ],
+    "case_result_successful": true,
+    "process_exit_successful": false,
+    "runner_caveat": "All cases completed with successful=true,0failures/errors and saved JSON, but interpreter/outer process returned -1073741816. Cause unresolved; previous full-suite exit anomaly was also recorded. No claim of full invocation exit0, and no forced-exit workaround.",
+    "native_inference_summary_fields_note": "Runner real_rtmpose_calls/real_detector_calls=0 are static summary fields, not dynamic counters. Existing suite uses fake native transports; no reference native dataset inference command was executed by this test job.",
+    "node_test_command": "node --test tests/test_native_motion_viewer.js tests/test_native_motion_alignment.js tests/test_native_timing_viewer.js",
+    "node_tests": 22,
+    "node_failed": 0,
+    "node_exit_code": 0,
+    "node_log_ref": {
+      "path": "analysis_results/g3_thirty_reference_tests_20261105_01/node_tests.log",
+      "sha256": "76650040a47c9b39b68e929d1a793761c0e173ef0ae025ef87e53d8071b21e55"
+    },
+    "event_helper_command": "node tests/test_native_motion_events.js",
+    "event_helper_assertions": 34,
+    "event_helper_exit_code": 0,
+    "event_helper_log_ref": {
+      "path": "analysis_results/g3_thirty_reference_tests_20261105_01/node_events.log",
+      "sha256": "b94f216d53dabbe1eef3bd939c3c94e54d66ed80e1c32c2d1e7a5e1c6a8810a9"
+    },
+    "new_product_tests_added": 0,
+    "source_code_changed_for_testing": false,
+    "temp_directory_scope": "All suite temp directories are below this project test output directory."
+  },
+  "plan_section7_unchanged": true,
+  "plan_section7_sha256": "50fe853bfbc8cbb678189f98c65f262087a500a0862fed3f834548c8c14685ed",
+  "phase2_automatic_reliability": "NOT_PASSED",
+  "mvp_status": "NOT_EVALUATED",
+  "g3_status": "IN_PROGRESS_FORMAL_REFERENCE_MANIFEST_PUBLICATION_NOT_EVALUATED",
+  "thirty_clip_human_acceptance_and_native_admission": "COMPLETE",
+  "remaining_existing_plan_items": [
+    "Create and qualify the fixed reference publication manifest with bound IDs/source/session-known-or-unknown, source/review/feature versions; preserve formal_release=false until implemented qualification.",
+    "G1 motion completeness release blocker remains; full-suite outer-process nonzero exit remains recorded and unresolved."
+  ],
+  "next": "Complete the G3 formal reference version/manifest publication step from existing accepted data; do not add pitchers, new GT/model experiments or start G4 early.",
+  "unique_bound_refs_verified": 26,
+  "checkpoint_finalized_local_date": "2026-11-06",
+  "checkpoint_timezone": "Asia/Taipei",
+  "repository_byte_preservation": {
+    "path": ".gitattributes",
+    "scope": "Four new checkpoint JSON files only; text eol=lf prevents Windows checkout newline conversion from changing SHA-bound bytes. No existing JSON or raw/GT bytes normalized."
+  }
+}

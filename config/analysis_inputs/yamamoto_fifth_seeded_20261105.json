@@ -1,0 +1,62 @@
+{
+  "schema_version": "native-analysis-input-cohort-v1",
+  "scope": "g3_accepted_native_data_access",
+  "pitcher_id": "yoshinobu_yamamoto",
+  "status": "human_overlay_accepted_1_of_1",
+  "source_frames": 449,
+  "source_mapping_ref": {
+    "path": "input/g3_reference_candidates_20261105/yoshinobu_yamamoto/source_mapping.json",
+    "sha256": "20a472bfa14a7cc23b13d9b5ba2225c71e88c5205ccbe2e557125950fd1b07c9"
+  },
+  "review_ref": {
+    "path": "annotations/skeleton_reviews/HSU_20261105/yamamoto_fifth_shared_skeleton_acceptance.json",
+    "sha256": "16b67289ba868f7e5bbf4e9e639156ac08ede51c985115427ef8f1bc9cc05fc4"
+  },
+  "sources": [
+    {
+      "alias": "Y01",
+      "source_review_alias": "p01",
+      "pitch_id": "yamamoto_y01",
+      "frame_count": 449,
+      "candidate_status": "candidate",
+      "analysis_input_ref": {
+        "path": "analysis_results/g3_yamamoto_fifth_native_input_20261105_01/Y01/native_analysis_input.json",
+        "sha256": "c1c5d78c43fdee1561cbe769a99ab3b876e92d115a3027593eaa06d153b664e5"
+      },
+      "usage_summary_ref": {
+        "path": "analysis_results/g3_yamamoto_fifth_native_input_20261105_01/Y01/usage_summary.json",
+        "sha256": "98122ebfccf58662d40773115557959339938b88e3ab634c0cfff69120d7d78d"
+      },
+      "review_ref": {
+        "path": "annotations/skeleton_reviews/HSU_20261105/yamamoto_fifth_shared_skeleton_acceptance.json",
+        "sha256": "16b67289ba868f7e5bbf4e9e639156ac08ede51c985115427ef8f1bc9cc05fc4"
+      },
+      "metadata_ref": {
+        "path": "input/g3_reference_candidates_20261105/yoshinobu_yamamoto/yamamoto_y01.json",
+        "sha256": "d63b75711f3049dbe3a53f860b201f85f677d328caebf597abe704ee022bc3e4"
+      },
+      "source_video_ref": {
+        "path": "input/g3_reference_candidates_20261105/yoshinobu_yamamoto/yamamoto_y01.mp4",
+        "sha256": "cc92424a47768c1bd7dd72b70be7738bff20c3e6c6f1ac71fbb8eea700533e75"
+      },
+      "native_manifest_ref": {
+        "path": "analysis_results/g3_yamamoto_fifth_skeleton_20261105_01/Y01/rtmpose/yamamoto_y01/native_pose_manifest.json",
+        "sha256": "389f70375761ac4887b10d2bde783706fe3753451d6546d4b2dd0f8c9a0d342a"
+      },
+      "native_keypoints_ref": {
+        "path": "analysis_results/g3_yamamoto_fifth_skeleton_20261105_01/Y01/rtmpose/yamamoto_y01/native_keypoints.jsonl",
+        "sha256": "a17914d749ce0de4957640786f153acdd53a709c588db52c7889c9bf248e94f8"
+      },
+      "track_ref": {
+        "path": "analysis_results/g3_yamamoto_fifth_skeleton_20261105_01/Y01/subject_track.jsonl",
+        "sha256": "836a8998acf4a5c4ac008e30e8a799de89595db794115987be99d25770fa417e"
+      },
+      "overlay_ref": {
+        "path": "analysis_results/g3_yamamoto_fifth_skeleton_20261105_01/Y01/rtmpose/yamamoto_y01/overlay_native.mp4",
+        "sha256": "a2988214a192562670cf589655650d58212fea40f15680a5e9e385374b04edcb"
+      }
+    }
+  ],
+  "new_inference_calls": 0,
+  "formal_release": false
+}

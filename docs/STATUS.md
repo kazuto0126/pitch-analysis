@@ -1,8 +1,10 @@
 # 進度摘要
 
-更新：2026-11-05（台灣）。[唯一主計畫與下一步](PROJECT_PLAN.md)；[既有描述性成果](MOTION_ANALYSIS_V1.md)；[完整歷史紀錄](current_status.md)。
+更新：2026-11-06（台灣，封存11/5三十球整合結果）。[唯一主計畫與下一步](PROJECT_PLAN.md)；[既有描述性成果](MOTION_ANALYSIS_V1.md)；[完整歷史紀錄](current_status.md)。
 
-**11/5最新：山本Y01完整骨架已產生，等待整片覆核。** HSU回覆「1號框正確，繼續處理 p01」後，固定流程各格執行一次，共449格／448次新人物偵測／449次pose，首格重用，447.184秒。追蹤seeded1／linked448，中斷／missing／插值0；完整H.264 overlay、12格對照及本機觀看頁完成，449格來源像素與時間核對，4個頁面資源引用有效，後處理推論0。這是技術紀錄，HSU尚未接受整片骨架；HSU後續選擇「不上傳，改用電腦本機觀看」，這兩份新附件改採本機覆核。accepted仍29球／6775格、v4bank29來源／21有特徵／8排除，003排除、Phase2／MVP與發佈阻斷保持。既有來源、core、模型／政策及GT不變，未重跑suite。[骨架結果與待覆核範圍](dataset_selections/g3_yamamoto_fifth_skeleton_20261105.json)。
+**11/5最新：六位各五球，三十球人工接受與原生接入完成。** HSU接受本機Y01整片overlay，新增449原格／7633關節槽原值一致，合計30球／7224格。開發bank v5有30來源／22有特徵／8排除，山本增為4球可比較，原29球保持；新模型呼叫0，003不恢復。正式manifest／固定版本發布資格仍未評估，G3不冒稱正式發布或MVP通過。完整測試1535 passed／0 failed／2 skipped；五片MediaPipe E2E實際執行，但完整程序退出-1073741816原因未解（junction補跑退出0）；Node22項＋34項斷言通過。下一步完成G3正式參考版本封存。[本輪紀錄](dataset_selections/g3_thirty_reference_admission_20261105.json)。
+
+**11/5前一檢查點：山本Y01完整骨架已產生，等待整片覆核。** HSU回覆「1號框正確，繼續處理 p01」後，固定流程各格執行一次，共449格／448次新人物偵測／449次pose，首格重用，447.184秒。追蹤seeded1／linked448，中斷／missing／插值0；完整H.264 overlay、12格對照及本機觀看頁完成，449格來源像素與時間核對，4個頁面資源引用有效，後處理推論0。這是技術紀錄，HSU尚未接受整片骨架；HSU後續選擇「不上傳，改用電腦本機觀看」，這兩份新附件改採本機覆核。accepted仍29球／6775格、v4bank29來源／21有特徵／8排除，003排除、Phase2／MVP與發佈阻斷保持。既有來源、core、模型／政策及GT不變，未重跑suite。[骨架結果與待覆核範圍](dataset_selections/g3_yamamoto_fifth_skeleton_20261105.json)。
 
 **11/5前一檢查點：山本Y01來源接受，14個首格候選待選。** HSU在p01原片與明確條件清單後回覆「正確」，七項來源覆核各記一筆pass，獨立不重複確認另存；p01→Y01／yamamoto_y01。依覆核建立合法pitch-input-v1工作副本，前一pending紀錄另行封存，原MP4／JSON／provenance／timeline保持。既有prepare成功：449格、首格人物偵測1次完成、pose0、seed未選，狀態awaiting_operator_seed。下步只待HSU確認候選圖1號投手初始化，再依固定流程處理單球並重用首格；尚未跑整片骨架。accepted仍29球／6775格、v4bank29來源／21有特徵／8排除，003排除、Phase2／MVP及發佈阻斷保持。未改核心、raw或GT，未重跑suite。[來源接受與首格證據](dataset_selections/g3_yamamoto_fifth_source_acceptance_20261105.json)。
 

@@ -1,8 +1,35 @@
 # Current status — G2 comparison baseline and G3 reference intake
 
-Updated: 2026-11-05 (Asia/Taipei)
+Updated: 2026-11-06 (Asia/Taipei; checkpoint for the November 5 integration)
 
-Latest G3 skeleton output: HSU explicitly replied "1號框正確，繼續處理 p01".
+Latest G3 admission: HSU replied "正確" to the complete local Y01 overlay and
+explicit subject/alignment checks. Strict native admission preserves 449 raw frames
+and 7,633 landmark slots; six pitchers now have 5 accepted clips each, totaling
+30 clips / 7,224 frames. Y01 remains local-only; historical pitch_003 stays
+excluded; the previous 29 predictions remain unchanged.
+Development bank v5 has 30 sources / 22 ready / 8 excluded: Yamamoto 4, Ohtani 4,
+Glasnow 3, Snell 4, Kershaw 4, Skubal 3. Y01 is ready; the previous 29 motion,
+feature and status records are unchanged. Both saved queries completed with exit 0
+and 11 alignments each, covering 3 same-handed pitchers per query. Yamamoto's
+right-query median is now 0.27675594646044305 across 4 references; the other five
+pitcher medians and denominators are unchanged. Product ranking remains disabled.
+This completes thirty-clip human acceptance/native integration, not formal G3
+manifest publication: development_only=true, formal_release=false and qualification
+not_evaluated remain. Known supplier IDs/ranges stay in bound sidecars; the old four
+Yamamoto source/session IDs remain unknown. Do not invent independence or flip
+formal flags. Next is the planned fixed reference version/publication manifest.
+The full Python suite has 1,537 unique cases: 1,535 passed / 0 failed / 2 skipped
+after 8 junction retries; the remaining 2 skips concern file-symlink capability.
+Formal-five MediaPipe E2E executed 5/5. All case results completed with
+successful=true, but the full process exit -1073741816 remains unexplained;
+junction retries exited 0. Node's 22 tests plus 34 event assertions passed with
+exit 0. Preserve the actual process exit; no forced-exit workaround.
+No new native inference, tracking replay, point GT, core or threshold changes;
+G1 completeness, disabled product ranking, Phase 2 automatic NOT_PASSED and
+MVP NOT_EVALUATED remain.
+[Thirty-source admission, comparison and suite evidence](dataset_selections/g3_thirty_reference_admission_20261105.json).
+
+Earlier G3 skeleton output: HSU explicitly replied "1號框正確，繼續處理 p01".
 The fixed Y01 flow ran once over 449 source frames in 447.184 seconds, with
 448 new person detections, 449 pose calls and the saved first-frame detection reused.
 Tracking reports seeded 1 / linked 448, no break or missing frames, and no

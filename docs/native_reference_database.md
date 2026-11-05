@@ -1,8 +1,20 @@
 # 六投手參考庫：G3 候選整理
 
-更新2026-11-05。使用者已核准比較與資料庫先行，完整性仍阻擋正式發佈。
+更新2026-11-06（封存11/5整合結果）。使用者已核准比較與資料庫先行，完整性仍阻擋正式發佈。
 
-## 最新進度：山本Y01骨架完成，等待整片覆核
+## 最新進度：六人各五球已接受並完成原生接入
+
+HSU在本機完整overlay與「骨架持續屬於山本、手腳整體對位」清單後回覆「正確」，新Y01的整片定性接受已保存，沒有新增逐點XY／可見性／可靠性GT。449原格／7633原生關節槽透過既有嚴格loader保持原值；已接受來源達六位各5球，共30球／7224格。Y01原生輸入位於analysis_results/g3_yamamoto_fifth_native_input_20261105_01/Y01/，設定為config/analysis_inputs/yamamoto_fifth_seeded_20261105.json。既有29球不重跑，003保持排除，新overlay依HSU選擇只在本機觀看。
+
+開發bank v5位於analysis_results/g3_thirty_reference_admission_20261105_01/development_bank/，設定為config/native_similarity/development_references_v5_thirty_20261105.json。30來源中22有特徵／8排除；山本4、大谷4、Glasnow3、Snell4、Kershaw4、Skubal3。Y01 ready，原29球動作／特徵／排除原因不變；不新增「30球皆需features-ready」條件，也不修改窗口或門檻。
+
+兩份保存query續算皆退出0，左右投各11球對齊、各涵蓋三位同慣用手投手。新增Y01後，山本有效參考從3增至4球、中位工程距離為0.27675594646044305；其餘五位的距離與分母保持。[完整數值](native_similarity.md)另列，產品排名仍關閉。
+
+三十球人工接受與開發接入已完成；G3正式參考manifest／固定發布版本的資格尚未評估，不能把development_only／formal_release=false改寫為正式六人版已發布。已知供片ID／範圍在來源綁定sidecar，舊四支山本原來源／session仍unknown，不能猜填或宣稱獨立性。下一步依主計畫完成正式參考版本與manifest，G1完整性、產品排名關閉、Phase2自動可靠性NOT_PASSED與MVP NOT_EVALUATED保持。
+
+本輪完整Python suite含8個junction補跑後為1535 passed／0 failed／2 skipped；兩項因Windows檔案symlink能力限制跳過，正式五片MediaPipe E2E實際執行。完整逐項報告successful=true，但完整程序退出碼-1073741816，原因未解；junction補跑退出0，未改寫成完整命令退出0。Node22項及34項event helper斷言通過，均退出0。本輪無新模型呼叫、追蹤重放或核心／GT更動。[本輪接入、比較及測試證據](dataset_selections/g3_thirty_reference_admission_20261105.json)。以下保留歷史檢查點。
+
+## 前一檢查點：山本Y01骨架完成，等待整片覆核
 
 HSU明確回覆「1號框正確，繼續處理 p01」，已保存來源綁定的1號初始化種子。Y01沿用固定runtime、模型、預處理與追蹤政策各格執行一次，449格／448次新人物偵測／449次pose，首格偵測重用1次，447.184秒；追蹤seeded1／linked448，中斷及missing0，插值0。這是追蹤與座標產生紀錄，不是逐點位置或可見性GT。
 
@@ -135,7 +147,7 @@ HSU在要求觀看G01–G05後回覆「全部都正確」，已依頁面七項�
 
 | 投手 | 本地交付候選數 | 已接受原生骨架可沿用 | 本次離線覆核 |
 |---|---:|---:|---|
-| 山本由伸 | 8 | 4 | 從既有候選補1顆，另查是否與四球重複；003不恢復 |
+| 山本由伸 | 8 | 5 | 原001／002／004／005加新Y01已接受接入；4球有特徵；003不恢復 |
 | 大谷翔平 | 10 | 5 | 沿用已接受五球，不重跑 |
 | Tyler Glasnow | 8 | 5 | G03／G05／G06–G08已接受及native接入；3球有特徵、G06／G07多窗口排除；舊三球問題保留 |
 | Blake Snell | 6 | 5 | N01–N05已接受及native接入；4球有特徵、N03排除；另1球備選 |

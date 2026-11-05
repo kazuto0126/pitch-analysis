@@ -1,0 +1,71 @@
+{
+  "schema_version": "skeleton-overlay-review-v1",
+  "reviewer": "HSU",
+  "recorded_at_utc": "2026-11-05T15:46:47.522484Z",
+  "original_user_statement": "正確",
+  "review_context": "Response to the local p01/Y01 complete-overlay playback and explicit checks that skeleton stays on Yamamoto and overall arm/leg joint alignment is reasonable. Only this new Y01 overlay is accepted; not excluded historical pitch003 or other unreviewed sources.",
+  "review_time_basis": "Time chat acceptance was transcribed; exact viewing time not separately supplied.",
+  "review_method": "human whole-clip qualitative acceptance in conversation after local-overlay review",
+  "judgment_scope": "clip-level overall visual acceptance only; no new per-frame XY, visibility, reliability or calibrated-score GT",
+  "source_rollout_ref": {
+    "path": "docs/dataset_selections/g3_yamamoto_fifth_skeleton_20261105.json",
+    "sha256": "21d4c34a59d087753eba10999efad82454adc684ddd45c586b9aca18b0e2ed24"
+  },
+  "review_page_ref": {
+    "path": "analysis_results/g3_yamamoto_fifth_skeleton_20261105_01/review/index.html",
+    "sha256": "6795d76d47e46e131a37accb10526e98a41e1b2265bc14fbed3d9057daedb270"
+  },
+  "source_mapping_ref": {
+    "path": "input/g3_reference_candidates_20261105/yoshinobu_yamamoto/source_mapping.json",
+    "sha256": "20a472bfa14a7cc23b13d9b5ba2225c71e88c5205ccbe2e557125950fd1b07c9"
+  },
+  "delivery_preference_ref": {
+    "path": "annotations/skeleton_reviews/HSU_20261105/yamamoto_y01_delivery_preference.json",
+    "sha256": "c8c010e3843629ed19c6ad5cc1d6c6ed977299f5cc9387396e8a0fa5843e892e"
+  },
+  "public_upload_authorized": false,
+  "clips": [
+    {
+      "pitch_id": "yamamoto_y01",
+      "review_alias": "Y01",
+      "source_review_alias": "p01",
+      "frame_count": 449,
+      "video_ref": {
+        "path": "input/g3_reference_candidates_20261105/yoshinobu_yamamoto/yamamoto_y01.mp4",
+        "sha256": "cc92424a47768c1bd7dd72b70be7738bff20c3e6c6f1ac71fbb8eea700533e75"
+      },
+      "metadata_ref": {
+        "path": "input/g3_reference_candidates_20261105/yoshinobu_yamamoto/yamamoto_y01.json",
+        "sha256": "d63b75711f3049dbe3a53f860b201f85f677d328caebf597abe704ee022bc3e4"
+      },
+      "overlay_ref": {
+        "path": "analysis_results/g3_yamamoto_fifth_skeleton_20261105_01/Y01/rtmpose/yamamoto_y01/overlay_native.mp4",
+        "sha256": "a2988214a192562670cf589655650d58212fea40f15680a5e9e385374b04edcb"
+      },
+      "native_manifest_ref": {
+        "path": "analysis_results/g3_yamamoto_fifth_skeleton_20261105_01/Y01/rtmpose/yamamoto_y01/native_pose_manifest.json",
+        "sha256": "389f70375761ac4887b10d2bde783706fe3753451d6546d4b2dd0f8c9a0d342a"
+      },
+      "native_keypoints_ref": {
+        "path": "analysis_results/g3_yamamoto_fifth_skeleton_20261105_01/Y01/rtmpose/yamamoto_y01/native_keypoints.jsonl",
+        "sha256": "a17914d749ce0de4957640786f153acdd53a709c588db52c7889c9bf248e94f8"
+      },
+      "track_ref": {
+        "path": "analysis_results/g3_yamamoto_fifth_skeleton_20261105_01/Y01/subject_track.jsonl",
+        "sha256": "836a8998acf4a5c4ac008e30e8a799de89595db794115987be99d25770fa417e"
+      },
+      "human_overlay_review": "accepted_by_HSU",
+      "overall_joint_alignment_review": "accepted_by_HSU",
+      "candidate_status": "candidate",
+      "quantitative_coordinate_error": null
+    }
+  ],
+  "cohort_human_overlay_review": "ACCEPTED_1_OF_1",
+  "cohort_frames": 449,
+  "new_inference_calls": 0,
+  "new_ground_truth_labels": 0,
+  "formal_source_replacements": 0,
+  "formal_reference_release": false,
+  "pointwise_reliability_established": false,
+  "phase2_automatic_reliability": "NOT_PASSED"
+}
