@@ -1,0 +1,68 @@
+{
+  "schema_version": "g3-yamamoto-fifth-review-delivery-v1",
+  "date": "2026-11-05",
+  "recorded_at_utc": "2026-11-05T10:45:44.989235+00:00",
+  "parent_commit": "fa5eb842cf8168e498acbbaffb3a1b16d11258ac",
+  "previous_preparation_ref": {
+    "path": "docs/dataset_selections/g3_yamamoto_fifth_preparation_20261105.json",
+    "sha256": "626eb8c22b71123c02612f4dc110194480b97cf090439b322b82d050227790a6"
+  },
+  "publication_receipt_ref": {
+    "path": "analysis_results/g3_yamamoto_fifth_preparation_20261105_01/github_release_receipt.json",
+    "sha256": "6696d2b4eafd6ab1d1dc1ff387ad8841ed9b303bfd543ef6115d14bd3006a2ae"
+  },
+  "publication_consent_raw_reply": "核准這三份附件公開上傳",
+  "published_assets": [
+    {
+      "id": 713040835,
+      "name": "active_and_candidates.jpg",
+      "size": 442882,
+      "digest": "sha256:0a77e83dfaa08c70824317e31d9fe8b6bf91380b0acc8ba8fd115e1bb144fde6",
+      "state": "uploaded",
+      "download_url": "https://github.com/kazuto0126/pitch-analysis/releases/download/g3-yamamoto-fifth-source-review-20261105-01/active_and_candidates.jpg"
+    },
+    {
+      "id": 713040838,
+      "name": "p01_source_contact_sheet.jpg",
+      "size": 354389,
+      "digest": "sha256:969e4d1a61f2cab61b30cb9e7eba22e20acaa893f7559afb912da3ac177c6981",
+      "state": "uploaded",
+      "download_url": "https://github.com/kazuto0126/pitch-analysis/releases/download/g3-yamamoto-fifth-source-review-20261105-01/p01_source_contact_sheet.jpg"
+    },
+    {
+      "id": 713040837,
+      "name": "yamamoto_p01_candidate_source.mp4",
+      "size": 2329150,
+      "digest": "sha256:cc92424a47768c1bd7dd72b70be7738bff20c3e6c6f1ac71fbb8eea700533e75",
+      "state": "uploaded",
+      "download_url": "https://github.com/kazuto0126/pitch-analysis/releases/download/g3-yamamoto-fifth-source-review-20261105-01/yamamoto_p01_candidate_source.mp4"
+    }
+  ],
+  "publication_verified": true,
+  "release_url": "https://github.com/kazuto0126/pitch-analysis/releases/tag/g3-yamamoto-fifth-source-review-20261105-01",
+  "previous_upload_approval_rejection_resolved": true,
+  "technical_readiness_ref": {
+    "path": "analysis_results/g3_yamamoto_fifth_preparation_20261105_01/technical_readiness.json",
+    "sha256": "57ecfa740485a5ca615dd405462d735067ee64e01a1cc6a9fae015339ff0b2bd"
+  },
+  "candidate_alias": "p01",
+  "candidate_pitch_id": "20261006T114959Z_Q8Bl2X4VKuw_p01",
+  "candidate_status": "candidate",
+  "source_review_status": "pending",
+  "semantic_novelty_vs_active_four": "pending_human_review",
+  "pitch_input_v1_created": false,
+  "new_detector_calls": 0,
+  "new_pose_calls": 0,
+  "operator_seed_recorded": false,
+  "new_human_gt_labels": 0,
+  "formal_promotions": 0,
+  "accepted_native_clips": 29,
+  "accepted_native_frames": 6775,
+  "development_bank_sources": 29,
+  "development_bank_ready": 21,
+  "development_bank_excluded": 8,
+  "active_pitch_003_restored": false,
+  "product_code_models_thresholds_raw_gt_changed": false,
+  "new_full_suite_run": false,
+  "next": "HSU later watches p01 and confirms source checklist plus distinct pitch. Only then record actual review, create supported v1 metadata and prepare one frame0 detection; never infer the reviewer answers."
+}

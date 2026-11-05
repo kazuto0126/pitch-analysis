@@ -2,7 +2,23 @@
 
 Updated: 2026-11-05 (Asia/Taipei)
 
-Latest G3 source preparation: existing Yamamoto p01 proposed in source order,
+Latest G3 source delivery: the user explicitly approved public upload of these
+three attachments ("核准這三份附件公開上傳"). The original p01 MP4 and two contact
+sheets are now published on the [GitHub source-review release](https://github.com/kazuto0126/pitch-analysis/releases/tag/g3-yamamoto-fifth-source-review-20261105-01).
+The upload-consent blocker is resolved; source acceptance remains pending.
+p01 retains 449 frames at 60000/1001 FPS, 1280×720, H.264/yuv420p. The existing
+timeline has a maximum PTS difference of 0.000666667 ms; frame 0 remains 0,
+without a container_start shift. HSU identity, novelty and all seven source-review
+findings are still pending. No pitch-input-v1 metadata, person/pose inference or
+operator seed was created; the existing skeleton flow awaits the required source
+review. Accepted native remains 29 clips / 6775 frames and v4 bank remains
+29 sources / 21 featured / 8 excluded; Yamamoto 003 stays excluded. Phase 2
+automatic reliability remains NOT_PASSED, MVP remains NOT_EVALUATED, and motion
+completeness / unpublished-bank release blockers remain. This round only updates
+delivery, technical records and documentation; existing code/data are unchanged,
+with no repeated suite. [Delivery record](dataset_selections/g3_yamamoto_fifth_delivery_20261105.json).
+
+Previous G3 source preparation (historical rejection, resolved above): existing Yamamoto p01 proposed in source order,
 not by a quality rank. Unchanged MP4 copy2329150bytes/449frames/60000/1001FPS plus
 two contact sheets prepared for mobile review. Active four source IDs/ranges are
 still unknown; preliminary uniform/batter context is not a novelty certification.
