@@ -1,8 +1,23 @@
 # Current status — G2 comparison baseline and G3 reference intake
 
-Updated: 2026-11-04 (Asia/Taipei)
+Updated: 2026-11-05 (Asia/Taipei)
 
-Latest G3 admission: HSU's "都正確" accepts all5 Snell N01-N05 complete overlays,
+Latest G3 output: user replied "繼續" immediately after the proposed G06=1/G07=5/
+G08=3 initial-box configuration. Raw instruction and operational interpretation
+are preserved; this is not whole-overlay acceptance or pointwise GT.
+The3 spares ran once:549frames,546new detector calls,549pose calls,3saved frame0
+detections reused,0retries/interpolation/track breaks/missing frames. G03/G05
+outputs were reused without inference. The combined5clip review contains1021
+source frames and full overlays;20page resources validated. Codex inspected12
+source/overlay pairs pernewclip (36pairs); no obvious whole-skeleton subject
+change in those samples. Reused2clips' sample images match previous SHA.
+All5 still awaitHSU complete-overlay review; accepted native remains14clips/
+3065frames. OldG01/G02/G04 problem outputs (21refs) andSnellbank unchanged;
+Kershaw/Skubal10clips still await operator seeds. No promotion, new pointGT,
+model/policy/threshold/productcode changes or repeated full suite.
+[Latest spare execution and five-clip review](dataset_selections/g3_glasnow_spares_skeleton_20261105.json).
+
+Earlier G3 admission: HSU's "都正確" accepts all5 Snell N01-N05 complete overlays,
 not Glasnow or pointwise GT. Source-bound review archived; strict native inputs
 retain904 original frames/15368 landmark slots unchanged, qualityunknown/null.
 No new model calls or track replay. Accepted native total14clips/3065frames.

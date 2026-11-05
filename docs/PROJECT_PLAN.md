@@ -231,6 +231,8 @@ G1 是關鍵檢查：若 11/7 仍需人工選人或補事件、自拍或左投�
 
 ## 11. 執行狀態與變更紀錄
 
+2026-11-05：依使用者在框號提案後「繼續」的初始化操作指示，G06／G07／G08各處理一次，549來源格／546新人物偵測／549pose、無追蹤中斷／missing。原G03／G05沿用、無新推論；五球1021格及完整overlay整理為同一覆核頁，尚待HSU整片接受。舊三球問題輸出與Snellbank SHA保持，模型／追蹤／門檻／raw／GT及第7節數字不變。已接受native仍14球，Kershaw／Skubal十球待選框，沒有新素材正式提升或相同完整suite重跑。[本輪紀錄](dataset_selections/g3_glasnow_spares_skeleton_20261105.json)。
+
 2026-11-04接受與接入：HSU「都正確」接受Snell N01–N05整片overlay，904原格／15368關節槽經嚴格native loader保持原值。新開發bank沿用原九球加Snell五球，14來源／11有特徵／3排除；N03多活動窗口維持排除，不補人工事件。保存左投query首次與四球Snell對齊，中位工程距離0.29409971523662265；既有右投距離／各組分母不變，僅1／3左投參考、排名與正式發布關閉。推論／追蹤重放0，產品碼／門檻／raw／GT不變；其餘13球待選框，Glasnow G03／G05仍待整片覆核。[本輪紀錄](dataset_selections/g3_snell_admission_20261104.json)。
 
 2026-11-04最新：HSU確認Snell首格1／3／1／1／1，五球904格已各跑一次，899次新人物偵測／904次pose，無追蹤中斷或缺值；五支overlay待HSU整片覆核。另Kershaw五球、Skubal五球與Glasnow三備選的七項原片覆核已明確確認，新增91筆紀錄與13次首格偵測，pose0、待選框；未知Kershaw球季保持null。26候選共23原片覆核完成／3pending、161筆HSU紀錄，整片接受與正式提升0。Glasnow舊問題／完整性阻斷與數值門檻保持；既有九球及已完成Glasnow五球未重跑。[本輪紀錄](dataset_selections/g3_snell_skeleton_remaining_preparations_20261104.json)。
@@ -244,7 +246,7 @@ G1 是關鍵檢查：若 11/7 仍需人工選人或補事件、自拍或左投�
 | G0 | COMPLETE（本計畫） | 六人、同慣用手比較與全自動範圍已由使用者確認 |
 | G1 | IN PROGRESS | 原生距離與唯讀續算已接通；新交左右投兩片各自動跑一次，共363格骨架並判側，詳 g1_delivered_queries_20261030.json。窗口仍觸尾、完整性unknown，來源限制保留；不得沿用人工query種子 |
 | G2 | BASELINE COMPLETE | 六組證據、全部參考／排除分母、來源時間與DTW必要組修正完成；兩片唯讀續算距離不變，完整性仍是發佈阻斷項，尚非相似度驗收通過 |
-| G3 | IN PROGRESS | Snell五球已接受及native接入，新開發bank14來源／11有特徵，Snell4球已與保存左投query比較。26候選中23球輸入覆核完成、3球pending；其餘13球待選框。Glasnow舊問題與G03／G05待覆核保持，正式提升0；山本補1球的八候選查重頁已備妥 |
+| G3 | IN PROGRESS | Snell五球已接受、bank14來源／11有特徵；Glasnow G03／G05／G06–G08五球1021格已完整輸出、待整片覆核，舊三球問題保留。Kershaw／Skubal十球待選框；26候選中23球原片覆核完成、3球pending，正式提升0；山本補1球查重頁已備妥 |
 | G4 | NOT STARTED | 等查詢與比較輸出可接線 |
 | G5 | NOT STARTED | 尚無凍結最終測試清單／盲評結果 |
 | G6 | NOT STARTED | 等驗收數字，僅目標日期已定 |

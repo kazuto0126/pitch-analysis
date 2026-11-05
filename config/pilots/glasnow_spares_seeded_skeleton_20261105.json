@@ -1,0 +1,100 @@
+{
+  "schema_version": "seeded-skeleton-cohort-v1",
+  "status": "operator_confirmed",
+  "pitcher_id": "tyler_glasnow",
+  "user_reply": "繼續",
+  "recorded_at_utc": "2026-11-05T02:16:02.503149Z",
+  "runtime_ref": {
+    "path": "config/seeded_skeleton_runtime.json",
+    "sha256": "842ede08119844684dbee3b49e3978af85e777f87b7cb785ba2a63209927ca80"
+  },
+  "sources": [
+    {
+      "alias": "G06",
+      "pitch_id": "glasnow_g06",
+      "preparation_ref": {
+        "path": "analysis_results/g3_glasnow_spares_preparation_20261104_01/G06/preparation.json",
+        "sha256": "f1091286a70f11c02fba029f107bafd4badeb8fbb5f7a59dc7e396b04c564d9d"
+      },
+      "seed_ref": {
+        "path": "config/subject_seeds/glasnow_spares_20261105/G06.json",
+        "sha256": "a01580e67b6083997e5e93bb9907ac95ad59f3bdd1a36c0f23b9ca554abc76fc"
+      },
+      "source_video_ref": {
+        "path": "input/g3_reference_candidates_20261104/tyler_glasnow_spares/glasnow_g06.mp4",
+        "sha256": "17f45332f1bdf56ecd83a11d13439b606ad4c9a78080b64c9e155d0c4187d760"
+      },
+      "metadata_ref": {
+        "path": "input/g3_reference_candidates_20261104/tyler_glasnow_spares/glasnow_g06.json",
+        "sha256": "4148139d524396f40b577f54eded41d5dc5482930cf4c01b35f493efbcd098c8"
+      },
+      "frame_count": 164,
+      "fps_fraction": "30000/1001",
+      "max_new_detector_calls": 163,
+      "max_pose_calls": 164,
+      "candidate_status": "candidate",
+      "formal_promotion": false,
+      "output": "analysis_results/g3_glasnow_spares_skeleton_20261105_01/G06"
+    },
+    {
+      "alias": "G07",
+      "pitch_id": "glasnow_g07",
+      "preparation_ref": {
+        "path": "analysis_results/g3_glasnow_spares_preparation_20261104_01/G07/preparation.json",
+        "sha256": "ab36f0519f889969ad77bb0b510a0fdb795a6a44507a62c8a6752cf01bf0d36e"
+      },
+      "seed_ref": {
+        "path": "config/subject_seeds/glasnow_spares_20261105/G07.json",
+        "sha256": "8ff743082c0bf1db52f3da2790ea9f3e6b9788e83df2eaeef558075b704447f1"
+      },
+      "source_video_ref": {
+        "path": "input/g3_reference_candidates_20261104/tyler_glasnow_spares/glasnow_g07.mp4",
+        "sha256": "eab39e3c0a4b754de4f0a46f68904d098cea82920e4f544442fca1160cbe227c"
+      },
+      "metadata_ref": {
+        "path": "input/g3_reference_candidates_20261104/tyler_glasnow_spares/glasnow_g07.json",
+        "sha256": "c97d58052775e2a63639cc07d79f88b2ec704abbc21b417a82df12314cb28687"
+      },
+      "frame_count": 215,
+      "fps_fraction": "30000/1001",
+      "max_new_detector_calls": 214,
+      "max_pose_calls": 215,
+      "candidate_status": "candidate",
+      "formal_promotion": false,
+      "output": "analysis_results/g3_glasnow_spares_skeleton_20261105_01/G07"
+    },
+    {
+      "alias": "G08",
+      "pitch_id": "glasnow_g08",
+      "preparation_ref": {
+        "path": "analysis_results/g3_glasnow_spares_preparation_20261104_01/G08/preparation.json",
+        "sha256": "edeb30f5f68f7cf49bf9014d7536b740167e547ff21e6d9314e705a38501bba5"
+      },
+      "seed_ref": {
+        "path": "config/subject_seeds/glasnow_spares_20261105/G08.json",
+        "sha256": "81ead383929e4e1f024bbc9c60b87f488028b1df120c406939c741e4e0d705fd"
+      },
+      "source_video_ref": {
+        "path": "input/g3_reference_candidates_20261104/tyler_glasnow_spares/glasnow_g08.mp4",
+        "sha256": "beac7ed02e8bad6c736eb900c746c74772eda188b2f34c13bcdc1d35b31318cf"
+      },
+      "metadata_ref": {
+        "path": "input/g3_reference_candidates_20261104/tyler_glasnow_spares/glasnow_g08.json",
+        "sha256": "7451730ded41ea7921155f5824724db77da6330d93c0d3cecdd3d2b794398c1c"
+      },
+      "frame_count": 170,
+      "fps_fraction": "30000/1001",
+      "max_new_detector_calls": 169,
+      "max_pose_calls": 170,
+      "candidate_status": "candidate",
+      "formal_promotion": false,
+      "output": "analysis_results/g3_glasnow_spares_skeleton_20261105_01/G08"
+    }
+  ],
+  "parallel_independent_clips": 2,
+  "automatic_retries": false,
+  "max_new_detector_calls": 546,
+  "max_pose_calls": 549,
+  "formal_promotions": 0,
+  "human_overlay_acceptance_recorded": false
+}

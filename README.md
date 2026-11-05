@@ -11,7 +11,7 @@
 G0 規劃完成，G1 自動查詢路徑實作中：[MP4-only原生骨架與動作證據入口](docs/automatic_query.md)已建立。
 使用者已核准先推進G2動作比較與G3六人資料庫；完整性仍是正式發佈阻斷項，品質門檻與驗收數字不變。
 目前[G2比較結果基線](docs/native_similarity.md)已完成；[G3候選資料庫](docs/native_reference_database.md)新增26球並排出20球原片覆核／6備選，尚未提升正式參考。查詢端仍全自動，參考庫的一次性離線覆核另外保存。
-11/4最新：Snell五球904格已獲人工整片接受及native接入，新開發庫14來源／11有特徵；保存左投query首次與Snell四球比較，排名仍關閉。另Kershaw／Skubal／Glasnow備選13球待選框；Glasnow舊問題與完整性發佈阻斷保持，未發布正式六人庫。
+11/5最新：Snell五球已接受並接入開發庫；Glasnow三備選新輸出與沿用兩球組成五球1021格完整overlay，待整片覆核，沒有重跑原兩球。Kershaw／Skubal十球待選框；已接受native仍14球、開發bank14來源／11有特徵，排名關閉，舊問題與完整性發佈阻斷保持，未發布正式六人庫。
 run-automatic-query可自動選人、追蹤、擷取17點及overlay、判斷投球側與活動窗口；山本005 cold實跑101格／118.110秒。
 自動骨架步驟完成為motion_prepared；現另接上[開發用原生動作距離](docs/native_similarity.md)，可續用保存query，或以部署的開發bank從MP4執行到初步距離。
 這是技術距離，產品排名仍關閉；動作完整性、六人參考庫、左投／自拍資格驗證及本機選檔仍待完成，不當作相似度已通過。

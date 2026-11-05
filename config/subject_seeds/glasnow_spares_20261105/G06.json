@@ -1,0 +1,33 @@
+{
+  "schema_version": "native-subject-seed-v1",
+  "status": "operator_confirmed",
+  "ground_truth": false,
+  "pitch_id": "glasnow_g06",
+  "frame_index": 0,
+  "display_number": 1,
+  "selected_output_index": 0,
+  "selected_bbox_xyxy_px": [
+    403.9334411621094,
+    248.84988403320312,
+    504.4463195800781,
+    644.488525390625
+  ],
+  "source_video_ref": {
+    "path": "input/g3_reference_candidates_20261104/tyler_glasnow_spares/glasnow_g06.mp4",
+    "sha256": "17f45332f1bdf56ecd83a11d13439b606ad4c9a78080b64c9e155d0c4187d760"
+  },
+  "saved_detection_ref": {
+    "path": "analysis_results/g3_glasnow_spares_preparation_20261104_01/G06/first_frame_candidates.json",
+    "sha256": "6ac385f257777242146f93fb10e8f2ff819a0e853e51ca9304a4e39a903def8a"
+  },
+  "decoded_bgr_sha256": "f91281b5c3f683e102ca5cddbb0adf2cec872b92d7d5ad21566b5d92561c891c",
+  "reviewer": "HSU",
+  "reviewed_at_utc": "2026-11-05T02:16:02.503149Z",
+  "user_reply": "繼續",
+  "scope": "HSU instructed continuation immediately after displayed proposed G06=1,G07=5,G08=3; proceed with those initial subject choices. Operational instruction only, no claimed human assertion of whole-video or pointwise correctness.",
+  "review_time_basis": "Time chat confirmation was recorded; exact viewing time not supplied.",
+  "displayed_sheet_ref": {
+    "path": "analysis_results/g3_glasnow_spares_preparation_20261104_01/seed_candidates_all.png",
+    "sha256": "467ffc084e2e00563df51cb7a4d493980ebbe24753864c2a01f2637b6488f023"
+  }
+}
