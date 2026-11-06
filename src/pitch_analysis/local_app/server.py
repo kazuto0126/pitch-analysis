@@ -1,0 +1,445 @@
+"""Loopback-only application; no changes to query or reference qualification."""
+from __future__ import annotations
+
+from concurrent.futures import ThreadPoolExecutor
+from copy import deepcopy
+from datetime import datetime, timezone
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import json
+from pathlib import Path
+import re
+import threading
+import time
+from urllib.parse import unquote, urlsplit
+import uuid
+import webbrowser
+
+from ..native_pose_io import BoundReader, read_json, reference, write_json
+from ..query.comparison import run_query_with_distances
+from ..query.preparation import _snapshot
+
+
+_ID = re.compile(r"[a-f0-9]{32}\Z")
+_ASSETS = {"/": ("index.html", "text/html; charset=utf-8"),
+           "/app.js": ("app.js", "text/javascript; charset=utf-8"),
+           "/style.css": ("style.css", "text/css; charset=utf-8")}
+
+
+def _inside(root, path):
+    path = (root / path).resolve(strict=True)
+    if not path.is_relative_to(root / "analysis_results"):
+        raise ValueError("Application evidence must stay inside project analysis_results")
+    return path
+
+
+def _bound_json(root, ref):
+    return BoundReader(root, [ref]).json(ref)
+
+
+class JobManager:
+    def __init__(self, root, release_path, runner=None):
+        self.root = Path(root).resolve(strict=True)
+        self.release_path = _inside(self.root, Path(release_path))
+        self.release_ref = reference(self.root, self.release_path)
+        release = read_json(self.release_path)
+        if (release.get("schema_version") != "native-reference-release-v1"
+                or release.get("status") != "qualified_reference_catalog"
+                or release.get("formal_release") is not True
+                or release.get("product_release_approved") is not False
+                or not isinstance(release.get("release_version"), str)
+                or not isinstance(release.get("roster"), list)
+                or not release.get("closure_refs")):
+            raise ValueError("A fixed, qualified local reference catalog is required")
+        reader = BoundReader(self.root, [self.release_ref, *release["closure_refs"]])
+        for ref in [self.release_ref, *release["closure_refs"]]:
+            reader.path(ref)
+        self.version, self.roster = release["release_version"], release["roster"]
+        self.base = self.root / "analysis_results/local_app/jobs"
+        if self.base.resolve() != self.base:
+            raise ValueError("Local application output cannot use linked directories")
+        self.base.mkdir(parents=True, exist_ok=True)
+        self.runner = runner or run_query_with_distances
+        self.lock = threading.RLock()
+        self.executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="pitch-local")
+        self.jobs, self.active = {}, None
+        # Restore display records only. Never resubmit interrupted inference.
+        for folder in self.base.iterdir():
+            if _ID.fullmatch(folder.name) and folder.is_dir() and not folder.is_symlink():
+                path = folder / "ui_job.json"
+                if not path.is_file() or folder.resolve() != folder:
+                    continue
+                item = read_json(path)
+                if item.get("job_id") != folder.name or item.get("reference_ref") != self.release_ref:
+                    continue
+                if item.get("status") in {"queued", "running"}:
+                    item.update(status="failed", stage="interrupted", error={"message": "應用程式上次在工作完成前結束。"},
+                                reason_codes=["application_interrupted"])
+                    _snapshot(path, item)
+                self.jobs[folder.name] = item
+
+    def config(self):
+        return {"reference_version": self.version, "reference_sha256": self.release_ref["sha256"],
+                "roster": deepcopy(self.roster),
+                "limitations": ["投球動作完整性尚未通過自動驗證，目前不提供產品排名。",
+                                "工程距離不是相似度百分比，關節逐點可靠性仍未知。"]}
+
+    def _save(self, item):
+        _snapshot(self.base / item["job_id"] / "ui_job.json", item)
+
+    def _new(self, filename, *, saved=False):
+        jobid = uuid.uuid4().hex
+        (self.base / jobid).mkdir(exist_ok=False)
+        item = {"schema_version": "local-analysis-job-v1", "job_id": jobid, "filename": filename,
+                "status": "queued", "stage": "upload", "reason_codes": [], "error": None,
+                "created_at_utc": datetime.now(timezone.utc).isoformat(), "elapsed_seconds": 0,
+                "reference_ref": deepcopy(self.release_ref), "from_saved_result": saved,
+                "result": None, "media_refs": {}, "result_refs": []}
+        self.jobs[jobid] = item
+        self._save(item)
+        return item
+
+    def submit(self, filename, stream, length):
+        if (not isinstance(filename, str) or not filename or any(c in filename for c in '/\\')
+                or any(ord(c) < 32 for c in filename) or filename in {".", ".."}):
+            raise ValueError("請提供有效的影片檔名。")
+        if Path(filename).suffix.lower() != ".mp4":
+            raise TypeError("請選擇單球 MP4 影片。")
+        if type(length) is not int or length <= 0:
+            raise ValueError("影片檔案不可為空。")
+        with self.lock:
+            if self.active is not None:
+                raise BlockingIOError("目前已有工作正在處理，請等待完成。")
+            item = self._new(filename)
+            self.active = item["job_id"]
+        try:
+            upload = self.base / item["job_id"] / "upload.mp4"
+            remaining = length
+            with upload.open("xb") as target:
+                while remaining:
+                    chunk = stream.read(min(1024 * 1024, remaining))
+                    if not chunk:
+                        raise ValueError("影片傳輸未完成，請重新選檔。")
+                    target.write(chunk)
+                    remaining -= len(chunk)
+            with self.lock:
+                item["media_refs"]["source"] = reference(self.root, upload)
+                item["stage"] = "queued"
+                self._save(item)
+            self.executor.submit(self._run, item["job_id"], upload)
+            return self.get(item["job_id"])
+        except Exception as exc:
+            with self.lock:
+                item.update(status="failed", stage="upload_failed", reason_codes=["upload_failed"],
+                            error={"message": str(exc)})
+                self._save(item)
+                self.active = None
+            raise
+
+    def _evidence(self, item, query_ref):
+        item["result_refs"].append(query_ref)
+        query = _bound_json(self.root, query_ref)
+        prep_ref, pose_ref = query.get("preparation_ref"), query.get("pose_ref")
+        if prep_ref:
+            item["result_refs"].append(prep_ref)
+            prep = _bound_json(self.root, prep_ref)
+            if prep.get("source_ref"):
+                item["media_refs"]["source"] = prep["source_ref"]
+        if pose_ref:
+            item["result_refs"].append(pose_ref)
+            pose = _bound_json(self.root, pose_ref)
+            if pose.get("overlay_ref"):
+                item["media_refs"]["overlay"] = pose["overlay_ref"]
+
+    def _result(self, item, distance, query_ref=None):
+        comparison = None
+        if distance.get("comparison_ref"):
+            item["result_refs"].append(distance["comparison_ref"])
+            comparison = _bound_json(self.root, distance["comparison_ref"])
+            if (comparison.get("bank_version") != self.version
+                    or comparison.get("reference_release_ref") != self.release_ref
+                    or comparison.get("product_ranking_available") is not False
+                    or comparison.get("formal_acceptance") is not False
+                    or comparison.get("ranking") is not None):
+                raise ValueError("Saved comparison does not match the fixed development scope")
+        if query_ref:
+            self._evidence(item, query_ref)
+        for ref in item["media_refs"].values():
+            BoundReader(self.root, [ref]).path(ref)
+        rows = {row["pitcher_id"]: row for row in (comparison or {}).get("pitchers", [])}
+        side = (comparison or {}).get("query_throwing_side", distance.get("throwing_side"))
+        # compare_native_query uses query_side in its public result.
+        side = (comparison or {}).get("query_side", side)
+        people = []
+        for person in self.roster:
+            row = rows.get(person["id"], {})
+            people.append({"pitcher_id": person["id"], "display_name": person["display_name"],
+                           "throwing_side": person["throws"], "status": row.get("status", "not_evaluated"),
+                           **{key: row.get(key) for key in ("distance", "valid_reference_count", "reference_count",
+                                                          "per_group_median_distances")}})
+        evidence = {key + "_url": f"/media/{item['job_id']}/{key}.mp4" if key in item["media_refs"] else None
+                    for key in ("source", "overlay")}
+        return {"pipeline_status": distance["status"], "throwing_side": side,
+                "reference_version": self.version, "product_ranking_available": False,
+                "release_blockers": (comparison or distance).get("release_blockers", ["motion_completeness_unresolved"]),
+                "numerical_coverage_status": (comparison or {}).get("numerical_coverage_status"),
+                "pitchers": people, "evidence": evidence}
+
+    def _run(self, jobid, upload):
+        started = time.monotonic()
+        item = self.jobs[jobid]
+        try:
+            with self.lock:
+                item.update(status="running", stage="preparation",
+                            started_at_utc=datetime.now(timezone.utc).isoformat())
+                self._save(item)
+            BoundReader(self.root, [self.release_ref]).path(self.release_ref)
+            outer = self.runner(self.root, upload, self.release_path, self.base / jobid / "pipeline")
+            with self.lock:
+                prepared = deepcopy(item)
+            distance = (_bound_json(self.root, outer["distance_ref"])
+                        if outer.get("distance_ref") else outer)
+            if outer.get("distance_ref"):
+                prepared["result_refs"].append(outer["distance_ref"])
+            result = self._result(prepared, distance, outer.get("query_ref"))
+            with self.lock:
+                item.update(status="failed" if outer["status"] == "failed" else "completed", stage="finished",
+                            result=result, reason_codes=outer.get("reason_codes", []), error=outer.get("error"),
+                            media_refs=prepared["media_refs"], result_refs=prepared["result_refs"])
+        except Exception as exc:
+            with self.lock:
+                item.update(status="failed", stage="failed", reason_codes=["local_analysis_failed"],
+                            error={"message": str(exc)})
+        finally:
+            with self.lock:
+                item["elapsed_seconds"] = round(time.monotonic() - started, 3)
+                self._save(item)
+                self.active = None
+
+    def add_saved_result(self, directory):
+        """Display already saved, bound diagnostics without resubmitting inference."""
+        directory = _inside(self.root, Path(directory))
+        job_ref = reference(self.root, directory / "job.json")
+        distance = _bound_json(self.root, job_ref)
+        if distance.get("schema_version") != "automatic-query-distance-job-v1":
+            raise ValueError("Expected an existing saved query-distance job")
+        query_refs = []
+        for ref in distance.get("source_refs", []):
+            if ref["path"].endswith("/job.json"):
+                candidate = _bound_json(self.root, ref)
+                if candidate.get("schema_version") == "automatic-query-job-v1":
+                    query_refs.append(ref)
+        if len(query_refs) != 1:
+            raise ValueError("Saved result must bind exactly one automatic query")
+        with self.lock:
+            item = self._new(directory.name, saved=True)
+            item["result_refs"].append(job_ref)
+            try:
+                item["result"] = self._result(item, distance, query_refs[0])
+                item.update(status="completed", stage="saved_result", reason_codes=distance.get("reason_codes", []),
+                            source_distance_job_ref=job_ref)
+                self._save(item)
+            except Exception:
+                item.update(status="failed", stage="saved_result_invalid")
+                self._save(item)
+                raise
+        return self.get(item["job_id"])
+
+    def get(self, jobid):
+        with self.lock:
+            if not _ID.fullmatch(jobid) or jobid not in self.jobs:
+                raise KeyError(jobid)
+            item = deepcopy(self.jobs[jobid])
+            if item.get("result") is not None:
+                try:
+                    refs = [self.release_ref, *item.get("result_refs", [])]
+                    reader = BoundReader(self.root, refs)
+                    for ref in refs:
+                        reader.path(ref)
+                except (ValueError, OSError):
+                    item.update(status="failed", stage="evidence_changed", result=None,
+                                reason_codes=["saved_evidence_changed"],
+                                error={"message": "保存的結果或參考版本已改變，無法繼續顯示。"})
+            if item["status"] == "running":
+                item["elapsed_seconds"] = max(0, round((datetime.now(timezone.utc) -
+                    datetime.fromisoformat(item["started_at_utc"])).total_seconds(), 1))
+                folder = self.base / jobid / "pipeline"
+                for relative in ("query/preparation/job.json", "query/pose/job.json", "query/job.json", "distances/job.json"):
+                    path = folder / relative
+                    if path.is_file():
+                        stage = read_json(path)
+                        item["stage"] = stage.get("stage", "reference_comparison")
+                        if item["stage"] == "awaiting_similarity_implementation":
+                            item["stage"] = "reference_comparison"
+                # Stage files are atomically replaced by the existing pipeline.
+            item.pop("media_refs", None)
+            item.pop("result_refs", None)
+            return item
+
+    def list(self):
+        with self.lock:
+            return [self.get(key) for key in reversed(self.jobs)]
+
+    def media(self, jobid, kind):
+        with self.lock:
+            if self.get(jobid)["stage"] == "evidence_changed":
+                raise ValueError("Saved evidence has changed")
+            ref = deepcopy(self.jobs[jobid]["media_refs"].get(kind))
+        if not ref:
+            raise KeyError(kind)
+        path = _inside(self.root, BoundReader(self.root, [ref]).path(ref))
+        if path.suffix.lower() != ".mp4":
+            raise ValueError("Only bound MP4 media may be displayed")
+        return path
+
+    def close(self):
+        self.executor.shutdown(wait=True)
+
+
+class LocalServer(ThreadingHTTPServer):
+    daemon_threads = True
+
+    def server_close(self):
+        super().server_close()
+        self.manager.close()
+
+
+class Handler(BaseHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+    def _headers(self, status, kind, length, extra=None):
+        self.send_response(status)
+        self.send_header("Content-Type", kind)
+        self.send_header("Content-Length", str(length))
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Content-Security-Policy", "default-src 'self'; media-src 'self' blob:; object-src 'none'; frame-ancestors 'none'")
+        for key, value in (extra or {}).items():
+            self.send_header(key, value)
+        self.end_headers()
+
+    def _json(self, value, status=200):
+        data = json.dumps(value, ensure_ascii=False, allow_nan=False).encode("utf-8")
+        self._headers(status, "application/json; charset=utf-8", len(data))
+        self.wfile.write(data)
+
+    def _local(self):
+        expected = f"127.0.0.1:{self.server.server_port}"
+        origin = self.headers.get("Origin")
+        if self.headers.get("Host") != expected or (origin is not None and origin != "http://" + expected):
+            self._json({"error": "只接受本機頁面的請求。"}, 403)
+            return False
+        return True
+
+    def do_GET(self):
+        if not self._local():
+            return
+        path = urlsplit(self.path).path
+        try:
+            if path in _ASSETS:
+                filename, kind = _ASSETS[path]
+                data = (Path(__file__).parent / filename).read_bytes()
+                self._headers(200, kind, len(data))
+                self.wfile.write(data)
+            elif path == "/api/config":
+                self._json(self.server.manager.config())
+            elif path == "/api/jobs":
+                self._json({"jobs": self.server.manager.list()})
+            elif re.fullmatch(r"/api/jobs/[a-f0-9]{32}", path):
+                self._json(self.server.manager.get(path.rsplit("/", 1)[1]))
+            elif match := re.fullmatch(r"/media/([a-f0-9]{32})/(source|overlay)\.mp4", path):
+                self._video(self.server.manager.media(*match.groups()))
+            else:
+                self._json({"error": "找不到此項目。"}, 404)
+        except (KeyError, FileNotFoundError):
+            self._json({"error": "找不到此項目。"}, 404)
+        except (ValueError, OSError):
+            self._json({"error": "檔案證據已改變或無法讀取。"}, 409)
+
+    def _video(self, path):
+        size, start, end = path.stat().st_size, 0, path.stat().st_size - 1
+        header = self.headers.get("Range")
+        if header:
+            match = re.fullmatch(r"bytes=(\d*)-(\d*)", header)
+            if not match or not any(match.groups()) or size == 0:
+                self._headers(416, "video/mp4", 0, {"Content-Range": f"bytes */{size}"})
+                return
+            left, right = match.groups()
+            if left:
+                start, end = int(left), min(int(right), end) if right else end
+            else:
+                start = max(0, size - int(right))
+            if start > end or start >= size:
+                self._headers(416, "video/mp4", 0, {"Content-Range": f"bytes */{size}"})
+                return
+        extra = {"Accept-Ranges": "bytes"}
+        if header:
+            extra["Content-Range"] = f"bytes {start}-{end}/{size}"
+        self._headers(206 if header else 200, "video/mp4", max(0, end-start+1), extra)
+        try:
+            with path.open("rb") as stream:
+                stream.seek(start)
+                remaining = end-start+1
+                while remaining > 0:
+                    data = stream.read(min(65536, remaining))
+                    if not data:
+                        break
+                    self.wfile.write(data)
+                    remaining -= len(data)
+        except (BrokenPipeError, ConnectionResetError):
+            pass
+
+    def do_POST(self):
+        if not self._local():
+            return
+        if urlsplit(self.path).path != "/api/jobs":
+            self._json({"error": "找不到此項目。"}, 404)
+            return
+        try:
+            if self.headers.get("Content-Type", "").split(";", 1)[0] != "application/octet-stream":
+                raise TypeError("請從頁面選擇 MP4 影片。")
+            length = self.headers.get("Content-Length", "")
+            if not re.fullmatch(r"\d+", length):
+                raise ValueError("影片傳輸長度無效。")
+            self.connection.settimeout(30)
+            name = unquote(self.headers.get("X-Filename", ""), errors="strict")
+            item = self.server.manager.submit(name, self.rfile, int(length))
+            self._json(item, 202)
+        except BlockingIOError as exc:
+            self._json({"error": str(exc)}, 409)
+        except TypeError as exc:
+            self._json({"error": str(exc)}, 415)
+        except (ValueError, UnicodeError) as exc:
+            self._json({"error": str(exc)}, 400)
+        except OSError:
+            self._json({"error": "影片傳輸或儲存失敗。"}, 400)
+
+
+def create_server(root, release_path, *, host="127.0.0.1", port=0, runner=None):
+    if host != "127.0.0.1":
+        raise ValueError("Local application must bind only to 127.0.0.1")
+    manager = JobManager(root, release_path, runner)
+    try:
+        server = LocalServer((host, port), Handler)
+    except Exception:
+        manager.close()
+        raise
+    server.manager = manager
+    return server
+
+
+def serve_local_app(root, release_path, *, port=0, open_browser=False, saved_results=()):
+    server = create_server(root, release_path, port=port)
+    try:
+        for path in saved_results:
+            server.manager.add_saved_result(path)
+        url = f"http://127.0.0.1:{server.server_port}/"
+        print(json.dumps({"status": "local_app_ready", "url": url,
+                          "reference_version": server.manager.version}), flush=True)
+        if open_browser:
+            webbrowser.open(url)
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        server.server_close()

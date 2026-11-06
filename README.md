@@ -5,6 +5,8 @@
 
 ## 目前主線（2026-11-06）
 
+[本機分析介面已可使用](docs/local_app.md)：選一支MP4，查看背景處理、同側工程距離與分項、原片及骨架影片。動作完整性仍待解決，產品排名保持關閉。
+
 **後續依 [PROJECT_PLAN：六投手與全自動相似度主計畫](docs/PROJECT_PLAN.md) 執行，目標 2026-12-15。**
 名單為山本、大谷、Tyler Glasnow、Blake Snell、Clayton Kershaw、Tarik Skubal；左右投分組比較。
 查詢限定固定後方、全身完整的單球 MP4，包含自拍；不能要求選框、標事件或填 JSON。

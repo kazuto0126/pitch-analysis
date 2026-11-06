@@ -2,7 +2,24 @@
 
 Updated: 2026-11-06 (Asia/Taipei)
 
-Latest G3 publication: the fixed local catalog `native-six-pitchers-v1-20261106`
+Latest G4: the user approved the minimal local-interface sequencing exception.
+A loopback-only app now accepts one MP4, starts the existing automatic pipeline,
+shows progress/failure, fixed-reference same-side distances and six joint groups,
+and plays the source/overlay. Saved right/left diagnostics were inspected in the
+browser, with no inference rerun. An invalid MP4 was actually rejected before
+model calls; a small synthetic H.264 was used only to verify local preview.
+Fixed stale completion state on file change and allowed local blob media preview.
+Full Python suite: 1,573 cases, 1,571 passed / 0 failed / 2 capability skips,
+including the existing five-video E2E; actual process exit 0. The historical
+post-result exit anomaly did not recur; its cause is not established. The 13
+HTTP tests passed again after the CSP correction. Node 33 tests and 34 event
+assertions passed. No pose/tracking/window/distance/threshold/raw/GT changes.
+G4 remains IN PROGRESS with the approved minimal interface complete. G1 motion
+completeness, disabled ranking, Phase 2 automatic NOT_PASSED and MVP
+NOT_EVALUATED remain; G5 has not started.
+[Local app](local_app.md) / [integration evidence](dataset_selections/g4_local_app_20261106.json).
+
+Earlier G3 publication: the fixed local catalog `native-six-pitchers-v1-20261106`
 was created with CLI exit 0. It retains all 30 accepted sources / 7,224 frames,
 22 ready and 8 excluded; each of the fixed six pitchers has 5 sources and at
 least 3 ready. No source predictions, review labels, thresholds or feature

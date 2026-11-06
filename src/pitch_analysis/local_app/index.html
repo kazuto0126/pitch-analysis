@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pitch Analysis｜本機動作比較</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <a class="brand" href="/" aria-label="Pitch Analysis 首頁"><span class="brand-mark" aria-hidden="true">P</span><span>Pitch Analysis<small>本機動作比較</small></span></a>
+      <span class="local-badge"><span aria-hidden="true"></span>僅在本機處理</span>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <div><p class="eyebrow">單球影片 · 二維動作證據</p><h1 id="page-title">從一支影片，查看動作差異。</h1><p class="intro-copy">選擇固定後方視角、全身完整的單次投球 MP4。系統自動處理，並與相同投球側的參考投手比較。</p></div>
+        <div class="version-card"><span>固定參考版本</span><strong id="reference-version">載入中…</strong><small>六位投手 · 左右投分組比較</small></div>
+      </section>
+
+      <aside class="limitation-banner" aria-label="目前分析限制">
+        <span class="banner-icon" aria-hidden="true">!</span>
+        <div><strong>動作完整性仍待確認，產品排名尚未開放。</strong><p>目前提供工程距離與影片證據；關節座標的實際準確性仍未知。數值不代表相似度百分比。</p><ul id="config-limitations" hidden></ul></div>
+      </aside>
+
+      <div class="workspace">
+        <section class="panel input-panel" aria-labelledby="input-title">
+          <div class="panel-heading"><span class="step-number">01</span><div><h2 id="input-title">選擇影片</h2><p>每個檔案一顆球，保留準備到收尾。</p></div></div>
+          <form id="upload-form">
+            <label class="file-drop" id="file-drop" for="video-file" tabindex="0">
+              <span class="upload-icon" aria-hidden="true">↑</span>
+              <strong id="file-label">選擇或拖入 MP4 影片</strong>
+              <span id="file-detail">固定後方視角 · 全身完整 · 正常速度</span>
+              <span class="file-choice">選擇檔案</span>
+            </label>
+            <input id="video-file" name="video" type="file" accept=".mp4,video/mp4" class="visually-hidden" aria-describedby="file-detail" tabindex="-1">
+            <p class="privacy-copy">影片只送到這台電腦的本機服務，不需要填寫投手框、事件或左右投。</p>
+            <button id="analyze-button" class="primary-button" type="submit" disabled>開始處理<span aria-hidden="true">→</span></button>
+          </form>
+          <p id="form-error" class="error-message" role="alert" hidden></p>
+        </section>
+
+        <section class="panel status-panel" aria-labelledby="status-title">
+          <div class="panel-heading"><span class="step-number">02</span><div><h2 id="status-title">處理狀態</h2><p>影片、骨架與比較結果會保存在本機。</p></div></div>
+          <div class="status-top"><span id="job-status" class="status-pill neutral">等待影片</span><span class="elapsed">經過時間 <strong id="elapsed-time">—</strong></span></div>
+          <p id="stage-label" class="stage-label" aria-live="polite">選擇影片後即可開始。</p>
+          <div id="activity-track" class="activity-track" aria-hidden="true"><span></span></div>
+          <p id="job-detail" class="job-detail">系統將自動選定投手、擷取骨架，再計算可用的比較證據。</p>
+          <ul id="job-reasons" class="reason-list" hidden></ul>
+          <button id="retry-status" class="secondary-button" type="button" hidden>重新讀取工作狀態</button>
+          <div class="saved-work"><button id="load-saved-jobs" class="saved-load" type="button">查看本機已保存工作 <span aria-hidden="true">↗</span></button><div id="saved-job-picker" hidden><label for="saved-job-select" class="visually-hidden">選擇已保存工作</label><select id="saved-job-select"></select><button id="open-saved-job" class="secondary-button" type="button">開啟結果</button></div><p id="saved-job-note" hidden></p></div>
+        </section>
+      </div>
+
+      <section class="panel evidence-panel" aria-labelledby="evidence-title">
+        <div class="section-heading"><div><p class="eyebrow">影片證據</p><h2 id="evidence-title">對照原片與骨架</h2></div><p>骨架點位是模型輸出，保留缺值與原始時間。</p></div>
+        <div class="video-grid">
+          <article class="video-card"><div class="video-label"><h3>原始影片</h3><span>單次投球</span></div><div class="video-stage"><video id="source-video" controls playsinline preload="metadata" aria-label="原始投球影片" hidden></video><div id="source-placeholder" class="video-placeholder"><span aria-hidden="true">▷</span><p>選擇影片後可先觀看原片</p></div></div></article>
+          <article class="video-card"><div class="video-label"><h3>骨架 overlay</h3><span>原生關節點</span></div><div class="video-stage"><video id="overlay-video" controls playsinline preload="metadata" aria-label="骨架 overlay 影片" hidden></video><div id="overlay-placeholder" class="video-placeholder"><span aria-hidden="true">◎</span><p id="overlay-placeholder-text">處理後顯示可用的骨架影片</p></div></div></article>
+        </div>
+      </section>
+
+      <section class="panel result-panel" aria-labelledby="result-title">
+        <div class="section-heading"><div><p class="eyebrow">固定六人參考庫</p><h2 id="result-title">工程距離與分項</h2></div><span id="query-side" class="side-badge">投球側尚未判定</span></div>
+        <p id="result-summary" class="result-summary" aria-live="polite">完成處理後，依固定名單顯示同側投手的可用證據。</p>
+        <div class="table-scroll"><table><caption class="visually-hidden">固定名單順序，不代表排名</caption><thead><tr><th scope="col">參考投手</th><th scope="col">慣用手</th><th scope="col">比較狀態</th><th scope="col" class="numeric">工程距離</th><th scope="col" class="numeric">有效參考</th><th scope="col">分項</th></tr></thead><tbody id="reference-rows"><tr><td colspan="6" class="empty-table">正在讀取固定參考版本…</td></tr></tbody></table></div>
+        <p class="table-note">依固定名單排列。工程距離較小表示此方法下的二維動作差異較小；目前不提供產品排名。</p>
+      </section>
+    </main>
+    <footer><span>Pitch Analysis · 本機開發版</span><span>來源、版本與資料限制隨結果保留</span></footer>
+  </div>
+</body>
+</html>

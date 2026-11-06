@@ -27,6 +27,11 @@ def _emit(value: object) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Quality-aware 2-D pitching analysis.")
     commands = parser.add_subparsers(dest="command", required=True)
+    local_app = commands.add_parser("serve-local-app", help="Open the localhost MP4 analysis and evidence interface")
+    local_app.add_argument("--reference-release", required=True)
+    local_app.add_argument("--port", type=int, default=0)
+    local_app.add_argument("--open-browser", action="store_true")
+    local_app.add_argument("--saved-result", action="append", default=[], help="Display an existing saved distance job without rerunning inference")
     automatic_query = commands.add_parser("prepare-automatic-query", help="G1 intermediate: inspect one MP4, detect full frames and select a subject automatically; no pose or similarity yet")
     automatic_query.add_argument("mp4")
     automatic_query.add_argument("--output", required=True)
@@ -229,6 +234,16 @@ def main() -> None:
         command.add_argument("--min-visibility", type=float, default=0.5)
         command.add_argument("--min-presence", type=float, default=0.5)
     args = parser.parse_args()
+    if args.command == "serve-local-app":
+        from pathlib import Path
+        from .local_app.server import serve_local_app
+        try:
+            serve_local_app(Path.cwd(), args.reference_release, port=args.port,
+                            open_browser=args.open_browser, saved_results=args.saved_result)
+        except (ValueError, OSError, RuntimeError, KeyError, TypeError) as error:
+            _emit({"status": "failed", "error": str(error)})
+            raise SystemExit(1)
+        return
     if args.command == "assess-query-boundaries":
         from pathlib import Path
         from .query.boundaries import write_query_boundary_assessment

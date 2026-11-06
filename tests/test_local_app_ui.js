@@ -1,0 +1,187 @@
+"use strict";
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+const ui = require("../src/pitch_analysis/local_app/app.js");
+
+const roster = [
+  { id: "right_a", display_name: "Right A", throws: "RIGHT" },
+  { id: "left_b", display_name: "Left B", throws: "LEFT" },
+  { id: "right_c", display_name: "Right C", throws: "RIGHT" }
+];
+const pitchers = [
+  { pitcher_id: "right_c", distance: .1, valid_reference_count: 3, reference_count: 5 },
+  { pitcher_id: "left_b", distance: .001, valid_reference_count: 5, reference_count: 5 },
+  { pitcher_id: "right_a", distance: .8, valid_reference_count: 4, reference_count: 5 }
+];
+
+test("reference display follows the fixed roster, independent of distance and response order", () => {
+  const rows = ui.referenceRows(roster, pitchers, "RIGHT");
+  assert.deepEqual(rows.map(row => row.id), ["right_a", "left_b", "right_c"]);
+  assert.deepEqual(rows.map(row => row.distance), ["0.8000", "—", "0.1000"]);
+  assert.equal(rows[0].valid, 4);
+  assert.equal(rows[0].total, 5);
+});
+
+test("other-side evidence is not exposed even when a response supplies a small distance", () => {
+  const other = ui.referenceRows(roster, pitchers, "RIGHT")[1];
+  assert.equal(other.applicability, "不適用");
+  assert.equal(other.distance, "—");
+  assert.equal(other.valid, null);
+  assert.equal(other.total, null);
+  assert.deepEqual(other.groups, {});
+});
+
+test("unknown throwing side does not infer a side or invent usable distances", () => {
+  for (const side of [null, undefined, "R", "unknown", true]) {
+    const rows = ui.referenceRows(roster, pitchers, side);
+    assert.ok(rows.every(row => !row.applicable && row.distance === "—" && row.valid === null));
+  }
+});
+
+test("missing or invalid measurements stay missing while a genuine zero stays numeric", () => {
+  for (const value of [null, undefined, NaN, Infinity, -Infinity, -.1, "0.2", false]) {
+    assert.equal(ui.formatDistance(value), "—");
+  }
+  assert.equal(ui.formatDistance(0), "0.0000");
+  assert.equal(ui.formatDistance(.23), "0.2300");
+  assert.ok(!ui.formatDistance(.23).includes("%"));
+  const row = ui.referenceRows(roster, [{ pitcher_id: "right_a", distance: null }], "RIGHT")[0];
+  assert.equal(row.distance, "—");
+  assert.equal(row.valid, null);
+  assert.equal(row.total, null);
+});
+
+test("media evidence accepts only the scoped source or overlay resource", () => {
+  for (const file of ["source", "overlay"]) {
+    const url = `/media/job_012-abc/${file}.mp4`;
+    assert.equal(ui.evidenceUrl(url), url);
+  }
+  for (const value of [null, "https://example.org/source.mp4", "//example.org/source.mp4",
+    "/media/../source.mp4", "/media/%2e%2e/source.mp4", "/media/job/source.mp4?path=other",
+    "/media/job/other.mp4", "/media/job/overlay.mp4#frame", "javascript:alert(1)"]) {
+    assert.equal(ui.evidenceUrl(value), null);
+  }
+});
+
+test("unknown elapsed time is not represented as zero processing time", () => {
+  assert.equal(ui.formatElapsed(0), "0:00");
+  assert.equal(ui.formatElapsed(125.9), "2:05");
+  for (const value of [null, undefined, NaN, Infinity, -1, "125"]) {
+    assert.equal(ui.formatElapsed(value), "—");
+  }
+});
+
+// A small DOM adapter exercises the existing submission/rendering path. It does
+// not simulate layout or replace the separate real-browser check.
+class Element {
+  constructor(tag = "div") {
+    this.tagName = tag; this.children = []; this.listeners = {}; this.attributes = {};
+    this.textContent = ""; this.hidden = false; this.disabled = false;
+    this.firstChild = { textContent: "" };
+    this.classList = { toggle() {}, add() {}, remove() {} };
+  }
+  addEventListener(type, listener) { this.listeners[type] = listener; }
+  append(...children) { this.children.push(...children); }
+  replaceChildren(...children) { this.children = children; }
+  get childElementCount() { return this.children.length; }
+  getAttribute(name) { return this.attributes[name] || null; }
+  removeAttribute(name) { delete this.attributes[name]; }
+  pause() {}
+  load() {}
+}
+
+async function submitFixture(job) {
+  const nodes = new Map(), events = {}, requests = [];
+  const get = id => {
+    if (!nodes.has(id)) nodes.set(id, new Element());
+    return nodes.get(id);
+  };
+  const context = {
+    document: { readyState: "loading", getElementById: get,
+      createElement: tag => new Element(tag), addEventListener: (name, fn) => { events[name] = fn; } },
+    window: { addEventListener() {} }, URL: { createObjectURL: () => "blob:local-fixture", revokeObjectURL() {} },
+    setTimeout: () => 1, clearTimeout() {},
+    fetch: async (url, options = {}) => {
+      requests.push({ url, options });
+      const payload = url === "/api/config" ? { reference_version: "fixed-test-v1", roster, limitations: [] }
+        : url === "/api/jobs" ? { job_id: "job_fixture", status: "queued" } : job;
+      return { ok: true, json: async () => payload };
+    }
+  };
+  const script = fs.readFileSync(path.join(__dirname, "../src/pitch_analysis/local_app/app.js"), "utf8");
+  vm.runInNewContext(script, context);
+  await events.DOMContentLoaded();
+  assert.deepEqual(requests.map(request => request.url), ["/api/config"]);
+  get("video-file").listeners.change({ target: { files: [{ name: "test pitch.mp4", size: 2048 }] } });
+  await get("upload-form").listeners.submit({ preventDefault() {} });
+  assert.deepEqual(requests.map(request => request.url), ["/api/config", "/api/jobs", "/api/jobs/job_fixture"]);
+  assert.equal(requests[1].options.method, "POST");
+  assert.equal(requests[1].options.headers["X-Filename"], "test%20pitch.mp4");
+  return get;
+}
+
+test("a completed development comparison keeps the completeness warning and product ranking closed", async () => {
+  const get = await submitFixture({ status: "completed", elapsed_seconds: 2,
+    reason_codes: [], result: { pipeline_status: "initial_distances_prepared", throwing_side: "RIGHT",
+      numerical_coverage_status: "compared", pitchers, release_blockers: ["motion_completeness_unresolved"],
+      product_ranking_available: false, evidence: {} } });
+  assert.equal(get("job-status").textContent, "處理完成");
+  assert.match(get("job-detail").textContent, /完整性尚未確認/);
+  assert.match(get("job-detail").textContent, /排名保持關閉/);
+  assert.match(get("result-summary").textContent, /尚未通過產品驗收/);
+  assert.equal(get("job-reasons").children[0].textContent, "投球動作完整性尚未確認");
+});
+
+test("completed evidence-insufficient work is not rendered as an accepted comparison", async () => {
+  const get = await submitFixture({ status: "completed", elapsed_seconds: 1,
+    reason_codes: [], result: { pipeline_status: "insufficient_evidence", throwing_side: null,
+      numerical_coverage_status: "incomplete_reference_coverage", pitchers: [], release_blockers: [], evidence: {} } });
+  assert.match(get("job-detail").textContent, /證據不足/);
+  assert.equal(get("query-side").textContent, "投球側尚未判定");
+  assert.ok(!/PASSED|通過驗收|比較成功/.test(get("stage-label").textContent));
+});
+
+test("failed work exposes its failure and does not receive a success label", async () => {
+  const get = await submitFixture({ status: "failed", elapsed_seconds: 1,
+    reason_codes: ["automatic_query_failed"], error: { message: "fixture failure" }, result: null });
+  assert.equal(get("job-status").textContent, "工作失敗");
+  assert.equal(get("stage-label").textContent, "工作未完成");
+  assert.equal(get("job-detail").textContent, "fixture failure");
+  assert.equal(get("job-reasons").children[0].textContent, "全自動處理未完成");
+});
+
+test("selecting another video after a completed job clears that job's completion and quality state", async () => {
+  const get = await submitFixture({ status: "completed", elapsed_seconds: 125,
+    reason_codes: [], result: { pipeline_status: "initial_distances_prepared", throwing_side: "RIGHT",
+      numerical_coverage_status: "compared", pitchers, release_blockers: ["motion_completeness_unresolved"],
+      evidence: { source_url: "/media/job_fixture/source.mp4", overlay_url: "/media/job_fixture/overlay.mp4" } } });
+  assert.equal(get("job-status").textContent, "處理完成");
+  assert.equal(get("elapsed-time").textContent, "2:05");
+  assert.equal(get("job-reasons").hidden, false);
+  get("video-file").listeners.change({ target: { files: [{ name: "next.mp4", size: 1024 }] } });
+  assert.equal(get("job-status").textContent, "等待處理");
+  assert.equal(get("job-status").className, "status-pill neutral");
+  assert.equal(get("elapsed-time").textContent, "—");
+  assert.equal(get("stage-label").textContent, "影片已選擇，準備開始");
+  assert.match(get("job-detail").textContent, /建立新的分析工作/);
+  assert.equal(get("activity-track").className, "activity-track");
+  assert.equal(get("job-reasons").children.length, 0);
+  assert.equal(get("job-reasons").hidden, true);
+  assert.equal(get("query-side").textContent, "投球側尚未判定");
+  assert.equal(get("overlay-video").hidden, true);
+  assert.equal(get("analyze-button").disabled, false);
+});
+
+test("an invalid MP4 shows its readable input failure without implying pose completeness was assessed", async () => {
+  const get = await submitFixture({ status: "failed", elapsed_seconds: 1,
+    reason_codes: ["probe_failed", "motion_completeness_unresolved"], error: null,
+    result: { pipeline_status: "unsupported_input", throwing_side: null, pitchers: [],
+      release_blockers: ["motion_completeness_unresolved", "reference_bank_not_released"], evidence: {} } });
+  assert.equal(get("job-status").textContent, "工作失敗");
+  assert.match(get("job-detail").textContent, /不符合目前支援條件/);
+  assert.deepEqual(get("job-reasons").children.map(node => node.textContent),
+    ["無法讀取影片格式，檔案可能損壞或不是有效 MP4"]);
+});

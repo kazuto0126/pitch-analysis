@@ -1,0 +1,322 @@
+"""Local HTTP workflow, fixed-version evidence and job boundaries without models."""
+from __future__ import annotations
+
+import http.client
+import json
+from pathlib import Path
+import shutil
+import tempfile
+import threading
+import time
+import unittest
+from urllib.parse import quote
+
+from pitch_analysis.local_app.server import create_server
+from pitch_analysis.native_pose_io import reference, sha256, write_json
+from pitch_analysis.query.preparation import _snapshot
+
+
+class LocalAppTests(unittest.TestCase):
+    """Transport tests inject saved-result writers, never detector/pose calls."""
+
+    def setUp(self):
+        cache = Path(__file__).resolve().parents[1] / ".cache"
+        cache.mkdir(exist_ok=True)
+        temporary = tempfile.TemporaryDirectory(dir=cache, prefix="local-app-")
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name).resolve()
+        self.roster = [{"id": ident, "display_name": ident, "throws": side}
+                       for ident, side in (("right_a", "RIGHT"), ("right_b", "RIGHT"),
+                                           ("right_c", "RIGHT"), ("left_a", "LEFT"),
+                                           ("left_b", "LEFT"), ("left_c", "LEFT"))]
+        bound = self.root / "bound.json"
+        write_json(bound, {"fixture": "immutable source; no model"})
+        self.release = self.root / "analysis_results/native_reference_releases/test-release/native_reference_release.json"
+        self.release.parent.mkdir(parents=True)
+        write_json(self.release, {
+            "schema_version": "native-reference-release-v1", "release_version": "test-release",
+            "status": "qualified_reference_catalog", "formal_release": True,
+            "development_only": False, "formal_material_promotion": False,
+            "product_release_approved": False, "pointwise_reliability": "unknown",
+            "usable_for_analysis": None, "reference_release_qualification": "qualified_catalog_only",
+            "roster": self.roster, "closure_refs": [reference(self.root, bound)],
+            "source_count": 30, "ready_count": 22, "excluded_count": 8,
+        })
+        self.calls = []
+        self.server = None
+
+    def runner(self, root, upload, release, output):
+        """Write real bound artifact paths with opaque video bytes, no decoding."""
+        self.calls.append((Path(root), Path(upload), Path(release), Path(output)))
+        output = Path(output)
+        prep = output / "query/preparation"
+        pose = output / "query/pose"
+        distances = output / "distances"
+        prep.mkdir(parents=True)
+        pose.mkdir()
+        distances.mkdir()
+        shutil.copyfile(upload, prep / "input.mp4")
+        overlay = pose / "overlay.mp4"
+        overlay.write_bytes(b"0123456789-overlay-video")
+        _snapshot(prep / "job.json", {
+            "status": "subject_prepared", "source_ref": reference(root, prep / "input.mp4"),
+        })
+        _snapshot(pose / "job.json", {
+            "status": "native_pose_prepared", "overlay_ref": reference(root, overlay),
+        })
+        _snapshot(output / "query/job.json", {
+            "schema_version": "automatic-query-job-v1",
+            "status": "motion_prepared", "throwing_side": "RIGHT",
+            "preparation_ref": reference(root, prep / "job.json"),
+            "pose_ref": reference(root, pose / "job.json"),
+        })
+        pitchers = []
+        # Deliberately reverse the roster and use non-ranked distances. The app
+        # must expose the fixed six-person roster, rather than sort a leaderboard.
+        for index, person in enumerate(reversed(self.roster)):
+            same_side = person["throws"] == "RIGHT"
+            pitchers.append({
+                "pitcher_id": person["id"], "display_name": person["display_name"],
+                "throwing_side": person["throws"], "status": "ready" if same_side else "not_applicable",
+                "distance": float(index) if same_side else None,
+                "valid_reference_count": 3 if same_side else 0, "reference_count": 5,
+                "per_group_median_distances": {"elbow": .25} if same_side else {},
+            })
+        write_json(distances / "comparison.json", {
+            "bank_version": "test-release", "status": "development_diagnostic",
+            "numerical_coverage_status": "compared", "query_throwing_side": "RIGHT",
+            "pitchers": pitchers, "ranking": None, "product_ranking_available": False,
+            "formal_acceptance": False, "release_blockers": ["motion_completeness_unresolved"],
+            "reference_release_ref": reference(root, release),
+        })
+        _snapshot(distances / "job.json", {
+            "schema_version": "automatic-query-distance-job-v1",
+            "status": "initial_distances_prepared",
+            "comparison_ref": reference(root, distances / "comparison.json"),
+            "source_refs": [reference(root, output / "query/job.json")],
+        })
+        result = {
+            "schema_version": "automatic-query-distance-workflow-v1",
+            "status": "initial_distances_prepared", "reason_codes": [], "error": None,
+            "product_ranking_available": False, "query_ref": reference(root, output / "query/job.json"),
+            "distance_ref": reference(root, distances / "job.json"),
+        }
+        _snapshot(output / "job.json", result)
+        return result
+
+    def start(self, runner=None):
+        self.server = create_server(self.root, self.release, runner=runner or self.runner)
+        self.thread = threading.Thread(target=self.server.serve_forever,
+                                       kwargs={"poll_interval": .02}, daemon=True)
+        self.thread.start()
+        self.addCleanup(self.stop)
+        return self.server
+
+    def stop(self):
+        if self.server is not None:
+            self.server.shutdown()
+            self.server.server_close()
+            self.thread.join(3)
+            self.server = None
+
+    def request(self, method, path, body=None, headers=None):
+        conn = http.client.HTTPConnection(*self.server.server_address, timeout=5)
+        try:
+            conn.request(method, path, body=body, headers=headers or {})
+            response = conn.getresponse()
+            return response.status, dict(response.getheaders()), response.read()
+        finally:
+            conn.close()
+
+    def json_request(self, method, path, body=None, headers=None):
+        status, _, payload = self.request(method, path, body, headers)
+        return status, json.loads(payload)
+
+    def submit(self, filename="pitch.mp4", content=b"opaque test source video"):
+        return self.json_request("POST", "/api/jobs", content, {
+            "Content-Type": "application/octet-stream", "X-Filename": quote(filename),
+        })
+
+    def wait(self, job_id):
+        deadline = time.monotonic() + 5
+        while time.monotonic() < deadline:
+            code, job = self.json_request("GET", "/api/jobs/" + job_id)
+            self.assertEqual(code, 200)
+            if job["status"] not in {"queued", "running"}:
+                return job
+            time.sleep(.01)
+        self.fail("Fake local job did not finish")
+
+    def completed(self):
+        code, submission = self.submit()
+        self.assertEqual(code, 202, submission)
+        job = self.wait(submission["job_id"])
+        self.assertEqual(job["status"], "completed", job)
+        return job
+
+    def test_page_and_configuration_do_not_launch_analysis(self):
+        self.start()
+        before = self.release.read_bytes()
+        code, config = self.json_request("GET", "/api/config")
+        self.assertEqual(code, 200)
+        self.assertEqual(config["reference_version"], "test-release")
+        self.assertEqual(config["reference_sha256"], sha256(self.release))
+        self.assertEqual(config["roster"], self.roster)
+        code, headers, html = self.request("GET", "/")
+        self.assertEqual(code, 200)
+        self.assertIn("text/html", headers["Content-Type"])
+        self.assertTrue(html)
+        self.assertEqual(self.calls, [])
+        self.assertEqual(self.release.read_bytes(), before)
+
+    def test_changed_bound_release_source_prevents_startup(self):
+        (self.root / "bound.json").write_text('{"changed":true}', encoding="utf-8")
+        with self.assertRaises(ValueError):
+            create_server(self.root, self.release, runner=self.runner)
+        self.assertEqual(self.calls, [])
+
+    def test_non_loopback_binding_is_rejected(self):
+        with self.assertRaises(ValueError):
+            create_server(self.root, self.release, host="0.0.0.0", runner=self.runner)
+
+    def test_completed_job_uses_one_pipeline_call_and_fixed_roster_without_ranking(self):
+        self.start()
+        job = self.completed()
+        self.assertEqual(len(self.calls), 1)
+        root, upload, release, output = self.calls[0]
+        self.assertEqual(root, self.root)
+        self.assertEqual(release, self.release)
+        self.assertTrue(output.is_relative_to(self.root / "analysis_results"))
+        self.assertEqual(upload.read_bytes(), b"opaque test source video")
+        result = job["result"]
+        self.assertEqual(result["pipeline_status"], "initial_distances_prepared")
+        self.assertEqual(result["throwing_side"], "RIGHT")
+        self.assertFalse(result["product_ranking_available"])
+        self.assertEqual(result["release_blockers"], ["motion_completeness_unresolved"])
+        self.assertEqual([p["pitcher_id"] for p in result["pitchers"]], [p["id"] for p in self.roster])
+        self.assertEqual(result["reference_version"], "test-release")
+
+    def test_two_finished_jobs_receive_distinct_non_overwritten_source_copies(self):
+        self.start()
+        first = self.completed()
+        first_upload = self.calls[0][1]
+        first_bytes = first_upload.read_bytes()
+        second = self.completed()
+        self.assertNotEqual(first["job_id"], second["job_id"])
+        self.assertNotEqual(first_upload, self.calls[1][1])
+        self.assertEqual(first_upload.read_bytes(), first_bytes)
+
+    def test_second_upload_is_rejected_while_a_job_is_running(self):
+        entered, release = threading.Event(), threading.Event()
+        def blocking(*args):
+            entered.set()
+            release.wait(5)
+            return self.runner(*args)
+        self.start(blocking)
+        try:
+            status, first = self.submit()
+            self.assertEqual(status, 202)
+            self.assertTrue(entered.wait(3))
+            status, _ = self.submit("second.mp4")
+            self.assertEqual(status, 409)
+        finally:
+            release.set()
+        self.wait(first["job_id"])
+        self.assertEqual(len(self.calls), 1)
+
+    def test_invalid_filename_empty_upload_and_non_mp4_do_not_start_pipeline(self):
+        self.start()
+        for filename, payload in (("wrong.txt", b"data"), ("pitch.mp4", b""),
+                                  ("../escape.mp4", b"data"), ("..\\escape.mp4", b"data")):
+            with self.subTest(filename=filename, empty=not payload):
+                code, _ = self.submit(filename, payload)
+                self.assertIn(code, (400, 415))
+        self.assertEqual(self.calls, [])
+        self.assertFalse((self.root / "escape.mp4").exists())
+
+    def test_cross_origin_request_cannot_launch_local_analysis(self):
+        self.start()
+        code, _ = self.json_request("POST", "/api/jobs", b"opaque source", {
+            "Content-Type": "application/octet-stream", "X-Filename": "pitch.mp4",
+            "Origin": "https://example.invalid",
+        })
+        self.assertEqual(code, 403)
+        self.assertEqual(self.calls, [])
+
+    def test_existing_saved_result_can_be_displayed_without_running_pipeline(self):
+        upload = self.root / "fixture.mp4"
+        upload.write_bytes(b"fixture source")
+        folder = self.root / "analysis_results/existing_pipeline"
+        self.runner(self.root, upload, self.release, folder)
+        def forbidden(*args):
+            raise AssertionError("Saved-result display must not launch analysis")
+        self.start(forbidden)
+        public = self.server.manager.add_saved_result(folder / "distances")
+        self.assertEqual(public["status"], "completed")
+        code, result = self.json_request("GET", "/api/jobs/" + public["job_id"])
+        self.assertEqual(code, 200)
+        self.assertEqual(result["result"]["reference_version"], "test-release")
+        code, listing = self.json_request("GET", "/api/jobs")
+        self.assertEqual(code, 200)
+        self.assertIn(public["job_id"], [job["job_id"] for job in listing["jobs"]])
+
+    def test_runner_exception_is_saved_as_failure_and_releases_single_job_slot(self):
+        calls = []
+        def raises(*args):
+            calls.append(args)
+            raise RuntimeError("test worker failure")
+        self.start(raises)
+        code, first = self.submit()
+        self.assertEqual(code, 202)
+        failed = self.wait(first["job_id"])
+        self.assertEqual(failed["status"], "failed")
+        self.assertTrue(failed["error"])
+        code, second = self.submit()
+        self.assertEqual(code, 202)
+        self.assertNotEqual(first["job_id"], second["job_id"])
+        self.wait(second["job_id"])
+        self.assertEqual(len(calls), 2)
+
+    def test_insufficient_pipeline_is_not_presented_as_product_comparison_success(self):
+        def insufficient(root, upload, release, output):
+            output.mkdir(parents=True)
+            result = {"status": "insufficient_evidence", "reason_codes": ["subject_ambiguous"],
+                      "error": None, "product_ranking_available": False}
+            write_json(output / "job.json", result)
+            return result
+        self.start(insufficient)
+        code, submitted = self.submit()
+        self.assertEqual(code, 202)
+        job = self.wait(submitted["job_id"])
+        self.assertEqual(job["result"]["pipeline_status"], "insufficient_evidence")
+        self.assertFalse(job["result"]["product_ranking_available"])
+        self.assertEqual(job["reason_codes"], ["subject_ambiguous"])
+
+    def test_bound_media_supports_video_ranges_and_rejects_invalid_range(self):
+        self.start()
+        job = self.completed()
+        url = job["result"]["evidence"]["overlay_url"]
+        self.assertTrue(url)
+        code, headers, body = self.request("GET", url, headers={"Range": "bytes=2-5"})
+        self.assertEqual(code, 206)
+        self.assertEqual(body, b"2345")
+        self.assertEqual(headers["Content-Range"], "bytes 2-5/24")
+        code, _, _ = self.request("GET", url, headers={"Range": "bytes=999-1000"})
+        self.assertEqual(code, 416)
+
+    def test_media_cannot_escape_job_scope_or_serve_a_changed_overlay(self):
+        self.start()
+        job = self.completed()
+        ident = job["job_id"]
+        for path in ("/media/unknown/source.mp4", f"/media/{ident}/../../bound.json",
+                     f"/media/{ident}/bound.json", "/api/jobs/unknown"):
+            with self.subTest(path=path):
+                code, _, _ = self.request("GET", path)
+                self.assertNotEqual(code, 200)
+        (self.calls[0][3] / "query/pose/overlay.mp4").write_bytes(b"changed")
+        code, _, _ = self.request("GET", job["result"]["evidence"]["overlay_url"])
+        self.assertNotIn(code, (200, 206))
+
+
+if __name__ == "__main__":
+    unittest.main()

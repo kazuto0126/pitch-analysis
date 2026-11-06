@@ -1,0 +1,174 @@
+{
+  "schema_version": "g4-minimal-local-interface-checkpoint-v1",
+  "date": "2026-11-06",
+  "timezone": "Asia/Taipei",
+  "parent_commit": "e7b0f2b54b98d66e8451ffaa104b8c90f03a1275",
+  "user_authorization": "核准先做 G4 本機介面（建議）",
+  "authorized_scope": "Minimal local file selection/progress/existing diagnostic distances/components/media evidence; completeness and ranking blocks retained.",
+  "g4_status": "IN_PROGRESS_MINIMAL_LOCAL_INTERFACE_COMPLETE",
+  "g1_status": "IN_PROGRESS_MOTION_COMPLETENESS_UNRESOLVED",
+  "mvp_status": "NOT_EVALUATED",
+  "phase2_automatic_reliability": "NOT_PASSED",
+  "reference_version": "native-six-pitchers-v1-20261106",
+  "reference_release_ref": {
+    "path": "analysis_results/native_reference_releases/native-six-pitchers-v1-20261106/native_reference_release.json",
+    "sha256": "b54d78f843f5db26cbea4a037fd5fdf1da08601303962ac9a072d4ba6905134d"
+  },
+  "app_url": "http://127.0.0.1:54650/",
+  "cli_command": "serve-local-app --reference-release analysis_results/native_reference_releases/native-six-pitchers-v1-20261106/native_reference_release.json --open-browser",
+  "readme_path": "docs/local_app.md",
+  "output_root": "analysis_results/local_app/jobs",
+  "new_python_tests": 13,
+  "new_node_tests": 11,
+  "implementation_refs": [
+    {
+      "path": "src/pitch_analysis/cli.py",
+      "sha256": "e65151f80eaaf7622e134fd16f7afb3809cae4125b3bf3f2da69a6e7d1d4fd49"
+    },
+    {
+      "path": "src/pitch_analysis/local_app/__init__.py",
+      "sha256": "2b54b1b8123477b7e968c51f1c4102d7a4bac29f1a77f503a6bfb0b8fee99a9d"
+    },
+    {
+      "path": "src/pitch_analysis/local_app/server.py",
+      "sha256": "553478b5b9900b916404ab21efde794e23eaf274508ecf3126b90a668b335ea3"
+    },
+    {
+      "path": "src/pitch_analysis/local_app/index.html",
+      "sha256": "87d5a96432781eccd41341221138dccc113a3f18e4ddfd5cca7927f0a3890e28"
+    },
+    {
+      "path": "src/pitch_analysis/local_app/app.js",
+      "sha256": "50c93cdfdf6cd93fb1adc34ef5e87eca25602cf84ccec67b1d01f044f0e16b2c"
+    },
+    {
+      "path": "src/pitch_analysis/local_app/style.css",
+      "sha256": "f92aa79588df73acce08e5ad9a69273d0e81db7a036b4c68b308393389f88777"
+    },
+    {
+      "path": "tests/test_local_app.py",
+      "sha256": "a1c0d810ab309bd61fbe49bc9d1e69c354d5ea48fb8b5ca788e302e7a67c1752"
+    },
+    {
+      "path": "tests/test_local_app_ui.js",
+      "sha256": "a1ef626be5e87de35e125dbf3c6c59a9eaaf26bfe696d0d649f0c9f25e9c4995"
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "458838afa1262c69e842a7e82c7ed9ffcca1c55f2b040c5c75a608946098dc31"
+    }
+  ],
+  "tests": {
+    "unique_cases": 1573,
+    "passed": 1571,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 2,
+    "remaining_skips": [
+      {
+        "test": "test_dangling_snapshot_file_link_cannot_create_external_target_when_supported (test_handoff_paths.HandoffPathTests.test_dangling_snapshot_file_link_cannot_create_external_target_when_supported)",
+        "reason": "file symlink creation is unavailable"
+      },
+      {
+        "test": "test_source_symlink_outside_candidate_is_rejected_when_supported (test_handoff_review.HandoffReviewTests.test_source_symlink_outside_candidate_is_rejected_when_supported)",
+        "reason": "creating symbolic links is unavailable"
+      }
+    ],
+    "full_suite_process_exit": 0,
+    "historical_exit_anomaly_reproduced": false,
+    "historical_exit_anomaly_cause": "not_established",
+    "full_suite_ref": {
+      "path": "analysis_results/g4_local_app_20261106_01/verified_suite/test_results.json",
+      "sha256": "f022435bc8bc6d2c9c9e22d3eb1a07bb18d71cd32bcb954dc789aa1a682352a9"
+    },
+    "outer_exit_ref": {
+      "path": "analysis_results/g4_local_app_20261106_01/outer_exit_code.txt",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "formal_five_video_e2e_executed": true,
+    "formal_five_video_e2e_records": [
+      {
+        "pitch_id": "pitch_001",
+        "status": "evaluated_development_evidence",
+        "source_frames": 87,
+        "review_frames_non_seed": 2
+      },
+      {
+        "pitch_id": "pitch_002",
+        "status": "evaluated_development_evidence",
+        "source_frames": 175,
+        "review_frames_non_seed": 0
+      },
+      {
+        "pitch_id": "pitch_003",
+        "status": "evaluated_development_evidence",
+        "source_frames": 115,
+        "review_frames_non_seed": 19
+      },
+      {
+        "pitch_id": "pitch_004",
+        "status": "evaluated_development_evidence",
+        "source_frames": 114,
+        "review_frames_non_seed": 5
+      },
+      {
+        "pitch_id": "pitch_005",
+        "status": "evaluated_development_evidence",
+        "source_frames": 101,
+        "review_frames_non_seed": 3
+      }
+    ],
+    "http_after_csp_correction": {
+      "command": ".venv-analysis/Scripts/python.exe -B -m unittest discover -s tests -p test_local_app.py -v",
+      "tests": 13,
+      "passed": 13,
+      "exit_code": 0,
+      "note": "Relevant HTTP tests rerun after final media-src blob CSP change; full suite preceded that header-only fix."
+    },
+    "node_tests": 33,
+    "node_passed": 33,
+    "node_failed": 0,
+    "node_exit_code": 0,
+    "event_helper_assertions": 34,
+    "event_helper_exit_code": 0,
+    "node_results_ref": {
+      "path": "analysis_results/g4_local_app_20261106_01/node_results.json",
+      "sha256": "25a1cba5d900e59d99329f5a0c092758b7a96f49d9724f654b2b7905054c3a82"
+    }
+  },
+  "test_summary_ref": {
+    "path": "analysis_results/g4_local_app_20261106_01/integration_test_summary.json",
+    "sha256": "3d233518455fef364156b13759bbffafd674283f041717506fe57d9e0f6b9041"
+  },
+  "ui_review_ref": {
+    "path": "analysis_results/g4_local_app_20261106_01/ui_review.json",
+    "sha256": "81d7c7f0b89246ef59b40865837d3d10249d311233b6df4dcfc629c62dc7a037"
+  },
+  "source_query_refs": [
+    {
+      "path": "analysis_results/g3_reference_release_20261106_01/comparisons/right_001/job.json",
+      "sha256": "6f6aa0ef45e907a3187777dbbe6426f207bf250a19b76f9b5dbfa7d62695dceb"
+    },
+    {
+      "path": "analysis_results/g3_reference_release_20261106_01/comparisons/left_001/job.json",
+      "sha256": "0a676c736bbdbf9637d38b3a5bc8aaa752c584ec882c871c343152ae41e190a2"
+    }
+  ],
+  "new_reference_native_inferences": 0,
+  "new_valid_pitch_cold_runs": 0,
+  "actual_ui_invalid_upload_model_calls": 0,
+  "new_human_ground_truth_labels": 0,
+  "public_uploads": 0,
+  "pointwise_reliability": "unknown",
+  "product_ranking_available": false,
+  "fixed_core_files_unchanged": true,
+  "plan_section7_unchanged": true,
+  "plan_section7_sha256": "50fe853bfbc8cbb678189f98c65f262087a500a0862fed3f834548c8c14685ed",
+  "remaining_items": [
+    "G1 automatic motion completeness remains unresolved; no extension of the exhausted boundary signal rules.",
+    "G4 full product ranking/acceptance not complete; interface currently exposes diagnostic evidence.",
+    "G5 independent 12+8 inputs and18blind preference tasks not started; future video needs must first be written as requirements.",
+    "Cold query performance and similarity validity not established by saved-result UI playback."
+  ],
+  "next": "Present the usable local app; next substantive algorithm work needs a concrete completeness-method plan rather than further boundary-rule tuning. Preserve the approved fixed MVP acceptance."
+}

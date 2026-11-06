@@ -2,6 +2,8 @@
 
 更新：2026-11-06（台灣）。[唯一主計畫與下一步](PROJECT_PLAN.md)；[既有描述性成果](MOTION_ANALYSIS_V1.md)；[完整歷史紀錄](current_status.md)。
 
+**11/6最新：G4最小本機介面可操作。** 使用者已核准G4接線先行；可選MP4、自動建立單一背景工作、查看狀態、六人同側工程距離／分項，以及原片與overlay。保存左右結果與無效影片拒絕已實際檢查；沒有新增真人推論或GT。完整Python1571 passed／0 failed／2 skipped，程序退出0（舊退出異常本輪未重現，原因仍未定位）；Node33項及34斷言通過，另補跑受CSP修正影響的HTTP13項通過。G4整體仍IN PROGRESS，G1完整性、產品排名關閉與MVP未驗收保持。[開啟與使用](local_app.md)／[本輪紀錄](dataset_selections/g4_local_app_20261106.json)。
+
 **11/6最新：G3本機固定參考版本已建立。** `native-six-pitchers-v1-20261106` 保留六位各5球、共30球／7224格；22球有特徵、8球排除，方法與數值政策保持。442個SHA綁定輸入、骨架、影片、覆核與特徵；26球原球號／批次／來源區段可追溯，舊山本四球與30球session未知值照存。新入口拒絕覆寫版本；左右保存query各11球讀取成功，距離／分母保持，僅解除參考庫未發布阻斷；動作完整性、排名關閉與MVP未驗收保持。完整Python案例1558 passed／0 failed／2 skipped，五片MediaPipe E2E實際執行；完整程序退出3221225480（32位有號-1073741816）原因未解。Node22項與34項斷言通過。本輪沒有新RTMPose推論或人工標註。[發布與測試紀錄](dataset_selections/g3_reference_release_20261106.json)。
 
 **11/5前一檢查點：六位各五球，三十球人工接受與原生接入完成。** HSU接受本機Y01整片overlay，新增449原格／7633關節槽原值一致，合計30球／7224格。開發bank v5有30來源／22有特徵／8排除，山本增為4球可比較，原29球保持；新模型呼叫0，003不恢復。正式manifest／固定版本發布資格仍未評估，G3不冒稱正式發布或MVP通過。完整測試1535 passed／0 failed／2 skipped；五片MediaPipe E2E實際執行，但完整程序退出-1073741816原因未解（junction補跑退出0）；Node22項＋34項斷言通過。下一步完成G3正式參考版本封存。[本輪紀錄](dataset_selections/g3_thirty_reference_admission_20261105.json)。
