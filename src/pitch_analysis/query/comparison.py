@@ -5,6 +5,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from ..analysis.native_reference import MANIFEST_NAME, load_development_reference_bank
+from ..analysis.native_reference_release import (
+    MANIFEST_NAME as RELEASE_MANIFEST_NAME, load_native_reference_release,
+)
 from ..analysis.native_similarity import build_native_features
 from ..analysis.native_similarity_comparison import compare_native_query
 from ..analysis import native_similarity, native_similarity_comparison, native_similarity_dtw
@@ -20,7 +23,11 @@ def write_query_distances(root, query_dir, reference_bank, output):
     query_dir = (root / query_dir).resolve(strict=True) if not query_dir.is_absolute() else query_dir.resolve(strict=True)
     reference_bank = (root / reference_bank).resolve(strict=True) if not reference_bank.is_absolute() else reference_bank.resolve(strict=True)
     if reference_bank.is_dir():
-        reference_bank = (reference_bank / MANIFEST_NAME).resolve(strict=True)
+        names = [name for name in (MANIFEST_NAME, RELEASE_MANIFEST_NAME)
+                 if (reference_bank / name).is_file()]
+        if len(names) != 1:
+            raise ValueError("Reference directory must contain exactly one bank or release manifest")
+        reference_bank = (reference_bank / names[0]).resolve(strict=True)
     output = (root / output).resolve() if not output.is_absolute() else output.resolve()
     if output.exists() or not output.is_relative_to(root / "analysis_results"):
         raise ValueError("A fresh project analysis_results output is required")
@@ -71,7 +78,14 @@ def write_query_distances(root, query_dir, reference_bank, output):
         features = build_native_features(rows, fps_fraction=manifest["timebase"]["fps_fraction"],
                                          window=motion["motion_window"], throwing_side=motion["throwing_side"])
         write_json(output / "query_features.json", features)
-        bank = load_development_reference_bank(root, reference_bank)
+        released = reference_bank.name == RELEASE_MANIFEST_NAME
+        bank = (load_native_reference_release(root, reference_bank) if released
+                else load_development_reference_bank(root, reference_bank))
+        if released:
+            receipt["release_blockers"].remove("reference_bank_not_released")
+            receipt.update(reference_release_ref=bank["release_ref"],
+                           reference_release_version=bank["bank_version"])
+            refs.extend(bank["release_source_refs"])
         if bank.get("config_ref"):
             refs.append(bank["config_ref"])
         refs.extend(bank.get("implementation_refs", {}).values())
@@ -88,9 +102,9 @@ def write_query_distances(root, query_dir, reference_bank, output):
             reader.path(ref)
         references = bank["records"]
         comparison = compare_native_query(features, references, bank["roster"])
-        # This bank is deliberately unreleased and motion completeness is still
-        # unknown. Numerical results remain available for development, while
-        # product ranking and the compared success state stay unavailable.
+        # Catalog publication alone does not establish query completeness or
+        # similarity accuracy. Product ranking remains unavailable for either
+        # kind of bank until the separate product acceptance is implemented.
         numerical_status = comparison["status"]
         for person in comparison["pitchers"]:
             if "rank" in person:
@@ -99,6 +113,8 @@ def write_query_distances(root, query_dir, reference_bank, output):
                           development_stage="G2", release_blockers=receipt["release_blockers"],
                           status="development_diagnostic", ranking=None, formal_acceptance=False,
                           product_ranking_available=False, bank_version=bank["bank_version"],
+                          formal_reference_release=released,
+                          reference_release_ref=bank.get("release_ref"),
                           query_motion_completeness_confirmed=motion.get("motion_completeness_confirmed"),
                           query_edge_truncation_warning=motion["edge_truncation_warning"],
                           source_refs=refs, implementation_sha256=receipt["implementation_sha256"],
@@ -116,7 +132,7 @@ def write_query_distances(root, query_dir, reference_bank, output):
                        reason_codes=comparison["reason_codes"], source_refs=refs,
                        comparison_ref=reference(root, output / "comparison.json"),
                        query_features_ref=reference(root, output / "query_features.json"),
-                       product_ranking_available=False, formal_reference_release=False)
+                       product_ranking_available=False, formal_reference_release=released)
         return receipt
     except Exception as exc:
         receipt.update(status="failed", reason_codes=["query_distance_preparation_failed"],

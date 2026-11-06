@@ -1,8 +1,10 @@
 # 進度摘要
 
-更新：2026-11-06（台灣，封存11/5三十球整合結果）。[唯一主計畫與下一步](PROJECT_PLAN.md)；[既有描述性成果](MOTION_ANALYSIS_V1.md)；[完整歷史紀錄](current_status.md)。
+更新：2026-11-06（台灣）。[唯一主計畫與下一步](PROJECT_PLAN.md)；[既有描述性成果](MOTION_ANALYSIS_V1.md)；[完整歷史紀錄](current_status.md)。
 
-**11/5最新：六位各五球，三十球人工接受與原生接入完成。** HSU接受本機Y01整片overlay，新增449原格／7633關節槽原值一致，合計30球／7224格。開發bank v5有30來源／22有特徵／8排除，山本增為4球可比較，原29球保持；新模型呼叫0，003不恢復。正式manifest／固定版本發布資格仍未評估，G3不冒稱正式發布或MVP通過。完整測試1535 passed／0 failed／2 skipped；五片MediaPipe E2E實際執行，但完整程序退出-1073741816原因未解（junction補跑退出0）；Node22項＋34項斷言通過。下一步完成G3正式參考版本封存。[本輪紀錄](dataset_selections/g3_thirty_reference_admission_20261105.json)。
+**11/6最新：G3本機固定參考版本已建立。** `native-six-pitchers-v1-20261106` 保留六位各5球、共30球／7224格；22球有特徵、8球排除，方法與數值政策保持。442個SHA綁定輸入、骨架、影片、覆核與特徵；26球原球號／批次／來源區段可追溯，舊山本四球與30球session未知值照存。新入口拒絕覆寫版本；左右保存query各11球讀取成功，距離／分母保持，僅解除參考庫未發布阻斷；動作完整性、排名關閉與MVP未驗收保持。完整Python案例1558 passed／0 failed／2 skipped，五片MediaPipe E2E實際執行；完整程序退出3221225480（32位有號-1073741816）原因未解。Node22項與34項斷言通過。本輪沒有新RTMPose推論或人工標註。[發布與測試紀錄](dataset_selections/g3_reference_release_20261106.json)。
+
+**11/5前一檢查點：六位各五球，三十球人工接受與原生接入完成。** HSU接受本機Y01整片overlay，新增449原格／7633關節槽原值一致，合計30球／7224格。開發bank v5有30來源／22有特徵／8排除，山本增為4球可比較，原29球保持；新模型呼叫0，003不恢復。正式manifest／固定版本發布資格仍未評估，G3不冒稱正式發布或MVP通過。完整測試1535 passed／0 failed／2 skipped；五片MediaPipe E2E實際執行，但完整程序退出-1073741816原因未解（junction補跑退出0）；Node22項＋34項斷言通過。下一步完成G3正式參考版本封存。[本輪紀錄](dataset_selections/g3_thirty_reference_admission_20261105.json)。
 
 **11/5前一檢查點：山本Y01完整骨架已產生，等待整片覆核。** HSU回覆「1號框正確，繼續處理 p01」後，固定流程各格執行一次，共449格／448次新人物偵測／449次pose，首格重用，447.184秒。追蹤seeded1／linked448，中斷／missing／插值0；完整H.264 overlay、12格對照及本機觀看頁完成，449格來源像素與時間核對，4個頁面資源引用有效，後處理推論0。這是技術紀錄，HSU尚未接受整片骨架；HSU後續選擇「不上傳，改用電腦本機觀看」，這兩份新附件改採本機覆核。accepted仍29球／6775格、v4bank29來源／21有特徵／8排除，003排除、Phase2／MVP與發佈阻斷保持。既有來源、core、模型／政策及GT不變，未重跑suite。[骨架結果與待覆核範圍](dataset_selections/g3_yamamoto_fifth_skeleton_20261105.json)。
 

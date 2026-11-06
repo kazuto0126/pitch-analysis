@@ -143,3 +143,8 @@ annotations/skeleton_reviews/HSU_20261105/yamamoto_fifth_shared_skeleton_accepta
 config/analysis_inputs/yamamoto_fifth_seeded_20261105.json text eol=lf
 config/native_similarity/development_references_v5_thirty_20261105.json text eol=lf
 docs/dataset_selections/g3_thirty_reference_admission_20261105.json text eol=lf
+src/pitch_analysis/analysis/native_reference_release.py text eol=lf
+tests/test_native_reference_release.py text eol=lf
+config/native_similarity/reference_release_v1_20261106.json text eol=lf
+docs/dataset_selections/g3_reference_release_20261106.json text eol=lf
+src/pitch_analysis/cli.py text eol=lf

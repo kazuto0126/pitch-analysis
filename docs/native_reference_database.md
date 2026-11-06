@@ -1,8 +1,24 @@
 # 六投手參考庫：G3 候選整理
 
-更新2026-11-06（封存11/5整合結果）。使用者已核准比較與資料庫先行，完整性仍阻擋正式發佈。
+更新2026-11-06。使用者已核准比較與資料庫先行，完整性仍阻擋產品正式發佈。
 
-## 最新進度：六人各五球已接受並完成原生接入
+## 固定參考版本入口
+
+2026-11-06已建立本機版本 `native-six-pitchers-v1-20261106`，發布指令退出0。六位各5球、共30球／7224格，22球有特徵／8球排除；原開發庫與排除理由保持。442個來源SHA綁定包括原生輸入、raw點、影片、追蹤、overlay、覆核與特徵。26球有原球號／批次／來源區段，舊山本四球來源未知，全部session未知；沒有把來源影片當成session或獨立性證明。[發布紀錄](dataset_selections/g3_reference_release_20261106.json)。
+
+`publish-native-reference-release` 將已接受的開發庫建立為本機固定版本，並不對外上傳。設定列出開發庫的 SHA 與每球來源 mapping；沿用嚴格 native loader，要求六人各5球、各至少3球具備既有規則下的特徵，保留所有排除球。這裡沒有新增關節分數或品質門檻。
+
+```text
+pitch-analysis publish-native-reference-release config/native_similarity/reference_release_v1_20261106.json
+```
+
+輸出固定在 `analysis_results/native_reference_releases/<release_version>/native_reference_release.json`。相同版本目錄已存在便拒絕，不覆寫、不自動挑最新版本；查詢必須指定版本。讀取時重新核對來源 SHA、原生接受紀錄及既有特徵，來源或發布內容改變便拒絕，不退回其他資料庫。
+
+manifest 保留影片／原生點／overlay／review／特徵與方法版本，另列原始 pitch／batch ID、來源影片區段、已知或未知 session。來源及 batch 不代替 session，也不當成獨立測試來源的證明。歷史 development manifest、候選狀態、正式 Phase 1 素材、raw 與人工 GT 不修改。
+
+`formal_release=true` 只表示此參考目錄已固定並完成資料庫資格檢查；`product_release_approved=false`、逐點可靠性 unknown、usable_for_analysis=null 保持。使用這個版本只解除 `reference_bank_not_released`，不解除動作完整性限制，不提供產品排名或 MVP 通過宣告。
+
+## 前一檢查點：六人各五球已接受並完成原生接入
 
 HSU在本機完整overlay與「骨架持續屬於山本、手腳整體對位」清單後回覆「正確」，新Y01的整片定性接受已保存，沒有新增逐點XY／可見性／可靠性GT。449原格／7633原生關節槽透過既有嚴格loader保持原值；已接受來源達六位各5球，共30球／7224格。Y01原生輸入位於analysis_results/g3_yamamoto_fifth_native_input_20261105_01/Y01/，設定為config/analysis_inputs/yamamoto_fifth_seeded_20261105.json。既有29球不重跑，003保持排除，新overlay依HSU選擇只在本機觀看。
 

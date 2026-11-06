@@ -3,15 +3,17 @@
 接收已整理好的單次投球影片，分析投手的姿勢、動作時序與特徵。
 目前產品目標是六位參考投手資料庫，加上使用者自行傳入影片的全自動動作相似度比較。
 
-## 目前主線（2026-11-05）
+## 目前主線（2026-11-06）
 
 **後續依 [PROJECT_PLAN：六投手與全自動相似度主計畫](docs/PROJECT_PLAN.md) 執行，目標 2026-12-15。**
 名單為山本、大谷、Tyler Glasnow、Blake Snell、Clayton Kershaw、Tarik Skubal；左右投分組比較。
 查詢限定固定後方、全身完整的單球 MP4，包含自拍；不能要求選框、標事件或填 JSON。
 G0 規劃完成，G1 自動查詢路徑實作中：[MP4-only原生骨架與動作證據入口](docs/automatic_query.md)已建立。
 使用者已核准先推進G2動作比較與G3六人資料庫；完整性仍是正式發佈阻斷項，品質門檻與驗收數字不變。
-目前[G2比較結果基線](docs/native_similarity.md)已完成；[G3資料庫](docs/native_reference_database.md)已完成固定六位各5球的人工接受與開發接入，正式參考版本尚待發布。查詢端仍全自動，參考庫的一次性離線覆核另外保存。
-11/5最新：HSU接受本機山本Y01完整overlay，六位各5球的人工接受與原生接入達30球／7224格。開發bank v5共30來源／22有特徵／8排除；原29球保持，無新推論。完整Python測試1535 passed／0 failed／2 skipped（實際含五片E2E），但完整程序退出-1073741816原因未解；Node22項與34項斷言通過。正式參考manifest／固定發布版本仍待完成，產品排名及MVP尚未驗收。[三十球紀錄](docs/dataset_selections/g3_thirty_reference_admission_20261105.json)。
+目前[G2比較結果基線](docs/native_similarity.md)已完成；[G3資料庫](docs/native_reference_database.md)已完成固定六位各5球的人工接受、原生接入與本機固定參考版本發布。查詢端仍全自動，參考庫的一次性離線覆核另外保存。
+11/6最新：本機固定參考版本 `native-six-pitchers-v1-20261106` 已建立，六位各5球、共30來源／22有特徵／8排除；442個SHA綁定來源、26球交付來源可追溯、舊山本四球來源及全部session未知值保留。查詢可指定這個固定版本；資料庫資格與產品驗收分開，動作完整性仍阻擋產品排名。完整Python案例1558 passed／0 failed／2 skipped，完整程序的既有退出異常仍未解；Node22項及34項斷言通過。[固定版本與接入紀錄](docs/dataset_selections/g3_reference_release_20261106.json)。
+
+11/5前一檢查點：HSU接受本機山本Y01完整overlay，六位各5球的人工接受與原生接入達30球／7224格。開發bank v5共30來源／22有特徵／8排除；原29球保持，無新推論。完整Python測試1535 passed／0 failed／2 skipped（實際含五片E2E），但完整程序退出-1073741816原因未解；Node22項與34項斷言通過。正式參考manifest／固定發布版本仍待完成，產品排名及MVP尚未驗收。[三十球紀錄](docs/dataset_selections/g3_thirty_reference_admission_20261105.json)。
 
 11/5前一接受檢查點：HSU完整觀看GitHub手機ZIP的Kershaw K01–K05、Skubal S01–S05十支overlay後回覆「都正確」。2689原格／45713原生關節槽接入既有嚴格native loader，已接受native共29球／6775格，整片接受不當逐點GT；development bank v4有29來源／21有特徵／8排除，Kershaw4／Skubal3有特徵、K05及S01／S03多窗口排除，舊19球保持。兩份保存query續算皆exit0，右投10球／左投11球對齊，左右各三位現有開發工程距離；六組共同mask及原三位右投／Snell距離分母保持。素材仍candidate、正式提升0，產品排名仍關閉，完整性及未發布bank阻斷保持；山本003仍排除且缺第五球。新模型呼叫0，原模型／追蹤／門檻／raw／GT／人工事件及產品碼不變，未重跑相同完整suite。下步從既有候選補山本不同的第5球，003不恢復，不新增搜片或調規則。[接受與接入紀錄](docs/dataset_selections/g3_kershaw_skubal_admission_20261105.json)。以下同日骨架產生段落為接受前歷史。
 

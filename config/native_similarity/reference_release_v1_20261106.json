@@ -1,0 +1,238 @@
+{
+  "schema_version": "native-reference-release-config-v1",
+  "release_version": "native-six-pitchers-v1-20261106",
+  "bank_ref": {
+    "path": "analysis_results/g3_thirty_reference_admission_20261105_01/development_bank/native_reference_manifest.json",
+    "sha256": "01fa7faf5d9f954ead29104c9dba7da4d1209c976f2635a6cc645f25bb093395"
+  },
+  "provenance_sources": [
+    {
+      "pitcher_id": "yoshinobu_yamamoto",
+      "pitch_id": "pitch_001",
+      "mapping_ref": null
+    },
+    {
+      "pitcher_id": "yoshinobu_yamamoto",
+      "pitch_id": "pitch_002",
+      "mapping_ref": null
+    },
+    {
+      "pitcher_id": "yoshinobu_yamamoto",
+      "pitch_id": "pitch_004",
+      "mapping_ref": null
+    },
+    {
+      "pitcher_id": "yoshinobu_yamamoto",
+      "pitch_id": "pitch_005",
+      "mapping_ref": null
+    },
+    {
+      "pitcher_id": "shohei_ohtani",
+      "pitch_id": "supplement_001",
+      "mapping_ref": {
+        "path": "input/shohei_ohtani/phase2_supplement_20261020_01/source_mapping.json",
+        "sha256": "3202bf43842711042fb8409b2ec6001a55904970df928a67ed0b7006e4473608"
+      }
+    },
+    {
+      "pitcher_id": "shohei_ohtani",
+      "pitch_id": "supplement_002",
+      "mapping_ref": {
+        "path": "input/shohei_ohtani/phase2_supplement_20261020_01/source_mapping.json",
+        "sha256": "3202bf43842711042fb8409b2ec6001a55904970df928a67ed0b7006e4473608"
+      }
+    },
+    {
+      "pitcher_id": "shohei_ohtani",
+      "pitch_id": "supplement_003",
+      "mapping_ref": {
+        "path": "input/shohei_ohtani/phase2_supplement_20261020_01/source_mapping.json",
+        "sha256": "3202bf43842711042fb8409b2ec6001a55904970df928a67ed0b7006e4473608"
+      }
+    },
+    {
+      "pitcher_id": "shohei_ohtani",
+      "pitch_id": "supplement_004",
+      "mapping_ref": {
+        "path": "input/shohei_ohtani/phase2_supplement_20261020_01/source_mapping.json",
+        "sha256": "3202bf43842711042fb8409b2ec6001a55904970df928a67ed0b7006e4473608"
+      }
+    },
+    {
+      "pitcher_id": "shohei_ohtani",
+      "pitch_id": "supplement_005",
+      "mapping_ref": {
+        "path": "input/shohei_ohtani/phase2_supplement_20261020_01/source_mapping.json",
+        "sha256": "3202bf43842711042fb8409b2ec6001a55904970df928a67ed0b7006e4473608"
+      }
+    },
+    {
+      "pitcher_id": "blake_snell",
+      "pitch_id": "snell_n01",
+      "mapping_ref": {
+        "path": "input/g3_reference_candidates_20261104/blake_snell/source_mapping.json",
+        "sha256": "1894dc6b5e4961461ca51bde5325c6bcaf79b2312d1b1c4f3d28d7318dd3e595"
+      }
+    },
+    {
+      "pitcher_id": "blake_snell",
+      "pitch_id": "snell_n02",
+      "mapping_ref": {
+        "path": "input/g3_reference_candidates_20261104/blake_snell/source_mapping.json",
+        "sha256": "1894dc6b5e4961461ca51bde5325c6bcaf79b2312d1b1c4f3d28d7318dd3e595"
+      }
+    },
+    {
+      "pitcher_id": "blake_snell",
+      "pitch_id": "snell_n03",
+      "mapping_ref": {
+        "path": "input/g3_reference_candidates_20261104/blake_snell/source_mapping.json",
+        "sha256": "1894dc6b5e4961461ca51bde5325c6bcaf79b2312d1b1c4f3d28d7318dd3e595"
+      }
+    },
+    {
+      "pitcher_id": "blake_snell",
+      "pitch_id": "snell_n04",
+      "mapping_ref": {
+        "path": "input/g3_reference_candidates_20261104/blake_snell/source_mapping.json",
+        "sha256": "1894dc6b5e4961461ca51bde5325c6bcaf79b2312d1b1c4f3d28d7318dd3e595"
+      }
+    },
+    {
+      "pitcher_id": "blake_snell",
+      "pitch_id": "snell_n05",
+      "mapping_ref": {
+        "path": "input/g3_reference_candidates_20261104/blake_snell/source_mapping.json",
+        "sha256": "1894dc6b5e4961461ca51bde5325c6bcaf79b2312d1b1c4f3d28d7318dd3e595"
+      }
+    },
+    {
+      "pitcher_id": "tyler_glasnow",
+      "pitch_id": "glasnow_g03",
+      "mapping_ref": {
+        "path": "input/g3_reference_candidates_20261104/tyler_glasnow/source_mapping.json",
+        "sha256": "7d7b5ed0451b092baf012858ba5b2010c8a4037f28275319b4afceb3a24d34a2"
+      }
+    },
+    {
+      "pitcher_id": "tyler_glasnow",
+      "pitch_id": "glasnow_g05",
+      "mapping_ref": {
+        "path": "input/g3_reference_candidates_20261104/tyler_glasnow/source_mapping.json",
+        "sha256": "7d7b5ed0451b092baf012858ba5b2010c8a4037f28275319b4afceb3a24d34a2"
+      }
+    },
+    {
+      "pitcher_id": "tyler_glasnow",
+      "pitch_id": "glasnow_g06",
+      "mapping_ref": {
+        "path": "input/g3_reference_candidates_20261104/tyler_glasnow_spares/source_mapping.json",
+        "sha256": "d7b9c1214f3faa04dba2e7b09ecffe92adcdcad2bbd8c9362dfc8535cc46425d"
+      }
+    },
+    {
+      "pitcher_id": "tyler_glasnow",
+      "pitch_id": "glasnow_g07",
+      "mapping_ref": {
+        "path": "input/g3_reference_candidates_20261104/tyler_glasnow_spares/source_mapping.json",
+        "sha256": "d7b9c1214f3faa04dba2e7b09ecffe92adcdcad2bbd8c9362dfc8535cc46425d"
+      }
+    },
+    {
+      "pitcher_id": "tyler_glasnow",
+      "pitch_id": "glasnow_g08",
+      "mapping_ref": {
+        "path": "input/g3_reference_candidates_20261104/tyler_glasnow_spares/source_mapping.json",
+        "sha256": "d7b9c1214f3faa04dba2e7b09ecffe92adcdcad2bbd8c9362dfc8535cc46425d"
+      }
+    },
+    {
+      "pitcher_id": "clayton_kershaw",
+      "pitch_id": "kershaw_k01",
+      "mapping_ref": {
+        "path": "input/g3_reference_candidates_20261104/clayton_kershaw/source_mapping.json",
+        "sha256": "ebe0795ab60e00279e185a0c80db62166c8889f1d288a1b9d34e4c8c86b2d93c"
+      }
+    },
+    {
+      "pitcher_id": "clayton_kershaw",
+      "pitch_id": "kershaw_k02",
+      "mapping_ref": {
+        "path": "input/g3_reference_candidates_20261104/clayton_kershaw/source_mapping.json",
+        "sha256": "ebe0795ab60e00279e185a0c80db62166c8889f1d288a1b9d34e4c8c86b2d93c"
+      }
+    },
+    {
+      "pitcher_id": "clayton_kershaw",
+      "pitch_id": "kershaw_k03",
+      "mapping_ref": {
+        "path": "input/g3_reference_candidates_20261104/clayton_kershaw/source_mapping.json",
+        "sha256": "ebe0795ab60e00279e185a0c80db62166c8889f1d288a1b9d34e4c8c86b2d93c"
+      }
+    },
+    {
+      "pitcher_id": "clayton_kershaw",
+      "pitch_id": "kershaw_k04",
+      "mapping_ref": {
+        "path": "input/g3_reference_candidates_20261104/clayton_kershaw/source_mapping.json",
+        "sha256": "ebe0795ab60e00279e185a0c80db62166c8889f1d288a1b9d34e4c8c86b2d93c"
+      }
+    },
+    {
+      "pitcher_id": "clayton_kershaw",
+      "pitch_id": "kershaw_k05",
+      "mapping_ref": {
+        "path": "input/g3_reference_candidates_20261104/clayton_kershaw/source_mapping.json",
+        "sha256": "ebe0795ab60e00279e185a0c80db62166c8889f1d288a1b9d34e4c8c86b2d93c"
+      }
+    },
+    {
+      "pitcher_id": "tarik_skubal",
+      "pitch_id": "skubal_s01",
+      "mapping_ref": {
+        "path": "input/g3_reference_candidates_20261104/tarik_skubal/source_mapping.json",
+        "sha256": "09d67371f7d919c63d6764da110ce50c56e2c02d12c1d60de8f5d822f9c3ce58"
+      }
+    },
+    {
+      "pitcher_id": "tarik_skubal",
+      "pitch_id": "skubal_s02",
+      "mapping_ref": {
+        "path": "input/g3_reference_candidates_20261104/tarik_skubal/source_mapping.json",
+        "sha256": "09d67371f7d919c63d6764da110ce50c56e2c02d12c1d60de8f5d822f9c3ce58"
+      }
+    },
+    {
+      "pitcher_id": "tarik_skubal",
+      "pitch_id": "skubal_s03",
+      "mapping_ref": {
+        "path": "input/g3_reference_candidates_20261104/tarik_skubal/source_mapping.json",
+        "sha256": "09d67371f7d919c63d6764da110ce50c56e2c02d12c1d60de8f5d822f9c3ce58"
+      }
+    },
+    {
+      "pitcher_id": "tarik_skubal",
+      "pitch_id": "skubal_s04",
+      "mapping_ref": {
+        "path": "input/g3_reference_candidates_20261104/tarik_skubal/source_mapping.json",
+        "sha256": "09d67371f7d919c63d6764da110ce50c56e2c02d12c1d60de8f5d822f9c3ce58"
+      }
+    },
+    {
+      "pitcher_id": "tarik_skubal",
+      "pitch_id": "skubal_s05",
+      "mapping_ref": {
+        "path": "input/g3_reference_candidates_20261104/tarik_skubal/source_mapping.json",
+        "sha256": "09d67371f7d919c63d6764da110ce50c56e2c02d12c1d60de8f5d822f9c3ce58"
+      }
+    },
+    {
+      "pitcher_id": "yoshinobu_yamamoto",
+      "pitch_id": "yamamoto_y01",
+      "mapping_ref": {
+        "path": "input/g3_reference_candidates_20261105/yoshinobu_yamamoto/source_mapping.json",
+        "sha256": "20a472bfa14a7cc23b13d9b5ba2225c71e88c5205ccbe2e557125950fd1b07c9"
+      }
+    }
+  ]
+}

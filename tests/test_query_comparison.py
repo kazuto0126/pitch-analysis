@@ -179,6 +179,53 @@ class QueryDistanceTests(unittest.TestCase):
         self.assertIn(reference(self.root, manifest), result["source_refs"])
         self.assertEqual(self.snapshot(folder), before)
 
+    def test_fixed_reference_release_preserves_numbers_and_only_clears_bank_blocker(self):
+        self.bank["records"] = [{**record, "status": "ready", "reason_codes": []}
+                                for record in comparison_fixtures.complete_references()]
+        self.run_distances()
+        previous = read_json(self.output / "comparison.json")
+        folder = self.root / "analysis_results/native_reference_releases/test-release"
+        folder.mkdir(parents=True)
+        manifest = folder / "native_reference_release.json"
+        manifest.write_text('{"fixture":"verified by the release loader"}', encoding="utf-8")
+        released = {**deepcopy(self.bank), "bank_version": "test-release", "formal_release": True,
+                    "release_ref": reference(self.root, manifest),
+                    "release_source_refs": [reference(self.root, manifest)]}
+        before = self.snapshot(self.query_dir)
+        output = self.root / "analysis_results/released-distances"
+        with patch("pitch_analysis.query.comparison.load_native_reference_release", return_value=released) as load, \
+                patch("pitch_analysis.query.comparison.load_development_reference_bank") as old_load:
+            result = write_query_distances(self.root, self.query_dir, folder, output)
+        load.assert_called_once_with(self.root, manifest)
+        old_load.assert_not_called()
+        current = read_json(output / "comparison.json")
+        self.assertEqual(result["status"], "initial_distances_prepared")
+        self.assertEqual(current["release_blockers"], ["motion_completeness_unresolved"])
+        self.assertEqual(result["release_blockers"], current["release_blockers"])
+        self.assertTrue(result["formal_reference_release"])
+        self.assertEqual(result["reference_release_version"], "test-release")
+        self.assertEqual(result["reference_release_ref"], reference(self.root, manifest))
+        self.assertIn(reference(self.root, manifest), result["source_refs"])
+        self.assertEqual(current["pitchers"], previous["pitchers"])
+        self.assertEqual(current["global_groups"], previous["global_groups"])
+        self.assertEqual(current["counts"], previous["counts"])
+        self.assertIsNone(current["ranking"])
+        self.assertFalse(current["product_ranking_available"])
+        self.assertFalse(current["formal_acceptance"])
+        self.assertEqual(self.snapshot(self.query_dir), before)
+
+    def test_invalid_release_does_not_fall_back_to_a_development_bank(self):
+        manifest = self.root / "analysis_results/native_reference_release.json"
+        manifest.write_text('{"fixture":"invalid release"}', encoding="utf-8")
+        with patch("pitch_analysis.query.comparison.load_native_reference_release", side_effect=ValueError("changed release")), \
+                patch("pitch_analysis.query.comparison.load_development_reference_bank") as old_load:
+            result = write_query_distances(self.root, self.query_dir, manifest, self.output)
+        self.assertEqual(result["status"], "failed")
+        self.assertEqual(result["error"]["message"], "changed release")
+        old_load.assert_not_called()
+        self.assertIn("reference_bank_not_released", result["release_blockers"])
+        self.assertFalse((self.output / "comparison.json").exists())
+
     def test_empty_bank_exposes_insufficiency_without_zero_distances(self):
         result = self.run_distances()
         self.assertEqual(result["status"], "insufficient_evidence")

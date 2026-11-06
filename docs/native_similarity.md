@@ -40,6 +40,17 @@ pitch-analysis run-automatic-query <single_pitch.mp4> --development-reference-ba
 不提供左右投、框號、事件或人工接受參數。已完成query可用第二項續算，來源job不改寫、不重跑推論。
 所有輸出必須為新的analysis_results目錄，拒絕覆寫；來源SHA變化會拒絕。
 
+固定六人參考版本使用下列入口，仍不開啟產品排名：
+
+```text
+pitch-analysis compare-automatic-query <completed_query> --reference-bank analysis_results/native_reference_releases/native-six-pitchers-v1-20261106/native_reference_release.json --output analysis_results/<new_distances>
+pitch-analysis run-automatic-query <single_pitch.mp4> --reference-release analysis_results/native_reference_releases/native-six-pitchers-v1-20261106/native_reference_release.json --output analysis_results/<new_job>
+```
+
+`--reference-release` 與 `--development-reference-bank` 互斥。固定版本讀取器驗證來源、覆核及方法後才提供相同數值；失敗不改用其他版本。此版本只解除參考庫未發布的阻斷，`motion_completeness_unresolved`、產品排名關閉及 formal_acceptance=false 保持。詳見[固定參考版本](native_reference_database.md)。
+
+2026-11-06實際續算：right_001與left_001都成功讀取固定版本並退出0，各完成11球對齊、各涵蓋三位同慣用手投手。所有投手距離、各組分母、共同mask、來源清單及排除數均與v5完全一致；下面v5數值表繼續適用。兩份新輸出位於analysis_results/g3_reference_release_20261106_01/comparisons/，原query及原v5結果保持，模型呼叫0。[發布接線證據](dataset_selections/g3_reference_release_20261106.json)。
+
 狀態 initial_distances_prepared 僅代表至少一位具備開發距離，不能當成產品成功。
 缺三人完整覆蓋保留 incomplete_reference_coverage；無可比較距離回 insufficient_evidence；資料／環境錯誤回 failed。
 CLI只有對應的中間步驟完成時退出0，其餘退出1，JSON保留實際原因。

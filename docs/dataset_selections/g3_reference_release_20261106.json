@@ -1,0 +1,212 @@
+{
+  "schema_version": "g3-fixed-native-reference-release-checkpoint-v1",
+  "date": "2026-11-06",
+  "timezone": "Asia/Taipei",
+  "parent_commit": "6ff5972c297e4cf0cc16b8ff9b93017a6d49222c",
+  "g3_status": "COMPLETE_LOCAL_FIXED_REFERENCE_CATALOG",
+  "release_version": "native-six-pitchers-v1-20261106",
+  "release_ref": {
+    "path": "analysis_results/native_reference_releases/native-six-pitchers-v1-20261106/native_reference_release.json",
+    "sha256": "b54d78f843f5db26cbea4a037fd5fdf1da08601303962ac9a072d4ba6905134d"
+  },
+  "config_ref": {
+    "path": "config/native_similarity/reference_release_v1_20261106.json",
+    "sha256": "b1d3196d9ac64dd66ce8515ad1a035614316a86e7c44dde4ddb21d7ea988d924"
+  },
+  "source_bank_ref": {
+    "path": "analysis_results/g3_thirty_reference_admission_20261105_01/development_bank/native_reference_manifest.json",
+    "sha256": "01fa7faf5d9f954ead29104c9dba7da4d1209c976f2635a6cc645f25bb093395"
+  },
+  "publication_command": ".venv-analysis/Scripts/python.exe -B -c \"from pitch_analysis.cli import main; main()\" publish-native-reference-release config/native_similarity/reference_release_v1_20261106.json",
+  "publication_exit_code": 0,
+  "publication_log_ref": {
+    "path": "analysis_results/g3_reference_release_20261106_01/publish_cli.log",
+    "sha256": "01c363b04c6ac833cab101842bc7b8289d2fe38c8b90ccdb8b2b288c43adeaf1"
+  },
+  "source_count": 30,
+  "source_frame_count": 7224,
+  "ready_count": 22,
+  "excluded_count": 8,
+  "source_counts_by_pitcher": {
+    "yoshinobu_yamamoto": 5,
+    "shohei_ohtani": 5,
+    "tyler_glasnow": 5,
+    "blake_snell": 5,
+    "clayton_kershaw": 5,
+    "tarik_skubal": 5
+  },
+  "ready_counts_by_pitcher": {
+    "yoshinobu_yamamoto": 4,
+    "shohei_ohtani": 4,
+    "tyler_glasnow": 3,
+    "blake_snell": 4,
+    "clayton_kershaw": 4,
+    "tarik_skubal": 3
+  },
+  "source_provenance_counts": {
+    "legacy_unknown": 4,
+    "verified_delivery_mapping": 26
+  },
+  "unknown_session_count": 30,
+  "bound_closure_files_verified": 442,
+  "old_bank_records_and_policies_unchanged": true,
+  "comparisons": [
+    {
+      "alias": "right_001",
+      "job_ref": {
+        "path": "analysis_results/g3_reference_release_20261106_01/comparisons/right_001/job.json",
+        "sha256": "6f6aa0ef45e907a3187777dbbe6426f207bf250a19b76f9b5dbfa7d62695dceb"
+      },
+      "comparison_ref": {
+        "path": "analysis_results/g3_reference_release_20261106_01/comparisons/right_001/comparison.json",
+        "sha256": "89e302b3dbbbe87410967dcf3ee3d890fcabd39451445b8aaca949244945fb68"
+      },
+      "aligned_references": 11,
+      "same_side_pitchers": 3,
+      "prior_numerics_denominators_inventory_unchanged": true,
+      "ranking": null,
+      "release_blockers": [
+        "motion_completeness_unresolved"
+      ]
+    },
+    {
+      "alias": "left_001",
+      "job_ref": {
+        "path": "analysis_results/g3_reference_release_20261106_01/comparisons/left_001/job.json",
+        "sha256": "0a676c736bbdbf9637d38b3a5bc8aaa752c584ec882c871c343152ae41e190a2"
+      },
+      "comparison_ref": {
+        "path": "analysis_results/g3_reference_release_20261106_01/comparisons/left_001/comparison.json",
+        "sha256": "25b9be28851cd3e9af745998abef8451e7706314d5230fb19d8734e9ebbc8690"
+      },
+      "aligned_references": 11,
+      "same_side_pitchers": 3,
+      "prior_numerics_denominators_inventory_unchanged": true,
+      "ranking": null,
+      "release_blockers": [
+        "motion_completeness_unresolved"
+      ]
+    }
+  ],
+  "tests": {
+    "unique_cases": 1560,
+    "passed": 1558,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 2,
+    "case_result_successful": true,
+    "full_suite_outer_exit_code": 3221225480,
+    "full_suite_signed_32bit_exit": -1073741816,
+    "full_suite_exit_hex": "0xc0000008",
+    "process_exit_successful": false,
+    "process_exit_caveat": "Case results completed successfully, but the full Python child process returned a nonzero Windows status after result serialization. The status matches the previously recorded exit anomaly; cause remains unresolved. No forced-success exit workaround.",
+    "junction_retry_exit_code": 0,
+    "remaining_skips": [
+      {
+        "test_id": "test_handoff_paths.HandoffPathTests.test_dangling_snapshot_file_link_cannot_create_external_target_when_supported",
+        "reason": "file symlink creation is unavailable"
+      },
+      {
+        "test_id": "test_handoff_review.HandoffReviewTests.test_source_symlink_outside_candidate_is_rejected_when_supported",
+        "reason": "creating symbolic links is unavailable"
+      }
+    ],
+    "full_suite_ref": {
+      "path": "analysis_results/g3_reference_release_20261106_01/verified_suite/test_results.json",
+      "sha256": "ffbc08e2539ea3ee48497263586014883f997617630fbffea7730345c9844c4a"
+    },
+    "outer_exit_ref": {
+      "path": "analysis_results/g3_reference_release_20261106_01/outer_exit_code.txt",
+      "sha256": "131d1448a8f207ad16a945248a3608b46d2cee4be5e6259f05fe065d161122f8"
+    },
+    "junction_retry_ref": {
+      "path": "analysis_results/g3_reference_release_20261106_01/verified_suite/junction_retry/test_results.json",
+      "sha256": "ceed06d760fd11e0bc4ea243149de0b3ee67708dc2687ed9fa16986314c123a6"
+    },
+    "formal_five_video_e2e_executed": true,
+    "formal_five_video_e2e_records": [
+      {
+        "pitch_id": "pitch_001",
+        "status": "evaluated_development_evidence",
+        "source_frames": 87,
+        "review_frames_non_seed": 2
+      },
+      {
+        "pitch_id": "pitch_002",
+        "status": "evaluated_development_evidence",
+        "source_frames": 175,
+        "review_frames_non_seed": 0
+      },
+      {
+        "pitch_id": "pitch_003",
+        "status": "evaluated_development_evidence",
+        "source_frames": 115,
+        "review_frames_non_seed": 19
+      },
+      {
+        "pitch_id": "pitch_004",
+        "status": "evaluated_development_evidence",
+        "source_frames": 114,
+        "review_frames_non_seed": 5
+      },
+      {
+        "pitch_id": "pitch_005",
+        "status": "evaluated_development_evidence",
+        "source_frames": 101,
+        "review_frames_non_seed": 3
+      }
+    ],
+    "node_tests": 22,
+    "node_passed": 22,
+    "node_failed": 0,
+    "node_exit_code": 0,
+    "event_helper_assertions": 34,
+    "event_helper_exit_code": 0,
+    "node_results_ref": {
+      "path": "analysis_results/g3_reference_release_20261106_01/node_results.json",
+      "sha256": "9bde5e8e0564efc8801540adc93e136c3d940e03672faec041b6bbc32a71ecba"
+    },
+    "new_tests_added": 23,
+    "native_inference_note": "Publication and saved-query comparisons do not call models. The full suite includes the existing real MediaPipe five-video E2E; native transport tests use fixtures. No reference RTMPose rollout was rerun."
+  },
+  "test_summary_ref": {
+    "path": "analysis_results/g3_reference_release_20261106_01/integration_test_summary.json",
+    "sha256": "349ed04f54dbded6f9feeac7d9b2c0681d4b522fb6ca1759d95fbd0f2a9b9168"
+  },
+  "implementation_refs": {
+    "publication": {
+      "path": "src/pitch_analysis/analysis/native_reference_release.py",
+      "sha256": "5a14eb788d3a32ccd4f4ec264314e23b7aaa2795213204fd7420c4fe66a33b12"
+    },
+    "cli": {
+      "path": "src/pitch_analysis/cli.py",
+      "sha256": "d2c8ddea6806b3564824a176982732db5e9390d5a06c089b1230573034e8470a"
+    },
+    "query_comparison": {
+      "path": "src/pitch_analysis/query/comparison.py",
+      "sha256": "8eddc6e0d8031cb08c229608f25401878a207776e90be70de4c2be4af56de9bf"
+    }
+  },
+  "new_tests": [
+    "tests/test_native_reference_release.py",
+    "tests/test_query_comparison.py"
+  ],
+  "new_reference_model_inferences": 0,
+  "new_ground_truth_labels": 0,
+  "formal_material_promotion": false,
+  "public_uploads": 0,
+  "pointwise_reliability": "unknown",
+  "product_release_approved": false,
+  "product_ranking_available": false,
+  "phase2_automatic_reliability": "NOT_PASSED",
+  "mvp_status": "NOT_EVALUATED",
+  "plan_section7_unchanged": true,
+  "plan_section7_sha256": "50fe853bfbc8cbb678189f98c65f262087a500a0862fed3f834548c8c14685ed",
+  "remaining_blockers": [
+    "G1 motion completeness remains unresolved; follow the November7 risk checkpoint before extending result features.",
+    "Existing full-suite post-result Python exit anomaly remains unresolved.",
+    "G4 local UI and G5 independent product acceptance have not started."
+  ],
+  "next": "Follow PROJECT_PLAN section8: review existing G1 blockers and G4 entry conditions, without additional boundary rules, GT collection or model experiments.",
+  "repository_byte_preservation": "SHA-bound new config/checkpoint and implementation files use explicit LF checkout rules; CLI newline normalization changes no Python statements."
+}

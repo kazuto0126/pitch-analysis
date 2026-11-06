@@ -1,8 +1,28 @@
 # Current status — G2 comparison baseline and G3 reference intake
 
-Updated: 2026-11-06 (Asia/Taipei; checkpoint for the November 5 integration)
+Updated: 2026-11-06 (Asia/Taipei)
 
-Latest G3 admission: HSU replied "正確" to the complete local Y01 overlay and
+Latest G3 publication: the fixed local catalog `native-six-pitchers-v1-20261106`
+was created with CLI exit 0. It retains all 30 accepted sources / 7,224 frames,
+22 ready and 8 excluded; each of the fixed six pitchers has 5 sources and at
+least 3 ready. No source predictions, review labels, thresholds or feature
+policies were changed. The release binds 442 files, 26 verified delivery
+mappings and 4 explicitly unknown legacy origins. All 30 sessions remain null.
+The new reader verifies the version and source hashes; it does not overwrite a
+version or fall back to another bank. Both saved queries completed with exit 0
+and 11 same-side alignments each. All six pitcher distances, per-group
+denominators, common masks and source inventories match v5 exactly. Catalog qualification does not establish
+point accuracy or query completeness. Product ranking and formal query
+acceptance remain disabled; Phase 2 automatic NOT_PASSED and MVP NOT_EVALUATED
+are unchanged. G1 completeness remains a product-release blocker.
+The full suite has 1,560 unique cases: 1,558 passed, 0 failures/errors and 2
+file-symlink capability skips after the 8 successful junction retries. The
+existing MediaPipe five-video E2E executed. Full Python process exit was
+3221225480 (signed 32-bit -1073741816 / 0xc0000008); the pre-existing exit
+anomaly remains unresolved. Node 22 tests and 34 helper assertions passed.
+[Fixed catalog and integration evidence](dataset_selections/g3_reference_release_20261106.json).
+
+Earlier G3 admission: HSU replied "正確" to the complete local Y01 overlay and
 explicit subject/alignment checks. Strict native admission preserves 449 raw frames
 and 7,633 landmark slots; six pitchers now have 5 accepted clips each, totaling
 30 clips / 7,224 frames. Y01 remains local-only; historical pitch_003 stays

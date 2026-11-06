@@ -33,10 +33,14 @@ def main() -> None:
     query = commands.add_parser("run-automatic-query", help="G1 development: MP4-only subject, native pose and motion; optionally calculate diagnostic distances against an installed development bank")
     query.add_argument("mp4")
     query.add_argument("--output", required=True)
-    query.add_argument("--development-reference-bank", help="Installed development manifest; distances only, no product ranking or formal acceptance")
+    query_reference = query.add_mutually_exclusive_group()
+    query_reference.add_argument("--development-reference-bank", help="Installed development manifest; distances only, no product ranking or formal acceptance")
+    query_reference.add_argument("--reference-release", help="Fixed local native reference release; query completeness still blocks product ranking")
     native_bank = commands.add_parser("build-native-development-bank", help="Build a versioned development bank from already accepted native inputs; no inference")
     native_bank.add_argument("config_json")
     native_bank.add_argument("--output", required=True)
+    native_release = commands.add_parser("publish-native-reference-release", help="Freeze an accepted six-pitcher catalog locally; no inference or public upload")
+    native_release.add_argument("config_json")
     native_compare = commands.add_parser("compare-automatic-query", help="Calculate development distances from a completed automatic query; no new inference")
     native_compare.add_argument("query_dir")
     native_compare.add_argument("--reference-bank", required=True)
@@ -237,6 +241,21 @@ def main() -> None:
             _emit({"status": "failed", "error": str(error)})
             raise SystemExit(1)
         return
+    if args.command == "publish-native-reference-release":
+        from pathlib import Path
+        from .analysis.native_reference_release import write_native_reference_release, MANIFEST_NAME
+        try:
+            result = write_native_reference_release(Path.cwd(), args.config_json)
+            _emit({"status": result["status"], "reference_version": result["release_version"],
+                   "source_count": result["source_count"], "ready_count": result["ready_count"],
+                   "excluded_count": result["excluded_count"],
+                   "output_dir": f"analysis_results/native_reference_releases/{result['release_version']}",
+                   "manifest_name": MANIFEST_NAME, "formal_reference_release": True,
+                   "product_release_approved": False, "new_inference_calls": 0})
+        except (ValueError, OSError, RuntimeError, KeyError, TypeError) as error:
+            _emit({"status": "failed", "error": str(error)})
+            raise SystemExit(1)
+        return
     if args.command == "build-native-development-bank":
         from pathlib import Path
         from .analysis.native_reference import write_development_reference_bank
@@ -266,9 +285,10 @@ def main() -> None:
         from pathlib import Path
         from .query.workflow import run_automatic_query
         try:
-            if args.development_reference_bank:
+            if args.development_reference_bank or args.reference_release:
                 from .query.comparison import run_query_with_distances
-                result = run_query_with_distances(Path.cwd(), args.mp4, args.development_reference_bank, args.output)
+                result = run_query_with_distances(Path.cwd(), args.mp4,
+                    args.reference_release or args.development_reference_bank, args.output)
                 expected_status = "initial_distances_prepared"
             else:
                 result = run_automatic_query(Path.cwd(), args.mp4, args.output)
