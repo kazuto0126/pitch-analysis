@@ -11,23 +11,26 @@
 | Q07–Q09 | Paul Skenes，右投，2026-07-19 海盜客場對守護者 [MLB 824411](https://www.mlb.com/video/game/824411) | 188／200／191 | 30000/1001 |
 | Q10–Q12 | Clayton Kershaw，左投，2025-09-28 道奇客場對水手 [MLB 776139](https://www.mlb.com/video/game/776139) | 285／351／293 | 60000/1001 |
 
-參考庫的 Kershaw 來自 2025-09-19 道奇主場對巨人。六支原片的 SHA、解碼格數與交付紀錄一致，逐格最大 PTS 誤差均為 0.000667 ms。已抽樣核對原片，完整播放覆核待填。[Kershaw 參考場 MLB 776256](https://www.mlb.com/video/game/776256)
+參考庫的 Kershaw 來自 2025-09-19 道奇主場對巨人。六支原片的 SHA、解碼格數與交付紀錄一致，逐格最大 PTS 誤差均為 0.000667 ms。HSU 已確認六支轉播原片資格。[Kershaw 參考場 MLB 776256](https://www.mlb.com/video/game/776256)
 
-**清單就緒 8/20，錯誤案例 8/8，正例 0/12，真片查詢 0。** Q01–Q06 自拍尚未交付，Q07–Q12 轉播待整片覆核。E01–E05 為本機合成的損壞檔、格式、超長、變格率、無人；E06–E08 由一支 SHA 核對的唯讀本地副本製作雙等大前景、下身出框、靜止無投球。這三個是同來源的錯誤測試檔，並非三個獨立人物。其整個原來源 `YWXd-ZXNkcc` 排除在正例之外。8/8 指檔案備齊，尚未驗證系統能否正確拒絕。
+非轉播 Q01–Q03 為田嶋大樹左投，Q04–Q06 為代號 `P-CL01` 的右投。六支來自兩場牛棚錄影，交付檔與原片切段共核對 1,874 格，與已知開發及參考來源沒有重疊。六支均為 1920×1080、60/1 FPS，最大逐格 PTS 誤差約 0.000333 ms。畫面抽查各 12 格，Q03、Q05 收尾較短，留待完整播放判讀。
 
-轉播覆核頁與來源紀錄在 `analysis_results/prototype_independent_20261107_01/broadcast_review/` 下的 `index.html` 和 `broadcast_review_manifest.json`。供片端目前只需補六支自拍，放 `D:/project/pitch-query-handoff/prototype_independent_20261107/`。[素材需求](video_requests/20261107_prototype_independent_inputs.md)
+**20/20 已完成單次冷跑，兩份 18 題盲評答卷已完成對照。** 凍結清單包含 12 支原片與 8 支錯誤案例。HSU 已確認 Q01–Q06 非轉播與 Q07–Q12 轉播原片符合資格。E01–E05 為本機合成的損壞檔、格式、超長、變格率、無人；E06–E08 由一支 SHA 核對的唯讀本地副本製作雙等大前景、下身出框、靜止無投球。E06–E08 源於同一支影片，原來源 `YWXd-ZXNkcc` 排除在正例之外。
+
+兩組原片覆核頁在 `analysis_results/prototype_independent_20261107_01/` 下的 `nonbroadcast_review/index.html` 和 `broadcast_review/index.html`，同層各有來源紀錄。非轉播技術報告為 `nonbroadcast_review/technical_preflight.json`。[素材需求](video_requests/20261107_prototype_independent_inputs.md)
 
 ## 凍結與執行
 
 原規劃的 12＋8 組成保持。選定前只核對原片條件、左右投、來源及場次，並保存本地 SHA 綁定副本。未知或未確認獨立者保留候選，不填進已接受的測試名單。這些資料用於離線評分；實際查詢只傳 MP4、固定六人庫及輸出位置。
 
-- 本機清單 `analysis_results/prototype_independent_20261107_01/independent_cases.pending.json` 已綁定 Q07–Q12 和 E01–E08。版本化格式見 [空白清單](../config/prototype_evaluation/independent_cases.template.json)。
-- 清單全部就緒才凍結 20 案、固定參考版本 `native-six-pitchers-v1-20261106`、模型／runtime 與分析程式 SHA。當前檔案僅供準備；尚未凍結或執行真片。
+- 本機清單 `analysis_results/prototype_independent_20261107_01/independent_cases.pending.json` 已綁定 Q01–Q12 和 E01–E08。版本化格式見 [空白清單](../config/prototype_evaluation/independent_cases.template.json)。
+- `freeze.json` 已綁定 20 案清單、固定參考版本 `native-six-pitchers-v1-20261106` 與 33 筆程式／模型／runtime SHA。冷跑輸出在同層獨立目錄 `analysis_results/prototype_independent_run_20261107_01/`，位於原片與盲評服務的根目錄以外。
 - 每案只走一次現有自動流程，保留實際狀態、投球側、模型呼叫數、缺值分母、原因及輸出證據。續跑跳過已完成案例，中斷案例保留失敗紀錄、不自動重跑。
 - 報告同手三人有足夠工程距離的數量，分開列自拍及轉播；錯手、少於三人或任一人少於三顆可比較球均不算數值完整。錯誤案例須有預先指定的具體拒絕原因，不能拿完整性未知或程式崩潰湊數。主計畫第 7 節數字保持，數值結果只供原型評估，不改原成功狀態。
 - 耗時為每案完整流程的實測牆鐘時間，包含該案解碼、模型工作程序和距離計算，不包含啟動外層 Python。保存全部成功與失敗耗時；快取結果不算冷跑。
-- 用現有介面載入左右投成功案例的 `pipeline/distances/` 保存結果，核對固定名單、分項、原片／骨架播放與限制提示，並覆核追蹤仍屬正確投手。失敗案例保留實際拒絕原因。這項回看不重跑模型，也不冒稱已實測瀏覽器上傳有效影片的冷跑。
-- 六支自拍仍規劃兩位覆核者的 18 題盲評。題目與參考影片先固定，覆核者看不到距離或排序；不要求逐格 GT。待新片齊備再準備題目，不用已看的開發片替代。
+- 用現有介面回看左右投成功案例的 `pipeline/distances/` 保存結果。瀏覽器核對固定名單、分項、原片／骨架播放與限制提示。此項只回看保存證據，另保存整片投手身分覆核。
+- 六支非轉播片的 18 題盲評已備妥。每位參考投手從固定版本按 `pitch_id` 排序取第一支就緒原片。每支查詢比較三組同手參考，每位參考各出現在 A、B 一次。盲評只使用每人一支原片作為人工比對素材，工程距離仍使用原本的參考庫。兩位覆核者各自選 A、B 或 U（無法分辨），觀看頁沒有模型距離或排序。
+- 盲評題序與原片 SHA 已存入 `blind_review_20261107_01/blind_plan.json`，並綁定到本機清單。觀看頁與空白答卷在其 `reviewer/` 子目錄。兩份答卷各 18/18 題有效，原檔與接收紀錄存放在覆核服務目錄之外。第二份的署名與作答日期原欄留空，接收紀錄使用本地代號 `peer_01`。
 
 在專案根目錄檢查現況：
 
@@ -35,12 +38,45 @@
 .venv-analysis/Scripts/python.exe -B scripts/run_prototype_independent_evaluation.py check analysis_results/prototype_independent_20261107_01/independent_cases.pending.json
 ```
 
-`not_ready` 及非零退出是缺檔時的預期結果。收齊與核對後，才將已填清單凍結並執行：
+`not_ready` 及非零退出是缺檔時的預期結果。本批 `check` 已回傳 `ready`，依下列指令凍結與啟動。既有凍結檔與執行輸出留作同一輪證據。
 
 ```powershell
 .venv-analysis/Scripts/python.exe -B scripts/run_prototype_independent_evaluation.py freeze analysis_results/prototype_independent_20261107_01/independent_cases.pending.json --output analysis_results/prototype_independent_20261107_01/freeze.json
-.venv-analysis/Scripts/python.exe -B scripts/run_prototype_independent_evaluation.py run analysis_results/prototype_independent_20261107_01/freeze.json --output analysis_results/prototype_independent_20261107_01/run
+.venv-analysis/Scripts/python.exe -B scripts/run_prototype_independent_evaluation.py run analysis_results/prototype_independent_20261107_01/freeze.json --output analysis_results/prototype_independent_run_20261107_01
 ```
+
+## 原型結果
+
+兩人選同一個明確的 A 或 B 才進入符合率分母。模型距離缺值或相等時，該一致題保留在分母。原定每側至少 6/9 題人工一致，且模型至少符合一致題的 75%（題數向上取整）。
+
+| 投球側 | 人工明確一致 | 意見相反 | 至少一人選 U | 模型符合 | 模型方向相反 | 模型無判定 |
+|---|---:|---:|---:|---:|---:|---:|
+| 左投 | 3/9 | 3 | 3 | 0/3 | 1 | 2 |
+| 右投 | 6/9 | 0 | 3 | 4/6（66.7%） | 2 | 0 |
+| 合計 | 9/18 | 3 | 6 | 4/9（44.4%） | 3 | 2 |
+
+| 查詢片 | 人工一致題數 | 模型符合 | 模型方向相反 | 模型無判定 |
+|---|---:|---:|---:|---:|
+| Q01 左 | 2 | 0 | 0 | 2 |
+| Q02 左 | 0 | — | — | — |
+| Q03 左 | 1 | 0 | 1 | 0 |
+| Q04 右 | 2 | 2 | 0 | 0 |
+| Q05 右 | 2 | 1 | 1 | 0 |
+| Q06 右 | 2 | 1 | 1 | 0 |
+
+**本批偏好門檻未達。** 左投一致題數不足。右投達一致題數要求，模型符合 4 題，原定需至少 5 題。這批結果限兩位覆核者對六支查詢片及固定參考片的肉眼偏好。逐題證據與答卷保存在 `analysis_results/prototype_independent_private_reviews_20261107_01/blind_comparison.json` 及同目錄的接收紀錄。
+
+冷跑程序退出碼 0。12 支原片有 **9/12 完成工程距離**，非轉播 5/6，轉播 4/6。Q01 偵測到多個活動窗口，Q10 有多個難以區分的前景人物，Q11 投球側不明。八支錯誤案均停止比較，其中 **7/8 符合預定原因**。E07 因前景人物歧義停止，未取得原定的身體出框或覆蓋不足證據。最慢完整案例 Q06 為 **614.454 秒**，原定時間門檻 300 秒。產品排名關閉，正式 MVP 維持 `NOT_EVALUATED`。
+
+## 已保存結果回看
+
+本機介面回看已完成。取凍結序中首支產生完整比較的非轉播左投 Q02、右投 Q04。瀏覽器實際播放兩案的原片及骨架，共四段均播放至末尾，且每案顯示同手三人、六組分項、固定名單順序與完整性限制。保存工作清單把兩筆都顯示為 `distances · 已保存`，辨識時需看投球側與影片。證據在 `analysis_results/prototype_independent_run_20261107_01/ui_review/saved_result_ui_review.json`。
+
+12 支原片與 11 支骨架已解碼核對。11 支骨架共 **3,097 格**，格數及時間對應一致，追蹤紀錄沒有中斷。抽看 **128 格**均未見整組骨架明顯換人。Q10 因前景人物歧義沒有骨架。Q11 投球側訊號仍不足。頁面與檢查紀錄在 `analysis_results/prototype_independent_20261107_01/overlay_review/`。新增推論 0 次。
+
+HSU 完成整片覆核，確認有骨架的 **11/11 支均無整組換人或明顯中斷**。Q10 因未選定投手，沒有骨架可覆核。**Q07–Q09 後半段右手偏移，Q11–Q12 片尾左手偏移**，偏移時肩、髖與腿仍跟著投手。這項覆核的範圍是整片主體連續性，手部偏移保留為品質限制。原始回報、補充與整片覆核各自綁定影片 SHA，保存於覆核目錄，最終紀錄為 `hsu_whole_clip_subject_review_20261107.json`。
+
+**本輪原型驗證結案，原定門檻未達。** 冷跑、盲評、骨架覆核與介面回看合併記錄於 `analysis_results/prototype_independent_private_reviews_20261107_01/engineering_closeout.json`。G1 完整性仍未解，正式 G5 尚未啟動，MVP 為 `NOT_EVALUATED`。12/15 範圍維持工程距離與影片證據。
 
 ## 本輪驗證邊界
 

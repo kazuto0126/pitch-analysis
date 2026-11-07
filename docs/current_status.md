@@ -1,13 +1,29 @@
-# Current status — independent engineering prototype preparation
+# Current status — independent engineering prototype closeout
 
 Updated: 2026-11-07 (Asia/Taipei)
 
-The 12/15 engineering-distance prototype now has six staged broadcast clips
-from two verified games. Q07–Q09 feature right-handed Paul Skenes and Q10–Q12
-feature left-handed Clayton Kershaw. The Kershaw query and reference games
-are distinct. All six pass SHA and frame-timing checks and await full-clip
-review. The six self-recorded clips still need to be delivered. With eight
-negative fixtures prepared, readiness is 8/20 and real query calls are zero.
+The 12/15 engineering-distance prototype has twelve staged positive clips
+with verified sources and technical checks. Q01–Q03 are left-handed Daiki
+Tajima and Q04–Q06 are right-handed P-CL01, from two non-broadcast bullpen
+sessions. Q03 and Q05 need particular attention to the short tails. Q07–Q12
+are six broadcast pitches from two verified games. HSU accepted all twelve
+originals, including the Q03 and Q05 tails. The frozen 12+8 set completed
+its single cold run with all 20 receipts and a summary outside the review
+servers' directories. Both 18/18 blind answer sheets were validated and scored
+against the preselected reference clips. The left-handed set had 3/9 explicit
+agreements and 0/3 model matches, including two model abstentions. The right
+had 6/9 agreements and 4/6 matches. Both sides missed the preference benchmark.
+The cold run produced 9/12 complete engineering comparisons and 7/8 expected
+error outcomes. The slowest complete query took 614.454 seconds. In the local
+app, the Q02 left-handed and Q04 right-handed source/overlay videos played to
+the end and showed the expected same-side distances, six groups, and scope
+warnings. Eleven overlays matched the original frame counts and timing. The
+128 sampled frames showed no obvious subject switch. HSU reported right-hand
+landmark drift late in Q07–Q09 and left-hand drift at the end of Q11–Q12.
+HSU confirmed the shoulders, hips and legs stayed on the pitcher during those
+intervals. All 11 available overlays passed the whole-clip subject continuity
+review, with no observed identity switch or obvious interruption. Q10 has no
+overlay. The bounded engineering validation is complete with benchmarks unmet.
 The latest full suite remains 1,617 passed / 0 failed / 2 skipped. Product
 ranking is off and MVP is NOT_EVALUATED. [Prototype scope](prototype_independent_evaluation.md)
 and [delivery needs](video_requests/20261107_prototype_independent_inputs.md).
