@@ -1,0 +1,161 @@
+{
+  "schema_version": "g1-completeness-whole-clip-review-v1",
+  "status": "completed",
+  "reviewer": "HSU",
+  "reviewed_at_utc": "2026-11-07T01:55:52.352720+00:00",
+  "allowed_labels": {
+    "complete": "完整",
+    "missing_preparation": "缺準備",
+    "missing_follow_through": "缺收尾",
+    "missing_both": "準備與收尾都缺",
+    "uncertain": "看不清／無法判斷"
+  },
+  "review_scope": "whole_clip_completeness_only",
+  "source_views_are_independent_people": false,
+  "answers": [
+    {
+      "review_id": "R01",
+      "source_id": "delivered_right",
+      "view_id": "delivered_right__original",
+      "source_video_sha256": "9197d31ed0df44b801b4aed4f492496725e4a78571461949bc0c9a11e73e151e",
+      "view_video_sha256": "9197d31ed0df44b801b4aed4f492496725e4a78571461949bc0c9a11e73e151e",
+      "source_start_frame": 0,
+      "source_end_frame": 194,
+      "label": "complete",
+      "note": "HSU於對話人工覆核後回答；Codex僅依明確球號分組轉錄。"
+    },
+    {
+      "review_id": "R02",
+      "source_id": "delivered_right",
+      "view_id": "delivered_right__remove_prefix_35_percent",
+      "source_video_sha256": "9197d31ed0df44b801b4aed4f492496725e4a78571461949bc0c9a11e73e151e",
+      "view_video_sha256": "0234d44db78b4f50e3387322d34218ed5c4386b008e4985d00dbd1c2150e1be9",
+      "source_start_frame": 68,
+      "source_end_frame": 194,
+      "label": "missing_preparation",
+      "note": "HSU於對話人工覆核後回答；Codex僅依明確球號分組轉錄。"
+    },
+    {
+      "review_id": "R03",
+      "source_id": "delivered_right",
+      "view_id": "delivered_right__remove_suffix_35_percent",
+      "source_video_sha256": "9197d31ed0df44b801b4aed4f492496725e4a78571461949bc0c9a11e73e151e",
+      "view_video_sha256": "6d4a3b2611ecc03755e5430d43630732116cb6a2fd133fa4abcf640c219c1b04",
+      "source_start_frame": 0,
+      "source_end_frame": 126,
+      "label": "missing_follow_through",
+      "note": "HSU於對話人工覆核後回答；Codex僅依明確球號分組轉錄。"
+    },
+    {
+      "review_id": "R04",
+      "source_id": "delivered_left",
+      "view_id": "delivered_left__original",
+      "source_video_sha256": "ff25d458a424715b28acf8fb205032ca94b6ee3ec74cc69ddba6c50961f06ac1",
+      "view_video_sha256": "ff25d458a424715b28acf8fb205032ca94b6ee3ec74cc69ddba6c50961f06ac1",
+      "source_start_frame": 0,
+      "source_end_frame": 167,
+      "label": "complete",
+      "note": "HSU於對話人工覆核後回答；Codex僅依明確球號分組轉錄。"
+    },
+    {
+      "review_id": "R05",
+      "source_id": "delivered_left",
+      "view_id": "delivered_left__remove_prefix_35_percent",
+      "source_video_sha256": "ff25d458a424715b28acf8fb205032ca94b6ee3ec74cc69ddba6c50961f06ac1",
+      "view_video_sha256": "e4039e36857eea08b0dae700deaa39fd4193da47ae6659514f16c3d504102d4f",
+      "source_start_frame": 58,
+      "source_end_frame": 167,
+      "label": "missing_preparation",
+      "note": "HSU於對話人工覆核後回答；Codex僅依明確球號分組轉錄。"
+    },
+    {
+      "review_id": "R06",
+      "source_id": "delivered_left",
+      "view_id": "delivered_left__remove_suffix_35_percent",
+      "source_video_sha256": "ff25d458a424715b28acf8fb205032ca94b6ee3ec74cc69ddba6c50961f06ac1",
+      "view_video_sha256": "b2a9488ccba4653e947b57faa9a984b0b4f2ef8399e3f637c91756005aa3018e",
+      "source_start_frame": 0,
+      "source_end_frame": 109,
+      "label": "missing_follow_through",
+      "note": "HSU於對話人工覆核後回答；Codex僅依明確球號分組轉錄。"
+    },
+    {
+      "review_id": "R07",
+      "source_id": "public_right",
+      "view_id": "public_right__original",
+      "source_video_sha256": "531bdfdfcd4c31e25028749be3468c1d3e388337f6e9ec0cd59c804c295f3ac2",
+      "view_video_sha256": "531bdfdfcd4c31e25028749be3468c1d3e388337f6e9ec0cd59c804c295f3ac2",
+      "source_start_frame": 0,
+      "source_end_frame": 150,
+      "label": "complete",
+      "note": "HSU於對話人工覆核後回答；Codex僅依明確球號分組轉錄。"
+    },
+    {
+      "review_id": "R08",
+      "source_id": "public_right",
+      "view_id": "public_right__remove_prefix_35_percent",
+      "source_video_sha256": "531bdfdfcd4c31e25028749be3468c1d3e388337f6e9ec0cd59c804c295f3ac2",
+      "view_video_sha256": "a87a0b58fc991b6218017574ecb7b03b6d4da54d582c23b6a96aaaf525bec245",
+      "source_start_frame": 52,
+      "source_end_frame": 150,
+      "label": "missing_preparation",
+      "note": "HSU於對話人工覆核後回答；Codex僅依明確球號分組轉錄。"
+    },
+    {
+      "review_id": "R09",
+      "source_id": "public_right",
+      "view_id": "public_right__remove_suffix_35_percent",
+      "source_video_sha256": "531bdfdfcd4c31e25028749be3468c1d3e388337f6e9ec0cd59c804c295f3ac2",
+      "view_video_sha256": "09b01ee94eefc6630b40a2a4c74ba7441ec69857d5e6b3c4158550dfbed46097",
+      "source_start_frame": 0,
+      "source_end_frame": 98,
+      "label": "missing_follow_through",
+      "note": "HSU於對話人工覆核後回答；Codex僅依明確球號分組轉錄。"
+    },
+    {
+      "review_id": "R10",
+      "source_id": "public_left",
+      "view_id": "public_left__original",
+      "source_video_sha256": "1ae30005ab03442898ad34cec49cfdfed12b71dc2721e50da6248ac1754ffdb4",
+      "view_video_sha256": "1ae30005ab03442898ad34cec49cfdfed12b71dc2721e50da6248ac1754ffdb4",
+      "source_start_frame": 0,
+      "source_end_frame": 121,
+      "label": "complete",
+      "note": "HSU於對話人工覆核後回答；Codex僅依明確球號分組轉錄。"
+    },
+    {
+      "review_id": "R11",
+      "source_id": "public_left",
+      "view_id": "public_left__remove_prefix_35_percent",
+      "source_video_sha256": "1ae30005ab03442898ad34cec49cfdfed12b71dc2721e50da6248ac1754ffdb4",
+      "view_video_sha256": "67baa891a05716b18419c56914b284bd8961f1837b10709e9706d47abaa26662",
+      "source_start_frame": 42,
+      "source_end_frame": 121,
+      "label": "missing_preparation",
+      "note": "HSU於對話人工覆核後回答；Codex僅依明確球號分組轉錄。"
+    },
+    {
+      "review_id": "R12",
+      "source_id": "public_left",
+      "view_id": "public_left__remove_suffix_35_percent",
+      "source_video_sha256": "1ae30005ab03442898ad34cec49cfdfed12b71dc2721e50da6248ac1754ffdb4",
+      "view_video_sha256": "6f51f56b2b030fa84be73f1b1ded1800b951596a7d80e32dbb1cdacca4e04efa",
+      "source_start_frame": 0,
+      "source_end_frame": 79,
+      "label": "missing_follow_through",
+      "note": "HSU於對話人工覆核後回答；Codex僅依明確球號分組轉錄。"
+    }
+  ],
+  "provenance": {
+    "method": "manual_whole_clip_review_in_conversation",
+    "transcribed_by": "Codex",
+    "user_verbatim": "1/4/7/10是本身就是完整了2/5/8/11缺準備，剩下都缺結尾",
+    "recorded_at_utc": "2026-11-07T01:55:52.352720+00:00",
+    "timestamp_semantics": "recording time of completed human reply; exact playback time was not separately supplied",
+    "review_manifest_ref": {
+      "path": "analysis_results/g1_completeness_20261107_01/review/review_manifest.json",
+      "sha256": "0ceee7ea50c790f99e9761ee7a2ea86bf84c7e730630b8dbe536ef7a8e83595c"
+    },
+    "canonical_gt_modified": false
+  }
+}

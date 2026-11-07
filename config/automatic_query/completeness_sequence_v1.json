@@ -1,0 +1,73 @@
+{
+  "version": "automatic_native_sequence_completeness_v1",
+  "development_revision": 0,
+  "feature_schema": "native-similarity-features-v1",
+  "sampling_hz": 30,
+  "nearest_frame_tie": "earlier_source_frame",
+  "group_distance": "bilateral_xy_euclidean_divided_by_sqrt_2",
+  "group_weights": {
+    "shoulder": 1.0,
+    "elbow": 1.0,
+    "wrist": 1.0,
+    "hip": 1.0,
+    "knee": 1.0,
+    "ankle": 1.0
+  },
+  "minimum_group_raw_coverage": 0.8,
+  "minimum_comparable_groups": 4,
+  "required_groups": [
+    "shoulder",
+    "hip",
+    "knee"
+  ],
+  "required_arm_groups_any": [
+    "elbow",
+    "wrist"
+  ],
+  "template_band_fractions": [
+    0.2,
+    0.6,
+    0.2
+  ],
+  "partial_template_removed_fraction": 0.2,
+  "partial_cut_rounding": "floor_sample_count",
+  "band_outer_sample_count": "ceil_sample_count_times_0_2",
+  "minimum_query_distinct_template_fraction": 0.5,
+  "alignment_steps": [
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      1
+    ]
+  ],
+  "alignment_objective": "minimum_mean_of_all_actual_pair_costs",
+  "query_endpoints": "open",
+  "template_endpoints": "closed",
+  "search_scope": "global_minimum_mean_paths_then_band_checks",
+  "higher_cost_band_feasible_paths_searched": false,
+  "equivalent_path_handling": "retain_distinct_windows_canonical_internal_path",
+  "solver": "dinkelbach_minimum_adjusted_sum",
+  "solver_tolerance": 1e-12,
+  "maximum_solver_iterations": 64,
+  "maximum_samples_per_sequence": 900,
+  "max_equivalent_states": 1000000,
+  "max_candidate_windows": 4096,
+  "minimum_supporting_pitchers": 2,
+  "minimum_window_intersection_over_union": 0.8,
+  "full_cost_positive_percentile": 0.95,
+  "positive_margin_percentile": 0.1,
+  "negative_margin_percentile": 0.9,
+  "percentile_algorithm": "sorted_linear_interpolation",
+  "full_cost_comparison": "less_than_or_equal",
+  "margin_comparison": "strictly_greater",
+  "coordinate_interpolation": false,
+  "human_event_input": false,
+  "pointwise_reliability": "unknown"
+}

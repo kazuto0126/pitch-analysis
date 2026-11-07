@@ -1,0 +1,218 @@
+{
+  "schema_version": "g1-completeness-execution-checkpoint-v1",
+  "date": "2026-11-07",
+  "status": "COMPLETED_NO_ADOPTION",
+  "decision": "NO_ADOPTION",
+  "authorization": "核准有限方案與最多12項整片覆核",
+  "output": "analysis_results/g1_completeness_20261107_01",
+  "freeze_ref": {
+    "path": "analysis_results/g1_completeness_20261107_01/execution_freeze.json",
+    "sha256": "7518c050ac7d9eea82d5b83a542ca41b089f4d4551b3779edf1c91daa27cd085"
+  },
+  "summary_ref": {
+    "path": "analysis_results/g1_completeness_20261107_01/trial/evaluation_summary.json",
+    "sha256": "2d831a914e7327730c9aab5b1d107e7104ec112662d4ace3a7fb45be030a0d5a"
+  },
+  "answers_ref": {
+    "path": "annotations/completeness_reviews/HSU_20261107/review_answers.json",
+    "sha256": "f844161b465b8e323d8d5cc947344192c617c2b55628c0fb182944c4ea68a8c0"
+  },
+  "review_manifest_ref": {
+    "path": "analysis_results/g1_completeness_20261107_01/review/review_manifest.json",
+    "sha256": "0ceee7ea50c790f99e9761ee7a2ea86bf84c7e730630b8dbe536ef7a8e83595c"
+  },
+  "policy_ref": {
+    "path": "config/automatic_query/completeness_sequence_v1.json",
+    "sha256": "e3dd3d5579feb8ebd0a60d0cbcdcce4ea1b44e863d30025f212cf902eb59506c"
+  },
+  "implementation_refs": {
+    "core": {
+      "path": "src/pitch_analysis/query/completeness.py",
+      "sha256": "c45e749f0ce024fb57d0240654b03e2c49a95451752badf254fd60a6c71afeac"
+    },
+    "inputs": {
+      "path": "src/pitch_analysis/query/completeness_inputs.py",
+      "sha256": "11baca2b290f41f3476cc39267f5eca937a18e8920a46b167f9e46f59fc38b81"
+    },
+    "runner": {
+      "path": "scripts/run_g1_completeness_trial.py",
+      "sha256": "474317d7aa944d64a501641a45ab9a87b2067e13642c82974bd2574401d4b449"
+    },
+    "native_features": {
+      "path": "src/pitch_analysis/analysis/native_similarity.py",
+      "sha256": "ce703cc0684fb1e4c676c9eb04661d2f829016fde61424745086245b2946db31"
+    },
+    "native_dtw": {
+      "path": "src/pitch_analysis/analysis/native_similarity_dtw.py",
+      "sha256": "331922f5a40950088b12dc082c81fca80993fe0a8783bb8b0b6b8ff0aa1a64a6"
+    }
+  },
+  "human_labels": {
+    "complete": 4,
+    "missing_preparation": 4,
+    "missing_follow_through": 4
+  },
+  "counts": {
+    "references_reported": 30,
+    "reference_positive": 28,
+    "reference_positive_supported": 0,
+    "reference_unscored": 2,
+    "human_views": 12,
+    "human_positive": 4,
+    "human_positive_supported": 0,
+    "human_negative": 8,
+    "human_negative_false_accept": 0,
+    "event_controls": 14,
+    "event_control_false_accept": 0,
+    "event_windows_covered": 0,
+    "event_windows_total": 7,
+    "calibrations_separated": 0,
+    "calibrations_total": 10,
+    "predictions_unknown": 56,
+    "pair_measurements": 568
+  },
+  "calibrations": [
+    {
+      "fold_id": "pitcher_blake_snell",
+      "calibration_ref": {
+        "path": "analysis_results/g1_completeness_20261107_01/trial/folds/pitcher_blake_snell/calibration.json",
+        "sha256": "0afc8ae71b6b208f6e4a6c8ad8128314198675f4057eabe2907e5c23a08cbd67"
+      },
+      "reason_codes": [
+        "calibration_margins_not_separated"
+      ]
+    },
+    {
+      "fold_id": "pitcher_clayton_kershaw",
+      "calibration_ref": {
+        "path": "analysis_results/g1_completeness_20261107_01/trial/folds/pitcher_clayton_kershaw/calibration.json",
+        "sha256": "e26645150bf7ebb8029d60048a6c242c678b4b3e3333459110d658f06a3084a4"
+      },
+      "reason_codes": [
+        "calibration_margins_not_separated"
+      ]
+    },
+    {
+      "fold_id": "pitcher_shohei_ohtani",
+      "calibration_ref": {
+        "path": "analysis_results/g1_completeness_20261107_01/trial/folds/pitcher_shohei_ohtani/calibration.json",
+        "sha256": "e8b697b683573014b232c37add21c11c84a444e09987946ff01f216a04ef098a"
+      },
+      "reason_codes": [
+        "calibration_margins_not_separated"
+      ]
+    },
+    {
+      "fold_id": "pitcher_tarik_skubal",
+      "calibration_ref": {
+        "path": "analysis_results/g1_completeness_20261107_01/trial/folds/pitcher_tarik_skubal/calibration.json",
+        "sha256": "de467d54302a5fb9369c3a9c0675a6698720ec96ee50502d4f60c05267a2fb6a"
+      },
+      "reason_codes": [
+        "calibration_margins_not_separated"
+      ]
+    },
+    {
+      "fold_id": "pitcher_tyler_glasnow",
+      "calibration_ref": {
+        "path": "analysis_results/g1_completeness_20261107_01/trial/folds/pitcher_tyler_glasnow/calibration.json",
+        "sha256": "d184c01e748ea760afd7c9a00fd9eaf466178b74e1ed33a484e66093f98c61f8"
+      },
+      "reason_codes": [
+        "calibration_margins_not_separated"
+      ]
+    },
+    {
+      "fold_id": "pitcher_yoshinobu_yamamoto",
+      "calibration_ref": {
+        "path": "analysis_results/g1_completeness_20261107_01/trial/folds/pitcher_yoshinobu_yamamoto/calibration.json",
+        "sha256": "1922fd202f85637fa81f3bc31cc7925a750d72a10c73139a91f6c94731728b4f"
+      },
+      "reason_codes": [
+        "calibration_margins_not_separated"
+      ]
+    },
+    {
+      "fold_id": "source_delivered_right",
+      "calibration_ref": {
+        "path": "analysis_results/g1_completeness_20261107_01/trial/folds/source_delivered_right/calibration.json",
+        "sha256": "6eaaa822fa8fba440055523a16b2656daf18168f231489f57e431d2b4caa40c7"
+      },
+      "reason_codes": [
+        "calibration_margins_not_separated"
+      ]
+    },
+    {
+      "fold_id": "source_delivered_left",
+      "calibration_ref": {
+        "path": "analysis_results/g1_completeness_20261107_01/trial/folds/source_delivered_left/calibration.json",
+        "sha256": "2bfcbb93e3491211192123bcd217a756dbfa2f29338e51be21ff760d2dc968f3"
+      },
+      "reason_codes": [
+        "calibration_margins_not_separated"
+      ]
+    },
+    {
+      "fold_id": "source_public_right",
+      "calibration_ref": {
+        "path": "analysis_results/g1_completeness_20261107_01/trial/folds/source_public_right/calibration.json",
+        "sha256": "fd7d364a291e61363c3c9d75e187021c8064d58b489bbd2e3b7edffe62888f7b"
+      },
+      "reason_codes": [
+        "calibration_margins_not_separated"
+      ]
+    },
+    {
+      "fold_id": "source_public_left",
+      "calibration_ref": {
+        "path": "analysis_results/g1_completeness_20261107_01/trial/folds/source_public_left/calibration.json",
+        "sha256": "eedd16b447c2c152bcd32383eafa786b5946ff0c8fbdf691fbf4e128913de1c2"
+      },
+      "reason_codes": [
+        "calibration_margins_not_separated"
+      ]
+    }
+  ],
+  "failed_conditions": [
+    "reference_supported_at_least_23_of_28",
+    "each_of_six_pitchers_at_least_three_supported",
+    "human_positive_supported_at_least_80_percent",
+    "human_each_side_original_complete_supported",
+    "event_windows_at_least_six_of_seven_covered",
+    "every_fold_has_usable_separated_calibration"
+  ],
+  "trial_outer_exit_code": 0,
+  "tests": {
+    "tests_run": 1619,
+    "passed": 1617,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 2,
+    "elapsed_seconds": 264.407,
+    "formal_five_video_e2e_executed": true,
+    "skipped_reasons": [
+      {
+        "test": "test_dangling_snapshot_file_link_cannot_create_external_target_when_supported (test_handoff_paths.HandoffPathTests.test_dangling_snapshot_file_link_cannot_create_external_target_when_supported)",
+        "reason": "file symlink creation is unavailable"
+      },
+      {
+        "test": "test_source_symlink_outside_candidate_is_rejected_when_supported (test_handoff_review.HandoffReviewTests.test_source_symlink_outside_candidate_is_rejected_when_supported)",
+        "reason": "creating symbolic links is unavailable"
+      }
+    ]
+  },
+  "suite_outer_exit_code": 0,
+  "test_results_ref": {
+    "path": "analysis_results/g1_completeness_20261107_01/verified_suite/test_results.json",
+    "sha256": "cae0144998f8c24c3ee625f048055fb31f4156e185893303b0c4c26720d3e7cf"
+  },
+  "new_trial_detector_or_rtmpose_calls": 0,
+  "canonical_gt_modified": false,
+  "new_human_completeness_labels": 12,
+  "official_pipeline_changed": false,
+  "existing_reference_release_changed": false,
+  "g1_status": "IN_PROGRESS_COMPLETENESS_UNRESOLVED",
+  "g5_started": false,
+  "mvp_status": "NOT_EVALUATED",
+  "stop_policy": "No tuning, second trial, new annotation, new model or integration after failed decision."
+}

@@ -1,8 +1,29 @@
-# Current status — G2 comparison baseline and G3 reference intake
+# Current status — bounded G1 completeness trial closed without adoption
 
 Updated: 2026-11-07 (Asia/Taipei)
 
-Latest G1: a bounded completeness-method proposal and source inventory are ready
+Latest G1: the approved single sequence-method trial completed and is archived
+without adoption. HSU supplied all 12 whole-clip labels: four complete, four
+missing preparation and four missing follow-through. A frozen policy/code/input
+set produced 568 unique pair measurements and ten grouped fits (six held-out
+pitchers, four held-out original self-recorded sources). No source or derivative
+crossed its fold. Reference positives supported 0/28 (30 reported, two unscored),
+self-recorded complete views 0/4, and event-window coverage 0/7. False acceptance
+was 0/8 human negatives and 0/14 event controls because all 56 predictions were
+unknown; this is not successful incompleteness detection. Every fit had usable
+positive and negative measurements, but all ten failed the frozen margin
+separation rule. NO_ADOPTION: no retuning, second trial, extra labels/models or
+production integration. G1 remains unresolved; the fixed 30/22/8 reference
+catalog, engineering distances and local app remain, with product rankings off
+and MVP NOT_EVALUATED. G5 has not started. Full suite: 1,619 cases, 1,617 passed /
+0 failed / 2 file-symlink capability skips, actual exit 0; formal-five MediaPipe
+E2E executed. Offline trial detector/RTMPose calls were zero; canonical GT and
+the stable core/gates/raw were unchanged. At the 11/7 risk checkpoint, stop
+expanding result features and await a scope/deadline decision.
+[Outcome and deadline options](g1_completeness_trial_20261107.md) /
+[bound execution evidence](dataset_selections/g1_completeness_execution_20261107.json).
+
+Previous G1 proposal: a bounded completeness-method proposal and source inventory were ready
 for scope approval. The existing null completeness and advisory-only windows
 are intentional, not implementation bugs. Thirty accepted sources / 7,224 frames
 remain unchanged; 28 are proposed template candidates, with two Yamamoto startup
