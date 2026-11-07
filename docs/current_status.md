@@ -1,6 +1,21 @@
 # Current status — G2 comparison baseline and G3 reference intake
 
-Updated: 2026-11-06 (Asia/Taipei)
+Updated: 2026-11-07 (Asia/Taipei)
+
+Latest G1: a bounded completeness-method proposal and source inventory are ready
+for scope approval. The existing null completeness and advisory-only windows
+are intentional, not implementation bugs. Thirty accepted sources / 7,224 frames
+remain unchanged; 28 are proposed template candidates, with two Yamamoto startup
+annotations kept separately as not_observable/uncertain. All nine event references
+match their declared SHA; seven clips have annotated bounds, all right-handed.
+Four saved self-recorded development queries lack human completeness answers.
+The proposal permits one sequence method, at most 12 whole-clip judgments and
+one grouped evaluation, followed only on success by versioned integration.
+No method run, inference, new human answer or G5 evaluation has occurred.
+Documentation-only work; the latest full suite remains 1,571 passed / 0 failed /
+2 skipped, process exit 0. G1 and product-release blockers remain.
+[Bounded proposal](g1_completeness_bounded_plan_20261106.md) /
+[source inventory](dataset_selections/g1_completeness_proposal_20261106.json).
 
 Latest G4: the user approved the minimal local-interface sequencing exception.
 A loopback-only app now accepts one MP4, starts the existing automatic pipeline,

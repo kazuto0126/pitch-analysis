@@ -1,6 +1,8 @@
 # 進度摘要
 
-更新：2026-11-06（台灣）。[唯一主計畫與下一步](PROJECT_PLAN.md)；[既有描述性成果](MOTION_ANALYSIS_V1.md)；[完整歷史紀錄](current_status.md)。
+**11/7最新：G1完整性的一次有限方案已提出，待確認範圍。** 已核對30球／7224格、9份既有事件與4支保存自拍query；山本001／005啟動不確定性另列，不改原庫。建議只試一種同手完整序列方法，重用骨架，最多12項整片完整性判讀，不標關節或事件格；一次評估後依固定規則接入或封存。新方法／覆核尚未執行，不宣告G1或MVP通過，未進G5。本輪只改文件，未重跑已通過的suite；最近完整結果1571 passed／0 failed／2 skipped、exit0保持。[有限方案與決策](g1_completeness_bounded_plan_20261106.md)。
+
+更新：2026-11-07（台灣）。[唯一主計畫與下一步](PROJECT_PLAN.md)；[既有描述性成果](MOTION_ANALYSIS_V1.md)；[完整歷史紀錄](current_status.md)。
 
 **11/6最新：G4最小本機介面可操作。** 使用者已核准G4接線先行；可選MP4、自動建立單一背景工作、查看狀態、六人同側工程距離／分項，以及原片與overlay。保存左右結果與無效影片拒絕已實際檢查；沒有新增真人推論或GT。完整Python1571 passed／0 failed／2 skipped，程序退出0（舊退出異常本輪未重現，原因仍未定位）；Node33項及34斷言通過，另補跑受CSP修正影響的HTTP13項通過。G4整體仍IN PROGRESS，G1完整性、產品排名關閉與MVP未驗收保持。[開啟與使用](local_app.md)／[本輪紀錄](dataset_selections/g4_local_app_20261106.json)。
 

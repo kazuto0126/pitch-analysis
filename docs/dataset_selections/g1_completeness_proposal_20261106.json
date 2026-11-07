@@ -1,0 +1,1026 @@
+{
+  "schema_version": "g1-completeness-proposal-inventory-v1",
+  "date": "2026-11-06",
+  "base_commit": "15ab184347435479ee1cca9a5d9502b1dcc179c5",
+  "status": "PROPOSED_AWAITING_SCOPE_APPROVAL",
+  "proposal": "docs/g1_completeness_bounded_plan_20261106.md",
+  "reference_release_ref": {
+    "path": "analysis_results/native_reference_releases/native-six-pitchers-v1-20261106/native_reference_release.json",
+    "sha256": "b54d78f843f5db26cbea4a037fd5fdf1da08601303962ac9a072d4ba6905134d"
+  },
+  "reference_records": [
+    {
+      "pitcher_id": "yoshinobu_yamamoto",
+      "pitch_id": "pitch_001",
+      "throwing_side": "RIGHT",
+      "frame_count": 87,
+      "source_video_sha256": "7c9fe20e39c1b5358aa8e13b739222aebb6bf3ebfadf3569ccb3042c64f10190",
+      "analysis_input_ref": {
+        "path": "analysis_results/phase2_active_cohort_closeout_20261024_01/bundles/pitch_001/native_analysis_input.json",
+        "sha256": "eacbc7fb6a7a4a68121f5cd4ab1743fcfda95d3c8aef6facaa9f3c52224e349b"
+      },
+      "existing_feature_status": "ready",
+      "proposal_template_eligible": false,
+      "proposal_exclusion_reason": "preparation_start_not_observable"
+    },
+    {
+      "pitcher_id": "yoshinobu_yamamoto",
+      "pitch_id": "pitch_002",
+      "throwing_side": "RIGHT",
+      "frame_count": 175,
+      "source_video_sha256": "b38258e682370349d085d0b43683f183afc632f682dc85b758604c9d1489f01a",
+      "analysis_input_ref": {
+        "path": "analysis_results/phase2_active_cohort_closeout_20261024_01/bundles/pitch_002/native_analysis_input.json",
+        "sha256": "36fc2e7111e7714fb61e142cc1d0eba56d2107c724afb0c6cc885f265cdf6f02"
+      },
+      "existing_feature_status": "excluded",
+      "proposal_template_eligible": true,
+      "proposal_exclusion_reason": null
+    },
+    {
+      "pitcher_id": "yoshinobu_yamamoto",
+      "pitch_id": "pitch_004",
+      "throwing_side": "RIGHT",
+      "frame_count": 114,
+      "source_video_sha256": "e5a57bfc2e0746bb19af2a073d94abb7265d8dfb9ad37de06cee1de29f63d11a",
+      "analysis_input_ref": {
+        "path": "analysis_results/phase2_active_cohort_closeout_20261024_01/bundles/pitch_004/native_analysis_input.json",
+        "sha256": "a7d653caab370b2a63c7e3dcb3a7111a481b923f7df9fbe95276e26b5e3a660b"
+      },
+      "existing_feature_status": "ready",
+      "proposal_template_eligible": true,
+      "proposal_exclusion_reason": null
+    },
+    {
+      "pitcher_id": "yoshinobu_yamamoto",
+      "pitch_id": "pitch_005",
+      "throwing_side": "RIGHT",
+      "frame_count": 101,
+      "source_video_sha256": "e289cb1159e5863583f85915214123d6afe03baa6f32ac6040040878093c873b",
+      "analysis_input_ref": {
+        "path": "analysis_results/phase2_active_cohort_closeout_20261024_01/bundles/pitch_005/native_analysis_input.json",
+        "sha256": "7188524eb8207194babc8ff8305f9682009eda694b206154b7eaf6be7c601bcf"
+      },
+      "existing_feature_status": "ready",
+      "proposal_template_eligible": false,
+      "proposal_exclusion_reason": "preparation_start_uncertain"
+    },
+    {
+      "pitcher_id": "shohei_ohtani",
+      "pitch_id": "supplement_001",
+      "throwing_side": "RIGHT",
+      "frame_count": 335,
+      "source_video_sha256": "90a6acec9865c634bd019503d46c147647fa78df9a2827e1143c74abb852111a",
+      "analysis_input_ref": {
+        "path": "analysis_results/phase2_native_analysis_input_20261023_01/bundles/supplement_001/native_analysis_input.json",
+        "sha256": "15fd269365e2da347d5dd7c4914efa60e4712954b470649938d24127dc558b20"
+      },
+      "existing_feature_status": "ready",
+      "proposal_template_eligible": true,
+      "proposal_exclusion_reason": null
+    },
+    {
+      "pitcher_id": "shohei_ohtani",
+      "pitch_id": "supplement_002",
+      "throwing_side": "RIGHT",
+      "frame_count": 321,
+      "source_video_sha256": "b1586bdde9383e3b247bcc7d7974a3f15b0fed173848926d5217f261b87bab8e",
+      "analysis_input_ref": {
+        "path": "analysis_results/phase2_native_analysis_input_20261023_01/bundles/supplement_002/native_analysis_input.json",
+        "sha256": "5b64319ca96cf241c8d3a2c883c66f2d74269ab368f790b3ceb82dfb01a0f4fd"
+      },
+      "existing_feature_status": "ready",
+      "proposal_template_eligible": true,
+      "proposal_exclusion_reason": null
+    },
+    {
+      "pitcher_id": "shohei_ohtani",
+      "pitch_id": "supplement_003",
+      "throwing_side": "RIGHT",
+      "frame_count": 369,
+      "source_video_sha256": "97a45985648af1cf20ed48bda6ce5454fe509609114ac28d8a5deb632621e8ae",
+      "analysis_input_ref": {
+        "path": "analysis_results/phase2_native_analysis_input_20261023_01/bundles/supplement_003/native_analysis_input.json",
+        "sha256": "4a3a9c4874502bde5d800230f0149483341a25b32191d9fba1f9bde1ba6cc522"
+      },
+      "existing_feature_status": "excluded",
+      "proposal_template_eligible": true,
+      "proposal_exclusion_reason": null
+    },
+    {
+      "pitcher_id": "shohei_ohtani",
+      "pitch_id": "supplement_004",
+      "throwing_side": "RIGHT",
+      "frame_count": 338,
+      "source_video_sha256": "76945ebff5dc300ee0fc7084a0e21370137ee9d91ad61cdca52ccab0e4ee9054",
+      "analysis_input_ref": {
+        "path": "analysis_results/phase2_native_analysis_input_20261023_01/bundles/supplement_004/native_analysis_input.json",
+        "sha256": "7530cd0e12d7ceebb763d6f63f8d1b2eb9adb556a96fb1f3dd45d1340be8b5c6"
+      },
+      "existing_feature_status": "ready",
+      "proposal_template_eligible": true,
+      "proposal_exclusion_reason": null
+    },
+    {
+      "pitcher_id": "shohei_ohtani",
+      "pitch_id": "supplement_005",
+      "throwing_side": "RIGHT",
+      "frame_count": 321,
+      "source_video_sha256": "1c67c058d4376ecf94a138eb08e3251eb601a365a7e8a55e251e1c136ae5d95f",
+      "analysis_input_ref": {
+        "path": "analysis_results/phase2_native_analysis_input_20261023_01/bundles/supplement_005/native_analysis_input.json",
+        "sha256": "066847f02604f6e36b3b827f41f5dab3f6d16787c7eec3b6e7523529165219c2"
+      },
+      "existing_feature_status": "ready",
+      "proposal_template_eligible": true,
+      "proposal_exclusion_reason": null
+    },
+    {
+      "pitcher_id": "blake_snell",
+      "pitch_id": "snell_n01",
+      "throwing_side": "LEFT",
+      "frame_count": 182,
+      "source_video_sha256": "c6d8e2caf92a65ebf04dcf2030b7492d4abec5e5b21139235e92fa6b5783c373",
+      "analysis_input_ref": {
+        "path": "analysis_results/g3_snell_native_input_20261104_01/N01/native_analysis_input.json",
+        "sha256": "57a9f656c43f05e0188952f373f809266e46967ff91f686f919eb8314439d8f4"
+      },
+      "existing_feature_status": "ready",
+      "proposal_template_eligible": true,
+      "proposal_exclusion_reason": null
+    },
+    {
+      "pitcher_id": "blake_snell",
+      "pitch_id": "snell_n02",
+      "throwing_side": "LEFT",
+      "frame_count": 185,
+      "source_video_sha256": "7a0de83fa13bd27ab2633124ea7648dcb90977487ae9653c4114da389ac1a645",
+      "analysis_input_ref": {
+        "path": "analysis_results/g3_snell_native_input_20261104_01/N02/native_analysis_input.json",
+        "sha256": "7826e783e8812847d6631f1a6c2642d0b887089aaab73597efadca92e56c31b3"
+      },
+      "existing_feature_status": "ready",
+      "proposal_template_eligible": true,
+      "proposal_exclusion_reason": null
+    },
+    {
+      "pitcher_id": "blake_snell",
+      "pitch_id": "snell_n03",
+      "throwing_side": "LEFT",
+      "frame_count": 221,
+      "source_video_sha256": "285f715a8d4310bb8afac8ea452cdf1b49b5acf92304d9c6daed23daa1b819d3",
+      "analysis_input_ref": {
+        "path": "analysis_results/g3_snell_native_input_20261104_01/N03/native_analysis_input.json",
+        "sha256": "6669791078e8d8b13ed14eccc9b257af988f8e7853f2a3d458ea2923b8b2244d"
+      },
+      "existing_feature_status": "excluded",
+      "proposal_template_eligible": true,
+      "proposal_exclusion_reason": null
+    },
+    {
+      "pitcher_id": "blake_snell",
+      "pitch_id": "snell_n04",
+      "throwing_side": "LEFT",
+      "frame_count": 161,
+      "source_video_sha256": "59cd5c22830cd4dff4dded3fbce9ac78168fa3528d86a47a32c88e74fffe46ce",
+      "analysis_input_ref": {
+        "path": "analysis_results/g3_snell_native_input_20261104_01/N04/native_analysis_input.json",
+        "sha256": "f3dfa1249c81ad2e72b253a9b52d66daadb675d7ef71c7a54021de1fb63057b5"
+      },
+      "existing_feature_status": "ready",
+      "proposal_template_eligible": true,
+      "proposal_exclusion_reason": null
+    },
+    {
+      "pitcher_id": "blake_snell",
+      "pitch_id": "snell_n05",
+      "throwing_side": "LEFT",
+      "frame_count": 155,
+      "source_video_sha256": "3911d81d0e99b5b076cb51ef0279ed6f91b4c533e5027d5bd6fddda469cb3937",
+      "analysis_input_ref": {
+        "path": "analysis_results/g3_snell_native_input_20261104_01/N05/native_analysis_input.json",
+        "sha256": "abed1fefc12762d022d0046f4841b645e5aaeb38b7170a26a03051636572098d"
+      },
+      "existing_feature_status": "ready",
+      "proposal_template_eligible": true,
+      "proposal_exclusion_reason": null
+    },
+    {
+      "pitcher_id": "tyler_glasnow",
+      "pitch_id": "glasnow_g03",
+      "throwing_side": "RIGHT",
+      "frame_count": 350,
+      "source_video_sha256": "40198e425325371d98d0b42be493c95319549f6c9c77bf0a0a697896f0aa4774",
+      "analysis_input_ref": {
+        "path": "analysis_results/g3_glasnow_native_input_20261105_01/G03/native_analysis_input.json",
+        "sha256": "a2221a190165c81a18147d26535d70356e9823d321c5720b08a35a6aac833cdc"
+      },
+      "existing_feature_status": "ready",
+      "proposal_template_eligible": true,
+      "proposal_exclusion_reason": null
+    },
+    {
+      "pitcher_id": "tyler_glasnow",
+      "pitch_id": "glasnow_g05",
+      "throwing_side": "RIGHT",
+      "frame_count": 122,
+      "source_video_sha256": "005c75db7802ef0e9e300e21b50da696eba4dc34e485f3dcc40ffe07fb8d949c",
+      "analysis_input_ref": {
+        "path": "analysis_results/g3_glasnow_native_input_20261105_01/G05/native_analysis_input.json",
+        "sha256": "6a6daeb0c8234cb7489c303b3b30a9ff1dc16c5db879df8a6eb8e462804f7b39"
+      },
+      "existing_feature_status": "ready",
+      "proposal_template_eligible": true,
+      "proposal_exclusion_reason": null
+    },
+    {
+      "pitcher_id": "tyler_glasnow",
+      "pitch_id": "glasnow_g06",
+      "throwing_side": "RIGHT",
+      "frame_count": 164,
+      "source_video_sha256": "17f45332f1bdf56ecd83a11d13439b606ad4c9a78080b64c9e155d0c4187d760",
+      "analysis_input_ref": {
+        "path": "analysis_results/g3_glasnow_native_input_20261105_01/G06/native_analysis_input.json",
+        "sha256": "3df227614d2cc7e7853381965191b5b0d237d218d2167c4858daa938d2818433"
+      },
+      "existing_feature_status": "excluded",
+      "proposal_template_eligible": true,
+      "proposal_exclusion_reason": null
+    },
+    {
+      "pitcher_id": "tyler_glasnow",
+      "pitch_id": "glasnow_g07",
+      "throwing_side": "RIGHT",
+      "frame_count": 215,
+      "source_video_sha256": "eab39e3c0a4b754de4f0a46f68904d098cea82920e4f544442fca1160cbe227c",
+      "analysis_input_ref": {
+        "path": "analysis_results/g3_glasnow_native_input_20261105_01/G07/native_analysis_input.json",
+        "sha256": "86e699262866443991cafbad01572f1294702aebdd33b8143dedbf24a37f068d"
+      },
+      "existing_feature_status": "excluded",
+      "proposal_template_eligible": true,
+      "proposal_exclusion_reason": null
+    },
+    {
+      "pitcher_id": "tyler_glasnow",
+      "pitch_id": "glasnow_g08",
+      "throwing_side": "RIGHT",
+      "frame_count": 170,
+      "source_video_sha256": "beac7ed02e8bad6c736eb900c746c74772eda188b2f34c13bcdc1d35b31318cf",
+      "analysis_input_ref": {
+        "path": "analysis_results/g3_glasnow_native_input_20261105_01/G08/native_analysis_input.json",
+        "sha256": "74bd7ba28cf7f7e64dd0720e0ec30d89f4f398c9bc1e793a69449dd8a1f8c95c"
+      },
+      "existing_feature_status": "ready",
+      "proposal_template_eligible": true,
+      "proposal_exclusion_reason": null
+    },
+    {
+      "pitcher_id": "clayton_kershaw",
+      "pitch_id": "kershaw_k01",
+      "throwing_side": "LEFT",
+      "frame_count": 422,
+      "source_video_sha256": "88e3efb0b62cb188753a1a9357febae248d3e21383d1d145d8f987d2d7e8c284",
+      "analysis_input_ref": {
+        "path": "analysis_results/g3_kershaw_native_input_20261105_01/K01/native_analysis_input.json",
+        "sha256": "e60c1c5bc68536022a3b57d1685104288988bbb266be19d3fee659f4c5ebfa6e"
+      },
+      "existing_feature_status": "ready",
+      "proposal_template_eligible": true,
+      "proposal_exclusion_reason": null
+    },
+    {
+      "pitcher_id": "clayton_kershaw",
+      "pitch_id": "kershaw_k02",
+      "throwing_side": "LEFT",
+      "frame_count": 329,
+      "source_video_sha256": "f49d93e036ccaf889c210ea075ccf009d104f4ee970c7183dd6040913573661c",
+      "analysis_input_ref": {
+        "path": "analysis_results/g3_kershaw_native_input_20261105_01/K02/native_analysis_input.json",
+        "sha256": "a5191a6e830109a622ff4b4249f322d08e12f98692fe463f10357b67be5ea654"
+      },
+      "existing_feature_status": "ready",
+      "proposal_template_eligible": true,
+      "proposal_exclusion_reason": null
+    },
+    {
+      "pitcher_id": "clayton_kershaw",
+      "pitch_id": "kershaw_k03",
+      "throwing_side": "LEFT",
+      "frame_count": 323,
+      "source_video_sha256": "2af724595b21634911145070b27cd22ece8f452a1e8742cbb2deafeb33fdc4b7",
+      "analysis_input_ref": {
+        "path": "analysis_results/g3_kershaw_native_input_20261105_01/K03/native_analysis_input.json",
+        "sha256": "c098e6d848204c7a98956897f0c76422ef5cb990b12c094711cf482b06b16c8e"
+      },
+      "existing_feature_status": "ready",
+      "proposal_template_eligible": true,
+      "proposal_exclusion_reason": null
+    },
+    {
+      "pitcher_id": "clayton_kershaw",
+      "pitch_id": "kershaw_k04",
+      "throwing_side": "LEFT",
+      "frame_count": 305,
+      "source_video_sha256": "4695402b2e56f7b2285a62b290db58e588d96795ac98d5acd9c0dbb6aadc08ab",
+      "analysis_input_ref": {
+        "path": "analysis_results/g3_kershaw_native_input_20261105_01/K04/native_analysis_input.json",
+        "sha256": "88e88a2af179e5ae64b24c31ac33af2572e5050af30a872975ae20c198b2913b"
+      },
+      "existing_feature_status": "ready",
+      "proposal_template_eligible": true,
+      "proposal_exclusion_reason": null
+    },
+    {
+      "pitcher_id": "clayton_kershaw",
+      "pitch_id": "kershaw_k05",
+      "throwing_side": "LEFT",
+      "frame_count": 323,
+      "source_video_sha256": "8dc22ee2309f0453dd2d1e22dfe440687613e1738827156d2f1e54153837f453",
+      "analysis_input_ref": {
+        "path": "analysis_results/g3_kershaw_native_input_20261105_01/K05/native_analysis_input.json",
+        "sha256": "74e9cffb34d5063014bf195e9459379c4033242b8ba68e47c4d1d05f74e468f9"
+      },
+      "existing_feature_status": "excluded",
+      "proposal_template_eligible": true,
+      "proposal_exclusion_reason": null
+    },
+    {
+      "pitcher_id": "tarik_skubal",
+      "pitch_id": "skubal_s01",
+      "throwing_side": "LEFT",
+      "frame_count": 154,
+      "source_video_sha256": "ecdb36281368cfab7b27a1cf6ba6040cafef6b9954d731bf42ade8b228ac7cd5",
+      "analysis_input_ref": {
+        "path": "analysis_results/g3_skubal_native_input_20261105_01/S01/native_analysis_input.json",
+        "sha256": "4c3c1de6e161c1da3fe3aa296b5d3fe0ef97305643d311310ac51cfcf40950f0"
+      },
+      "existing_feature_status": "excluded",
+      "proposal_template_eligible": true,
+      "proposal_exclusion_reason": null
+    },
+    {
+      "pitcher_id": "tarik_skubal",
+      "pitch_id": "skubal_s02",
+      "throwing_side": "LEFT",
+      "frame_count": 221,
+      "source_video_sha256": "4a1ed11d2e7f5e02bb4e38e6e14ea8ad56e2156b8610b83c8ff1620da9bdb3a7",
+      "analysis_input_ref": {
+        "path": "analysis_results/g3_skubal_native_input_20261105_01/S02/native_analysis_input.json",
+        "sha256": "761f7f140aec37bcae2bbf08290058ec8bb573fe84969d3267536cae6cb4a9fa"
+      },
+      "existing_feature_status": "ready",
+      "proposal_template_eligible": true,
+      "proposal_exclusion_reason": null
+    },
+    {
+      "pitcher_id": "tarik_skubal",
+      "pitch_id": "skubal_s03",
+      "throwing_side": "LEFT",
+      "frame_count": 185,
+      "source_video_sha256": "2d0601d810503214b016c83e2759ec4e525695ca07e7c4d52ace9cf952654aa0",
+      "analysis_input_ref": {
+        "path": "analysis_results/g3_skubal_native_input_20261105_01/S03/native_analysis_input.json",
+        "sha256": "bd8eb2ee518811cdadc5217529dbbb95e934ada1fe9407e20cd2f4c191f0e274"
+      },
+      "existing_feature_status": "excluded",
+      "proposal_template_eligible": true,
+      "proposal_exclusion_reason": null
+    },
+    {
+      "pitcher_id": "tarik_skubal",
+      "pitch_id": "skubal_s04",
+      "throwing_side": "LEFT",
+      "frame_count": 287,
+      "source_video_sha256": "1928d3739b9c3e27dd6c289eb7d3874497dcc3f04da3d96461eb923038ccff60",
+      "analysis_input_ref": {
+        "path": "analysis_results/g3_skubal_native_input_20261105_01/S04/native_analysis_input.json",
+        "sha256": "c36afc8b028fa15568d737cc8979cd30384c6df68bcf0a4cc2a52bacec92c5c4"
+      },
+      "existing_feature_status": "ready",
+      "proposal_template_eligible": true,
+      "proposal_exclusion_reason": null
+    },
+    {
+      "pitcher_id": "tarik_skubal",
+      "pitch_id": "skubal_s05",
+      "throwing_side": "LEFT",
+      "frame_count": 140,
+      "source_video_sha256": "f069f42ac4458e0a3c611e9e3330d662238b9dcb2b9ab3a8d9d481b838b1b230",
+      "analysis_input_ref": {
+        "path": "analysis_results/g3_skubal_native_input_20261105_01/S05/native_analysis_input.json",
+        "sha256": "b01c19bc56e2fd7339f88348b023475ec51be6b974e2b249535a772d06d8791b"
+      },
+      "existing_feature_status": "ready",
+      "proposal_template_eligible": true,
+      "proposal_exclusion_reason": null
+    },
+    {
+      "pitcher_id": "yoshinobu_yamamoto",
+      "pitch_id": "yamamoto_y01",
+      "throwing_side": "RIGHT",
+      "frame_count": 449,
+      "source_video_sha256": "cc92424a47768c1bd7dd72b70be7738bff20c3e6c6f1ac71fbb8eea700533e75",
+      "analysis_input_ref": {
+        "path": "analysis_results/g3_yamamoto_fifth_native_input_20261105_01/Y01/native_analysis_input.json",
+        "sha256": "c1c5d78c43fdee1561cbe769a99ab3b876e92d115a3027593eaa06d153b664e5"
+      },
+      "existing_feature_status": "ready",
+      "proposal_template_eligible": true,
+      "proposal_exclusion_reason": null
+    }
+  ],
+  "existing_event_records": [
+    {
+      "pitcher_id": "yoshinobu_yamamoto",
+      "pitch_id": "pitch_001",
+      "ground_truth_ref": {
+        "path": "analysis_results/phase2_yamamoto_20260925_01/ground_truth/pitch_001/ground_truth.json",
+        "sha256": "0efe2f4c63417e1f5744cec5fac7d375e0a0ec5060c870a36cec720a7a4b8d81"
+      },
+      "events": {
+        "preparation_start": {
+          "status": "not_observable",
+          "frame_index": null
+        },
+        "leg_lift": {
+          "status": "annotated",
+          "frame_index": null,
+          "frame_range": {
+            "start_frame": 12,
+            "end_frame": 18
+          }
+        },
+        "foot_plant": {
+          "status": "annotated",
+          "frame_index": null,
+          "frame_range": {
+            "start_frame": 34,
+            "end_frame": 35
+          }
+        },
+        "approximate_release": {
+          "status": "annotated",
+          "frame_index": null,
+          "frame_range": {
+            "start_frame": 39,
+            "end_frame": 40
+          }
+        },
+        "follow_through_end": {
+          "status": "annotated",
+          "frame_index": null,
+          "frame_range": {
+            "start_frame": 58,
+            "end_frame": 59
+          }
+        }
+      },
+      "bounded_event_controls_available": false
+    },
+    {
+      "pitcher_id": "yoshinobu_yamamoto",
+      "pitch_id": "pitch_002",
+      "ground_truth_ref": {
+        "path": "analysis_results/phase2_yamamoto_20260925_01/ground_truth/pitch_002/ground_truth.json",
+        "sha256": "2b682738812d78ef433027b7002ed3787d022eb288453ed157d91eaca74651c7"
+      },
+      "events": {
+        "preparation_start": {
+          "status": "annotated",
+          "frame_index": 74
+        },
+        "leg_lift": {
+          "status": "annotated",
+          "frame_index": 118
+        },
+        "foot_plant": {
+          "status": "annotated",
+          "frame_index": 140
+        },
+        "approximate_release": {
+          "status": "annotated",
+          "frame_index": null,
+          "frame_range": {
+            "start_frame": 141,
+            "end_frame": 143
+          }
+        },
+        "follow_through_end": {
+          "status": "annotated",
+          "frame_index": 168
+        }
+      },
+      "bounded_event_controls_available": true
+    },
+    {
+      "pitcher_id": "yoshinobu_yamamoto",
+      "pitch_id": "pitch_004",
+      "ground_truth_ref": {
+        "path": "analysis_results/phase2_yamamoto_20260925_01/ground_truth/pitch_004/ground_truth.json",
+        "sha256": "ee721b91ce340ce29899e40854712e2d5d9c770d09d154c913489f17f1b4408a"
+      },
+      "events": {
+        "preparation_start": {
+          "status": "annotated",
+          "frame_index": 4
+        },
+        "leg_lift": {
+          "status": "annotated",
+          "frame_index": 44
+        },
+        "foot_plant": {
+          "status": "annotated",
+          "frame_index": null,
+          "frame_range": {
+            "start_frame": 65,
+            "end_frame": 66
+          }
+        },
+        "approximate_release": {
+          "status": "annotated",
+          "frame_index": null,
+          "frame_range": {
+            "start_frame": 70,
+            "end_frame": 71
+          }
+        },
+        "follow_through_end": {
+          "status": "annotated",
+          "frame_index": 89
+        }
+      },
+      "bounded_event_controls_available": true
+    },
+    {
+      "pitcher_id": "yoshinobu_yamamoto",
+      "pitch_id": "pitch_005",
+      "ground_truth_ref": {
+        "path": "analysis_results/phase2_yamamoto_20260925_01/ground_truth/pitch_005/ground_truth.json",
+        "sha256": "885986e1e150bd343968898899cfda5f5457b55a0c244d4c95c3f68daf33a66a"
+      },
+      "events": {
+        "preparation_start": {
+          "status": "uncertain",
+          "frame_index": null,
+          "frame_range": {
+            "start_frame": 0,
+            "end_frame": 0
+          }
+        },
+        "leg_lift": {
+          "status": "uncertain",
+          "frame_index": null,
+          "frame_range": {
+            "start_frame": 33,
+            "end_frame": 33
+          }
+        },
+        "foot_plant": {
+          "status": "annotated",
+          "frame_index": 55
+        },
+        "approximate_release": {
+          "status": "annotated",
+          "frame_index": null,
+          "frame_range": {
+            "start_frame": 58,
+            "end_frame": 59
+          }
+        },
+        "follow_through_end": {
+          "status": "annotated",
+          "frame_index": 83
+        }
+      },
+      "bounded_event_controls_available": false
+    },
+    {
+      "pitcher_id": "shohei_ohtani",
+      "pitch_id": "supplement_001",
+      "ground_truth_ref": {
+        "path": "annotations/event_reviews/HSU_20261024/shohei_ohtani/supplement_001/ground_truth.json",
+        "sha256": "28c3c053cf912dc475972acd04df42c0c3698df13c04719ea16bee4986c2fe74"
+      },
+      "events": {
+        "preparation_start": {
+          "status": "annotated",
+          "frame_index": 28
+        },
+        "leg_lift": {
+          "status": "annotated",
+          "frame_index": 59
+        },
+        "foot_plant": {
+          "status": "annotated",
+          "frame_index": 110
+        },
+        "approximate_release": {
+          "status": "annotated",
+          "frame_index": null,
+          "frame_range": {
+            "start_frame": 119,
+            "end_frame": 120
+          }
+        },
+        "follow_through_end": {
+          "status": "annotated",
+          "frame_index": 160
+        }
+      },
+      "bounded_event_controls_available": true
+    },
+    {
+      "pitcher_id": "shohei_ohtani",
+      "pitch_id": "supplement_002",
+      "ground_truth_ref": {
+        "path": "annotations/event_reviews/HSU_20261024/shohei_ohtani/supplement_002/ground_truth.json",
+        "sha256": "6a662993e8126a5d623f385672b19bd5385f98833fe9fb22b85f4fbb70ef33a8"
+      },
+      "events": {
+        "preparation_start": {
+          "status": "annotated",
+          "frame_index": 78
+        },
+        "leg_lift": {
+          "status": "annotated",
+          "frame_index": 95
+        },
+        "foot_plant": {
+          "status": "annotated",
+          "frame_index": 129
+        },
+        "approximate_release": {
+          "status": "annotated",
+          "frame_index": 137
+        },
+        "follow_through_end": {
+          "status": "annotated",
+          "frame_index": 203
+        }
+      },
+      "bounded_event_controls_available": true
+    },
+    {
+      "pitcher_id": "shohei_ohtani",
+      "pitch_id": "supplement_003",
+      "ground_truth_ref": {
+        "path": "annotations/event_reviews/HSU_20261024/shohei_ohtani/supplement_003/ground_truth.json",
+        "sha256": "26542023685abc009de81b881af6154a80de9692b5e2ba4ff3c6ede46ac68a7d"
+      },
+      "events": {
+        "preparation_start": {
+          "status": "annotated",
+          "frame_index": 105
+        },
+        "leg_lift": {
+          "status": "annotated",
+          "frame_index": 119
+        },
+        "foot_plant": {
+          "status": "annotated",
+          "frame_index": 156
+        },
+        "approximate_release": {
+          "status": "annotated",
+          "frame_index": 164
+        },
+        "follow_through_end": {
+          "status": "annotated",
+          "frame_index": 208
+        }
+      },
+      "bounded_event_controls_available": true
+    },
+    {
+      "pitcher_id": "shohei_ohtani",
+      "pitch_id": "supplement_004",
+      "ground_truth_ref": {
+        "path": "annotations/event_reviews/HSU_20261024/shohei_ohtani/supplement_004/ground_truth.json",
+        "sha256": "ea37d1f851ea092d5dea147e3c441baedaf61d34b8f9dbd18f6c850ea37fdacc"
+      },
+      "events": {
+        "preparation_start": {
+          "status": "annotated",
+          "frame_index": 39
+        },
+        "leg_lift": {
+          "status": "annotated",
+          "frame_index": 71
+        },
+        "foot_plant": {
+          "status": "annotated",
+          "frame_index": 124
+        },
+        "approximate_release": {
+          "status": "annotated",
+          "frame_index": 129
+        },
+        "follow_through_end": {
+          "status": "annotated",
+          "frame_index": 180
+        }
+      },
+      "bounded_event_controls_available": true
+    },
+    {
+      "pitcher_id": "shohei_ohtani",
+      "pitch_id": "supplement_005",
+      "ground_truth_ref": {
+        "path": "annotations/event_reviews/HSU_20261024/shohei_ohtani/supplement_005/ground_truth.json",
+        "sha256": "55beb32a3bbece5355c2a2266d46dd21e1682149b52b282068a76ced511e98aa"
+      },
+      "events": {
+        "preparation_start": {
+          "status": "annotated",
+          "frame_index": null,
+          "frame_range": {
+            "start_frame": 81,
+            "end_frame": 82
+          }
+        },
+        "leg_lift": {
+          "status": "annotated",
+          "frame_index": null,
+          "frame_range": {
+            "start_frame": 96,
+            "end_frame": 99
+          }
+        },
+        "foot_plant": {
+          "status": "annotated",
+          "frame_index": 124
+        },
+        "approximate_release": {
+          "status": "annotated",
+          "frame_index": null,
+          "frame_range": {
+            "start_frame": 134,
+            "end_frame": 135
+          }
+        },
+        "follow_through_end": {
+          "status": "annotated",
+          "frame_index": 169
+        }
+      },
+      "bounded_event_controls_available": true
+    }
+  ],
+  "development_query_views": [
+    {
+      "clip_id": "delivered_right",
+      "frame_count": 195,
+      "existing_query_ref": {
+        "path": "analysis_results/g1_delivered_queries_20261030_01/queries/right_001/query/job.json",
+        "sha256": "fcea39e34ddd6b844c4866b59471a108c3f3b97ef11c780997d56e7b28ea8476"
+      },
+      "views": {
+        "original": [
+          0,
+          194
+        ],
+        "remove_prefix_35_percent": [
+          68,
+          194
+        ],
+        "remove_suffix_35_percent": [
+          0,
+          126
+        ]
+      },
+      "human_completeness_answers": null,
+      "views_generated": false
+    },
+    {
+      "clip_id": "delivered_left",
+      "frame_count": 168,
+      "existing_query_ref": {
+        "path": "analysis_results/g1_delivered_queries_20261030_01/queries/left_001/query/job.json",
+        "sha256": "7db686e778f9075e1fb08381c320d4ef8d2ecfe15c632acccd912afa7ef1c01c"
+      },
+      "views": {
+        "original": [
+          0,
+          167
+        ],
+        "remove_prefix_35_percent": [
+          58,
+          167
+        ],
+        "remove_suffix_35_percent": [
+          0,
+          109
+        ]
+      },
+      "human_completeness_answers": null,
+      "views_generated": false
+    },
+    {
+      "clip_id": "public_right",
+      "frame_count": 151,
+      "existing_query_ref": {
+        "path": "analysis_results/g1_public_sources_20261029_01/cold_queries/public_right_002/job.json",
+        "sha256": "1ade218cf0c3be2277305198b241ff655359b6d1889df189e04c0055a703c4b4"
+      },
+      "views": {
+        "original": [
+          0,
+          150
+        ],
+        "remove_prefix_35_percent": [
+          52,
+          150
+        ],
+        "remove_suffix_35_percent": [
+          0,
+          98
+        ]
+      },
+      "human_completeness_answers": null,
+      "views_generated": false
+    },
+    {
+      "clip_id": "public_left",
+      "frame_count": 122,
+      "existing_query_ref": {
+        "path": "analysis_results/g1_public_sources_20261029_01/cold_queries/public_left_001/job.json",
+        "sha256": "8bbe6e9a3ece2cc48b63ef6f218c472a2b0cf77d4016f982ac95cdc571828999"
+      },
+      "views": {
+        "original": [
+          0,
+          121
+        ],
+        "remove_prefix_35_percent": [
+          42,
+          121
+        ],
+        "remove_suffix_35_percent": [
+          0,
+          79
+        ]
+      },
+      "human_completeness_answers": null,
+      "views_generated": false
+    }
+  ],
+  "counts": {
+    "reference_sources": 30,
+    "reference_frames": 7224,
+    "proposed_eligible_templates": 28,
+    "event_sources": 9,
+    "fully_bounded_event_sources": 7,
+    "proposed_human_clip_reviews": 12
+  },
+  "acceptance_section7_normalized_text_sha256": "29406d4a87f6d6916573d840581f29d07e6ff5b7b30d9cd0d04f752368ee7c50",
+  "protected_implementation_refs": [
+    {
+      "path": "src/pitch_analysis/query/motion.py",
+      "sha256": "3fdbdba94fa8e7c5729f70bb587d8240e8b93158ec51ba1cf09c1ab4593cb8cf"
+    },
+    {
+      "path": "src/pitch_analysis/query/boundaries.py",
+      "sha256": "4148478f7e39cf07e771b8141ca2bcbfdf82d9690df5be68cdf450b487fb60a9"
+    },
+    {
+      "path": "src/pitch_analysis/query/workflow.py",
+      "sha256": "46e7f55eab6a456374a5e64e3d44755133441eeb07a80e45f89c4291d5827d6b"
+    },
+    {
+      "path": "src/pitch_analysis/query/comparison.py",
+      "sha256": "8eddc6e0d8031cb08c229608f25401878a207776e90be70de4c2be4af56de9bf"
+    },
+    {
+      "path": "src/pitch_analysis/analysis/native_similarity.py",
+      "sha256": "ce703cc0684fb1e4c676c9eb04661d2f829016fde61424745086245b2946db31"
+    }
+  ],
+  "new_inference_calls": 0,
+  "new_human_answers": 0,
+  "new_method_runs": 0,
+  "g5_started": false,
+  "mvp_status": "NOT_EVALUATED",
+  "proposed_event_derived_controls": [
+    {
+      "pitcher_id": "yoshinobu_yamamoto",
+      "pitch_id": "pitch_002",
+      "missing_preparation_view": [
+        96,
+        174
+      ],
+      "missing_recovery_view": [
+        0,
+        155
+      ],
+      "event_ref": {
+        "path": "analysis_results/phase2_yamamoto_20260925_01/ground_truth/pitch_002/ground_truth.json",
+        "sha256": "2b682738812d78ef433027b7002ed3787d022eb288453ed157d91eaca74651c7"
+      },
+      "generated": false
+    },
+    {
+      "pitcher_id": "yoshinobu_yamamoto",
+      "pitch_id": "pitch_004",
+      "missing_preparation_view": [
+        24,
+        113
+      ],
+      "missing_recovery_view": [
+        0,
+        80
+      ],
+      "event_ref": {
+        "path": "analysis_results/phase2_yamamoto_20260925_01/ground_truth/pitch_004/ground_truth.json",
+        "sha256": "ee721b91ce340ce29899e40854712e2d5d9c770d09d154c913489f17f1b4408a"
+      },
+      "generated": false
+    },
+    {
+      "pitcher_id": "shohei_ohtani",
+      "pitch_id": "supplement_001",
+      "missing_preparation_view": [
+        43,
+        334
+      ],
+      "missing_recovery_view": [
+        0,
+        140
+      ],
+      "event_ref": {
+        "path": "annotations/event_reviews/HSU_20261024/shohei_ohtani/supplement_001/ground_truth.json",
+        "sha256": "28c3c053cf912dc475972acd04df42c0c3698df13c04719ea16bee4986c2fe74"
+      },
+      "generated": false
+    },
+    {
+      "pitcher_id": "shohei_ohtani",
+      "pitch_id": "supplement_002",
+      "missing_preparation_view": [
+        86,
+        320
+      ],
+      "missing_recovery_view": [
+        0,
+        170
+      ],
+      "event_ref": {
+        "path": "annotations/event_reviews/HSU_20261024/shohei_ohtani/supplement_002/ground_truth.json",
+        "sha256": "6a662993e8126a5d623f385672b19bd5385f98833fe9fb22b85f4fbb70ef33a8"
+      },
+      "generated": false
+    },
+    {
+      "pitcher_id": "shohei_ohtani",
+      "pitch_id": "supplement_003",
+      "missing_preparation_view": [
+        112,
+        368
+      ],
+      "missing_recovery_view": [
+        0,
+        186
+      ],
+      "event_ref": {
+        "path": "annotations/event_reviews/HSU_20261024/shohei_ohtani/supplement_003/ground_truth.json",
+        "sha256": "26542023685abc009de81b881af6154a80de9692b5e2ba4ff3c6ede46ac68a7d"
+      },
+      "generated": false
+    },
+    {
+      "pitcher_id": "shohei_ohtani",
+      "pitch_id": "supplement_004",
+      "missing_preparation_view": [
+        55,
+        337
+      ],
+      "missing_recovery_view": [
+        0,
+        154
+      ],
+      "event_ref": {
+        "path": "annotations/event_reviews/HSU_20261024/shohei_ohtani/supplement_004/ground_truth.json",
+        "sha256": "ea37d1f851ea092d5dea147e3c441baedaf61d34b8f9dbd18f6c850ea37fdacc"
+      },
+      "generated": false
+    },
+    {
+      "pitcher_id": "shohei_ohtani",
+      "pitch_id": "supplement_005",
+      "missing_preparation_view": [
+        89,
+        320
+      ],
+      "missing_recovery_view": [
+        0,
+        152
+      ],
+      "event_ref": {
+        "path": "annotations/event_reviews/HSU_20261024/shohei_ohtani/supplement_005/ground_truth.json",
+        "sha256": "55beb32a3bbece5355c2a2266d46dd21e1682149b52b282068a76ced511e98aa"
+      },
+      "generated": false
+    }
+  ],
+  "finalized_at_local_date": "2026-11-07"
+}
