@@ -1,0 +1,408 @@
+{
+  "schema_version": "prototype-independent-evaluation-manifest-v1",
+  "evaluation_id": "prototype-independent-20261107",
+  "reference_release_ref": {
+    "path": "analysis_results/native_reference_releases/native-six-pitchers-v1-20261106/native_reference_release.json",
+    "sha256": "b54d78f843f5db26cbea4a037fd5fdf1da08601303962ac9a072d4ba6905134d"
+  },
+  "development_exclusion_ref": {
+    "path": "config/prototype_evaluation/development_exclusions_20261107.json",
+    "sha256": "94dddacd3b16f86ad25cc56f7f613c49fdc2ca0701d42931a7dfd646ca922eb9"
+  },
+  "cases": [
+    {
+      "case_id": "Q01",
+      "kind": "self_recorded",
+      "input_ref": null,
+      "throwing_side": null,
+      "source_id": null,
+      "session_id": null,
+      "person_id": null,
+      "original_video_id": null,
+      "original_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at_utc": null,
+        "note": ""
+      },
+      "independence_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at_utc": null,
+        "note": ""
+      }
+    },
+    {
+      "case_id": "Q02",
+      "kind": "self_recorded",
+      "input_ref": null,
+      "throwing_side": null,
+      "source_id": null,
+      "session_id": null,
+      "person_id": null,
+      "original_video_id": null,
+      "original_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at_utc": null,
+        "note": ""
+      },
+      "independence_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at_utc": null,
+        "note": ""
+      }
+    },
+    {
+      "case_id": "Q03",
+      "kind": "self_recorded",
+      "input_ref": null,
+      "throwing_side": null,
+      "source_id": null,
+      "session_id": null,
+      "person_id": null,
+      "original_video_id": null,
+      "original_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at_utc": null,
+        "note": ""
+      },
+      "independence_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at_utc": null,
+        "note": ""
+      }
+    },
+    {
+      "case_id": "Q04",
+      "kind": "self_recorded",
+      "input_ref": null,
+      "throwing_side": null,
+      "source_id": null,
+      "session_id": null,
+      "person_id": null,
+      "original_video_id": null,
+      "original_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at_utc": null,
+        "note": ""
+      },
+      "independence_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at_utc": null,
+        "note": ""
+      }
+    },
+    {
+      "case_id": "Q05",
+      "kind": "self_recorded",
+      "input_ref": null,
+      "throwing_side": null,
+      "source_id": null,
+      "session_id": null,
+      "person_id": null,
+      "original_video_id": null,
+      "original_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at_utc": null,
+        "note": ""
+      },
+      "independence_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at_utc": null,
+        "note": ""
+      }
+    },
+    {
+      "case_id": "Q06",
+      "kind": "self_recorded",
+      "input_ref": null,
+      "throwing_side": null,
+      "source_id": null,
+      "session_id": null,
+      "person_id": null,
+      "original_video_id": null,
+      "original_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at_utc": null,
+        "note": ""
+      },
+      "independence_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at_utc": null,
+        "note": ""
+      }
+    },
+    {
+      "case_id": "Q07",
+      "kind": "broadcast",
+      "input_ref": null,
+      "throwing_side": null,
+      "source_id": null,
+      "session_id": null,
+      "person_id": null,
+      "original_video_id": null,
+      "original_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at_utc": null,
+        "note": ""
+      },
+      "independence_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at_utc": null,
+        "note": ""
+      }
+    },
+    {
+      "case_id": "Q08",
+      "kind": "broadcast",
+      "input_ref": null,
+      "throwing_side": null,
+      "source_id": null,
+      "session_id": null,
+      "person_id": null,
+      "original_video_id": null,
+      "original_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at_utc": null,
+        "note": ""
+      },
+      "independence_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at_utc": null,
+        "note": ""
+      }
+    },
+    {
+      "case_id": "Q09",
+      "kind": "broadcast",
+      "input_ref": null,
+      "throwing_side": null,
+      "source_id": null,
+      "session_id": null,
+      "person_id": null,
+      "original_video_id": null,
+      "original_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at_utc": null,
+        "note": ""
+      },
+      "independence_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at_utc": null,
+        "note": ""
+      }
+    },
+    {
+      "case_id": "Q10",
+      "kind": "broadcast",
+      "input_ref": null,
+      "throwing_side": null,
+      "source_id": null,
+      "session_id": null,
+      "person_id": null,
+      "original_video_id": null,
+      "original_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at_utc": null,
+        "note": ""
+      },
+      "independence_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at_utc": null,
+        "note": ""
+      }
+    },
+    {
+      "case_id": "Q11",
+      "kind": "broadcast",
+      "input_ref": null,
+      "throwing_side": null,
+      "source_id": null,
+      "session_id": null,
+      "person_id": null,
+      "original_video_id": null,
+      "original_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at_utc": null,
+        "note": ""
+      },
+      "independence_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at_utc": null,
+        "note": ""
+      }
+    },
+    {
+      "case_id": "Q12",
+      "kind": "broadcast",
+      "input_ref": null,
+      "throwing_side": null,
+      "source_id": null,
+      "session_id": null,
+      "person_id": null,
+      "original_video_id": null,
+      "original_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at_utc": null,
+        "note": ""
+      },
+      "independence_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at_utc": null,
+        "note": ""
+      }
+    },
+    {
+      "case_id": "E01",
+      "kind": "error",
+      "input_ref": null,
+      "error_condition": "corrupt_file",
+      "expected_reason_codes": [
+        "decode_failed",
+        "probe_failed"
+      ],
+      "error_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at_utc": null,
+        "note": ""
+      }
+    },
+    {
+      "case_id": "E02",
+      "kind": "error",
+      "input_ref": null,
+      "error_condition": "unsupported_format",
+      "expected_reason_codes": [
+        "unsupported_codec",
+        "unsupported_container",
+        "unsupported_file_extension",
+        "unsupported_pixel_format"
+      ],
+      "error_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at_utc": null,
+        "note": ""
+      }
+    },
+    {
+      "case_id": "E03",
+      "kind": "error",
+      "input_ref": null,
+      "error_condition": "duration_over_limit",
+      "expected_reason_codes": [
+        "duration_exceeded"
+      ],
+      "error_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at_utc": null,
+        "note": ""
+      }
+    },
+    {
+      "case_id": "E04",
+      "kind": "error",
+      "input_ref": null,
+      "error_condition": "non_cfr_timeline",
+      "expected_reason_codes": [
+        "fps_timeline_mismatch",
+        "non_cfr_timeline",
+        "nonmonotonic_pts",
+        "pts_tolerance_exceeded"
+      ],
+      "error_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at_utc": null,
+        "note": ""
+      }
+    },
+    {
+      "case_id": "E05",
+      "kind": "error",
+      "input_ref": null,
+      "error_condition": "no_subject",
+      "expected_reason_codes": [
+        "no_sustained_full_body_candidate"
+      ],
+      "error_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at_utc": null,
+        "note": ""
+      }
+    },
+    {
+      "case_id": "E06",
+      "kind": "error",
+      "input_ref": null,
+      "error_condition": "ambiguous_subject",
+      "expected_reason_codes": [
+        "ambiguous_foreground_subjects"
+      ],
+      "error_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at_utc": null,
+        "note": ""
+      }
+    },
+    {
+      "case_id": "E07",
+      "kind": "error",
+      "input_ref": null,
+      "error_condition": "major_body_crop",
+      "expected_reason_codes": [
+        "insufficient_body_scale",
+        "insufficient_global_group_coverage",
+        "no_sustained_full_body_candidate"
+      ],
+      "error_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at_utc": null,
+        "note": ""
+      }
+    },
+    {
+      "case_id": "E08",
+      "kind": "error",
+      "input_ref": null,
+      "error_condition": "no_pitch_motion",
+      "expected_reason_codes": [
+        "ambiguous_throwing_side",
+        "no_sustained_activity"
+      ],
+      "error_review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_at_utc": null,
+        "note": ""
+      }
+    }
+  ]
+}

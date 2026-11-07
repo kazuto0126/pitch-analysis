@@ -1,0 +1,74 @@
+{
+  "schema_version": "prototype-independent-preparation-v1",
+  "date": "2026-11-07",
+  "authorization": "保留12/15，先驗證工程距離原型",
+  "status": "AWAITING_12_COMPLIANT_INPUTS",
+  "scope": "engineering_distance_only",
+  "reference_release_ref": {
+    "path": "analysis_results/native_reference_releases/native-six-pitchers-v1-20261106/native_reference_release.json",
+    "sha256": "b54d78f843f5db26cbea4a037fd5fdf1da08601303962ac9a072d4ba6905134d"
+  },
+  "ready_cases": 8,
+  "expected_cases": 20,
+  "readiness_ref": {
+    "path": "analysis_results/prototype_independent_20261107_01/readiness_after_fixtures.json",
+    "sha256": "f878a16c409cf6ca512b757bf5213ce8703ec391bc9f33c63905d0ec570f6064"
+  },
+  "working_manifest_ref": {
+    "path": "analysis_results/prototype_independent_20261107_01/independent_cases.pending.json",
+    "sha256": "db6c0ff1ac181d69065a07097e6b8cfeb9467eb8b06d3fa6a44644ff3d39c35c"
+  },
+  "fixture_manifest_ref": {
+    "path": "analysis_results/prototype_independent_20261107_01/fixtures/fixture_manifest.json",
+    "sha256": "795114fe8ed378736cfd7ca60c9866e98041e29ab8bdb78e281e56187c869929"
+  },
+  "fixture_source_time_validation_ref": {
+    "path": "analysis_results/prototype_independent_20261107_01/fixtures/source/time_validation.json",
+    "sha256": "7ffda8a81243c90d7999beecf00670d3bef632b87ef03033806d9dacabe5fd41"
+  },
+  "handoff_metadata_inventory_ref": {
+    "path": "analysis_results/prototype_independent_20261107_01/handoff_metadata_inventory.json",
+    "sha256": "2e9af612993a2416ee687b81a31446d14d940b44f8e6b37b86d708df54a87d3c"
+  },
+  "candidate_counts": {
+    "indexed_batches": 13,
+    "indexed_pitches": 62,
+    "excluded_overlapping_pitches": 44,
+    "reserved_error_source_pitches": 3,
+    "remaining_right": 12,
+    "remaining_left_game_unconfirmed": 3
+  },
+  "delivery_request_ref": {
+    "path": "docs/video_requests/20261107_prototype_independent_inputs.md",
+    "sha256": "d36d283c53a2f0ad2794b6e6e1784171fb2f49e03a661241b93d1570d4a8872b"
+  },
+  "delivery_path": "D:/project/pitch-query-handoff/prototype_independent_20261107",
+  "runner_ref": {
+    "path": "scripts/run_prototype_independent_evaluation.py",
+    "sha256": "5cbc70d2031105b1d98222dc364ac1b1a46e4c83fd83edfed47ffb53ada8d523"
+  },
+  "tests": {
+    "targeted_passed": 8,
+    "targeted_failed": 0,
+    "targeted_skipped": 0,
+    "log_ref": {
+      "path": "analysis_results/prototype_independent_20261107_01/targeted_tests.log",
+      "sha256": "21df408afceb61e8e7b7fe77497f47e645faf0433ff947412d99cc7c6435e112"
+    },
+    "full_suite_rerun": false,
+    "latest_full_suite": {
+      "passed": 1617,
+      "failed": 0,
+      "skipped": 2,
+      "exit_code": 0
+    }
+  },
+  "new_real_pipeline_calls": 0,
+  "new_model_calls": 0,
+  "new_human_labels": 0,
+  "input_set_frozen": false,
+  "formal_g5_started": false,
+  "product_ranking_available": false,
+  "mvp_status": "NOT_EVALUATED",
+  "acceptance_section7_unchanged": true
+}

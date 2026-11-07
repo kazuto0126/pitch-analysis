@@ -161,3 +161,9 @@ docs/dataset_selections/g1_completeness*.json text eol=lf
 docs/g1_completeness*.md text eol=lf
 scripts/*g1_completeness*.py text eol=lf
 tests/test_g1_completeness_review.py text eol=lf
+
+# Independent prototype manifest references bind exact bytes across checkouts.
+config/prototype_evaluation/*.json text eol=lf
+scripts/run_prototype_independent_evaluation.py text eol=lf
+tests/test_prototype_independent_evaluation.py text eol=lf
+docs/dataset_selections/prototype_independent_preparation_20261107.json text eol=lf
