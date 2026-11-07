@@ -2,17 +2,14 @@
 
 Updated: 2026-11-07 (Asia/Taipei)
 
-Latest: the user chose to retain 12/15 and validate the engineering-distance
-prototype first. A read-only intake check and frozen 12+8 batch entry are ready;
-the fixed reference release and existing MP4-only pipeline are unchanged. All
-eight negative fixtures are prepared, but no positive case is qualified yet:
-8/20 ready, 0/12 compliant queries. Twelve right-hand and three left-hand
-broadcast candidates remain after reserving a separate source for fixtures.
-The left-hand batch still lacks distinct-game evidence; six self-recorded
-clips are needed. No real query, reference promotion, model call, method
-change or formal G5 run has occurred. Eight new synthetic tests passed; the
-latest full suite remains 1,617 passed / 0 failed / 2 skips. Product ranking is
-off and MVP is NOT_EVALUATED. [Prototype scope](prototype_independent_evaluation.md)
+The 12/15 engineering-distance prototype now has six staged broadcast clips
+from two verified games. Q07–Q09 feature right-handed Paul Skenes and Q10–Q12
+feature left-handed Clayton Kershaw. The Kershaw query and reference games
+are distinct. All six pass SHA and frame-timing checks and await full-clip
+review. The six self-recorded clips still need to be delivered. With eight
+negative fixtures prepared, readiness is 8/20 and real query calls are zero.
+The latest full suite remains 1,617 passed / 0 failed / 2 skipped. Product
+ranking is off and MVP is NOT_EVALUATED. [Prototype scope](prototype_independent_evaluation.md)
 and [delivery needs](video_requests/20261107_prototype_independent_inputs.md).
 
 Latest G1: the approved single sequence-method trial completed and is archived
