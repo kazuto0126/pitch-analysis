@@ -350,6 +350,21 @@ class NativeAnalysisInputTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "semantics|Usage summary differs"):
                     load_native_analysis_input(data["root"], data["output"])
 
+    def test_loader_rejects_invalid_native_row_even_with_matching_source_hash(self):
+        with tempfile.TemporaryDirectory(dir=Path.cwd()) as temp:
+            data = self.fixture(Path(temp))
+            envelope = self.prepare(data)
+            keypoints = data["native"] / "native_keypoints.jsonl"
+            data["payloads"][0]["landmarks"][0]["x_px"] = "invalid coordinate"
+            with keypoints.open("w", encoding="utf-8") as stream:
+                for row in data["payloads"]:
+                    stream.write(json.dumps(row) + "\n")
+            envelope["source_refs"]["native_keypoints_ref"] = reference(data["root"], keypoints)
+            self.json(data["output"] / "native_analysis_input.json", envelope)
+
+            with self.assertRaisesRegex(ValueError, "Native pose frame"):
+                load_native_analysis_input(data["root"], data["output"])
+
 
 if __name__ == "__main__":
     unittest.main()

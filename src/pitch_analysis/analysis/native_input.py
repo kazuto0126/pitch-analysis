@@ -280,6 +280,13 @@ class NativeAnalysisFrame:
         object.__setattr__(self, "_native", NativePoseFrame(native.to_dict()))
         object.__setattr__(self, "_tracking", deepcopy(tracking))
 
+    @classmethod
+    def _from_loaded_pair(cls, native: NativePoseFrame, tracking: dict) -> NativeAnalysisFrame:
+        pair = object.__new__(cls)
+        object.__setattr__(pair, "_native", native)
+        object.__setattr__(pair, "_tracking", tracking)
+        return pair
+
     @property
     def native(self) -> NativePoseFrame:
         return NativePoseFrame(self._native.to_dict())
@@ -316,6 +323,18 @@ class NativeAnalysisInput:
         object.__setattr__(self, "_usage_summary", deepcopy(summary))
         object.__setattr__(self, "_frames", tuple(NativeAnalysisFrame(frame, track)
                                                  for frame, track in zip(frames, tracks, strict=True)))
+
+    @classmethod
+    def _from_loaded_sources(cls, manifest: dict, metadata: dict, summary: dict,
+                             frames: list[NativePoseFrame], tracks: list[dict]) -> NativeAnalysisInput:
+        """Take ownership of fresh snapshots after the loader's admission checks."""
+        result = object.__new__(cls)
+        object.__setattr__(result, "_manifest", manifest)
+        object.__setattr__(result, "_metadata", metadata)
+        object.__setattr__(result, "_usage_summary", summary)
+        object.__setattr__(result, "_frames", tuple(NativeAnalysisFrame._from_loaded_pair(frame, track)
+                                                  for frame, track in zip(frames, tracks, strict=True)))
+        return result
 
     @property
     def manifest(self) -> dict:
@@ -373,4 +392,4 @@ def load_native_analysis_input(root: str | Path, bundle_dir: str | Path) -> Nati
         raise ValueError("Usage summary differs from the consumed native sources")
     if envelope != _envelope(refs, manifest, metadata, review, summary_ref):
         raise ValueError("Analysis-input semantics or source facts differ from saved evidence")
-    return NativeAnalysisInput(envelope, metadata, summary, frames, tracks)
+    return NativeAnalysisInput._from_loaded_sources(envelope, metadata, summary, frames, tracks)
