@@ -346,6 +346,11 @@ class NativeAnalysisInput:
         for index in range(len(self)):
             yield self.read_frame(index)
 
+    def iter_native_rows(self) -> Iterator[dict]:
+        """Export independent dictionaries from the validated frame snapshots."""
+        for frame in self._frames:
+            yield frame._native.to_dict()
+
 
 def load_native_analysis_input(root: str | Path, bundle_dir: str | Path) -> NativeAnalysisInput:
     """Revalidate every consumed source and return exact saved native frames."""

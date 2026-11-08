@@ -100,7 +100,7 @@ def _source(root: Path, item: dict, roster: dict, keys: set, hashes: set):
         raise ValueError("Duplicate reference pitch key or source video SHA")
     keys.add(key)
     hashes.add(digest)
-    frames = [frame.native.to_dict() for frame in accepted.iter_frames()]
+    frames = list(accepted.iter_native_rows())
     fps = envelope["timebase"]["fps_fraction"]
     motion = assess_query_motion(frames, fps_fraction=fps)
     features = (build_native_features(frames, fps_fraction=fps,

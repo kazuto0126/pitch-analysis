@@ -188,6 +188,7 @@ class NativeAnalysisInputTests(unittest.TestCase):
             self.assertEqual(envelope["status"], "ready_for_native_consumption")
             self.assertEqual(len(loaded), 3)
             self.assertEqual([item.native.to_dict() for item in loaded.iter_frames()], data["payloads"])
+            self.assertEqual(list(loaded.iter_native_rows()), data["payloads"])
             self.assertEqual(loaded.review["status"], "human_accepted")
             self.assertEqual(loaded.review["candidate_status_from_review"], "candidate")
             self.assertFalse(loaded.review["pointwise_reliability_established"])
@@ -235,6 +236,9 @@ class NativeAnalysisInputTests(unittest.TestCase):
             item = loaded.read_frame(0)
             exported = item.native.to_dict()
             exported["landmarks"][0]["x_px"] = 99999
+            exported_row = next(loaded.iter_native_rows())
+            exported_row["landmarks"][0]["x_px"] = 99998
+            self.assertEqual(next(loaded.iter_native_rows()), original)
             item.tracking["selected_bbox_xyxy_px"][0] = -5
             item.joint_assessments["RIGHT_WRIST"]["reliability"] = "reliable"
             loaded.manifest["usable_for_analysis"] = True
