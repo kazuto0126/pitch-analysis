@@ -49,3 +49,33 @@ G3 已保存的左投開發查詢 `left_001` 已完成一次離線距離診斷�
 查詢階段的解碼、人物偵測、主體選擇、骨架、overlay 與動作證據須另做一次開發片量測。現有工作紀錄只保存 worker 請求起訖事件與 SHA，無法從保存資料拆開推論、傳輸和日誌耗時。
 
 模型試驗需依主計畫第 8、10 節核准後才啟動。核准範圍是官方權重、隔離環境與上述一次可行性檢查。正式接入、效能優化與新驗收另定範圍。
+
+## 2026-11-08 來源與取樣檢查
+
+已核對 67 筆 SHA 來源引用。R01–R12 的 12 支覆核視圖、逐格對照及 HSU 答案均吻合，四支完整、四支缺準備、四支缺收尾。C01–C03 依序使用山本 `pitch_004` 第 0–113 格、大谷 `supplement_001` 第 43–334 格、山本 `pitch_002` 第 0–155 格。原片 SHA、格數、出手及裁切界線與既有事件紀錄吻合。大谷使用已確認事件完成的覆核紀錄，評分範圍為事件衍生的對照。
+
+共七支原片、15 個開發視圖、240 個取樣位置。每視圖的第 `k` 個取樣是 `first + floor(k * (last - first) / 15 + 0.5)`，`k` 從 0 到 15。取樣的原始 BGR SHA 逐格與保存骨架的解碼 SHA 相同。將長邊超過 448 像素的畫面按比例以 OpenCV `INTER_AREA` 縮小，轉 RGB 並保存樣本雜湊。原格位置、來源資料及答案只存在評分側。取樣清單與 20 支凍結原型影片的檔案 SHA 無重疊，已知原始來源 ID 也無交集。舊素材的來源身分仍受原紀錄的缺值限制。
+
+素材檢查已完成，模型、人物偵測與 pose 呼叫均為 0。本機證據為 `analysis_results/g1_visual_completeness_preflight_20261108_01/input_preflight.json`，SHA-256 為 `224854a47a20f5f20280cd1ba23af2d85b77e76d71efec6e2b3b47c602838586`。
+
+## 可審閱的單次試驗設定
+
+模型側使用中性的樣本編號及 RGB 畫面。評分程式才讀 R／C 識別碼、手側、視圖長度、來源及標註。下列為擬定的固定提示，正式執行前與套件、模型版本、權重 SHA、CPU 設定及解碼方式一起封存。
+
+```text
+The 16 images, numbered 0 through 15, are ordered from the beginning
+to the end of one clip. Determine whether they visibly show the same
+pitcher preparing before delivery, making exactly one delivery, and
+completing the follow-through and recovery after delivery.
+Return supported only when all three stages and the same pitcher are
+visually clear. If the opening is already mid-delivery, the ending cuts
+off recovery, or any stage, identity or pitch count is unclear, return
+unknown. Use visible evidence only. Return one JSON object without prose.
+Supported keys are status, same_pitcher, visible_pitch_count,
+preparation_sample, delivery_sample, recovery_sample.
+Unknown has only the key status.
+```
+
+只有合法 JSON 且 `status="supported"`、`same_pitcher=true`、`visible_pitch_count=1`（整數），並提供三個嚴格遞增的 0–15 整數索引時，才記為 `supported`。其餘輸出記為 `unknown` 並保存原始結果。依前述三關和單片 30 秒上限依序停止。
+
+本機 7.34 GiB 實體記憶體，檢查當下可用 **0.91 GiB**。D 槽有約 204 GB 可用；既有分析環境目前沒有 Torch、Transformers 或 Safetensors，預設快取也未找到此模型。核准後先重新檢查可用記憶體，資源不足時在下載或載入前停止。權重約 4.26 GB 只供估計，還須給執行環境留空間，實際相容性和單片 30 秒仍由合成關判定。
