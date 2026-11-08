@@ -4,6 +4,7 @@ from __future__ import annotations
 from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
 from datetime import datetime, timezone
+from functools import partial
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 from pathlib import Path
@@ -14,6 +15,7 @@ from urllib.parse import unquote, urlsplit
 import uuid
 import webbrowser
 
+from ..analysis.native_reference_release import FixedReferenceReuse
 from ..native_pose_io import BoundReader, read_json, reference, write_json
 from ..query.comparison import run_query_with_distances
 from ..query.preparation import _snapshot
@@ -58,7 +60,10 @@ class JobManager:
         if self.base.resolve() != self.base:
             raise ValueError("Local application output cannot use linked directories")
         self.base.mkdir(parents=True, exist_ok=True)
-        self.runner = runner or run_query_with_distances
+        self.runner = runner if runner is not None else partial(
+            run_query_with_distances,
+            reference_reuse=FixedReferenceReuse(self.root, self.release_ref, release),
+        )
         self.lock = threading.RLock()
         self.executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="pitch-local")
         self.jobs, self.active = {}, None

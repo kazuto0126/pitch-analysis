@@ -9,8 +9,10 @@ import tempfile
 import threading
 import time
 import unittest
+from unittest.mock import patch
 from urllib.parse import quote
 
+from pitch_analysis.analysis.native_reference_release import FixedReferenceReuse
 from pitch_analysis.local_app.server import create_server
 from pitch_analysis.native_pose_io import reference, sha256, write_json
 from pitch_analysis.query.preparation import _snapshot
@@ -104,8 +106,8 @@ class LocalAppTests(unittest.TestCase):
         _snapshot(output / "job.json", result)
         return result
 
-    def start(self, runner=None):
-        self.server = create_server(self.root, self.release, runner=runner or self.runner)
+    def start(self, runner=None, *, use_default=False):
+        self.server = create_server(self.root, self.release, runner=None if use_default else runner or self.runner)
         self.thread = threading.Thread(target=self.server.serve_forever,
                                        kwargs={"poll_interval": .02}, daemon=True)
         self.thread.start()
@@ -205,6 +207,21 @@ class LocalAppTests(unittest.TestCase):
         self.assertNotEqual(first["job_id"], second["job_id"])
         self.assertNotEqual(first_upload, self.calls[1][1])
         self.assertEqual(first_upload.read_bytes(), first_bytes)
+
+    def test_default_worker_shares_one_fixed_reference_reuse_across_uploads(self):
+        caches = []
+
+        def runner(root, upload, release, output, *, reference_reuse):
+            caches.append(reference_reuse)
+            return self.runner(root, upload, release, output)
+
+        with patch("pitch_analysis.local_app.server.run_query_with_distances", side_effect=runner):
+            self.start(use_default=True)
+            self.completed()
+            self.completed()
+        self.assertEqual(len(caches), 2)
+        self.assertIsInstance(caches[0], FixedReferenceReuse)
+        self.assertIs(caches[0], caches[1])
 
     def test_second_upload_is_rejected_while_a_job_is_running(self):
         entered, release = threading.Event(), threading.Event()

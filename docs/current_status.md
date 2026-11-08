@@ -1,6 +1,17 @@
-# Current status — independent engineering prototype closeout
+# Current status — fixed reference reuse and engineering prototype
 
-Updated: 2026-11-07 (Asia/Taipei)
+Updated: 2026-11-08 (Asia/Taipei)
+
+The local app can reuse its fixed six-pitcher reference bank after the first
+fully validated derivation. Both saved G3 queries matched the prior engineering
+distances, feature bytes, and 467 source references. The first distance stage
+took 339.501 seconds. The second took 11.457 seconds against a 30-second budget,
+including source verification before and after comparison. No new inference
+was used for this measurement. The timing covers saved-query distances only.
+G1 completeness remains unresolved and G5 has not started.
+The full Python suite passed 1,636 tests with 0 failures and 2 Windows symlink
+skips, including the five formal Yamamoto clips. All 34 Node tests passed.
+[Reference reuse results](g1_reference_reuse_plan_20261107.md#2026-11-08-實測)
 
 The 12/15 engineering-distance prototype has twelve staged positive clips
 with verified sources and technical checks. Q01–Q03 are left-handed Daiki
@@ -24,7 +35,7 @@ HSU confirmed the shoulders, hips and legs stayed on the pitcher during those
 intervals. All 11 available overlays passed the whole-clip subject continuity
 review, with no observed identity switch or obvious interruption. Q10 has no
 overlay. The bounded engineering validation is complete with benchmarks unmet.
-The latest full suite remains 1,617 passed / 0 failed / 2 skipped. Product
+The earlier prototype closeout suite was 1,617 passed / 0 failed / 2 skipped. Product
 ranking is off and MVP is NOT_EVALUATED. [Prototype scope](prototype_independent_evaluation.md)
 and [delivery needs](video_requests/20261107_prototype_independent_inputs.md).
 

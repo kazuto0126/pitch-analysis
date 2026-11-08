@@ -1,6 +1,7 @@
 """Diagnostic distance orchestration binds immutable automatic-query evidence."""
 from copy import deepcopy
 import json
+import os
 from pathlib import Path
 import tempfile
 import unittest
@@ -226,6 +227,66 @@ class QueryDistanceTests(unittest.TestCase):
         self.assertIn("reference_bank_not_released", result["release_blockers"])
         self.assertFalse((self.output / "comparison.json").exists())
 
+    def make_reuse_fixture(self):
+        manifest = self.root / "analysis_results/native_reference_releases/test-release/native_reference_release.json"
+        manifest.parent.mkdir(parents=True)
+        write_json(manifest, {"fixture": "fixed release"})
+        source = manifest.parent / "source.json"
+        write_json(source, {"fixture": "reference source"})
+        bank = {**self.bank, "bank_version": "test-release", "release_ref": reference(self.root, manifest),
+                "release_source_refs": [reference(self.root, source)]}
+        return manifest, source, Mock(load=Mock(return_value=bank))
+
+    def test_reuse_checks_resolved_paths_on_both_sides_of_comparison(self):
+        manifest, source, reuse = self.make_reuse_fixture()
+        observed = []
+        with patch("pitch_analysis.query.comparison.load_native_reference_release") as loader, \
+                patch("pitch_analysis.query.comparison.compare_native_query", wraps=compare_native_query) as compare:
+            def validate(paths):
+                self.assertEqual(compare.call_count, len(observed))
+                observed.append(paths)
+
+            reuse.validate_sources.side_effect = validate
+            result = write_query_distances(self.root, self.query_dir, manifest, self.output, reference_reuse=reuse)
+        loader.assert_not_called()
+        reuse.load.assert_called_once_with(self.root, manifest)
+        self.assertEqual(len(observed), 2)
+        self.assertEqual(observed[0], observed[1])
+        self.assertEqual(observed[0][reference(self.root, source)["path"]], source)
+        self.assertEqual(observed[0][reference(self.root, manifest)["path"]], manifest)
+        self.assertEqual(result["status"], "insufficient_evidence", result)
+        self.assertIn("comparison_ref", result)
+
+    def test_reuse_post_check_failure_leaves_no_authoritative_comparison(self):
+        manifest, _, reuse = self.make_reuse_fixture()
+        reuse.validate_sources.side_effect = [None, ValueError("reference path changed during comparison")]
+        result = write_query_distances(self.root, self.query_dir, manifest, self.output, reference_reuse=reuse)
+        self.assertEqual(reuse.validate_sources.call_count, 2)
+        self.assertEqual(result["status"], "failed", result)
+        self.assertEqual(result["error"]["message"], "reference path changed during comparison")
+        self.assertNotIn("comparison_ref", result)
+        self.assertEqual(result, read_json(self.output / "job.json"))
+
+    def test_reuse_preserves_post_comparison_source_hash_check(self):
+        manifest, source, reuse = self.make_reuse_fixture()
+        original = source.read_bytes()
+        before = source.stat()
+
+        def change_source(*args):
+            result = compare_native_query(*args)
+            source.write_bytes(original.replace(b"reference", b"different"))
+            os.utime(source, ns=(before.st_atime_ns, before.st_mtime_ns))
+            return result
+
+        with patch("pitch_analysis.query.comparison.compare_native_query", side_effect=change_source):
+            result = write_query_distances(self.root, self.query_dir, manifest, self.output, reference_reuse=reuse)
+        self.assertNotEqual(source.read_bytes(), original)
+        after = source.stat()
+        self.assertEqual((after.st_size, after.st_mtime_ns), (before.st_size, before.st_mtime_ns))
+        self.assertEqual(result["status"], "failed", result)
+        self.assertIn("Changed or external", result["error"]["message"])
+        self.assertNotIn("comparison_ref", result)
+
     def test_empty_bank_exposes_insufficiency_without_zero_distances(self):
         result = self.run_distances()
         self.assertEqual(result["status"], "insufficient_evidence")
@@ -408,6 +469,17 @@ class QueryDistanceTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "fresh project analysis_results"):
                 run_query_with_distances(self.root, "bad.mp4", self.bank_path, wrapper)
         run.assert_called_once()
+
+    def test_wrapper_forwards_opt_in_reference_reuse(self):
+        wrapper = self.root / "analysis_results/reuse-wrapper"
+        manifest, _, reuse = self.make_reuse_fixture()
+        with patch("pitch_analysis.query.workflow.run_automatic_query",
+                   side_effect=lambda root, video, output, **kwargs: self.make_query(output)):
+            result = run_query_with_distances(self.root, "new.mp4", manifest, wrapper, reference_reuse=reuse)
+        reuse.load.assert_called_once_with(self.root, manifest)
+        self.assertEqual(reuse.validate_sources.call_count, 2)
+        self.assertEqual(result["status"], "insufficient_evidence", result)
+        self.assertEqual(result["distance_ref"], reference(self.root, wrapper / "distances/job.json"))
 
 
 class QueryDistanceAutomaticWorkflowTests(unittest.TestCase):

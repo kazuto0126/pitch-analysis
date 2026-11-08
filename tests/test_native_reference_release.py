@@ -11,7 +11,9 @@ from contextlib import redirect_stdout
 from copy import deepcopy
 from io import StringIO
 import json
+import os
 from pathlib import Path
+import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -20,7 +22,7 @@ from pitch_analysis.analysis import native_reference_release as release
 from pitch_analysis.analysis import native_similarity
 from pitch_analysis.cli import main
 from pitch_analysis.handoff.review import blank_review, record_review
-from pitch_analysis.native_pose_io import read_json, reference, sha256, write_json
+from pitch_analysis.native_pose_io import BoundReader, read_json, reference, sha256, write_json
 from pitch_analysis.query import motion
 
 
@@ -59,6 +61,10 @@ class NativeReferenceReleaseTests(unittest.TestCase):
                 write_json(metadata, {
                     "schema_version": "pitch-input-v1", "pitch_id": pitch_id,
                     "pitcher": deepcopy(person), "context": {"session_id": None},
+                    "video": {"file": video.name, "camera_view": "rear_centerfield_broadcast",
+                              "horizontal_mirror": False, "playback_speed": 1.0,
+                              "contains_single_pitch": True, "continuous_shot": True,
+                              "subject_framing": "full_body"},
                 })
                 source_refs = {
                     "video_ref": reference(self.root, video),
@@ -147,6 +153,19 @@ class NativeReferenceReleaseTests(unittest.TestCase):
 
     def publish(self):
         return release.write_native_reference_release(self.root, self.config_path)
+
+    def verified_release_paths(self, manifest, manifest_ref):
+        refs = [manifest_ref, *manifest["closure_refs"]]
+        reader = BoundReader(self.root, refs)
+        return {ref["path"]: reader.path(ref) for ref in refs}
+
+    def fixed_reference_reuse(self, manifest, manifest_ref):
+        # The fixture replaces the bank loader and has no installed implementation files.
+        implementation_check = patch.object(release, "_implementations",
+                                            return_value=self.bank["implementation_refs"])
+        implementation_check.start()
+        self.addCleanup(implementation_check.stop)
+        return release.FixedReferenceReuse(self.root, manifest_ref, manifest)
 
     def add_mapping(self, index, *, old_shape=False, contract_version=2,
                     source_video_id=None, start_sec=10, end_sec=12, original_frame_count=3):
@@ -398,6 +417,115 @@ class NativeReferenceReleaseTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Duplicate known source"):
             self.publish()
         self.assertFalse(self.output.exists())
+
+    def test_fixed_reference_reuses_one_derivation_per_instance_and_returns_isolated_records(self):
+        manifest = self.publish()
+        manifest_ref = reference(self.root, self.manifest)
+        self.loader.reset_mock()
+        reuse = self.fixed_reference_reuse(manifest, manifest_ref)
+        first = reuse.load(self.root, self.manifest)
+        reuse.validate_sources(self.verified_release_paths(manifest, manifest_ref))
+        expected = deepcopy(first)
+        first["records"][0]["features"]["fixture"] = False
+        first["release_source_refs"].clear()
+
+        self.assertEqual(reuse.load(self.root, self.manifest), expected)
+        reuse.validate_sources(self.verified_release_paths(manifest, manifest_ref))
+        self.loader.assert_called_once()
+
+        restarted = release.FixedReferenceReuse(self.root, manifest_ref, manifest)
+        self.assertEqual(restarted.load(self.root, self.manifest), expected)
+        self.assertEqual(self.loader.call_count, 2)
+
+    def test_fixed_reference_does_not_reuse_a_failed_initial_derivation(self):
+        manifest = self.publish()
+        manifest_ref = reference(self.root, self.manifest)
+        reuse = release.FixedReferenceReuse(self.root, manifest_ref, manifest)
+        original_loader = self.loader.side_effect
+        self.loader.reset_mock()
+        self.loader.side_effect = ValueError("Native admission failed")
+        with self.assertRaisesRegex(ValueError, "Native admission failed"):
+            reuse.load(self.root, self.manifest)
+
+        self.loader.side_effect = original_loader
+        self.assertEqual(reuse.load(self.root, self.manifest)["release_ref"], manifest_ref)
+        self.assertEqual(reuse.load(self.root, self.manifest)["release_ref"], manifest_ref)
+        self.assertEqual(self.loader.call_count, 2)
+
+    def test_fixed_reference_rejects_manifest_mutation_with_unchanged_size_and_timestamp(self):
+        manifest = self.publish()
+        manifest_ref = reference(self.root, self.manifest)
+        reuse = release.FixedReferenceReuse(self.root, manifest_ref, manifest)
+        reuse.load(self.root, self.manifest)
+        before = self.manifest.stat()
+        original = self.manifest.read_bytes()
+        changed = original.replace(b'"ready_count": 22', b'"ready_count": 21', 1)
+        self.assertNotEqual(changed, original)
+        self.manifest.write_bytes(changed)
+        os.utime(self.manifest, ns=(before.st_atime_ns, before.st_mtime_ns))
+        after = self.manifest.stat()
+        self.assertEqual((after.st_size, after.st_mtime_ns), (before.st_size, before.st_mtime_ns))
+
+        with self.assertRaises(ValueError):
+            reuse.load(self.root, self.manifest)
+        self.manifest.write_bytes(original)
+        self.assertEqual(reuse.load(self.root, self.manifest)["release_ref"], manifest_ref)
+
+    def test_fixed_reference_cannot_switch_to_another_version_path_with_the_same_bytes(self):
+        manifest = self.publish()
+        manifest_ref = reference(self.root, self.manifest)
+        reuse = self.fixed_reference_reuse(manifest, manifest_ref)
+        reuse.load(self.root, self.manifest)
+        alternate = self.manifest.parent.with_name("another-version") / self.manifest.name
+        alternate.parent.mkdir()
+        alternate.write_bytes(self.manifest.read_bytes())
+
+        with self.assertRaisesRegex(ValueError, "canonical path"):
+            reuse.load(self.root, alternate)
+
+    def test_fixed_reference_rejects_new_legacy_mapping_even_with_unchanged_closure(self):
+        manifest = self.publish()
+        manifest_ref = reference(self.root, self.manifest)
+        reuse = self.fixed_reference_reuse(manifest, manifest_ref)
+        reuse.load(self.root, self.manifest)
+        reuse.validate_sources(self.verified_release_paths(manifest, manifest_ref))
+        metadata_ref = manifest["records"][0]["source_binding"]["source_refs"]["metadata_ref"]
+        mapping = (self.root / metadata_ref["path"]).with_name("source_mapping.json")
+        write_json(mapping, {"schema_version": "new-legacy-source-mapping"})
+
+        paths = self.verified_release_paths(manifest, manifest_ref)
+        with self.assertRaisesRegex(ValueError, "mapping"):
+            reuse.validate_sources(paths)
+
+    def test_fixed_reference_rejects_linked_candidate_even_with_unchanged_sha(self):
+        candidate = self.add_mapping(0)
+        manifest = self.publish()
+        manifest_ref = reference(self.root, self.manifest)
+        reuse = self.fixed_reference_reuse(manifest, manifest_ref)
+        reuse.load(self.root, self.manifest)
+        reuse.validate_sources(self.verified_release_paths(manifest, manifest_ref))
+        target = candidate.with_name("relocated_candidate")
+        self.assertTrue(candidate.resolve().is_relative_to(self.root.resolve()))
+        candidate.rename(target)
+        try:
+            candidate.symlink_to(target, target_is_directory=True)
+        except (OSError, NotImplementedError):
+            if os.name != "nt":
+                self.skipTest("directory links are unavailable")
+            result = subprocess.run(["cmd", "/c", "mklink", "/J", str(candidate), str(target)],
+                                    capture_output=True, check=False)
+            if result.returncode or not candidate.is_junction():
+                self.skipTest("directory junctions are unavailable")
+        try:
+            # SHA verification succeeds because the linked candidate has the original bytes.
+            paths = self.verified_release_paths(manifest, manifest_ref)
+            with self.assertRaises(ValueError):
+                reuse.validate_sources(paths)
+        finally:
+            if candidate.is_symlink():
+                candidate.unlink()
+            else:
+                candidate.rmdir()
 
 
 class NativeReferenceReleaseCliTests(unittest.TestCase):

@@ -13,7 +13,8 @@ import math
 from pathlib import Path
 import re
 
-from .native_reference import load_development_reference_bank
+from .native_reference import _implementations, load_development_reference_bank
+from ..contracts import load_input
 from ..handoff.review import load_review
 from ..native_pose_io import BoundReader, read_json, reference, write_json
 
@@ -359,3 +360,48 @@ def load_native_reference_release(root: str | Path, path: str | Path) -> dict:
         loaded["overlay_review_schema"] = record["overlay_review_schema"]
         loaded["native_input_schema"] = record["native_input_schema"]
     return normalized
+
+
+class FixedReferenceReuse:
+    """Reuse one fully derived release within a single local analysis worker."""
+
+    def __init__(self, root: Path, release_ref: dict, manifest: dict):
+        self._root = root
+        self._release_ref = deepcopy(release_ref)
+        self._version = manifest["release_version"]
+        self._source_refs = deepcopy(manifest["closure_refs"])
+        self._bank = None
+        self._source_paths = {}
+
+    def load(self, root: Path, path: Path) -> dict:
+        manifest_path = _canonical_path(self._root, self._version)
+        if root != self._root or path != manifest_path or path != root / self._release_ref["path"]:
+            raise ValueError("Reference reuse requires the same fixed version and canonical path")
+        BoundReader(root, [self._release_ref]).path(self._release_ref)
+        if self._bank is None:
+            # Relative file relationships in the loader depend on resolved paths as well as bytes.
+            source_paths = {ref["path"]: (root / ref["path"]).resolve(strict=True) for ref in self._source_refs}
+            bank = load_native_reference_release(root, path)
+            if bank["release_ref"] != self._release_ref or bank["release_source_refs"] != self._source_refs:
+                raise ValueError("Fixed reference release changed during initial derivation")
+            self._source_paths = source_paths
+            self._bank = bank
+        return deepcopy(self._bank)
+
+    def validate_sources(self, paths: dict[str, Path]) -> None:
+        """Recheck the path and dynamic conditions after the comparison's SHA checks."""
+        if (paths.get(self._release_ref["path"]) != _canonical_path(self._root, self._version)
+                or any(paths.get(name) != path for name, path in self._source_paths.items())):
+            raise ValueError("Fixed reference source path changed after derivation")
+        if _implementations(self._root) != self._bank["implementation_refs"]:
+            raise ValueError("Reference feature/motion implementation binding differs")
+        for row in self._bank["records"]:
+            source_refs = row["source_binding"]["source_refs"]
+            metadata_path = paths[source_refs["metadata_ref"]["path"]]
+            metadata = load_input(paths[source_refs["video_ref"]["path"]], metadata_path)
+            saved = row["source_provenance"]
+            mapping_ref = saved["mapping_ref"]
+            provenance = (_legacy_provenance(self._root, row, metadata, metadata_path) if mapping_ref is None
+                          else _mapped_provenance(self._root, row, metadata, mapping_ref))
+            if not _same(provenance, saved):
+                raise ValueError("Fixed reference delivery provenance changed after derivation")

@@ -16,7 +16,7 @@ from .pose import read_automatic_query_pose
 from .preparation import _snapshot
 
 
-def write_query_distances(root, query_dir, reference_bank, output):
+def write_query_distances(root, query_dir, reference_bank, output, *, reference_reuse=None):
     """Keep diagnostic distances separate from unreleased product rankings."""
     root = Path(root).resolve(strict=True)
     query_dir, reference_bank, output = map(Path, (query_dir, reference_bank, output))
@@ -79,8 +79,14 @@ def write_query_distances(root, query_dir, reference_bank, output):
                                          window=motion["motion_window"], throwing_side=motion["throwing_side"])
         write_json(output / "query_features.json", features)
         released = reference_bank.name == RELEASE_MANIFEST_NAME
-        bank = (load_native_reference_release(root, reference_bank) if released
-                else load_development_reference_bank(root, reference_bank))
+        if reference_reuse is not None:
+            if not released:
+                raise ValueError("Reference reuse requires a fixed reference release")
+            bank = reference_reuse.load(root, reference_bank)
+            refs.append(bank["release_ref"])
+        else:
+            bank = (load_native_reference_release(root, reference_bank) if released
+                    else load_development_reference_bank(root, reference_bank))
         if released:
             receipt["release_blockers"].remove("reference_bank_not_released")
             receipt.update(reference_release_ref=bank["release_ref"],
@@ -98,8 +104,13 @@ def write_query_distances(root, query_dir, reference_bank, output):
                 refs.append(binding["usage_summary_ref"])
         refs = list({(ref["path"], ref["sha256"]): ref for ref in refs}.values())
         reader = BoundReader(root, refs)
-        for ref in refs:
-            reader.path(ref)
+
+        def validate_sources():
+            paths = {ref["path"]: reader.path(ref) for ref in refs}
+            if reference_reuse is not None:
+                reference_reuse.validate_sources(paths)
+
+        validate_sources()
         references = bank["records"]
         comparison = compare_native_query(features, references, bank["roster"])
         # Catalog publication alone does not establish query completeness or
@@ -123,8 +134,7 @@ def write_query_distances(root, query_dir, reference_bank, output):
                               for record in bank["records"]],
                           query_features_ref=reference(root, output / "query_features.json"))
         write_json(output / "comparison.json", comparison)
-        for ref in refs:
-            reader.path(ref)
+        validate_sources()
         has_distances = any(row.get("distance") is not None for row in comparison["pitchers"])
         receipt.update(status="initial_distances_prepared" if has_distances else "insufficient_evidence",
                        query_id=query["query_id"], throwing_side=motion["throwing_side"],
@@ -144,7 +154,8 @@ def write_query_distances(root, query_dir, reference_bank, output):
 
 
 def run_query_with_distances(root, video_path, reference_bank, output, *,
-                             render_overlay=True, detector_factory=None, pose_factory=None, inspector=None):
+                             render_overlay=True, detector_factory=None, pose_factory=None, inspector=None,
+                             reference_reuse=None):
     """One MP4 path through existing automatic inference and diagnostic distance.
 
     The reference bank is installed deployment data, not query metadata. The
@@ -169,7 +180,8 @@ def run_query_with_distances(root, video_path, reference_bank, output, *,
         if query["status"] != "motion_prepared":
             job.update(status=query["status"], reason_codes=query["reason_codes"], error=query.get("error"))
         else:
-            distances = write_query_distances(root, output / "query", reference_bank, output / "distances")
+            options = {} if reference_reuse is None else {"reference_reuse": reference_reuse}
+            distances = write_query_distances(root, output / "query", reference_bank, output / "distances", **options)
             job.update(status=distances["status"], reason_codes=distances["reason_codes"],
                        error=distances.get("error"), distance_ref=reference(root, output / "distances/job.json"))
         return job
