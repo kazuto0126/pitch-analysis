@@ -1,6 +1,6 @@
 # 本機分析介面
 
-更新於 2026-11-08。這是已核准的 G4 最小介面。G1 動作完整性仍未解，產品排名關閉，正式 MVP 為 `NOT_EVALUATED`。
+更新於 2026-11-10。這是已核准的 G4 最小介面。G1 動作完整性仍未解，產品排名關閉，正式 MVP 為 `NOT_EVALUATED`。
 
 ## 使用方式
 
@@ -31,24 +31,31 @@
 
 ## 12/15 工程原型展示
 
-展示使用固定參考庫 `native-six-pitchers-v1-20261106` 及本機已保存的獨立查詢結果。可先從上方指令啟動，再按「查看本機已保存工作」和「開啟結果」。已驗證的兩筆工作都顯示為 `distances · 已保存`，可用結果上的投球側與原片區分。
+1. 由專案根目錄用「使用方式」的指令啟動服務，按「查看本機已保存工作」。同一台展示電腦已有 Q02、Q04 的工作紀錄，直接按「開啟結果」。
+2. 依序展示 Q02 和 Q04。兩筆的工作標籤都是 `distances · 已保存`，用結果的投球側和原片區分。表格依固定名單排列，同側三人有工程距離，另一側三人顯示不適用。
+3. 開啟 Q10 的原片覆核，展示「前景人物不唯一」的案例。最後附上全批驗證數字與限制。
 
 | 展示案例 | 核對項目 |
 |---|---|
 | Q02 左投 | 田嶋大樹牛棚原片與骨架，三位左投的工程距離及六組分項 |
 | Q04 右投 | `P-CL01` 牛棚原片與骨架，三位右投的工程距離及六組分項 |
-| Q10 未產生比較 | 保存的拒絕理由為前景人物歧義。從原型結果回看這案與其他失敗案例 |
+| Q10 拒絕比較 | 由檔案總管開啟 `analysis_results/prototype_independent_20261107_01/overlay_review/index.html`，找到 Q10。頁面有原片與「前景人物不唯一」的理由 |
 
-若固定參考庫與冷跑輸出都在，但缺少其中一筆介面工作，從專案根目錄執行下列指令一次。範例載入 Q02，右投則將路徑中的 `Q02` 換成 `Q04`。
+若兩筆保存工作都缺，但固定庫與冷跑輸出仍在，從專案根目錄執行下列指令一次。若只有一筆缺失，只保留該筆的 `--saved-result`。每個 `--saved-result` 都會建立一筆介面工作紀錄。
 
 ```powershell
 .venv-analysis/Scripts/python.exe -B -c "from pitch_analysis.cli import main; main()" serve-local-app `
   --reference-release analysis_results/native_reference_releases/native-six-pitchers-v1-20261106/native_reference_release.json `
   --saved-result analysis_results/prototype_independent_run_20261107_01/Q02/pipeline/distances `
+  --saved-result analysis_results/prototype_independent_run_20261107_01/Q04/pipeline/distances `
   --open-browser
 ```
 
-回看需保留本機 `analysis_results/` 內的固定參考庫及已保存結果，以及它們綁定的原片、骨架與來源檔，並維持原有相對路徑。Git 儲存程式與文件，影片及結果資產由本機保存。使用新 MP4 時，仍會走完整自動流程，所需時間依影片及設備而異。[全部 20 案與原型限制](prototype_independent_evaluation.md#原型結果)
+固定參考庫為 `native-six-pitchers-v1-20261106`，六位各五球，共 30 球，其中 22 球可供數值比較。參考庫 JSON 的 SHA-256 為 `b54d78f843f5db26cbea4a037fd5fdf1da08601303962ac9a072d4ba6905134d`。回看所需的參考庫、結果、影片、骨架及來源檔保存在本機 `analysis_results/`，需保留原有相對路徑。
+
+2026-11-10 從既有啟動入口檢查通過。Q02、Q04 均讀到同側三人、六組分項，以及可供瀏覽器分段讀取的原片與骨架，共四個影片端點回傳 HTTP 206。Q10 的覆核頁與原片均在，保存結果為 `ambiguous_foreground_subjects`。七筆既有介面工作檔案 SHA 不變，新推論 0 次。四段影片播放至末尾的證據來自 11/7 的瀏覽器回看。
+
+全批 12 支原片有 9 支完成工程比較。8 支錯誤片都停止比較，其中 7 支符合預期拒絕原因。左右投盲評都未達原定門檻。新 MP4 走完整自動流程，耗時與品質須以獨立冷跑評估。[全部 20 案與原型限制](prototype_independent_evaluation.md#原型結果)
 
 ## 11/6 介面驗證紀錄
 
