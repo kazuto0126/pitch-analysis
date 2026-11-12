@@ -1,0 +1,44 @@
+{
+  "schema_version": "ground-truth-v1",
+  "annotation_status": "in_progress",
+  "source_video": {
+    "pitch_id": "delivered_left",
+    "filename": "original.mp4",
+    "sha256": "ff25d458a424715b28acf8fb205032ca94b6ee3ec74cc69ddba6c50961f06ac1",
+    "total_frames": 168,
+    "frame_index_base": 0
+  },
+  "provenance": {
+    "reviewer": "HSU",
+    "reviewed_at_utc": null,
+    "method": "manual_video_review",
+    "guidelines_version": "ground-truth-guidelines-v1"
+  },
+  "labels": {
+    "pitcher_correctly_selected": null,
+    "identity_switch_intervals": null,
+    "major_pose_failure_intervals": null,
+    "throwing_elbow_reliability": null,
+    "lead_knee_reliability": null,
+    "events": {
+      "preparation_start": {
+        "status": "annotated",
+        "frame_index": 44,
+        "confidence": null,
+        "note": "HSU 確認第 44 格開始。"
+      },
+      "leg_lift": null,
+      "foot_plant": null,
+      "approximate_release": null,
+      "follow_through_end": {
+        "status": "annotated",
+        "frame_index": 145,
+        "confidence": null,
+        "note": "HSU 確認第 145 格結束。"
+      }
+    }
+  },
+  "notes": [
+    "G1 左投開發片 R04 邊界覆核。2026-11-12T10:43:38+00:00 轉錄 HSU 回覆「44開始145結束」。只記錄兩個事件。"
+  ]
+}

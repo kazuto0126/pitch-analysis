@@ -1,0 +1,44 @@
+{
+  "schema_version": "ground-truth-v1",
+  "annotation_status": "in_progress",
+  "source_video": {
+    "pitch_id": "public_left",
+    "filename": "original.mp4",
+    "sha256": "1ae30005ab03442898ad34cec49cfdfed12b71dc2721e50da6248ac1754ffdb4",
+    "total_frames": 122,
+    "frame_index_base": 0
+  },
+  "provenance": {
+    "reviewer": "HSU",
+    "reviewed_at_utc": null,
+    "method": "manual_video_review",
+    "guidelines_version": "ground-truth-guidelines-v1"
+  },
+  "labels": {
+    "pitcher_correctly_selected": null,
+    "identity_switch_intervals": null,
+    "major_pose_failure_intervals": null,
+    "throwing_elbow_reliability": null,
+    "lead_knee_reliability": null,
+    "events": {
+      "preparation_start": {
+        "status": "annotated",
+        "frame_index": 11,
+        "confidence": null,
+        "note": "HSU 確認第 11 格開始。"
+      },
+      "leg_lift": null,
+      "foot_plant": null,
+      "approximate_release": null,
+      "follow_through_end": {
+        "status": "annotated",
+        "frame_index": 89,
+        "confidence": null,
+        "note": "HSU 確認第 89 格結束。"
+      }
+    }
+  },
+  "notes": [
+    "G1 左投開發片 R10 邊界覆核。2026-11-12T10:46:41+00:00 轉錄 HSU 回覆「11開始89結束」。只記錄兩個事件。"
+  ]
+}
