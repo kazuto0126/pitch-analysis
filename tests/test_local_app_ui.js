@@ -74,7 +74,7 @@ test("unknown elapsed time is not represented as zero processing time", () => {
   }
 });
 
-// A small DOM adapter exercises the existing submission/rendering path. It does
+// A small DOM adapter exercises the existing browser event handlers. It does
 // not simulate layout or replace the separate real-browser check.
 class Element {
   constructor(tag = "div") {
@@ -93,7 +93,7 @@ class Element {
   load() {}
 }
 
-async function submitFixture(job) {
+async function mountFixture(responseFor) {
   const nodes = new Map(), events = {}, requests = [];
   const get = id => {
     if (!nodes.has(id)) nodes.set(id, new Element());
@@ -107,7 +107,7 @@ async function submitFixture(job) {
     fetch: async (url, options = {}) => {
       requests.push({ url, options });
       const payload = url === "/api/config" ? { reference_version: "fixed-test-v1", roster, limitations: [] }
-        : url === "/api/jobs" ? { job_id: "job_fixture", status: "queued" } : job;
+        : responseFor(url, options);
       return { ok: true, json: async () => payload };
     }
   };
@@ -115,6 +115,12 @@ async function submitFixture(job) {
   vm.runInNewContext(script, context);
   await events.DOMContentLoaded();
   assert.deepEqual(requests.map(request => request.url), ["/api/config"]);
+  return { get, requests };
+}
+
+async function submitFixture(job) {
+  const { get, requests } = await mountFixture(url =>
+    url === "/api/jobs" ? { job_id: "job_fixture", status: "queued" } : job);
   get("video-file").listeners.change({ target: { files: [{ name: "test pitch.mp4", size: 2048 }] } });
   await get("upload-form").listeners.submit({ preventDefault() {} });
   assert.deepEqual(requests.map(request => request.url), ["/api/config", "/api/jobs", "/api/jobs/job_fixture"]);
@@ -122,6 +128,33 @@ async function submitFixture(job) {
   assert.equal(requests[1].options.headers["X-Filename"], "test%20pitch.mp4");
   return get;
 }
+
+test("saved picker distinguishes case names and throwing sides and opens the selected saved job", async () => {
+  const q02 = { job_id: "saved_left", display_name: "Q02", filename: "distances", status: "completed",
+    result: { throwing_side: "LEFT", pitchers: [], evidence: {} } };
+  const q04 = { job_id: "saved_right", display_name: "Q04", filename: "distances", status: "completed",
+    result: { throwing_side: "RIGHT", pitchers: [], evidence: {} } };
+  const jobs = [q02, q04, { job_id: "saved_unknown", filename: "upload.mp4", status: "completed",
+    result: { throwing_side: null } }, { job_id: "saved_failed", status: "failed", result: null }];
+  const { get, requests } = await mountFixture(url => url === "/api/jobs" ? { jobs } : q04);
+
+  await get("load-saved-jobs").listeners.click();
+  const select = get("saved-job-select");
+  assert.deepEqual(select.children.map(option => [option.value, option.textContent]), [
+    ["saved_left", "Q02 · 左投 · 已保存"],
+    ["saved_right", "Q04 · 右投 · 已保存"],
+    ["saved_unknown", "upload.mp4 · 已保存"],
+    ["saved_failed", "已保存工作 · 未完成"]
+  ]);
+  assert.equal(get("saved-job-picker").hidden, false);
+
+  select.value = "saved_right";
+  get("open-saved-job").listeners.click();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.deepEqual(requests.map(request => request.url), ["/api/config", "/api/jobs", "/api/jobs/saved_right"]);
+  assert.ok(requests.every(request => request.options.method === undefined));
+  assert.match(get("query-side").textContent, /右投/);
+});
 
 test("a completed development comparison keeps the completeness warning and product ranking closed", async () => {
   const get = await submitFixture({ status: "completed", elapsed_seconds: 2,

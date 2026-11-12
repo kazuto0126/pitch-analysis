@@ -218,7 +218,10 @@
       const jobs = Array.isArray(payload.jobs) ? payload.jobs : [];
       const select = byId("saved-job-select"); select.replaceChildren();
       jobs.filter(job => typeof job.job_id === "string" && job.job_id).forEach(job => {
-        const option = element("option", `${job.filename || "已保存工作"} · ${job.status === "running" || job.status === "queued" ? "處理中" : job.status === "failed" ? "未完成" : "已保存"}`);
+        const name = job.display_name || job.filename || "已保存工作";
+        const side = knownSide(job.result?.throwing_side);
+        const state = job.status === "running" || job.status === "queued" ? "處理中" : job.status === "failed" ? "未完成" : "已保存";
+        const option = element("option", side ? `${name} · ${sideLabel(side)} · ${state}` : `${name} · ${state}`);
         option.value = job.job_id; select.append(option);
       });
       byId("saved-job-picker").hidden = select.childElementCount === 0;

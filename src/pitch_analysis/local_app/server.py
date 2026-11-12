@@ -264,6 +264,15 @@ class JobManager:
                     item.update(status="failed", stage="evidence_changed", result=None,
                                 reason_codes=["saved_evidence_changed"],
                                 error={"message": "保存的結果或參考版本已改變，無法繼續顯示。"})
+            if item.get("from_saved_result") and item["filename"] == "distances":
+                distance_ref = item.get("source_distance_job_ref", {})
+                folder = Path(distance_ref.get("path", "")).parent
+                if folder.name == "distances":
+                    case_folder = folder.parent
+                    if case_folder.name == "pipeline":
+                        case_folder = case_folder.parent
+                    if case_folder.name:
+                        item["display_name"] = case_folder.name
             if item["status"] == "running":
                 item["elapsed_seconds"] = max(0, round((datetime.now(timezone.utc) -
                     datetime.fromisoformat(item["started_at_utc"])).total_seconds(), 1))

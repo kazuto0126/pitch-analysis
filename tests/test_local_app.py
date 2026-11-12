@@ -263,7 +263,7 @@ class LocalAppTests(unittest.TestCase):
     def test_existing_saved_result_can_be_displayed_without_running_pipeline(self):
         upload = self.root / "fixture.mp4"
         upload.write_bytes(b"fixture source")
-        folder = self.root / "analysis_results/existing_pipeline"
+        folder = self.root / "analysis_results/review_case/pipeline"
         self.runner(self.root, upload, self.release, folder)
         def forbidden(*args):
             raise AssertionError("Saved-result display must not launch analysis")
@@ -275,7 +275,12 @@ class LocalAppTests(unittest.TestCase):
         self.assertEqual(result["result"]["reference_version"], "test-release")
         code, listing = self.json_request("GET", "/api/jobs")
         self.assertEqual(code, 200)
-        self.assertIn(public["job_id"], [job["job_id"] for job in listing["jobs"]])
+        row = next(job for job in listing["jobs"] if job["job_id"] == public["job_id"])
+        self.assertEqual(row["filename"], "distances")
+        self.assertEqual(row["display_name"], "review_case")
+        self.assertEqual(row["result"]["throwing_side"], "RIGHT")
+        snapshot = self.root / "analysis_results/local_app/jobs" / public["job_id"] / "ui_job.json"
+        self.assertNotIn("display_name", json.loads(snapshot.read_bytes()))
 
     def test_runner_exception_is_saved_as_failure_and_releases_single_job_slot(self):
         calls = []

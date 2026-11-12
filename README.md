@@ -169,6 +169,8 @@ provisional references；它不是目前已接受原生骨架九球的資料集�
 
 ## 測試
 
+Windows 可雙擊 `scripts/run_project_tests.cmd` 啟動快速或完整測試。影像模型試驗、展示與正式驗收步驟見[測試總表](docs/TEST_PLAN.md)。
+
 ```powershell
 .\.venv-analysis\Scripts\python.exe -B -m unittest discover -s tests -v
 .\.venv-analysis\Scripts\python.exe -m pip check

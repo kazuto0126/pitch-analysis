@@ -1,0 +1,50 @@
+{
+  "schema_version": "g1-completeness-whole-clip-review-v1",
+  "status": "completed",
+  "reviewer": "HSU",
+  "reviewed_at_utc": "2026-11-11T15:38:03.514761+00:00",
+  "allowed_labels": {
+    "complete": "完整",
+    "missing_preparation": "缺準備",
+    "missing_follow_through": "缺收尾",
+    "missing_both": "準備與收尾都缺",
+    "uncertain": "看不清／無法判斷"
+  },
+  "review_scope": "whole_clip_completeness_only",
+  "source_views_are_independent_people": false,
+  "answers": [
+    {
+      "review_id": "L02",
+      "source_id": "kershaw_k01",
+      "view_id": "L02",
+      "source_video_sha256": "88e3efb0b62cb188753a1a9357febae248d3e21383d1d145d8f987d2d7e8c284",
+      "view_video_sha256": "2272efad2e16ac5ef51ec762574bd22a8a11d5aa844cfd90fc5a68cb08a08934",
+      "source_start_frame": 84,
+      "source_end_frame": 421,
+      "label": "complete",
+      "note": "HSU於對話覆核，依明確的球號與判讀轉錄。"
+    },
+    {
+      "review_id": "L03",
+      "source_id": "skubal_s02",
+      "view_id": "L03",
+      "source_video_sha256": "4a1ed11d2e7f5e02bb4e38e6e14ea8ad56e2156b8610b83c8ff1620da9bdb3a7",
+      "view_video_sha256": "a9ef173d3d7f4e8cb38dcc3298e34d81de72deeb48506c4d35b0999bfc859e4a",
+      "source_start_frame": 0,
+      "source_end_frame": 155,
+      "label": "missing_follow_through",
+      "note": "HSU於對話覆核，依明確的球號與判讀轉錄。"
+    },
+    {
+      "review_id": "L04",
+      "source_id": "skubal_s04",
+      "view_id": "L04",
+      "source_video_sha256": "1928d3739b9c3e27dd6c289eb7d3874497dcc3f04da3d96461eb923038ccff60",
+      "view_video_sha256": "7f74d3617ff50e5b9547c20f20e174c007b6393c7b8d8c7e471dac78a60a0dc2",
+      "source_start_frame": 78,
+      "source_end_frame": 286,
+      "label": "missing_preparation",
+      "note": "HSU於對話回覆「缺準備」。"
+    }
+  ]
+}

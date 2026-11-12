@@ -159,6 +159,9 @@ config/automatic_query/completeness_sequence_v1.json text eol=lf
 annotations/completeness_reviews/**/*.json text eol=lf
 docs/dataset_selections/g1_completeness*.json text eol=lf
 docs/g1_completeness*.md text eol=lf
+docs/g1_lightweight_motion_trial_20261111.md text eol=lf
+docs/g1_ankle_recovery_trial_20261112.md text eol=lf
+docs/g1_phase_sequence_plan_20261112.md text eol=lf
 scripts/*g1_completeness*.py text eol=lf
 tests/test_g1_completeness_review.py text eol=lf
 
