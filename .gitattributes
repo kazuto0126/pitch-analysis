@@ -163,6 +163,7 @@ docs/g1_lightweight_motion_trial_20261111.md text eol=lf
 docs/g1_ankle_recovery_trial_20261112.md text eol=lf
 docs/g1_phase_sequence_plan_20261112.md text eol=lf
 docs/g1_local_boundary_matching_plan_20261112.md text eol=lf
+docs/g1_detector_sampling_plan_20261113.md text eol=lf
 scripts/*g1_completeness*.py text eol=lf
 tests/test_g1_completeness_review.py text eol=lf
 
