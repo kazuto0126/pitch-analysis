@@ -4,9 +4,11 @@ from __future__ import annotations
 from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
 from datetime import datetime, timezone
+from fractions import Fraction
 from functools import partial
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
+import math
 from pathlib import Path
 import re
 import threading
@@ -25,6 +27,8 @@ from ..query.preparation import _snapshot
 _ID = re.compile(r"[a-f0-9]{32}\Z")
 _ASSETS = {"/": ("index.html", "text/html; charset=utf-8"),
            "/app.js": ("app.js", "text/javascript; charset=utf-8"),
+           "/sync-playback.js": ("sync-playback.js", "text/javascript; charset=utf-8"),
+           "/native-motion-viewer.js": ("../review_assets/native_motion_viewer.js", "text/javascript; charset=utf-8"),
            "/style.css": ("style.css", "text/css; charset=utf-8")}
 
 
@@ -37,6 +41,32 @@ def _inside(root, path):
 
 def _bound_json(root, ref):
     return BoundReader(root, [ref]).json(ref)
+
+
+def _source_timeline(technical, source_ref):
+    video = technical["video"]
+    timebase = technical["timebase"]
+    verified = technical["timeline"]
+    if not all(isinstance(value, dict) for value in (video, timebase, verified)):
+        return None
+    count = video["frame_count"]
+    fps = Fraction(timebase["fps_fraction"])
+    # Browser seek time is relative to the media timeline. The original frame
+    # label is still based on frame_index / fps_fraction.
+    start = float(Fraction(str(verified["first_native_pts_ms"])) / 1000
+                  - Fraction(video["native_format"]["start_time"]))
+    if (technical.get("schema_version") != "automatic-query-technical-v1"
+            or technical.get("status") != "ready_for_detection"
+            or technical["source"]["sha256"] != source_ref["sha256"]
+            or timebase.get("frame_index_base") != 0
+            or type(count) is not int or count < 1 or fps <= 0
+            or any(verified.get(key) != count for key in
+                   ("checked_frame_count", "native_pts_count", "decoded_frame_count"))
+            or not 0 <= verified["max_abs_deviation_ms"] < 1
+            or not math.isfinite(start) or start < 0):
+        return None
+    return {"fps_fraction": f"{fps.numerator}/{fps.denominator}", "frame_count": count,
+            "source_start_seconds": start, "overlay_start_seconds": None}
 
 
 class JobManager:
@@ -165,6 +195,54 @@ class JobManager:
             if pose.get("overlay_ref"):
                 item["media_refs"]["overlay"] = pose["overlay_ref"]
 
+    def _review_timeline(self, item, reader):
+        media_refs = item["media_refs"]
+        source_ref = media_refs.get("source")
+        if not source_ref:
+            return None
+        prep_ref = next((ref for ref in item["result_refs"]
+                         if ref["path"].endswith("/preparation/job.json")), None)
+        if prep_ref is None:
+            return None
+        try:
+            prep = reader.json(prep_ref)
+            if prep.get("source_ref") != source_ref:
+                return None
+            timeline = _source_timeline(_bound_json(self.root, prep["technical_ref"]), source_ref)
+        except (KeyError, TypeError, ValueError, OSError, ArithmeticError):
+            return None
+
+        overlay_ref = media_refs.get("overlay")
+        if timeline is None or overlay_ref is None:
+            return timeline
+        pose_ref = next((ref for ref in item["result_refs"]
+                         if ref["path"].endswith("/pose/job.json")), None)
+        if pose_ref is None:
+            return timeline
+        try:
+            pose = reader.json(pose_ref)
+            manifest = _bound_json(self.root, pose["native_manifest_ref"])
+            video = manifest["video"]
+            timebase = manifest["timebase"]
+            query_id = prep.get("query_id")
+            # The successful automatic pose writer only binds overlay_ref once
+            # all rendered frames and their zero-based timestamps are verified.
+            if (pose.get("schema_version") == "automatic-query-pose-job-v1"
+                    and pose.get("status") == "native_pose_prepared"
+                    and pose.get("overlay_ref") == overlay_ref and pose.get("preparation_ref") == prep_ref
+                    and manifest.get("schema_version") == "automatic-query-native-v1"
+                    and isinstance(query_id, str) and query_id
+                    and manifest.get("query_id") == pose.get("query_id") == query_id
+                    and isinstance(video, dict) and isinstance(timebase, dict)
+                    and all(video.get(key) == value for key, value in source_ref.items())
+                    and video.get("frame_count") == timeline["frame_count"]
+                    and Fraction(timebase["fps_fraction"]) == Fraction(timeline["fps_fraction"])
+                    and timebase.get("frame_index_base") == 0):
+                timeline["overlay_start_seconds"] = 0
+        except (KeyError, TypeError, ValueError, OSError, ArithmeticError):
+            pass
+        return timeline
+
     def _result(self, item, distance, query_ref=None):
         comparison = None
         if distance.get("comparison_ref"):
@@ -259,7 +337,7 @@ class JobManager:
                 raise
         return self.get(item["job_id"])
 
-    def get(self, jobid):
+    def get(self, jobid, *, include_timeline=True):
         with self.lock:
             if not _ID.fullmatch(jobid) or jobid not in self.jobs:
                 raise KeyError(jobid)
@@ -274,6 +352,9 @@ class JobManager:
                     item.update(status="failed", stage="evidence_changed", result=None,
                                 reason_codes=["saved_evidence_changed"],
                                 error={"message": "保存的結果或參考版本已改變，無法繼續顯示。"})
+                else:
+                    if include_timeline:
+                        item["result"]["timeline"] = self._review_timeline(item, reader)
             if item.get("from_saved_result") and item["filename"] == "distances":
                 distance_ref = item.get("source_distance_job_ref", {})
                 folder = Path(distance_ref.get("path", "")).parent
@@ -301,11 +382,11 @@ class JobManager:
 
     def list(self):
         with self.lock:
-            return [self.get(key) for key in reversed(self.jobs)]
+            return [self.get(key, include_timeline=False) for key in reversed(self.jobs)]
 
     def media(self, jobid, kind):
         with self.lock:
-            if self.get(jobid)["stage"] == "evidence_changed":
+            if self.get(jobid, include_timeline=False)["stage"] == "evidence_changed":
                 raise ValueError("Saved evidence has changed")
             ref = deepcopy(self.jobs[jobid]["media_refs"].get(kind))
         if not ref:
@@ -377,6 +458,9 @@ class Handler(BaseHTTPRequestHandler):
                 self._json({"error": "找不到此項目。"}, 404)
         except (KeyError, FileNotFoundError):
             self._json({"error": "找不到此項目。"}, 404)
+        except ConnectionError:
+            # Seeking or switching videos can cancel an in-flight range request.
+            return
         except (ValueError, OSError):
             self._json({"error": "檔案證據已改變或無法讀取。"}, 409)
 
@@ -400,18 +484,15 @@ class Handler(BaseHTTPRequestHandler):
         if header:
             extra["Content-Range"] = f"bytes {start}-{end}/{size}"
         self._headers(206 if header else 200, "video/mp4", max(0, end-start+1), extra)
-        try:
-            with path.open("rb") as stream:
-                stream.seek(start)
-                remaining = end-start+1
-                while remaining > 0:
-                    data = stream.read(min(65536, remaining))
-                    if not data:
-                        break
-                    self.wfile.write(data)
-                    remaining -= len(data)
-        except (BrokenPipeError, ConnectionResetError):
-            pass
+        with path.open("rb") as stream:
+            stream.seek(start)
+            remaining = end-start+1
+            while remaining > 0:
+                data = stream.read(min(65536, remaining))
+                if not data:
+                    break
+                self.wfile.write(data)
+                remaining -= len(data)
 
     def do_POST(self):
         if not self._local():

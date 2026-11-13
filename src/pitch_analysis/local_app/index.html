@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pitch Analysis｜本機動作比較</title>
   <link rel="stylesheet" href="/style.css">
+  <script src="/native-motion-viewer.js" defer></script>
+  <script src="/sync-playback.js" defer></script>
   <script src="/app.js" defer></script>
 </head>
 <body>
@@ -75,6 +77,19 @@
 
       <section class="panel evidence-panel" aria-labelledby="evidence-title">
         <div class="section-heading"><div><p class="eyebrow">影片證據</p><h2 id="evidence-title">對照原片與骨架</h2></div><p>骨架點位是模型輸出，保留缺值與原始時間。</p></div>
+        <div id="sync-controls" class="sync-controls" role="group" aria-label="原片與骨架同步回看" hidden>
+          <div class="sync-buttons">
+            <button id="sync-play" class="sync-play" type="button" disabled>同步播放</button>
+            <button id="sync-prev" type="button" disabled>上一格</button>
+            <button id="sync-next" type="button" disabled>下一格</button>
+            <button id="sync-independent" type="button" aria-pressed="false" disabled>分開播放</button>
+          </div>
+          <div class="sync-timeline">
+            <div class="sync-timeline-label"><label for="sync-seek">原始影格</label><span id="sync-frame" aria-live="off"></span></div>
+            <input id="sync-seek" type="range" min="0" max="0" step="1" value="0" disabled>
+          </div>
+        </div>
+        <p id="sync-status" class="sync-status" role="status" hidden></p>
         <div class="video-grid">
           <article class="video-card"><div class="video-label"><h3>原始影片</h3><span>單次投球</span></div><div class="video-stage"><video id="source-video" controls playsinline preload="metadata" aria-label="原始投球影片" hidden></video><div id="source-placeholder" class="video-placeholder"><span aria-hidden="true">▷</span><p>選擇影片後可先觀看原片</p></div></div></article>
           <article class="video-card"><div class="video-label"><h3>骨架 overlay</h3><span>原生關節點</span></div><div class="video-stage"><video id="overlay-video" controls playsinline preload="metadata" aria-label="骨架 overlay 影片" hidden></video><div id="overlay-placeholder" class="video-placeholder"><span aria-hidden="true">◎</span><p id="overlay-placeholder-text">處理後顯示可用的骨架影片</p></div></div></article>

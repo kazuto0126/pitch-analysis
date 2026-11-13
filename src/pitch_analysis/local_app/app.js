@@ -101,6 +101,7 @@
   const byId = id => document.getElementById(id);
   let config = null, selectedFile = null, previewUrl = null, activeJob = null, pollTimer = null;
   let waitingForResult = false;
+  let sync = null;
 
   function element(tag, text, className) {
     const node = document.createElement(tag);
@@ -203,8 +204,10 @@
       renderRows(rows);
       const evidence = result?.evidence || {};
       const sourceUrl = evidenceUrl(evidence.source_url), overlayUrl = evidenceUrl(evidence.overlay_url);
+      sync?.connect(null);
       if (sourceUrl) setVideo("source-video", "source-placeholder", sourceUrl);
       setVideo("overlay-video", "overlay-placeholder", overlayUrl);
+      sync?.connect(result?.timeline, Boolean(sourceUrl), Boolean(overlayUrl));
       byId("overlay-placeholder-text").textContent = "這個工作目前沒有可觀看的骨架影片";
       byId("evidence-link").hidden = !sourceUrl && !overlayUrl && !previewUrl;
       byId("result-panel").hidden = false;
@@ -264,6 +267,7 @@
     clearResult(); setLocked(false);
   }
   function clearResult() {
+    sync?.connect(null);
     byId("result-panel").hidden = true;
     byId("reference-roster").open = false;
     byId("query-side").textContent = "投球側尚未判定";
@@ -328,6 +332,11 @@
     }
   }
   async function initialize() {
+    sync = global.PitchSyncPlayback?.mount({
+      controls: byId("sync-controls"), play: byId("sync-play"), prev: byId("sync-prev"),
+      next: byId("sync-next"), seek: byId("sync-seek"), frame: byId("sync-frame"), status: byId("sync-status"),
+      independent: byId("sync-independent"), source: byId("source-video"), overlay: byId("overlay-video")
+    });
     byId("upload-form").addEventListener("submit", startJob);
     byId("video-file").addEventListener("change", event => chooseFile(event.target.files[0]));
     byId("retry-status").addEventListener("click", () => { setError(""); pollJob(); });

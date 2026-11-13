@@ -63,11 +63,28 @@ class LocalAppTests(unittest.TestCase):
         shutil.copyfile(upload, prep / "input.mp4")
         overlay = pose / "overlay.mp4"
         overlay.write_bytes(b"0123456789-overlay-video")
+        source_ref = reference(root, prep / "input.mp4")
+        timebase = {"fps_fraction": "60000/1001", "frame_index_base": 0}
+        write_json(prep / "technical.json", {
+            "schema_version": "automatic-query-technical-v1", "status": "ready_for_detection",
+            "source": {"sha256": source_ref["sha256"]}, "timebase": timebase,
+            "video": {"frame_count": 285, "native_format": {"start_time": "0.000000"}},
+            "timeline": {"first_native_pts_ms": 16.683, "decoded_frame_count": 285, "native_pts_count": 285,
+                         "checked_frame_count": 285, "max_abs_deviation_ms": .0006},
+        })
         _snapshot(prep / "job.json", {
-            "status": "subject_prepared", "source_ref": reference(root, prep / "input.mp4"),
+            "status": "subject_prepared", "source_ref": source_ref, "query_id": "fixture-query",
+            "technical_ref": reference(root, prep / "technical.json"),
+        })
+        write_json(pose / "query_native_manifest.json", {
+            "schema_version": "automatic-query-native-v1", "query_id": "fixture-query",
+            "video": {**source_ref, "frame_count": 285}, "timebase": timebase,
         })
         _snapshot(pose / "job.json", {
+            "schema_version": "automatic-query-pose-job-v1", "query_id": "fixture-query",
             "status": "native_pose_prepared", "overlay_ref": reference(root, overlay),
+            "preparation_ref": reference(root, prep / "job.json"),
+            "native_manifest_ref": reference(root, pose / "query_native_manifest.json"),
         })
         _snapshot(output / "query/job.json", {
             "schema_version": "automatic-query-job-v1",
@@ -172,6 +189,12 @@ class LocalAppTests(unittest.TestCase):
         self.assertEqual(code, 200)
         self.assertIn("text/html", headers["Content-Type"])
         self.assertTrue(html)
+        for url in ("/native-motion-viewer.js", "/sync-playback.js"):
+            with self.subTest(url=url):
+                code, headers, script = self.request("GET", url)
+                self.assertEqual(code, 200)
+                self.assertIn("text/javascript", headers["Content-Type"])
+                self.assertTrue(script)
         self.assertEqual(self.calls, [])
         self.assertEqual(self.release.read_bytes(), before)
 
@@ -345,7 +368,31 @@ class LocalAppTests(unittest.TestCase):
         self.assertEqual(row["display_name"], "review_case")
         self.assertEqual(row["result"]["throwing_side"], "RIGHT")
         snapshot = self.root / "analysis_results/local_app/jobs" / public["job_id"] / "ui_job.json"
-        self.assertNotIn("display_name", json.loads(snapshot.read_bytes()))
+        disk = json.loads(snapshot.read_bytes())
+        self.assertNotIn("display_name", disk)
+        self.assertNotIn("timeline", disk["result"])
+        self.assertEqual(result["result"]["timeline"], {
+            "fps_fraction": "60000/1001", "frame_count": 285,
+            "source_start_seconds": .016683, "overlay_start_seconds": 0,
+        })
+
+    def test_timeline_uses_bound_evidence_and_falls_back_to_original_playback(self):
+        self.start()
+        job = self.completed()
+        output = self.calls[0][3] / "query"
+        self.assertEqual(job["result"]["timeline"]["overlay_start_seconds"], 0)
+        (output / "pose/query_native_manifest.json").write_text("{}", encoding="utf-8")
+        code, response = self.json_request("GET", "/api/jobs/" + job["job_id"])
+        self.assertEqual(code, 200)
+        self.assertEqual(response["result"]["timeline"], {
+            "fps_fraction": "60000/1001", "frame_count": 285,
+            "source_start_seconds": .016683, "overlay_start_seconds": None,
+        })
+        (output / "preparation/technical.json").write_text("{}", encoding="utf-8")
+        code, response = self.json_request("GET", "/api/jobs/" + job["job_id"])
+        self.assertEqual(code, 200)
+        self.assertIsNone(response["result"]["timeline"])
+        self.assertTrue(response["result"]["evidence"]["source_url"])
 
     def test_runner_exception_is_saved_as_failure_and_releases_single_job_slot(self):
         calls = []
