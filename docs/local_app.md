@@ -4,13 +4,13 @@
 
 ## 使用方式
 
-在專案根目錄啟動服務：
+在 Windows 檔案總管雙擊 [`scripts/start_local_app.cmd`](../scripts/start_local_app.cmd)，會啟動本機服務並開啟瀏覽器。若從 PowerShell 執行，可從專案根目錄用以下指令。
 
 ```powershell
-.venv-analysis/Scripts/python.exe -B -c "from pitch_analysis.cli import main; main()" serve-local-app --reference-release analysis_results/native_reference_releases/native-six-pitchers-v1-20261106/native_reference_release.json --open-browser
+.\scripts\start_local_app.cmd
 ```
 
-程式會印出 `http://127.0.0.1:<port>/`，並開啟瀏覽器。服務僅在這台電腦上使用。
+服務僅在這台電腦上使用。若瀏覽器未自動開啟，把視窗中的 `url` 貼到本機瀏覽器即可。要自行開啟網址，可執行 `start_local_app.cmd /no-browser`。如果啟動時找不到專案 Python 或固定參考庫，視窗會顯示缺少的項目。Python 的安裝步驟見 [README](../README.md)。
 
 1. 選擇或拖入一支 MP4，先確認預覽是要分析的影片。
 2. 按「開始處理」。系統自動選定投手、擷取骨架、判斷投球側並與固定版本比較；不需要選框、標事件、選左右投或填 JSON。
@@ -25,7 +25,7 @@
 
 為了展示已有的開發結果，管理者可在啟動時另加一個或多個 `--saved-result <既有distance工作資料夾>`。這只讀取已保存結果，不執行模型，也不把它當成新影片 cold run 的耗時證據。一般使用者選檔不需要這個參數。
 
-一次只處理一個新工作。關閉網頁不會停止背景分析；在啟動服務的 PowerShell 按 Ctrl+C 後停止服務，若仍有工作執行會等待它結束。再次啟動可恢復結果顯示；未完成的歷史工作列為中斷，不會自動重跑。
+一次只處理一個新工作。若要關閉服務，在啟動視窗按 Ctrl+C。若仍有工作執行，服務會等待它結束。再次啟動可恢復結果顯示；未完成的歷史工作列為中斷，不會自動重跑。
 
 預設模式會在服務的第一筆距離比較完整驗證並衍生固定參考庫。同一服務程序後續可重用已驗證的參考特徵。比較前後仍會核對來源 SHA-256 及路徑，來源有變動時不發布該筆距離。用已保存的骨架資料實測，首次距離階段 339.501 秒，第二筆 11.457 秒。[量測範圍與結果](g1_reference_reuse_plan_20261107.md)
 
@@ -45,15 +45,15 @@
 
 ## 12/15 工程原型展示
 
-1. 由專案根目錄用「使用方式」的指令啟動服務，按「查看本機已保存工作」。同一台展示電腦已有 Q02、Q04 的工作紀錄，直接按「開啟結果」。
-2. 在清單直接選 `Q02 · 左投 · 已保存` 與 `Q04 · 右投 · 已保存`。表格依固定名單排列，同側三人有工程距離，另一側三人顯示不適用。
-3. 開啟 Q10 的原片覆核，展示「前景人物不唯一」的案例。最後附上全批驗證數字與限制。
+1. 雙擊 [`scripts/start_local_app.cmd`](../scripts/start_local_app.cmd)，再按「查看本機已保存工作」。
+2. 依序選 `Q02 · 左投 · 已保存` 與 `Q04 · 右投 · 已保存`，按「開啟結果」。兩球均可直接回看，無須按「開始處理」。
+3. 開啟 [Q10 原片覆核](../analysis_results/prototype_independent_20261107_01/overlay_review/index.html#Q10)，展示「前景人物不唯一」的案例。最後說明全批驗證數字與限制。
 
 | 展示案例 | 核對項目 |
 |---|---|
 | Q02 左投 | 田嶋大樹牛棚原片與骨架，三位左投的工程距離及六組分項 |
 | Q04 右投 | `P-CL01` 牛棚原片與骨架，三位右投的工程距離及六組分項 |
-| Q10 拒絕比較 | 由檔案總管開啟 `analysis_results/prototype_independent_20261107_01/overlay_review/index.html`，找到 Q10。頁面有原片與「前景人物不唯一」的理由 |
+| Q10 拒絕比較 | [Q10 原片覆核](../analysis_results/prototype_independent_20261107_01/overlay_review/index.html#Q10)及「前景人物不唯一」的理由 |
 
 若兩筆保存工作都缺，但固定庫與冷跑輸出仍在，從專案根目錄執行下列指令一次。若只有一筆缺失，只保留該筆的 `--saved-result`。每個 `--saved-result` 都會建立一筆介面工作紀錄。
 
