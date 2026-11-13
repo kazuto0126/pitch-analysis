@@ -29,6 +29,10 @@ def main() -> None:
     commands = parser.add_subparsers(dest="command", required=True)
     local_app = commands.add_parser("serve-local-app", help="Open the localhost MP4 analysis and evidence interface")
     local_app.add_argument("--reference-release", required=True)
+    local_app.add_argument("--reference-qualification", metavar="PATH",
+                           help="Opt in to pinned reference reuse with a local qualification record")
+    local_app.add_argument("--reference-qualification-sha256", metavar="SHA256",
+                           help="Expected qualification SHA-256 from a trusted source")
     local_app.add_argument("--port", type=int, default=0)
     local_app.add_argument("--open-browser", action="store_true")
     local_app.add_argument("--saved-result", action="append", default=[], help="Display an existing saved distance job without rerunning inference")
@@ -238,8 +242,12 @@ def main() -> None:
         from pathlib import Path
         from .local_app.server import serve_local_app
         try:
-            serve_local_app(Path.cwd(), args.reference_release, port=args.port,
-                            open_browser=args.open_browser, saved_results=args.saved_result)
+            serve_local_app(
+                Path.cwd(), args.reference_release, port=args.port,
+                open_browser=args.open_browser, saved_results=args.saved_result,
+                qualification_path=args.reference_qualification,
+                qualification_sha256=args.reference_qualification_sha256,
+            )
         except (ValueError, OSError, RuntimeError, KeyError, TypeError) as error:
             _emit({"status": "failed", "error": str(error)})
             raise SystemExit(1)

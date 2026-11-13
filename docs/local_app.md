@@ -1,6 +1,6 @@
 # 本機分析介面
 
-更新於 2026-11-12。這是已核准的 G4 最小介面。G1 動作完整性仍未解，產品排名關閉，正式 MVP 為 `NOT_EVALUATED`。
+更新於 2026-11-13。這是已核准的 G4 最小介面。G1 動作完整性仍未解，產品排名關閉，正式 MVP 為 `NOT_EVALUATED`。
 
 ## 使用方式
 
@@ -27,7 +27,21 @@
 
 一次只處理一個新工作。關閉網頁不會停止背景分析；在啟動服務的 PowerShell 按 Ctrl+C 後停止服務，若仍有工作執行會等待它結束。再次啟動可恢復結果顯示；未完成的歷史工作列為中斷，不會自動重跑。
 
-服務的第一筆距離比較會完整驗證並衍生固定參考庫。保持同一個服務執行，下一筆可重用已驗證的參考特徵。比較前後仍會核對來源 SHA-256 及路徑，來源有變動時不發布該筆距離。用已保存的骨架資料實測，首次距離階段 339.501 秒，第二筆 11.457 秒。新上傳 MP4 時服務仍會自動執行追蹤與骨架擷取，這次未量測整段耗時。[量測範圍與結果](g1_reference_reuse_plan_20261107.md)
+預設模式會在服務的第一筆距離比較完整驗證並衍生固定參考庫。同一服務程序後續可重用已驗證的參考特徵。比較前後仍會核對來源 SHA-256 及路徑，來源有變動時不發布該筆距離。用已保存的骨架資料實測，首次距離階段 339.501 秒，第二筆 11.457 秒。[量測範圍與結果](g1_reference_reuse_plan_20261107.md)
+
+## 重啟服務後重用固定參考庫
+
+這台電腦可用以下指令啟用跨程序重用。兩個資格參數須一起提供。SHA-256 取自已保存的完整載入驗證紀錄，須保留該紀錄與原有資料路徑。
+
+```powershell
+.venv-analysis/Scripts/python.exe -B -c "from pitch_analysis.cli import main; main()" serve-local-app `
+  --reference-release analysis_results/native_reference_releases/native-six-pitchers-v1-20261106/native_reference_release.json `
+  --reference-qualification analysis_results/g1_reference_qualification_20261113_01/qualification.json `
+  --reference-qualification-sha256 dda516211020b4a5140facdf6f80e66bb316a192f1e17e2b22aed7f41059287d `
+  --open-browser
+```
+
+只有固定版 `native-six-pitchers-v1-20261106` 支援這個模式。資格、來源或驗證環境核對失敗時，服務會顯示原因。可用「使用方式」的指令重新啟動原模式。驗證程式、schema 或 Python 環境有變更時，須重新完成完整驗證並取得新的資格紀錄。保存的 Cook 查詢在新程序中用 10.946 秒完成距離比較，服務初始化另用 1.407 秒。上傳新片仍需先完成追蹤和骨架擷取。[接入驗收](g1_reference_reuse_plan_20261107.md#1113-接入結果)
 
 ## 12/15 工程原型展示
 

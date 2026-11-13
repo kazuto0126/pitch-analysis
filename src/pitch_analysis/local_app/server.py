@@ -1,4 +1,4 @@
-"""Loopback-only application; no changes to query or reference qualification."""
+"""Loopback-only MP4 analysis and evidence application."""
 from __future__ import annotations
 
 from concurrent.futures import ThreadPoolExecutor
@@ -16,6 +16,7 @@ import uuid
 import webbrowser
 
 from ..analysis.native_reference_release import FixedReferenceReuse
+from ..analysis.pinned_reference_reuse import PinnedReferenceReuse
 from ..native_pose_io import BoundReader, read_json, reference, write_json
 from ..query.comparison import run_query_with_distances
 from ..query.preparation import _snapshot
@@ -39,7 +40,11 @@ def _bound_json(root, ref):
 
 
 class JobManager:
-    def __init__(self, root, release_path, runner=None):
+    def __init__(self, root, release_path, runner=None, *, qualification_path=None, qualification_sha256=None):
+        if (qualification_path is None) != (qualification_sha256 is None):
+            raise ValueError("--reference-qualification and --reference-qualification-sha256 are required together")
+        if qualification_path is not None and runner is not None:
+            raise ValueError("Pinned reference reuse requires the default local analysis runner")
         self.root = Path(root).resolve(strict=True)
         self.release_path = _inside(self.root, Path(release_path))
         self.release_ref = reference(self.root, self.release_path)
@@ -55,15 +60,20 @@ class JobManager:
         reader = BoundReader(self.root, [self.release_ref, *release["closure_refs"]])
         for ref in [self.release_ref, *release["closure_refs"]]:
             reader.path(ref)
+        if runner is None:
+            if qualification_path is None:
+                reference_reuse = FixedReferenceReuse(self.root, self.release_ref, release)
+            else:
+                reference_reuse = PinnedReferenceReuse(
+                    self.root, self.release_ref, release, qualification_path, qualification_sha256,
+                )
+            runner = partial(run_query_with_distances, reference_reuse=reference_reuse)
+        self.runner = runner
         self.version, self.roster = release["release_version"], release["roster"]
         self.base = self.root / "analysis_results/local_app/jobs"
         if self.base.resolve() != self.base:
             raise ValueError("Local application output cannot use linked directories")
         self.base.mkdir(parents=True, exist_ok=True)
-        self.runner = runner if runner is not None else partial(
-            run_query_with_distances,
-            reference_reuse=FixedReferenceReuse(self.root, self.release_ref, release),
-        )
         self.lock = threading.RLock()
         self.executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="pitch-local")
         self.jobs, self.active = {}, None
@@ -429,10 +439,12 @@ class Handler(BaseHTTPRequestHandler):
             self._json({"error": "影片傳輸或儲存失敗。"}, 400)
 
 
-def create_server(root, release_path, *, host="127.0.0.1", port=0, runner=None):
+def create_server(root, release_path, *, host="127.0.0.1", port=0, runner=None,
+                  qualification_path=None, qualification_sha256=None):
     if host != "127.0.0.1":
         raise ValueError("Local application must bind only to 127.0.0.1")
-    manager = JobManager(root, release_path, runner)
+    manager = JobManager(root, release_path, runner, qualification_path=qualification_path,
+                         qualification_sha256=qualification_sha256)
     try:
         server = LocalServer((host, port), Handler)
     except Exception:
@@ -442,8 +454,10 @@ def create_server(root, release_path, *, host="127.0.0.1", port=0, runner=None):
     return server
 
 
-def serve_local_app(root, release_path, *, port=0, open_browser=False, saved_results=()):
-    server = create_server(root, release_path, port=port)
+def serve_local_app(root, release_path, *, port=0, open_browser=False, saved_results=(),
+                    qualification_path=None, qualification_sha256=None):
+    server = create_server(root, release_path, port=port, qualification_path=qualification_path,
+                           qualification_sha256=qualification_sha256)
     try:
         for path in saved_results:
             server.manager.add_saved_result(path)

@@ -1,7 +1,9 @@
 """Local HTTP workflow, fixed-version evidence and job boundaries without models."""
 from __future__ import annotations
 
+from contextlib import redirect_stdout
 import http.client
+from io import StringIO
 import json
 from pathlib import Path
 import shutil
@@ -13,7 +15,8 @@ from unittest.mock import patch
 from urllib.parse import quote
 
 from pitch_analysis.analysis.native_reference_release import FixedReferenceReuse
-from pitch_analysis.local_app.server import create_server
+from pitch_analysis.cli import main
+from pitch_analysis.local_app.server import JobManager, create_server
 from pitch_analysis.native_pose_io import reference, sha256, write_json
 from pitch_analysis.query.preparation import _snapshot
 
@@ -106,8 +109,9 @@ class LocalAppTests(unittest.TestCase):
         _snapshot(output / "job.json", result)
         return result
 
-    def start(self, runner=None, *, use_default=False):
-        self.server = create_server(self.root, self.release, runner=None if use_default else runner or self.runner)
+    def start(self, runner=None, *, use_default=False, **options):
+        self.server = create_server(self.root, self.release, runner=None if use_default else runner or self.runner,
+                                    **options)
         self.thread = threading.Thread(target=self.server.serve_forever,
                                        kwargs={"poll_interval": .02}, daemon=True)
         self.thread.start()
@@ -175,6 +179,11 @@ class LocalAppTests(unittest.TestCase):
         (self.root / "bound.json").write_text('{"changed":true}', encoding="utf-8")
         with self.assertRaises(ValueError):
             create_server(self.root, self.release, runner=self.runner)
+        with patch("pitch_analysis.local_app.server.PinnedReferenceReuse") as pinned:
+            with self.assertRaisesRegex(ValueError, "Changed or external source input"):
+                create_server(self.root, self.release, qualification_path="qualification.json",
+                              qualification_sha256="a" * 64)
+        pinned.assert_not_called()
         self.assertEqual(self.calls, [])
 
     def test_non_loopback_binding_is_rejected(self):
@@ -222,6 +231,62 @@ class LocalAppTests(unittest.TestCase):
         self.assertEqual(len(caches), 2)
         self.assertIsInstance(caches[0], FixedReferenceReuse)
         self.assertIs(caches[0], caches[1])
+
+    def test_pinned_worker_is_opt_in_and_shares_reuse_across_uploads(self):
+        qualification = "analysis_results/qualification.json"
+        digest = "a" * 64
+        caches = []
+
+        def runner(root, upload, release, output, *, reference_reuse):
+            caches.append(reference_reuse)
+            return self.runner(root, upload, release, output)
+
+        with (patch("pitch_analysis.local_app.server.PinnedReferenceReuse") as pinned,
+              patch("pitch_analysis.local_app.server.run_query_with_distances", side_effect=runner)):
+            self.start(use_default=True, qualification_path=qualification, qualification_sha256=digest)
+            self.completed()
+            self.completed()
+        pinned.assert_called_once_with(self.root, reference(self.root, self.release),
+                                       json.loads(self.release.read_bytes()), qualification, digest)
+        self.assertEqual(caches, [pinned.return_value, pinned.return_value])
+
+    def test_qualification_requires_both_options(self):
+        for options in ({"qualification_path": "qualification.json"},
+                        {"qualification_sha256": "a" * 64}):
+            with self.subTest(options=options), self.assertRaisesRegex(ValueError, "required together"):
+                JobManager(self.root, self.release, **options)
+        with self.assertRaisesRegex(ValueError, "requires the default local analysis runner"):
+            JobManager(self.root, self.release, runner=self.runner, qualification_path="qualification.json",
+                       qualification_sha256="a" * 64)
+
+    def test_invalid_qualification_prevents_startup_without_fallback(self):
+        with (patch("pitch_analysis.local_app.server.PinnedReferenceReuse", side_effect=ValueError("Invalid digest")),
+              patch("pitch_analysis.local_app.server.FixedReferenceReuse") as fixed):
+            with self.assertRaisesRegex(ValueError, "Invalid digest"):
+                create_server(self.root, self.release, qualification_path="qualification.json",
+                              qualification_sha256="a" * 64)
+        fixed.assert_not_called()
+        self.assertFalse((self.root / "analysis_results/local_app/jobs").exists())
+
+    def test_cli_passes_explicit_qualification_and_digest_to_server(self):
+        arguments = ["pitch-analysis", "serve-local-app", "--reference-release", str(self.release),
+                     "--reference-qualification", "qualification.json", "--reference-qualification-sha256", "a" * 64]
+        with (patch("sys.argv", arguments),
+              patch("pitch_analysis.local_app.server.serve_local_app") as serve):
+            main()
+        serve.assert_called_once_with(Path.cwd(), str(self.release), port=0, open_browser=False, saved_results=[],
+                                      qualification_path="qualification.json", qualification_sha256="a" * 64)
+
+    def test_cli_reports_missing_qualification_digest(self):
+        arguments = ["pitch-analysis", "serve-local-app", "--reference-release", str(self.release),
+                     "--reference-qualification", "qualification.json"]
+        with (patch("sys.argv", arguments), redirect_stdout(StringIO()) as output,
+              self.assertRaises(SystemExit) as exc):
+            main()
+        self.assertEqual(exc.exception.code, 1)
+        result = json.loads(output.getvalue())
+        self.assertEqual(result["status"], "failed")
+        self.assertIn("required together", result["error"])
 
     def test_second_upload_is_rejected_while_a_job_is_running(self):
         entered, release = threading.Event(), threading.Event()
