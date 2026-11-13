@@ -84,6 +84,7 @@ class Element {
     this.classList = { toggle() {}, add() {}, remove() {} };
   }
   addEventListener(type, listener) { this.listeners[type] = listener; }
+  setAttribute(name, value) { this.attributes[name] = value; }
   append(...children) { this.children.push(...children); }
   replaceChildren(...children) { this.children = children; }
   get childElementCount() { return this.children.length; }
@@ -91,6 +92,8 @@ class Element {
   removeAttribute(name) { delete this.attributes[name]; }
   pause() {}
   load() {}
+  focus() { this.focused = true; }
+  scrollIntoView() { this.scrolledIntoView = true; }
 }
 
 async function mountFixture(responseFor) {
@@ -132,7 +135,7 @@ async function submitFixture(job) {
 test("saved picker distinguishes case names and throwing sides and opens the selected saved job", async () => {
   const q02 = { job_id: "saved_left", display_name: "Q02", filename: "distances", status: "completed",
     result: { throwing_side: "LEFT", pitchers: [], evidence: {} } };
-  const q04 = { job_id: "saved_right", display_name: "Q04", filename: "distances", status: "completed",
+  const q04 = { job_id: "saved_right", display_name: "Q04", filename: "distances", status: "completed", from_saved_result: true,
     result: { throwing_side: "RIGHT", pitchers: [], evidence: {} } };
   const jobs = [q02, q04, { job_id: "saved_unknown", filename: "upload.mp4", status: "completed",
     result: { throwing_side: null } }, { job_id: "saved_failed", status: "failed", result: null }];
@@ -154,6 +157,7 @@ test("saved picker distinguishes case names and throwing sides and opens the sel
   assert.deepEqual(requests.map(request => request.url), ["/api/config", "/api/jobs", "/api/jobs/saved_right"]);
   assert.ok(requests.every(request => request.options.method === undefined));
   assert.match(get("query-side").textContent, /右投/);
+  assert.equal(get("elapsed-status").hidden, true);
 });
 
 test("a completed development comparison keeps the completeness warning and product ranking closed", async () => {
@@ -164,7 +168,14 @@ test("a completed development comparison keeps the completeness warning and prod
   assert.equal(get("job-status").textContent, "處理完成");
   assert.match(get("job-detail").textContent, /完整性尚未確認/);
   assert.match(get("job-detail").textContent, /排名保持關閉/);
-  assert.match(get("result-summary").textContent, /尚未通過產品驗收/);
+  assert.equal(get("result-outcome").textContent, "右投 · 2 位同側投手可比較");
+  assert.match(get("result-summary").textContent, /完整性仍待確認/);
+  assert.equal(get("result-title").focused, true);
+  assert.equal(get("result-panel").scrolledIntoView, true);
+  assert.deepEqual(get("reference-rows").children.map(row => row.children[0].textContent), ["Right A", "Right C"]);
+  assert.deepEqual(get("roster-list").children.map(row => row.textContent), [
+    "Right A · 右投 · 同側比較", "Left B · 左投 · 不適用", "Right C · 右投 · 同側比較"
+  ]);
   assert.equal(get("job-reasons").children[0].textContent, "投球動作完整性尚未確認");
 });
 
@@ -175,6 +186,18 @@ test("completed evidence-insufficient work is not rendered as an accepted compar
   assert.match(get("job-detail").textContent, /證據不足/);
   assert.equal(get("query-side").textContent, "投球側尚未判定");
   assert.ok(!/PASSED|通過驗收|比較成功/.test(get("stage-label").textContent));
+});
+
+test("Q10 foreground ambiguity gives a reason and hides unavailable comparisons", async () => {
+  const get = await submitFixture({ status: "completed", reason_codes: ["ambiguous_foreground_subjects"],
+    result: { pipeline_status: "insufficient_evidence", throwing_side: null, pitchers: [],
+      evidence: { source_url: "/media/job_fixture/source.mp4" } } });
+  assert.equal(get("job-status").textContent, "證據不足");
+  assert.equal(get("result-outcome").textContent, "證據不足 · 前景人物不唯一");
+  assert.match(get("result-summary").textContent, /只有一位明確投手/);
+  assert.equal(get("comparison-table").hidden, true);
+  assert.equal(get("overlay-video").hidden, true);
+  assert.equal(get("evidence-link").hidden, false);
 });
 
 test("failed work exposes its failure and does not receive a success label", async () => {
@@ -206,6 +229,8 @@ test("selecting another video after a completed job clears that job's completion
   assert.equal(get("query-side").textContent, "投球側尚未判定");
   assert.equal(get("overlay-video").hidden, true);
   assert.equal(get("analyze-button").disabled, false);
+  assert.equal(get("result-panel").hidden, true);
+  assert.equal(get("reference-roster").open, false);
 });
 
 test("an invalid MP4 shows its readable input failure without implying pose completeness was assessed", async () => {

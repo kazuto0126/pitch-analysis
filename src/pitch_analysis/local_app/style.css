@@ -3,5 +3,30 @@
 @media(max-width:1000px){.app-shell{padding:0 25px}.intro{gap:25px}h1{font-size:28px}.version-card{flex-basis:230px}.panel{padding:22px}.workspace{gap:18px}.section-heading>p{max-width:280px}}
 @media(max-width:720px){.app-shell{padding:0 17px}.app-header{height:80px}.brand{font-size:17px}.brand-mark{width:37px;height:37px;font-size:24px}.local-badge{font-size:10px}.intro{display:block;padding:30px 0 24px}h1{font-size:26px;letter-spacing:-.8px}.intro-copy{font-size:12px}.version-card{border-left:0;padding:14px 0 0;margin-top:17px;border-top:1px solid var(--line)}.version-card strong{margin:5px 0}.limitation-banner{padding:15px;gap:10px;margin-bottom:18px}.limitation-banner strong{font-size:12px}.limitation-banner p{font-size:11px}.workspace,.video-grid{grid-template-columns:1fr;gap:18px}.panel{padding:20px;border-radius:12px}.status-top{margin-top:12px}.section-heading{align-items:flex-start;gap:15px}.section-heading>p{font-size:10px;max-width:170px}.section-heading h2{font-size:16px}.side-badge{font-size:10px}.video-grid{gap:22px}.evidence-panel{margin-bottom:18px}.result-panel{margin-bottom:23px}footer{display:block;line-height:2}footer span{display:block}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.activity-track.active span{width:50%;transform:none}}
-.saved-work{margin-top:22px;padding-top:17px;border-top:1px solid #edf1e8}.saved-load{font-size:11px;color:#68805e;background:none;border:0;padding:0;display:flex;gap:9px;align-items:center}.saved-load span{font-size:13px}.saved-work>div{display:flex;gap:8px;margin-top:12px;align-items:center}.saved-work select{min-width:0;flex:1;border:1px solid #dce5d5;border-radius:7px;background:#fafbf8;color:#536a49;padding:9px;font-size:11px}.saved-work .secondary-button{margin:0;white-space:nowrap}.saved-work>p{font-size:10px;color:#89977f;margin-top:9px;line-height:1.8}
+.workspace{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.saved-load{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;padding:10px 15px;background:#edf4ee;border:1px solid #c8d9cc;border-radius:8px;color:#245b44;font-size:14px;font-weight:650}
+.saved-load:hover:not(:disabled){background:#e1ece3}
+#saved-job-picker{display:flex;gap:8px;margin-top:12px;align-items:center}
+.saved-work select{min-width:0;flex:1;border:1px solid #c8d9cc;border-radius:7px;background:#fafbf8;color:#26342e;padding:10px;font-size:13px}
+.saved-work .secondary-button{margin:0;white-space:nowrap;min-height:40px;font-size:13px}
+.saved-work>p{font-size:13px;color:#53675a;margin-top:9px;line-height:1.7}
+.status-panel{margin-bottom:22px}
+.status-panel .panel-heading,.status-panel .status-top{margin:0 0 12px}
+.result-panel{margin-bottom:22px;scroll-margin-top:16px}
+.result-panel .section-heading{margin-bottom:14px}
+.result-outcome{font-size:clamp(19px,2.5vw,25px);font-weight:750;line-height:1.45;overflow-wrap:anywhere}
+.result-outcome[data-kind="limited"]{color:#7a4626}
+.result-summary{font-size:14px;color:#53675a;margin:7px 0 14px;line-height:1.65}
+.evidence-link{display:inline-block;margin:0 0 15px;color:#245b44;font-size:13px;font-weight:650;text-underline-offset:3px}
+.result-panel table{min-width:480px}
+.result-panel th{font-size:12px;color:#53675a}
+.result-panel td{font-size:14px;overflow-wrap:anywhere}
+.result-panel td.numeric{white-space:nowrap;overflow-wrap:normal}
+.table-note{font-size:12px;color:#53675a}
+.group-details summary,.group-list{font-size:13px}
+.group-list{min-width:100px}
+.reference-roster{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:#425848}
+.reference-roster summary{cursor:pointer;font-weight:650}
+.reference-roster ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:8px 20px;margin:14px 0 0;padding-left:20px;line-height:1.5}
+@media(max-width:720px){.workspace{grid-template-columns:1fr}.result-panel table{min-width:0}.result-panel th{white-space:normal}.result-panel td,.result-panel th{padding:9px 5px;font-size:12px}.group-details summary{white-space:normal;font-size:12px}.table-status{font-size:10px;padding:3px}.group-list{min-width:62px;gap:5px;font-size:11px}}
 .file-drop:focus-visible{outline:3px solid #86b5a0;outline-offset:4px}

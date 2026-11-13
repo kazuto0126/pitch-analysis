@@ -27,7 +27,7 @@
 
       <div class="workspace">
         <section class="panel input-panel" aria-labelledby="input-title">
-          <div class="panel-heading"><span class="step-number">01</span><div><h2 id="input-title">選擇影片</h2><p>每個檔案一顆球，保留準備到收尾。</p></div></div>
+          <div class="panel-heading"><div><h2 id="input-title">分析新影片</h2><p>每個檔案一顆球，保留準備到收尾。</p></div></div>
           <form id="upload-form">
             <label class="file-drop" id="file-drop" for="video-file" tabindex="0">
               <span class="upload-icon" aria-hidden="true">↑</span>
@@ -42,17 +42,36 @@
           <p id="form-error" class="error-message" role="alert" hidden></p>
         </section>
 
-        <section class="panel status-panel" aria-labelledby="status-title">
-          <div class="panel-heading"><span class="step-number">02</span><div><h2 id="status-title">處理狀態</h2><p>影片、骨架與比較結果會保存在本機。</p></div></div>
-          <div class="status-top"><span id="job-status" class="status-pill neutral">等待影片</span><span class="elapsed">經過時間 <strong id="elapsed-time">—</strong></span></div>
-          <p id="stage-label" class="stage-label" aria-live="polite">選擇影片後即可開始。</p>
-          <div id="activity-track" class="activity-track" aria-hidden="true"><span></span></div>
-          <p id="job-detail" class="job-detail">系統將自動選定投手、擷取骨架，再計算可用的比較證據。</p>
-          <ul id="job-reasons" class="reason-list" hidden></ul>
-          <button id="retry-status" class="secondary-button" type="button" hidden>重新讀取工作狀態</button>
-          <div class="saved-work"><button id="load-saved-jobs" class="saved-load" type="button">查看本機已保存工作 <span aria-hidden="true">↗</span></button><div id="saved-job-picker" hidden><label for="saved-job-select" class="visually-hidden">選擇已保存工作</label><select id="saved-job-select"></select><button id="open-saved-job" class="secondary-button" type="button">開啟結果</button></div><p id="saved-job-note" hidden></p></div>
+        <section class="panel saved-work" aria-labelledby="saved-title">
+          <div class="panel-heading"><div><h2 id="saved-title">已保存的工作</h2><p>直接回看本機保存的影片與結果。</p></div></div>
+          <button id="load-saved-jobs" class="saved-load" type="button" aria-controls="saved-job-picker">查看已保存工作 <span aria-hidden="true">↗</span></button>
+          <div id="saved-job-picker" hidden><label for="saved-job-select" class="visually-hidden">選擇已保存工作</label><select id="saved-job-select"></select><button id="open-saved-job" class="secondary-button" type="button">開啟結果</button></div>
+          <p id="saved-job-note" role="status" hidden></p>
         </section>
       </div>
+
+      <section id="result-panel" class="panel result-panel" aria-labelledby="result-title" hidden>
+        <div class="section-heading"><h2 id="result-title" tabindex="-1">比較結果</h2><span id="query-side" class="side-badge">投球側尚未判定</span></div>
+        <p id="result-outcome" class="result-outcome" aria-live="polite"></p>
+        <p id="result-summary" class="result-summary"></p>
+        <a id="evidence-link" class="evidence-link" href="#evidence-title" hidden>查看影片證據 ↓</a>
+        <div id="comparison-table" class="table-scroll" hidden><table><caption class="visually-hidden">同側投手，依固定名單排列</caption><thead><tr><th scope="col">參考投手</th><th scope="col">比較狀態</th><th scope="col" class="numeric">工程距離</th><th scope="col" class="numeric">有效參考</th><th scope="col">動作分項</th></tr></thead><tbody id="reference-rows"></tbody></table></div>
+        <p id="distance-note" class="table-note" hidden>數字越小，代表此方法量到的二維動作差異越小。投手依固定名單順序顯示。</p>
+        <details id="reference-roster" class="reference-roster" hidden>
+          <summary>查看完整六人名單</summary>
+          <ul id="roster-list"></ul>
+        </details>
+      </section>
+
+      <section class="panel status-panel" aria-labelledby="status-title">
+        <div class="panel-heading"><h2 id="status-title">處理狀態</h2></div>
+        <div class="status-top"><span id="job-status" class="status-pill neutral">等待影片</span><span id="elapsed-status" class="elapsed">經過時間 <strong id="elapsed-time">—</strong></span></div>
+        <p id="stage-label" class="stage-label" aria-live="polite">選擇影片後即可開始。</p>
+        <div id="activity-track" class="activity-track" aria-hidden="true"><span></span></div>
+        <p id="job-detail" class="job-detail">系統將自動選定投手、擷取骨架，再計算可用的比較證據。</p>
+        <ul id="job-reasons" class="reason-list" hidden></ul>
+        <button id="retry-status" class="secondary-button" type="button" hidden>重新讀取工作狀態</button>
+      </section>
 
       <section class="panel evidence-panel" aria-labelledby="evidence-title">
         <div class="section-heading"><div><p class="eyebrow">影片證據</p><h2 id="evidence-title">對照原片與骨架</h2></div><p>骨架點位是模型輸出，保留缺值與原始時間。</p></div>
@@ -60,13 +79,6 @@
           <article class="video-card"><div class="video-label"><h3>原始影片</h3><span>單次投球</span></div><div class="video-stage"><video id="source-video" controls playsinline preload="metadata" aria-label="原始投球影片" hidden></video><div id="source-placeholder" class="video-placeholder"><span aria-hidden="true">▷</span><p>選擇影片後可先觀看原片</p></div></div></article>
           <article class="video-card"><div class="video-label"><h3>骨架 overlay</h3><span>原生關節點</span></div><div class="video-stage"><video id="overlay-video" controls playsinline preload="metadata" aria-label="骨架 overlay 影片" hidden></video><div id="overlay-placeholder" class="video-placeholder"><span aria-hidden="true">◎</span><p id="overlay-placeholder-text">處理後顯示可用的骨架影片</p></div></div></article>
         </div>
-      </section>
-
-      <section class="panel result-panel" aria-labelledby="result-title">
-        <div class="section-heading"><div><p class="eyebrow">固定六人參考庫</p><h2 id="result-title">工程距離與分項</h2></div><span id="query-side" class="side-badge">投球側尚未判定</span></div>
-        <p id="result-summary" class="result-summary" aria-live="polite">完成處理後，依固定名單顯示同側投手的可用證據。</p>
-        <div class="table-scroll"><table><caption class="visually-hidden">固定名單順序，不代表排名</caption><thead><tr><th scope="col">參考投手</th><th scope="col">慣用手</th><th scope="col">比較狀態</th><th scope="col" class="numeric">工程距離</th><th scope="col" class="numeric">有效參考</th><th scope="col">分項</th></tr></thead><tbody id="reference-rows"><tr><td colspan="6" class="empty-table">正在讀取固定參考版本…</td></tr></tbody></table></div>
-        <p class="table-note">依固定名單排列。工程距離較小表示此方法下的二維動作差異較小；目前不提供產品排名。</p>
       </section>
     </main>
     <footer><span>Pitch Analysis · 本機開發版</span><span>來源、版本與資料限制隨結果保留</span></footer>

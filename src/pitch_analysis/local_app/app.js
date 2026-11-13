@@ -15,6 +15,7 @@
     no_single_automatic_activity_window: "尚未取得唯一動作窗口",
     throwing_side_unresolved: "無法確定投球側",
     terminal_track_break: "投手追蹤中斷",
+    ambiguous_foreground_subjects: "前景人物不唯一，無法選定投手",
     subject_selection_ambiguous: "無法唯一選定投手",
     automatic_query_failed: "全自動處理未完成",
     query_distance_preparation_failed: "比較資料準備未完成"
@@ -65,6 +66,33 @@
   }
   function reasonLabel(value) { return REASONS[value] || value; }
 
+  function comparisonOutcome(status, result, rows, reasons) {
+    const count = rows.filter(row => row.hasResult).length;
+    const side = knownSide(result?.throwing_side);
+    const pipeline = result?.pipeline_status;
+    if (status === "completed" && pipeline === "initial_distances_prepared" && side && count) {
+      return {
+        heading: `${sideLabel(side)} · ${count} 位同側投手可比較`, kind: "compared",
+        detail: "投球動作完整性仍待確認，產品排名關閉。"
+      };
+    }
+    if (reasons.includes("ambiguous_foreground_subjects")) {
+      return {
+        heading: "證據不足 · 前景人物不唯一", kind: "limited",
+        detail: "系統無法唯一選定投手。可改用固定後方視角、只有一位明確投手的影片。"
+      };
+    }
+    if (pipeline === "unsupported_input") {
+      return { heading: "影片不符合輸入條件", kind: "limited",
+        detail: reasons.includes("probe_failed") ? reasonLabel("probe_failed") : "請依處理狀態中的原因檢查影片。" };
+    }
+    if (status === "failed" || pipeline === "failed") {
+      return { heading: "工作未完成", kind: "limited", detail: "請查看處理狀態中的原因。" };
+    }
+    return { heading: "證據不足 · 無完整比較", kind: "limited",
+      detail: "可查看處理原因及已有的影片證據。投球動作完整性仍待確認。" };
+  }
+
   const api = { formatDistance, knownSide, sideLabel, safeCount, evidenceUrl, formatElapsed, referenceRows, stageLabel, reasonLabel };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   global.PitchLocalUI = api;
@@ -72,6 +100,7 @@
 
   const byId = id => document.getElementById(id);
   let config = null, selectedFile = null, previewUrl = null, activeJob = null, pollTimer = null;
+  let waitingForResult = false;
 
   function element(tag, text, className) {
     const node = document.createElement(tag);
@@ -88,6 +117,7 @@
     byId("video-file").disabled = locked;
     byId("file-drop").classList.toggle("locked", locked);
     byId("analyze-button").disabled = locked || !config || !selectedFile;
+    byId("open-saved-job").disabled = locked;
     byId("analyze-button").firstChild.textContent = locked ? "處理中，請稍候" : "開始處理";
   }
   function setVideo(id, placeholderId, url) {
@@ -100,18 +130,23 @@
       video.hidden = true; byId(placeholderId).hidden = false;
     }
   }
-  function renderRows(result) {
+  function renderRows(rows) {
     const body = byId("reference-rows");
     body.replaceChildren();
-    if (!config) return;
-    const rows = referenceRows(config.roster, result && result.pitchers, result && result.throwing_side);
-    rows.forEach(row => {
-      const tr = element("tr", undefined, row.applicable ? "" : "muted-row");
-      tr.append(element("td", row.name), element("td", sideLabel(row.side)));
+    const list = byId("roster-list");
+    list.replaceChildren();
+    rows.forEach(row => list.append(element("li", [row.name, sideLabel(row.side), row.applicability].join(" · "))));
+    byId("reference-roster").hidden = rows.length === 0;
+    const applicable = rows.filter(row => row.applicable);
+    byId("comparison-table").hidden = applicable.length === 0;
+    byId("distance-note").hidden = !applicable.some(row => row.hasResult);
+    applicable.forEach(row => {
+      const tr = element("tr");
+      tr.append(element("td", row.name));
       const state = element("td");
-      state.append(element("span", row.applicability === "同側比較" ? (row.hasResult ? "距離已產生" : "證據不足") : row.applicability, "table-status"));
+      state.append(element("span", row.hasResult ? "距離已產生" : "證據不足", "table-status"));
       tr.append(state, element("td", row.distance, "numeric distance-value"),
-        element("td", row.applicable ? `${row.valid === null ? "—" : row.valid} / ${row.total === null ? "—" : row.total} 球` : "—", "numeric"));
+        element("td", `${row.valid ?? "—"} / ${row.total ?? "—"} 球`, "numeric"));
       const groupCell = element("td");
       if (row.applicable && GROUPS.some(([key]) => formatDistance(row.groups[key]) !== "—")) {
         const details = element("details", undefined, "group-details");
@@ -133,12 +168,15 @@
     const status = job.status;
     const running = status === "queued" || status === "running";
     const pill = byId("job-status");
-    pill.textContent = ({ queued: "等待處理", running: "處理中", completed: "處理完成", failed: "工作失敗" })[status] || "狀態未知";
+    const result = job.result;
+    const insufficient = status === "completed" && result?.pipeline_status === "insufficient_evidence";
+    pill.textContent = insufficient ? "證據不足" :
+      ({ queued: "等待處理", running: "處理中", completed: "處理完成", failed: "工作失敗" })[status] || "狀態未知";
     pill.className = `status-pill ${running ? "running" : status === "failed" ? "failed" : "completed"}`;
     byId("activity-track").className = `activity-track ${running ? "active" : status === "completed" ? "done" : ""}`;
+    byId("elapsed-status").hidden = job.from_saved_result === true;
     byId("elapsed-time").textContent = formatElapsed(job.elapsed_seconds);
     byId("stage-label").textContent = status === "queued" ? stageLabel("queued") : running ? stageLabel(job.stage) : status === "failed" ? "工作未完成" : "處理結果可供檢視";
-    const result = job.result;
     const messages = {
       initial_distances_prepared: "工程距離已產生。動作完整性尚未確認，產品排名保持關閉。",
       insufficient_evidence: "目前證據不足，尚無完整的比較結果。可觀看影片與可用的骨架證據。",
@@ -153,15 +191,28 @@
     renderReasons(inputOrJobFailed ? reasons.filter(reason => !["motion_completeness_unresolved", "reference_bank_not_released"].includes(reason)) : reasons);
     byId("retry-status").hidden = true;
     setLocked(running);
-    if (result) {
-      byId("query-side").textContent = knownSide(result.throwing_side) ? `本次影片：${sideLabel(result.throwing_side)}` : "投球側尚未判定";
-      byId("result-summary").textContent = result.numerical_coverage_status === "compared" ? "三位同側投手已有工程距離，以下依固定名單顯示。完整性仍未確認，結果尚未通過產品驗收。" : "以下保留六位參考投手的適用狀態與可用資料；缺少證據的距離保持空白。";
-      renderRows(result);
-      const evidence = result.evidence || {};
+    if (!running) {
+      const side = knownSide(result?.throwing_side);
+      byId("query-side").textContent = side ? `本次影片：${sideLabel(side)}` : "投球側尚未判定";
+      const rows = referenceRows(config?.roster, result?.pitchers, side);
+      const outcome = comparisonOutcome(status, result, rows, reasons);
+      byId("query-side").hidden = outcome.kind === "compared";
+      byId("result-outcome").textContent = outcome.heading;
+      byId("result-outcome").setAttribute("data-kind", outcome.kind);
+      byId("result-summary").textContent = outcome.detail;
+      renderRows(rows);
+      const evidence = result?.evidence || {};
       const sourceUrl = evidenceUrl(evidence.source_url), overlayUrl = evidenceUrl(evidence.overlay_url);
       if (sourceUrl) setVideo("source-video", "source-placeholder", sourceUrl);
       setVideo("overlay-video", "overlay-placeholder", overlayUrl);
-      if (!overlayUrl && !running) byId("overlay-placeholder-text").textContent = "這個工作目前沒有可觀看的 overlay";
+      byId("overlay-placeholder-text").textContent = "這個工作目前沒有可觀看的骨架影片";
+      byId("evidence-link").hidden = !sourceUrl && !overlayUrl && !previewUrl;
+      byId("result-panel").hidden = false;
+      if (waitingForResult) {
+        waitingForResult = false;
+        byId("result-title").focus({ preventScroll: true });
+        byId("result-panel").scrollIntoView({ block: "start" });
+      }
     }
     return running;
   }
@@ -174,10 +225,13 @@
   async function pollJob() {
     if (!activeJob) return;
     if (pollTimer) clearTimeout(pollTimer);
+    const jobId = activeJob;
     try {
-      const job = await jsonResponse(await fetch(`/api/jobs/${encodeURIComponent(activeJob)}`, { cache: "no-store" }));
+      const job = await jsonResponse(await fetch(`/api/jobs/${encodeURIComponent(jobId)}`, { cache: "no-store" }));
+      if (activeJob !== jobId) return;
       if (renderJob(job)) pollTimer = setTimeout(pollJob, 1000);
     } catch (error) {
+      if (activeJob !== jobId) return;
       byId("stage-label").textContent = "暫時無法取得工作狀態";
       byId("job-detail").textContent = "工作可能仍在執行。重新讀取狀態不會重新分析影片。";
       setError(error.message);
@@ -200,15 +254,19 @@
     byId("overlay-placeholder-text").textContent = "處理後顯示可用的骨架影片";
     byId("job-status").textContent = "等待處理";
     byId("job-status").className = "status-pill neutral";
+    byId("elapsed-status").hidden = false;
     byId("elapsed-time").textContent = "—";
     byId("stage-label").textContent = "影片已選擇，準備開始";
     byId("activity-track").className = "activity-track";
     byId("job-detail").textContent = "按「開始處理」後，系統會建立新的分析工作。";
     byId("retry-status").hidden = true;
     renderReasons([]);
+    clearResult(); setLocked(false);
+  }
+  function clearResult() {
+    byId("result-panel").hidden = true;
+    byId("reference-roster").open = false;
     byId("query-side").textContent = "投球側尚未判定";
-    byId("result-summary").textContent = "開始處理後，系統會自動判定投球側與可用比較資料。";
-    renderRows(null); setLocked(false);
   }
   async function loadSavedJobs() {
     const button = byId("load-saved-jobs"); button.disabled = true;
@@ -220,18 +278,20 @@
       jobs.filter(job => typeof job.job_id === "string" && job.job_id).forEach(job => {
         const name = job.display_name || job.filename || "已保存工作";
         const side = knownSide(job.result?.throwing_side);
-        const state = job.status === "running" || job.status === "queued" ? "處理中" : job.status === "failed" ? "未完成" : "已保存";
+        const state = job.status === "running" || job.status === "queued" ? "處理中" :
+          job.status === "failed" ? "未完成" : job.result?.pipeline_status === "insufficient_evidence" ? "證據不足" : "已保存";
         const option = element("option", side ? `${name} · ${sideLabel(side)} · ${state}` : `${name} · ${state}`);
         option.value = job.job_id; select.append(option);
       });
       byId("saved-job-picker").hidden = select.childElementCount === 0;
-      note.textContent = select.childElementCount ? "開啟已有結果，不會重新分析影片。" : "這次本機服務尚無已保存工作。";
+      note.textContent = select.childElementCount ? "" : "目前沒有已保存工作。";
+      note.hidden = select.childElementCount > 0;
     } catch (error) { note.textContent = error.message; }
     finally { button.disabled = false; }
   }
   function openSavedJob() {
     const id = byId("saved-job-select").value;
-    if (!id) return;
+    if (!id || byId("video-file").disabled) return;
     if (pollTimer) clearTimeout(pollTimer);
     activeJob = id; selectedFile = null;
     if (previewUrl) { URL.revokeObjectURL(previewUrl); previewUrl = null; }
@@ -240,6 +300,8 @@
     byId("file-detail").textContent = "固定後方視角 · 全身完整 · 正常速度";
     setVideo("source-video", "source-placeholder", null);
     setVideo("overlay-video", "overlay-placeholder", null);
+    clearResult();
+    waitingForResult = true;
     setError(""); setLocked(true); pollJob();
   }
   async function startJob(event) {
@@ -256,6 +318,7 @@
       }));
       activeJob = job.job_id;
       if (typeof activeJob !== "string" || !activeJob) throw new Error("本機服務沒有提供工作識別資料。");
+      waitingForResult = true;
       await pollJob();
     } catch (error) {
       setError(error.message); setLocked(false);
@@ -287,7 +350,7 @@
       const list = byId("config-limitations");
       (Array.isArray(config.limitations) ? config.limitations : []).filter(value => typeof value === "string").forEach(value => list.append(element("li", value)));
       list.hidden = list.childElementCount === 0;
-      renderRows(null); setLocked(false);
+      setLocked(false);
     } catch (error) {
       config = null;
       byId("reference-version").textContent = "參考版本無法讀取";
