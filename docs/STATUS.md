@@ -1,6 +1,6 @@
 # 進度摘要
 
-**11/15，DirectML 整片驗證已收到單球原片，待多人前景對照。** Logan Starnes 的影片通過技術檢查，共 352 格、1080p、固定約 29.97 fps，已保存本地副本及 31 格抽查圖。隔離入口已備妥，Radeon、DirectML 和重新核對的固定參考庫均通過前置檢查。整片推論 0 次。[到件檢查](g1_detector_directml_full_clip_plan_20261115.md#到件檢查) · [影片需求](video_requests/20261115_g1_directml_full_clip.md)
+**11/15，DirectML 整片試驗在 CPU 基線因可用 RAM 不足而停止。** 單球原片 352 格及多人前景對照 24 格均已核對並凍結。CPU 啟動時可用 1,075.76 MiB，105.015 秒後因降至 478.75 MiB 觸發 512 MiB 停止條件。CPU 人物偵測完成 114/352 格，姿態與 DirectML 呼叫均為 0。300 秒整片耗時與配對品質仍待實測。[整片試驗紀錄](PROJECT_PLAN.md#directml-整片試驗紀錄)
 
 **11/15，DirectML 人物偵測開發篩查通過。** CPU／DirectML 各跑 48 格，192 個合格框與兩支初始化結果通過一致性條件。每格請求平均 0.841／0.156 秒，Q06 規劃估算可省 246.162 秒。正式流程目前使用 CPU，整片方案待確認與到件。[配對結果](g1_detector_directml_plan_20261113.md#1115-配對結果) · [整片方案](g1_detector_directml_full_clip_plan_20261115.md)
 
