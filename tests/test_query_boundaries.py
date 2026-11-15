@@ -3,6 +3,7 @@ from copy import deepcopy
 from fractions import Fraction
 from contextlib import redirect_stdout
 from io import StringIO
+import json
 import math
 import unittest
 from pathlib import Path
@@ -119,6 +120,17 @@ class SavedBoundaryTests(unittest.TestCase):
         with (self.query_dir/'pose/native_keypoints.jsonl').open('a') as sink:sink.write('\n')
         with self.assertRaises(ValueError):
             write_query_boundary_assessment(self.root,self.query_dir,self.output)
+        self.assertFalse(self.output.exists())
+
+    def test_early_query_refusal_reports_missing_pose_and_original_reason(self):
+        source = self.query_dir / "job.json"
+        job = read_json(source)
+        job.update(status="insufficient_evidence", reason_codes=["ambiguous_foreground_subjects"])
+        job.pop("pose_ref")
+        job.pop("motion_ref")
+        source.write_text(json.dumps(job), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, r"pose and motion evidence.*ambiguous_foreground_subjects"):
+            write_query_boundary_assessment(self.root, self.query_dir, self.output)
         self.assertFalse(self.output.exists())
 
 

@@ -159,6 +159,12 @@ def write_query_boundary_assessment(root, query_dir, output):
             or query.get("human_overlay_review") is not None or query.get("reference_promotion") is not False
             or query.get("status") not in ("motion_prepared", "insufficient_evidence")):
         raise ValueError("A completed unreviewed native query is required")
+    if query.get("pose_ref") is None or query.get("motion_ref") is None:
+        reason_codes = query.get("reason_codes")
+        message = "Saved pose and motion evidence is required for boundary assessment."
+        if query["status"] == "insufficient_evidence" and isinstance(reason_codes, list) and reason_codes:
+            message += f" The automatic query stopped with {', '.join(map(str, reason_codes))}."
+        raise ValueError(message)
     refs = [reference(root,query_dir/"job.json"), query["pose_ref"], query["motion_ref"]]
     reader = BoundReader(root,refs)
     if reader.path(query["pose_ref"]) != query_dir/"pose/job.json" or reader.path(query["motion_ref"]) != query_dir/"motion.json":
