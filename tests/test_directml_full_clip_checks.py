@@ -5,9 +5,10 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from scripts.directml_full_clip_checks import (
-    GROUPS, _box_matches, _compare_detector, _compare_distances, _compare_pose_rows, _worker_inputs,
+    GROUPS, _box_matches, _compare_detector, _compare_distances, _compare_pose_rows, _worker_inputs, compare_results,
 )
 
 
@@ -116,6 +117,29 @@ class FullClipParityTests(unittest.TestCase):
         self.assertEqual([issue["reason"] for issue in report["issues"]],
                          ["distance_delta_exceeded", "reference_availability_changed_or_unexpected",
                           "value_availability_changed"])
+
+    def test_rejected_motion_reports_no_distance_and_retains_pose_evidence(self):
+        rejected = {"status": "insufficient_evidence", "reason_codes": ["multiple_activity_windows"]}
+        arm = {"prep": {"source_ref": {"sha256": "a" * 64}}, "technical": {"timebase": {}}, "outer": rejected}
+        module = "scripts.directml_full_clip_checks"
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            cpu = root / "analysis_results/cpu"
+            dml = root / "analysis_results/dml"
+            cpu.mkdir(parents=True)
+            dml.mkdir()
+            with (patch(f"{module}._load_preparation", return_value=arm),
+                  patch(f"{module}._compare_detector", return_value={"passed": True}),
+                  patch(f"{module}._load_pose", return_value=([], [], "rtmpose", {})),
+                  patch(f"{module}._compare_pose_rows", return_value={"passed": True}),
+                  patch(f"{module}._load_comparison") as load_comparison):
+                report = compare_results(root, cpu, dml, expected_frames=352)
+        load_comparison.assert_not_called()
+        self.assertTrue(report["pose"]["passed"])
+        self.assertFalse(report["passed"])
+        self.assertNotIn("error", report)
+        self.assertEqual(report["comparison"], {"passed": False, "status": "unavailable",
+                                                "arms": {"cpu": rejected, "directml": rejected}})
 
     def test_worker_check_reads_bounded_payloads_and_rejects_tampering(self):
         with tempfile.TemporaryDirectory() as temp:

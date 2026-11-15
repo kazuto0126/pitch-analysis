@@ -339,7 +339,16 @@ def compare_results(root, cpu_output, dml_output, *, expected_frames, expected_a
         result["pose"] = _compare_pose_rows(cpu_rows, dml_rows, cpu_inputs, dml_inputs)
         result["overlay"] = {"cpu_ref": cpu_overlay, "directml_ref": dml_overlay,
                              "verified_frames_per_arm": expected_frames, "visual_review_required": True}
-        result["comparison"] = _compare_distances(_load_comparison(root, cpu), _load_comparison(root, dml))
+        workflows = {"cpu": cpu["outer"], "directml": dml["outer"]}
+        if any(workflow["status"] != "initial_distances_prepared" for workflow in workflows.values()):
+            result["comparison"] = {
+                "passed": False,
+                "status": "unavailable",
+                "arms": {backend: {"status": workflow["status"], "reason_codes": workflow["reason_codes"]}
+                         for backend, workflow in workflows.items()},
+            }
+        else:
+            result["comparison"] = _compare_distances(_load_comparison(root, cpu), _load_comparison(root, dml))
     except (KeyError, TypeError, ValueError, OSError, ArithmeticError) as error:
         result["error"] = {"type": type(error).__name__, "message": str(error)}
         return result
