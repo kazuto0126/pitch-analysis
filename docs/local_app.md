@@ -46,8 +46,8 @@ Chrome 實測 Q02（306 格）與 Q04（275 格）的首格、相鄰格、第 10
 ```powershell
 .venv-analysis/Scripts/python.exe -B -c "from pitch_analysis.cli import main; main()" serve-local-app `
   --reference-release analysis_results/native_reference_releases/native-six-pitchers-v1-20261106/native_reference_release.json `
-  --reference-qualification analysis_results/g1_reference_qualification_20261113_01/qualification.json `
-  --reference-qualification-sha256 dda516211020b4a5140facdf6f80e66bb316a192f1e17e2b22aed7f41059287d `
+  --reference-qualification analysis_results/g1_reference_qualification_20261115_01/qualification.json `
+  --reference-qualification-sha256 b845f76521cea1c6e18971060262052f3851779a798508da0c0654ff5cd79f7a `
   --open-browser
 ```
 
