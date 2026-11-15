@@ -1,4 +1,5 @@
 """Exercise the isolated trial wiring without loading a model or requiring videos."""
+import argparse
 from pathlib import Path
 import tempfile
 import unittest
@@ -31,15 +32,21 @@ class DirectMLFullClipRunnerTests(unittest.TestCase):
             return fixture_receipt
 
         with (tempfile.TemporaryDirectory() as folder,
-                patch.object(trial, "OUT", Path(folder)),
                 patch.object(trial, "load_claim", return_value={"cases": {"single_pitch": {"snapshot": {}}}}),
                 patch.object(trial, "bound", return_value=Path(folder) / "input.mp4"),
                 patch.object(trial, "release_reader", return_value=object()),
                 patch.object(trial, "run_query_with_distances", side_effect=run),
                 patch.object(trial, "reference", return_value={"path": "job.json", "sha256": "a" * 64})):
-            result = trial.run_arm("directml", "single_pitch", "b" * 64)
+            result = trial.run_arm("directml", "single_pitch", "b" * 64, Path(folder))
             self.assertEqual(result["status"], fixture_receipt["status"])
             self.assertIs(trial.preparation._load_runtime, trial.ORIGINAL_LOAD_RUNTIME)
+
+    def test_second_trial_uses_a_separate_local_output(self):
+        output = trial.trial_output("g1_directml_full_clip_20261115_02")
+        self.assertEqual(output.parent, trial.OUT.parent)
+        self.assertNotEqual(output, trial.OUT)
+        with self.assertRaises(argparse.ArgumentTypeError):
+            trial.trial_output("../g1_directml_full_clip_20261115_02")
 
     def test_handshake_does_not_modify_the_reported_runtime(self):
         metadata = {"providers": ["DmlExecutionProvider", "CPUExecutionProvider"],

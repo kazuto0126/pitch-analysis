@@ -6,6 +6,7 @@ from datetime import datetime
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -87,7 +88,7 @@ def inspect_handoff():
     return {"sources": rows, "source_notes_present": (HANDOFF / "README.md").is_file()}
 
 
-def freeze(expected_shas):
+def freeze(expected_shas, output_dir=OUT):
     environment = check_environment()
     intake = inspect_handoff()
     rows = intake["sources"]
@@ -103,8 +104,8 @@ def freeze(expected_shas):
     prototype_hashes = {read_json(prototype / f"Q{i:02}/result.json")["input_ref"]["sha256"] for i in range(1, 13)}
     if set(actual) & (catalog_hashes | screen_hashes | prototype_hashes):
         raise ValueError("A reviewed MP4 is identical to reference, screening, or prototype evaluation material")
-    OUT.mkdir(exist_ok=False)
-    input_dir = OUT / "inputs"
+    output_dir.mkdir(exist_ok=False)
+    input_dir = output_dir / "inputs"
     input_dir.mkdir()
     for case in CASES:
         source = HANDOFF / f"{case}.mp4"
@@ -132,7 +133,7 @@ def freeze(expected_shas):
              "environment": environment, "cases": rows,
              "sources": [reference(ROOT, path) for path in files] + runtime["source_refs"],
              "max_detector_calls": 1320, "max_pose_calls": 840, "max_seconds": MAX_SECONDS}
-    write_json(OUT / "claim.json", claim)
+    write_json(output_dir / "claim.json", claim)
     return claim
 
 
@@ -169,8 +170,8 @@ def directml_factory(cpu_python, cpu_worker, model, **kwargs):
     return DirectMLTransport(DML_PYTHON, WORKER, model, **kwargs)
 
 
-def load_claim(digest):
-    path = OUT / "claim.json"
+def load_claim(digest, output_dir=OUT):
+    path = output_dir / "claim.json"
     ref = {"path": path.relative_to(ROOT).as_posix(), "sha256": digest}
     claim = read_json(bound(ref))
     if (claim.get("schema_version") != "g1-directml-full-clip-claim-v1"
@@ -186,10 +187,10 @@ def load_claim(digest):
     return claim
 
 
-def run_arm(backend, case, digest):
-    claim = load_claim(digest)
+def run_arm(backend, case, digest, output_dir=OUT):
+    claim = load_claim(digest, output_dir)
     sample = bound(claim["cases"][case]["snapshot"])
-    parent = OUT / backend / case
+    parent = output_dir / backend / case
     parent.mkdir(parents=True, exist_ok=False)
     start = monotonic()
     reuse = release_reader()
@@ -219,14 +220,14 @@ def run_arm(backend, case, digest):
     return report
 
 
-def execute(digest):
+def execute(digest, output_dir=OUT):
     from directml_full_clip_checks import compare_results
     from directml_full_clip_watchdog import run_monitored
 
-    claim = load_claim(digest)
+    claim = load_claim(digest, output_dir)
     if check_environment() != claim["environment"]:
         raise ValueError("The local DirectML environment differs from the frozen trial")
-    logs = OUT / "logs"
+    logs = output_dir / "logs"
     logs.mkdir(exist_ok=False)
     trials, checks = {}, {}
     deadline = monotonic() + MAX_SECONDS
@@ -234,11 +235,12 @@ def execute(digest):
         for backend in BACKENDS:
             label = f"{case}-{backend}"
             trials[label] = run_monitored(
-                [sys.executable, "-B", str(Path(__file__).resolve()), "arm", backend, case, digest],
+                [sys.executable, "-B", str(Path(__file__).resolve()), "--output-name", output_dir.name,
+                 "arm", backend, case, digest],
                 cwd=ROOT, log_path=logs / f"{label}.log", deadline=deadline)
             if trials[label]["stop_reason"] or trials[label]["exit_code"] != 0:
                 return {"status": "stopped", "at": label, "trials": trials, "comparisons": checks}
-        dirs = {backend: OUT / backend / case for backend in BACKENDS}
+        dirs = {backend: output_dir / backend / case for backend in BACKENDS}
         checks[case] = compare_results(ROOT, dirs["cpu"] / "pipeline", dirs["directml"] / "pipeline",
                                        expected_frames=claim["cases"][case]["frame_count"],
                                        expected_ambiguity=case == "ambiguous_foreground")
@@ -252,8 +254,19 @@ def execute(digest):
     return {"status": "awaiting_overlay_review", "trials": trials, "comparisons": checks}
 
 
+def trial_output(name):
+    if not re.fullmatch(r"g1_directml_full_clip_\d{8}_\d{2}", name):
+        raise argparse.ArgumentTypeError("Use g1_directml_full_clip_YYYYMMDD_NN")
+    path = OUT.parent / name
+    if path.resolve() != path:
+        raise argparse.ArgumentTypeError("Trial output may not redirect to another directory")
+    return path
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output-name", type=trial_output, default=OUT.name,
+                        help="local trial directory name under analysis_results")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("preflight", help="read-only environment and handoff inspection, no model calls")
     freeze_parser = commands.add_parser("freeze", help="copy explicitly reviewed inputs and pin the trial")
@@ -265,22 +278,23 @@ def main():
     for command in (run_parser, arm_parser):
         command.add_argument("claim_sha256")
     args = parser.parse_args()
+    out = args.output_name
     if args.command == "preflight":
         result = {"environment": check_environment(), "handoff": inspect_handoff()}
     elif args.command == "freeze":
-        result = {"claim": str(OUT / "claim.json"), "sha256": None}
-        freeze(args.sha256)
-        result["sha256"] = sha256(OUT / "claim.json")
+        freeze(args.sha256, out)
+        claim = out / "claim.json"
+        result = {"claim": str(claim), "sha256": sha256(claim)}
     elif args.command == "arm":
-        result = run_arm(args.backend, args.case, args.claim_sha256)
+        result = run_arm(args.backend, args.case, args.claim_sha256, out)
     else:
         try:
-            result = execute(args.claim_sha256)
+            result = execute(args.claim_sha256, out)
         except (OSError, RuntimeError, ValueError, KeyError) as error:
-            if not (OUT / "logs").is_dir() or (OUT / "result.json").exists():
+            if not (out / "logs").is_dir() or (out / "result.json").exists():
                 raise
             result = {"status": "failed", "error": str(error)}
-        write_json(OUT / "result.json", result)
+        write_json(out / "result.json", result)
     print(json.dumps(result, indent=2, ensure_ascii=False))
 
 
