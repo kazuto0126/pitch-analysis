@@ -1,0 +1,239 @@
+{
+  "schema_version": "local-engineering-demo-freeze-v1",
+  "date": "2026-11-15",
+  "scope": "approved_2026-12-15_cpu_engineering_prototype",
+  "implementation_commit": "4fbf44ff367e8df6335d6701cad2503fef741ca0",
+  "reference_version": "native-six-pitchers-v1-20261106",
+  "reference_release_ref": {
+    "path": "analysis_results/native_reference_releases/native-six-pitchers-v1-20261106/native_reference_release.json",
+    "sha256": "b54d78f843f5db26cbea4a037fd5fdf1da08601303962ac9a072d4ba6905134d"
+  },
+  "reference_closure_file_count": 442,
+  "reference_pitch_count": 30,
+  "cases": {
+    "Q02": {
+      "throwing_side": "LEFT",
+      "frame_count": 306,
+      "same_side_distance_pitchers": [
+        "blake_snell",
+        "clayton_kershaw",
+        "tarik_skubal"
+      ],
+      "groups_per_pitcher": 6,
+      "media_http_range_status": 206,
+      "required_paths": [
+        "analysis_results/prototype_independent_run_20261107_01/Q02/pipeline/distances/job.json",
+        "analysis_results/prototype_independent_run_20261107_01/Q02/pipeline/distances/comparison.json",
+        "analysis_results/prototype_independent_run_20261107_01/Q02/pipeline/query/job.json",
+        "analysis_results/prototype_independent_run_20261107_01/Q02/pipeline/query/preparation/job.json",
+        "analysis_results/prototype_independent_run_20261107_01/Q02/pipeline/query/pose/job.json",
+        "analysis_results/prototype_independent_run_20261107_01/Q02/pipeline/query/preparation/technical.json",
+        "analysis_results/prototype_independent_run_20261107_01/Q02/pipeline/query/pose/query_native_manifest.json",
+        "analysis_results/prototype_independent_run_20261107_01/Q02/pipeline/query/preparation/input.mp4",
+        "analysis_results/prototype_independent_run_20261107_01/Q02/pipeline/query/pose/overlay.mp4"
+      ],
+      "distance_job_path": "analysis_results/prototype_independent_run_20261107_01/Q02/pipeline/distances/job.json"
+    },
+    "Q04": {
+      "throwing_side": "RIGHT",
+      "frame_count": 275,
+      "same_side_distance_pitchers": [
+        "yoshinobu_yamamoto",
+        "shohei_ohtani",
+        "tyler_glasnow"
+      ],
+      "groups_per_pitcher": 6,
+      "media_http_range_status": 206,
+      "required_paths": [
+        "analysis_results/prototype_independent_run_20261107_01/Q04/pipeline/distances/job.json",
+        "analysis_results/prototype_independent_run_20261107_01/Q04/pipeline/distances/comparison.json",
+        "analysis_results/prototype_independent_run_20261107_01/Q04/pipeline/query/job.json",
+        "analysis_results/prototype_independent_run_20261107_01/Q04/pipeline/query/preparation/job.json",
+        "analysis_results/prototype_independent_run_20261107_01/Q04/pipeline/query/pose/job.json",
+        "analysis_results/prototype_independent_run_20261107_01/Q04/pipeline/query/preparation/technical.json",
+        "analysis_results/prototype_independent_run_20261107_01/Q04/pipeline/query/pose/query_native_manifest.json",
+        "analysis_results/prototype_independent_run_20261107_01/Q04/pipeline/query/preparation/input.mp4",
+        "analysis_results/prototype_independent_run_20261107_01/Q04/pipeline/query/pose/overlay.mp4"
+      ],
+      "distance_job_path": "analysis_results/prototype_independent_run_20261107_01/Q04/pipeline/distances/job.json"
+    },
+    "Q10": {
+      "frame_count": 285,
+      "reason_codes": [
+        "ambiguous_foreground_subjects"
+      ],
+      "pose_calls": 0,
+      "anchor": "Q10",
+      "required_paths": [
+        "analysis_results/prototype_independent_run_20261107_01/Q10/pipeline/job.json",
+        "analysis_results/prototype_independent_run_20261107_01/Q10/pipeline/query/job.json",
+        "analysis_results/prototype_independent_run_20261107_01/Q10/pipeline/query/preparation/job.json",
+        "analysis_results/prototype_independent_run_20261107_01/Q10/pipeline/query/preparation/input.mp4",
+        "analysis_results/prototype_independent_20261107_01/overlay_review/index.html",
+        "analysis_results/prototype_independent_20261107_01/broadcast_review/Q10.mp4",
+        "analysis_results/prototype_independent_20261107_01/overlay_review/Q10_samples.jpg"
+      ],
+      "fps_fraction": "60000/1001"
+    }
+  },
+  "required_refs": [
+    {
+      "path": "analysis_results/native_reference_releases/native-six-pitchers-v1-20261106/native_reference_release.json",
+      "sha256": "b54d78f843f5db26cbea4a037fd5fdf1da08601303962ac9a072d4ba6905134d"
+    },
+    {
+      "path": "analysis_results/prototype_independent_run_20261107_01/evaluation_summary.json",
+      "sha256": "1a4f7f83d39fbdc38654dc3778dfae3e6d1a33e71f7f97139a3ab500633bb7bc"
+    },
+    {
+      "path": "analysis_results/prototype_independent_20261107_01/freeze.json",
+      "sha256": "8f459800a2f773454db028b856159e48ad1dfcb44c2ab867c7776c7bd46a6893"
+    },
+    {
+      "path": "scripts/start_local_app.cmd",
+      "sha256": "39b658a6c6ee3c39f19f576364ca544e83009669e5860e4827792a58d2fe94fe"
+    },
+    {
+      "path": "src/pitch_analysis/cli.py",
+      "sha256": "a00b9c5352431bbcdf8a570c794151db7ce7aa9aec6433c8cfdcb25b29af9c58"
+    },
+    {
+      "path": "src/pitch_analysis/local_app/__init__.py",
+      "sha256": "2b54b1b8123477b7e968c51f1c4102d7a4bac29f1a77f503a6bfb0b8fee99a9d"
+    },
+    {
+      "path": "src/pitch_analysis/local_app/app.js",
+      "sha256": "50fc99c73262503a7955de510c1b475450153ab4810b7a1d524465b50f743aab"
+    },
+    {
+      "path": "src/pitch_analysis/local_app/index.html",
+      "sha256": "f1c40dbf513ad1d1d1725b1251bbe0c9d8b3a8e0a4e8f1ccc1cc03292fb6c981"
+    },
+    {
+      "path": "src/pitch_analysis/local_app/server.py",
+      "sha256": "dbb6e5c7693b84e7b1f4ea548698188a6237fcb62f86100dcb6ae7fa99af2f63"
+    },
+    {
+      "path": "src/pitch_analysis/local_app/style.css",
+      "sha256": "8d757d45c887a78ab874db5a24094f43c92312f18234052c3989227b7da082f0"
+    },
+    {
+      "path": "src/pitch_analysis/local_app/sync-playback.js",
+      "sha256": "72172a4e9cd4713cf8eff9e98e6ab05a7e9d7428e544f114a2d9f81ceac6e7ed"
+    },
+    {
+      "path": "analysis_results/prototype_independent_run_20261107_01/Q02/pipeline/distances/job.json",
+      "sha256": "99cfdb5daaf6e26eca16c8c7487b86c0097fb70381ffcef6106f1262ca7856e5"
+    },
+    {
+      "path": "analysis_results/prototype_independent_run_20261107_01/Q02/pipeline/distances/comparison.json",
+      "sha256": "79905c8f3ffa65b680caf76c666053238269e84bb9ee8fcc3d01a28ef0111f02"
+    },
+    {
+      "path": "analysis_results/prototype_independent_run_20261107_01/Q02/pipeline/query/job.json",
+      "sha256": "4f0aedd6a8a08d9ae218c8ba112ad1388baae2d88d515347ea863aa8260ac53e"
+    },
+    {
+      "path": "analysis_results/prototype_independent_run_20261107_01/Q02/pipeline/query/preparation/job.json",
+      "sha256": "974cceb1094057e5d9e78486f238f7840c17451da8e1fefc0ffbe64d1a4e26d1"
+    },
+    {
+      "path": "analysis_results/prototype_independent_run_20261107_01/Q02/pipeline/query/pose/job.json",
+      "sha256": "28414df6699eb24e0ca3ed84537bc485db261dc78a3c27b640647aaf7df2c81e"
+    },
+    {
+      "path": "analysis_results/prototype_independent_run_20261107_01/Q02/pipeline/query/preparation/technical.json",
+      "sha256": "f26b5e634fe3262223c59616817fac7732b7e37b1e8bb630c0ee339835dadcb7"
+    },
+    {
+      "path": "analysis_results/prototype_independent_run_20261107_01/Q02/pipeline/query/pose/query_native_manifest.json",
+      "sha256": "a4f8e71fa3829451a7d4fadf218da6f06f2199f4e01d86b6dabf15108a5200e9"
+    },
+    {
+      "path": "analysis_results/prototype_independent_run_20261107_01/Q02/pipeline/query/preparation/input.mp4",
+      "sha256": "8139d98995e2c381b5356e2dabea4407f67d13138c53b7c94c7701e7ea71c9de"
+    },
+    {
+      "path": "analysis_results/prototype_independent_run_20261107_01/Q02/pipeline/query/pose/overlay.mp4",
+      "sha256": "2ac37276f456f36f94e9b176f2b84125e8cc7def44f4abfc93205569ffb4a1e2"
+    },
+    {
+      "path": "analysis_results/prototype_independent_run_20261107_01/Q04/pipeline/distances/job.json",
+      "sha256": "04a5fd97dd35cbef5de4925a44e9d7ce027cc2be5395fba91ada6cd71e90beaa"
+    },
+    {
+      "path": "analysis_results/prototype_independent_run_20261107_01/Q04/pipeline/distances/comparison.json",
+      "sha256": "071d8fbe68611040c4e37a08d02ff3bbbe4a88d6245a8146cfc94b799bffbba1"
+    },
+    {
+      "path": "analysis_results/prototype_independent_run_20261107_01/Q04/pipeline/query/job.json",
+      "sha256": "e53cda9aa66ef1cbae65f661fd0f04703cb2809737ded1c217e2197a5c761d2d"
+    },
+    {
+      "path": "analysis_results/prototype_independent_run_20261107_01/Q04/pipeline/query/preparation/job.json",
+      "sha256": "f5a8e1526014a4f039026359aab2360df0f67d6f8d9ad16a2811cae9978fed15"
+    },
+    {
+      "path": "analysis_results/prototype_independent_run_20261107_01/Q04/pipeline/query/pose/job.json",
+      "sha256": "0bd0dfc4777aa52be67e2cfab451fab3ba15a4f1a5b8e38e9dd23461811b023a"
+    },
+    {
+      "path": "analysis_results/prototype_independent_run_20261107_01/Q04/pipeline/query/preparation/technical.json",
+      "sha256": "bc7fd019bd63429ce68bcfd3339181af69a8845ee3267a5975eb74f6db4e6073"
+    },
+    {
+      "path": "analysis_results/prototype_independent_run_20261107_01/Q04/pipeline/query/pose/query_native_manifest.json",
+      "sha256": "933297dad353b222698420894d793bca3a4f68bf52bbfa4149e03bdfe1903547"
+    },
+    {
+      "path": "analysis_results/prototype_independent_run_20261107_01/Q04/pipeline/query/preparation/input.mp4",
+      "sha256": "adc0d3572e065d314e7887e5769e517e2091d7af7fb2f1ecde570181c302e4a2"
+    },
+    {
+      "path": "analysis_results/prototype_independent_run_20261107_01/Q04/pipeline/query/pose/overlay.mp4",
+      "sha256": "6873cda755ef1402e82a620c4fb8178bdf01a8f249814202519175ee6df0c02c"
+    },
+    {
+      "path": "analysis_results/prototype_independent_run_20261107_01/Q10/pipeline/job.json",
+      "sha256": "c5694c49d62bf93ef09b5974d13d5daff93c7966a7c81dc525129e87990a9cef"
+    },
+    {
+      "path": "analysis_results/prototype_independent_run_20261107_01/Q10/pipeline/query/job.json",
+      "sha256": "7e744068ea4cea118a2439b8b0fc6c7b7c0b7d6b66d780d4b10f86bae7044138"
+    },
+    {
+      "path": "analysis_results/prototype_independent_run_20261107_01/Q10/pipeline/query/preparation/job.json",
+      "sha256": "838aadd39efd7407f938e33087fd95e9c99ad2311448c639d61b0914c3bbe702"
+    },
+    {
+      "path": "analysis_results/prototype_independent_run_20261107_01/Q10/pipeline/query/preparation/input.mp4",
+      "sha256": "f51956a894330636fb293074ff61a753cf63ff39d24c39909bbde10c4e69aa16"
+    },
+    {
+      "path": "analysis_results/prototype_independent_20261107_01/overlay_review/index.html",
+      "sha256": "ee488684bdd488e538238951bb86cc16bb618bbc6aecf945e1e35cd1fb134ea7"
+    },
+    {
+      "path": "analysis_results/prototype_independent_20261107_01/broadcast_review/Q10.mp4",
+      "sha256": "f51956a894330636fb293074ff61a753cf63ff39d24c39909bbde10c4e69aa16"
+    },
+    {
+      "path": "analysis_results/prototype_independent_20261107_01/overlay_review/Q10_samples.jpg",
+      "sha256": "fa256b597288fe7d951e51c44e39703f89562ac78035c99025a54d196704c55a"
+    }
+  ],
+  "prototype_summary_ref": {
+    "path": "analysis_results/prototype_independent_run_20261107_01/evaluation_summary.json",
+    "sha256": "1a4f7f83d39fbdc38654dc3778dfae3e6d1a33e71f7f97139a3ab500633bb7bc"
+  },
+  "verification": {
+    "recovery_from_empty_demo_store": true,
+    "saved_workspace_jobs_unchanged": 7,
+    "media_range_requests_passed": 4,
+    "model_calls": 0,
+    "q10_page_video_decoded_frames": 285,
+    "direct_files_verified": 36
+  },
+  "formal_g5_started": false,
+  "product_ranking_available": false
+}

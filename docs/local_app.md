@@ -83,6 +83,33 @@ Chrome 實測 Q02（306 格）與 Q04（275 格）的首格、相鄰格、第 10
 
 全批 12 支原片有 9 支完成工程比較。8 支錯誤片都停止比較，其中 7 支符合預期拒絕原因。左右投盲評都未達原定門檻。新 MP4 走完整自動流程，耗時與品質須以獨立冷跑評估。[全部 20 案與原型限制](prototype_independent_evaluation.md#原型結果)
 
+### 展示前核對檔案
+
+11/15 已固定展示使用的程式版本 `4fbf44f`，並核對展示檔與參考庫來源。從空的展示工作紀錄恢復 Q02／Q04 時，兩案均顯示同側三人與六組分項，四個影片端點均通過 HTTP 範圍請求。Q10 的展示影片完整解碼 285 格，拒絕原因與保存結果一致。現有七筆介面紀錄的 SHA-256 均相同，新增推論 0 次。[凍結清單](dataset_selections/engineering_demo_freeze_20261115.json)
+
+在專案根目錄執行以下檢查。若缺少檔案或雜湊不同，先按清單把原檔還原到原本的相對路徑，再用上方 `--saved-result` 指令恢復缺少的介面紀錄。`analysis_results/` 需要本機資料副本，Git checkout 只會取得程式和清單。
+
+```powershell
+@'
+from pathlib import Path
+from pitch_analysis.native_pose_io import BoundReader, read_json
+
+root = Path.cwd()
+manifest = read_json(root / 'docs/dataset_selections/engineering_demo_freeze_20261115.json')
+direct = manifest['required_refs']
+reader = BoundReader(root, direct)
+catalog = reader.json(manifest['reference_release_ref'])
+refs = [*direct, *catalog['closure_refs']]
+reader = BoundReader(root, refs)
+for ref in refs:
+    try:
+        reader.path(ref)
+    except (OSError, ValueError) as error:
+        raise SystemExit(f"{ref['path']} | {error}") from error
+print(f'OK | {len(direct)} demo files | {len(catalog["closure_refs"])} catalog references')
+'@ | .venv-analysis/Scripts/python.exe -B -
+```
+
 ## 11/6 介面驗證紀錄
 
 已用保存的左右投結果實際檢查同側分組、六組分項及原片／overlay播放；另以無效 MP4 確認失敗原因，模型呼叫為0。預覽使用的小型 H.264 測試片只用於介面檢查，不是投手資料或驗收樣本。
