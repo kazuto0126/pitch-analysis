@@ -1,0 +1,88 @@
+{
+  "schema_version": "g1-boundary-review-worklist-v1",
+  "scope": "existing_controlled_development_clips_only",
+  "intake_ref": {
+    "path": "analysis_results/g1_controlled_capture_intake_20261112_01/intake.json",
+    "sha256": "2e245102c1b2e64c89423e60b32ea253500db23a1766145ef37577e2c3fb092c"
+  },
+  "comparison_baseline_counts": {
+    "labelled_g1_development": 9,
+    "six_pitcher_reference": 30,
+    "engineering_prototype": 20
+  },
+  "items": [
+    {
+      "case": "left_001",
+      "pitcher": "Blake Edling",
+      "side": "LEFT",
+      "source_id": "rh6-l4q93ug",
+      "source_frames_inclusive": [
+        2592,
+        2795
+      ],
+      "frame_count": 204,
+      "fps_fraction": "30000/1001",
+      "video_ref": {
+        "path": "analysis_results/g1_controlled_capture_baseline_20261112_01/left_001/preparation/input.mp4",
+        "sha256": "c92c3c19a1d9982b7b3fe452960e2fc2050e91642e62e6988b7dd200818397c0"
+      },
+      "native_keypoints_ref": {
+        "path": "analysis_results/g1_controlled_capture_baseline_20261112_01/left_001/pose/native_keypoints.jsonl",
+        "sha256": "d8d72cdb23701c669a21ace5f27edb59178b37eb6ff349ffbce7fa11fbfde707"
+      },
+      "preview_refs": [
+        {
+          "path": "analysis_results/g1_controlled_capture_intake_20261112_01/left_001_1.jpg",
+          "sha256": "f16a988de612495f63a44dfd0e0807c411d6e67d459a0e5e7913f15248fc15c1"
+        },
+        {
+          "path": "analysis_results/g1_controlled_capture_intake_20261112_01/left_001_2.jpg",
+          "sha256": "c2ed4c1c61d3605cd1e1e26ab0cd2d02f4fc3e40921dc23c8d440dfbd4eaf1c7"
+        }
+      ],
+      "review_status": "pending_human_review",
+      "events": {
+        "preparation_start": null,
+        "follow_through_end": null
+      }
+    },
+    {
+      "case": "right_001",
+      "pitcher": "Matt Cook",
+      "side": "RIGHT",
+      "source_id": "-DPUeHtRb2M",
+      "source_frames_inclusive": [
+        0,
+        250
+      ],
+      "frame_count": 251,
+      "fps_fraction": "29/1",
+      "video_ref": {
+        "path": "analysis_results/g1_controlled_capture_baseline_20261112_01/right_001/preparation/input.mp4",
+        "sha256": "848287a454b09eeddfa6b50c622d214231d6254a67e689297ec38041e27a7b75"
+      },
+      "native_keypoints_ref": {
+        "path": "analysis_results/g1_controlled_capture_baseline_20261112_01/right_001/pose/native_keypoints.jsonl",
+        "sha256": "3602729665634e718bb23414e4d5a0b76fd99da9ad1ec1d838f080540e93cca8"
+      },
+      "preview_refs": [
+        {
+          "path": "analysis_results/g1_controlled_capture_intake_20261112_01/right_001_1.jpg",
+          "sha256": "f354d2d5f1a41ad991730196b12b8a7914b329d671b63925d7bd1c4ed30292e0"
+        },
+        {
+          "path": "analysis_results/g1_controlled_capture_intake_20261112_01/right_001_2.jpg",
+          "sha256": "9b9583c170ec0e3e154c77d2c93b88f06b2a36033f8375fcfa487095c3aa9b6c"
+        }
+      ],
+      "review_status": "pending_human_review",
+      "events": {
+        "preparation_start": null,
+        "follow_through_end": null
+      }
+    }
+  ],
+  "added_ground_truth_count": 0,
+  "model_calls": 0,
+  "formal_g5_started": false
+}
