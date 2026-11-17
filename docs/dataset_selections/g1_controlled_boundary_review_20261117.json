@@ -10,6 +10,13 @@
     "six_pitcher_reference": 30,
     "engineering_prototype": 20
   },
+  "review_provenance": {
+    "reviewer": "HSU",
+    "review_date_local": "2026-11-17",
+    "method": "manual_video_review",
+    "frame_index_base": 0,
+    "response": "29和103，106和206"
+  },
   "items": [
     {
       "case": "left_001",
@@ -40,10 +47,20 @@
           "sha256": "c2ed4c1c61d3605cd1e1e26ab0cd2d02f4fc3e40921dc23c8d440dfbd4eaf1c7"
         }
       ],
-      "review_status": "pending_human_review",
+      "review_status": "human_reviewed",
       "events": {
-        "preparation_start": null,
-        "follow_through_end": null
+        "preparation_start": {
+          "status": "annotated",
+          "frame_index": 29,
+          "confidence": null,
+          "note": "HSU 確認第 29 格啟動。"
+        },
+        "follow_through_end": {
+          "status": "annotated",
+          "frame_index": 103,
+          "confidence": null,
+          "note": "HSU 確認第 103 格收尾。"
+        }
       }
     },
     {
@@ -75,14 +92,24 @@
           "sha256": "9b9583c170ec0e3e154c77d2c93b88f06b2a36033f8375fcfa487095c3aa9b6c"
         }
       ],
-      "review_status": "pending_human_review",
+      "review_status": "human_reviewed",
       "events": {
-        "preparation_start": null,
-        "follow_through_end": null
+        "preparation_start": {
+          "status": "annotated",
+          "frame_index": 106,
+          "confidence": null,
+          "note": "HSU 確認第 106 格啟動。"
+        },
+        "follow_through_end": {
+          "status": "annotated",
+          "frame_index": 206,
+          "confidence": null,
+          "note": "HSU 確認第 206 格收尾。"
+        }
       }
     }
   ],
-  "added_ground_truth_count": 0,
+  "added_ground_truth_count": 4,
   "model_calls": 0,
   "formal_g5_started": false
 }
