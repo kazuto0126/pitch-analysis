@@ -17,6 +17,20 @@
     "frame_index_base": 0,
     "response": "29和103，106和206"
   },
+  "development_control_policy": {
+    "scope": "held_out_development_only",
+    "source_frame_index_base": 0,
+    "end_inclusive": true,
+    "cut_offset_seconds_fraction": "1/2",
+    "cut_offset_rounding": "ceil_to_source_frames",
+    "cut_rules": {
+      "complete": "full_source_frame_span",
+      "head_cut": "start_at_preparation_start_plus_offset",
+      "tail_cut": "end_at_follow_through_end_minus_offset"
+    },
+    "group_by": "source_id",
+    "event_labels_used_for": "control_construction_and_scoring_only"
+  },
   "items": [
     {
       "case": "left_001",
@@ -48,6 +62,11 @@
         }
       ],
       "review_status": "human_reviewed",
+      "development_views": {
+        "complete": [0, 203],
+        "head_cut": [44, 203],
+        "tail_cut": [0, 88]
+      },
       "events": {
         "preparation_start": {
           "status": "annotated",
@@ -93,6 +112,11 @@
         }
       ],
       "review_status": "human_reviewed",
+      "development_views": {
+        "complete": [0, 250],
+        "head_cut": [121, 250],
+        "tail_cut": [0, 191]
+      },
       "events": {
         "preparation_start": {
           "status": "annotated",
