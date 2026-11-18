@@ -79,14 +79,14 @@ Chrome 實測 Q02（306 格）與 Q04（275 格）的首格、相鄰格、第 10
 
 ## 12/15 工程原型展示
 
-1. 雙擊 [`scripts/start_local_app.cmd`](../scripts/start_local_app.cmd)，再按首頁的「查看已保存工作」。
-2. 依序選 `Q02 · 左投 · 已保存` 與 `Q04 · 右投 · 已保存`，按「開啟結果」。兩球均可直接回看，無須按「開始處理」。
+1. 執行 [本機啟動指令](#重啟服務後重用固定參考庫)，再按首頁的「查看已保存工作」。
+2. 依序選 `Q02 · 左投 · 已保存` 與 `Q04 · 右投 · 已保存`，按「開啟結果」。查看工程距離與分項後，按「同步動作對照」拖曳至中段，再示範慢放和逐組查看。
 3. 開啟 [Q10 原片覆核](../analysis_results/prototype_independent_20261107_01/overlay_review/index.html#Q10)，展示「前景人物不唯一」的案例。最後說明全批驗證數字與限制。
 
 | 展示案例 | 核對項目 |
 |---|---|
-| Q02 左投 | 田嶋大樹牛棚原片與骨架，三位左投的工程距離及六組分項 |
-| Q04 右投 | `P-CL01` 牛棚原片與骨架，三位右投的工程距離及六組分項 |
+| Q02 左投 | 田嶋大樹牛棚原片與骨架、三位左投的工程距離及六組分項。同步對照 Tarik Skubal，共 202 組 |
+| Q04 右投 | `P-CL01` 牛棚原片與骨架、三位右投的工程距離及六組分項。同步對照 Tyler Glasnow，共 180 組 |
 | Q10 拒絕比較 | [Q10 原片覆核](../analysis_results/prototype_independent_20261107_01/overlay_review/index.html#Q10)及「前景人物不唯一」的理由 |
 
 若兩筆保存工作都缺，但固定庫與冷跑輸出仍在，從專案根目錄執行下列指令一次。若只有一筆缺失，只保留該筆的 `--saved-result`。每個 `--saved-result` 都會建立一筆介面工作紀錄。
@@ -109,7 +109,7 @@ Chrome 實測 Q02（306 格）與 Q04（275 格）的首格、相鄰格、第 10
 
 ### 展示前核對檔案
 
-11/15 已固定展示使用的程式版本 `4fbf44f`，並核對展示檔與參考庫來源。從空的展示工作紀錄恢復 Q02／Q04 時，兩案均顯示同側三人與六組分項，四個影片端點均通過 HTTP 範圍請求。Q10 的展示影片完整解碼 285 格，拒絕原因與保存結果一致。現有七筆介面紀錄的 SHA-256 均相同，新增推論 0 次。[凍結清單](dataset_selections/engineering_demo_freeze_20261115.json)
+11/18 以 `f763e61` 固定展示版本，核對 42 筆展示檔案引用與 442 筆參考庫引用。使用空白工作資料夾復原 Q02／Q04，兩案的原片、骨架與參考片共六個媒體端點均回傳 HTTP 206。Q10 的展示影片完整解碼 285 格，保存結果為「前景人物不唯一」。七筆既有介面紀錄的 SHA-256 一致，新增推論 0 次。[最新版凍結清單](dataset_selections/engineering_demo_freeze_20261118.json) · [11/15 歷史清單](dataset_selections/engineering_demo_freeze_20261115.json)
 
 在專案根目錄執行以下檢查。若缺少檔案或雜湊不同，先按清單把原檔還原到原本的相對路徑，再用上方 `--saved-result` 指令恢復缺少的介面紀錄。`analysis_results/` 需要本機資料副本，Git checkout 只會取得程式和清單。
 
@@ -119,7 +119,7 @@ from pathlib import Path
 from pitch_analysis.native_pose_io import BoundReader, read_json
 
 root = Path.cwd()
-manifest = read_json(root / 'docs/dataset_selections/engineering_demo_freeze_20261115.json')
+manifest = read_json(root / 'docs/dataset_selections/engineering_demo_freeze_20261118.json')
 direct = manifest['required_refs']
 reader = BoundReader(root, direct)
 catalog = reader.json(manifest['reference_release_ref'])
