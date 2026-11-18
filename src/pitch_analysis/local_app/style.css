@@ -42,3 +42,13 @@
 #sync-seek:disabled{cursor:default}
 .sync-status{margin:0 0 16px;color:#53675a;font-size:13px;line-height:1.6}
 @media(max-width:720px){.sync-controls{grid-template-columns:1fr;gap:8px;padding:11px}.sync-buttons{gap:5px}.sync-buttons button{padding-inline:9px}}
+.result-links{display:flex;flex-wrap:wrap;gap:0 18px}
+.aligned-comparison{margin-bottom:22px;scroll-margin-top:16px}
+.aligned-comparison .result-summary{margin-bottom:0}
+.aligned-comparison .video-label{flex-wrap:wrap;gap:5px 10px}
+.aligned-comparison .video-label h3{font-size:14px}
+.aligned-comparison .video-label>span,.aligned-step{font-variant-numeric:tabular-nums}
+.aligned-controls{margin-top:16px;margin-bottom:7px}
+#aligned-seek{display:block;width:100%;height:24px;margin:2px 0 0;accent-color:var(--green)}
+.aligned-comparison .sync-status{margin-bottom:0}
+@media(max-width:720px){.aligned-comparison .section-heading{display:block}.aligned-comparison .section-heading>p{max-width:none;margin-top:7px}}

@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="/style.css">
   <script src="/native-motion-viewer.js" defer></script>
   <script src="/sync-playback.js" defer></script>
+  <script src="/aligned-comparison.js" defer></script>
   <script src="/app.js" defer></script>
 </head>
 <body>
@@ -56,13 +57,45 @@
         <div class="section-heading"><h2 id="result-title" tabindex="-1">比較結果</h2><span id="query-side" class="side-badge">投球側尚未判定</span></div>
         <p id="result-outcome" class="result-outcome" aria-live="polite"></p>
         <p id="result-summary" class="result-summary"></p>
-        <a id="evidence-link" class="evidence-link" href="#evidence-title" hidden>查看影片證據 ↓</a>
+        <div class="result-links">
+          <a id="aligned-link" class="evidence-link" href="#aligned-title" hidden>同步動作對照 ↓</a>
+          <a id="evidence-link" class="evidence-link" href="#evidence-title" hidden>查看影片證據 ↓</a>
+        </div>
         <div id="comparison-table" class="table-scroll" hidden><table><caption class="visually-hidden">同側投手，依固定名單排列</caption><thead><tr><th scope="col">參考投手</th><th scope="col">比較狀態</th><th scope="col" class="numeric">工程距離</th><th scope="col" class="numeric">有效參考</th><th scope="col">動作分項</th></tr></thead><tbody id="reference-rows"></tbody></table></div>
         <p id="distance-note" class="table-note" hidden>數字越小，代表此方法量到的二維動作差異越小。投手依固定名單順序顯示。</p>
         <details id="reference-roster" class="reference-roster" hidden>
           <summary>查看完整六人名單</summary>
           <ul id="roster-list"></ul>
         </details>
+      </section>
+
+      <section id="aligned-comparison" class="panel aligned-comparison" aria-labelledby="aligned-title" hidden>
+        <div class="section-heading">
+          <div><h2 id="aligned-title">同步動作對照</h2><p class="result-summary" id="aligned-selection"></p></div>
+          <p>依動作影格對齊，兩支影片各自保留原始格號。</p>
+        </div>
+        <div class="video-grid">
+          <article class="video-card">
+            <div class="video-label"><h3>上傳影片</h3><span id="aligned-query-frame"></span></div>
+            <div class="video-stage"><video id="aligned-query" muted playsinline preload="metadata" aria-label="上傳影片動作對照"></video></div>
+          </article>
+          <article class="video-card">
+            <div class="video-label"><h3 id="aligned-pitcher"></h3><span id="aligned-reference-frame"></span></div>
+            <div class="video-stage"><video id="aligned-reference" muted playsinline preload="metadata" aria-label="參考投手動作對照"></video></div>
+          </article>
+        </div>
+        <div class="sync-controls aligned-controls" role="group" aria-label="同步動作對照控制">
+          <div class="sync-buttons">
+            <button id="aligned-play" class="sync-play" type="button" disabled>同步慢放</button>
+            <button id="aligned-prev" type="button" disabled>上一組</button>
+            <button id="aligned-next" type="button" disabled>下一組</button>
+          </div>
+          <div class="sync-timeline">
+            <div class="sync-timeline-label"><label for="aligned-seek">動作對齊進度</label><span id="aligned-step"></span></div>
+            <input id="aligned-seek" type="range" min="0" max="0" step="1" value="0" disabled>
+          </div>
+        </div>
+        <p id="aligned-status" class="sync-status" role="status"></p>
       </section>
 
       <section class="panel status-panel" aria-labelledby="status-title">

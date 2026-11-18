@@ -112,7 +112,7 @@
   const byId = id => document.getElementById(id);
   let config = null, selectedFile = null, previewUrl = null, activeJob = null, pollTimer = null;
   let waitingForResult = false;
-  let sync = null;
+  let sync = null, alignedComparison = null;
 
   function element(tag, text, className) {
     const node = document.createElement(tag);
@@ -218,6 +218,7 @@
       byId("result-outcome").setAttribute("data-kind", outcome.kind);
       byId("result-summary").textContent = outcome.detail;
       renderRows(rows);
+      alignedComparison?.connect(outcome.kind === "compared" ? result.aligned_comparison : null, job.job_id);
       const evidence = result?.evidence || {};
       const sourceUrl = evidenceUrl(evidence.source_url), overlayUrl = evidenceUrl(evidence.overlay_url);
       sync?.connect(null);
@@ -284,6 +285,7 @@
   }
   function clearResult() {
     sync?.connect(null);
+    alignedComparison?.connect(null);
     byId("result-panel").hidden = true;
     byId("reference-roster").open = false;
     byId("query-side").textContent = "投球側尚未判定";
@@ -352,6 +354,13 @@
       controls: byId("sync-controls"), play: byId("sync-play"), prev: byId("sync-prev"),
       next: byId("sync-next"), seek: byId("sync-seek"), frame: byId("sync-frame"), status: byId("sync-status"),
       independent: byId("sync-independent"), source: byId("source-video"), overlay: byId("overlay-video")
+    });
+    alignedComparison = global.PitchAlignedComparison?.mount({
+      panel: byId("aligned-comparison"), link: byId("aligned-link"), selection: byId("aligned-selection"),
+      pitcher: byId("aligned-pitcher"), queryFrame: byId("aligned-query-frame"), referenceFrame: byId("aligned-reference-frame"),
+      query: byId("aligned-query"), reference: byId("aligned-reference"), seek: byId("aligned-seek"),
+      step: byId("aligned-step"), play: byId("aligned-play"), prev: byId("aligned-prev"),
+      next: byId("aligned-next"), status: byId("aligned-status")
     });
     byId("upload-form").addEventListener("submit", startJob);
     byId("video-file").addEventListener("change", event => chooseFile(event.target.files[0]));

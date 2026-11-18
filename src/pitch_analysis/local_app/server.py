@@ -22,11 +22,13 @@ from ..analysis.pinned_reference_reuse import PinnedReferenceReuse
 from ..native_pose_io import BoundReader, read_json, reference, write_json
 from ..query.comparison import run_query_with_distances
 from ..query.preparation import _snapshot
+from .comparison_evidence import closest_alignment, reference_timeline
 
 
 _ID = re.compile(r"[a-f0-9]{32}\Z")
 _ASSETS = {"/": ("index.html", "text/html; charset=utf-8"),
            "/app.js": ("app.js", "text/javascript; charset=utf-8"),
+           "/aligned-comparison.js": ("aligned-comparison.js", "text/javascript; charset=utf-8"),
            "/sync-playback.js": ("sync-playback.js", "text/javascript; charset=utf-8"),
            "/native-motion-viewer.js": ("../review_assets/native_motion_viewer.js", "text/javascript; charset=utf-8"),
            "/style.css": ("style.css", "text/css; charset=utf-8")}
@@ -98,6 +100,8 @@ class JobManager:
         reader = BoundReader(self.root, [self.release_ref, *release["closure_refs"]])
         for ref in [self.release_ref, *release["closure_refs"]]:
             reader.path(ref)
+        self.reference_catalog = release
+        self.reference_timelines = {}
         if runner is None:
             if qualification_path is None:
                 reference_reuse = FixedReferenceReuse(self.root, self.release_ref, release)
@@ -252,6 +256,40 @@ class JobManager:
             pass
         return timeline
 
+    def _aligned_comparison(self, item, reader, query_timeline):
+        """Add optional review evidence without changing the saved comparison."""
+        if not query_timeline or item["result"]["pipeline_status"] != "initial_distances_prepared":
+            return None
+        try:
+            comparison_ref = next(ref for ref in item["result_refs"] if ref["path"].endswith("/comparison.json"))
+            comparison = reader.json(comparison_ref)
+            if (comparison.get("schema_version") != "native-similarity-comparison-v1"
+                    or comparison.get("reference_release_ref") != self.release_ref
+                    or comparison.get("bank_version") != self.version):
+                return None
+            source_ref = item["media_refs"]["source"]
+            picked = closest_alignment(comparison, self.reference_catalog, source_ref["sha256"], query_timeline)
+            if not picked:
+                return None
+            payload, video_ref, record = picked
+            path = BoundReader(self.root, [video_ref]).path(video_ref)
+            if path.suffix.lower() != ".mp4":
+                return None
+            sha = video_ref["sha256"]
+            if sha not in self.reference_timelines:
+                self.reference_timelines[sha] = reference_timeline(path, record["frame_count"], record["fps_fraction"])
+            reference_clock = self.reference_timelines[sha]
+            if not reference_clock:
+                return None
+            for key, timeline in (("query", query_timeline), ("reference", reference_clock)):
+                kind = "source" if key == "query" else "reference"
+                payload[key] = {"url": f"/media/{item['job_id']}/{kind}.mp4",
+                                "fps_fraction": timeline["fps_fraction"], "frame_count": timeline["frame_count"],
+                                "start_seconds": timeline["source_start_seconds"]}
+            return payload, path
+        except (StopIteration, KeyError, TypeError, ValueError, OSError, ArithmeticError):
+            return None
+
     def _result(self, item, distance, query_ref=None):
         comparison = None
         if distance.get("comparison_ref"):
@@ -370,7 +408,11 @@ class JobManager:
                                 error={"message": "保存的結果或參考版本已改變，無法繼續顯示。"})
                 else:
                     if include_timeline:
-                        item["result"]["timeline"] = self._review_timeline(item, reader)
+                        timeline = self._review_timeline(item, reader)
+                        item["result"]["timeline"] = timeline
+                        pair = self._aligned_comparison(item, reader, timeline)
+                        if pair:
+                            item["result"]["aligned_comparison"] = pair[0]
             if item.get("from_saved_result") and item["filename"] == "distances":
                 distance_ref = item.get("source_distance_job_ref", {})
                 folder = Path(distance_ref.get("path", "")).parent
@@ -402,8 +444,18 @@ class JobManager:
 
     def media(self, jobid, kind):
         with self.lock:
-            if self.get(jobid, include_timeline=False)["stage"] == "evidence_changed":
+            public_item = self.get(jobid, include_timeline=False)
+            if public_item["stage"] == "evidence_changed":
                 raise ValueError("Saved evidence has changed")
+            if kind == "reference":
+                item = self.jobs[jobid]
+                if not public_item.get("result"):
+                    raise KeyError(kind)
+                reader = BoundReader(self.root, item["result_refs"])
+                pair = self._aligned_comparison(item, reader, self._review_timeline(item, reader))
+                if not pair:
+                    raise KeyError(kind)
+                return pair[1]
             ref = deepcopy(self.jobs[jobid]["media_refs"].get(kind))
         if not ref:
             raise KeyError(kind)
@@ -468,7 +520,7 @@ class Handler(BaseHTTPRequestHandler):
                 self._json({"jobs": self.server.manager.list()})
             elif re.fullmatch(r"/api/jobs/[a-f0-9]{32}", path):
                 self._json(self.server.manager.get(path.rsplit("/", 1)[1]))
-            elif match := re.fullmatch(r"/media/([a-f0-9]{32})/(source|overlay)\.mp4", path):
+            elif match := re.fullmatch(r"/media/([a-f0-9]{32})/(source|overlay|reference)\.mp4", path):
                 self._video(self.server.manager.media(*match.groups()))
             else:
                 self._json({"error": "找不到此項目。"}, 404)
