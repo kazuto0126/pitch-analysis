@@ -43,6 +43,14 @@ def _bound_json(root, ref):
     return BoundReader(root, [ref]).json(ref)
 
 
+def _refused_query_side(query):
+    if (query.get("schema_version") == "automatic-query-job-v1"
+            and query.get("status") == "insufficient_evidence"
+            and query.get("throwing_side") in ("LEFT", "RIGHT")):
+        return query["throwing_side"]
+    return None
+
+
 def _source_timeline(technical, source_ref):
     video = technical["video"]
     timebase = technical["timebase"]
@@ -194,6 +202,7 @@ class JobManager:
             pose = _bound_json(self.root, pose_ref)
             if pose.get("overlay_ref"):
                 item["media_refs"]["overlay"] = pose["overlay_ref"]
+        return query
 
     def _review_timeline(self, item, reader):
         media_refs = item["media_refs"]
@@ -254,14 +263,15 @@ class JobManager:
                     or comparison.get("formal_acceptance") is not False
                     or comparison.get("ranking") is not None):
                 raise ValueError("Saved comparison does not match the fixed development scope")
-        if query_ref:
-            self._evidence(item, query_ref)
+        query = self._evidence(item, query_ref) if query_ref else {}
         for ref in item["media_refs"].values():
             BoundReader(self.root, [ref]).path(ref)
         rows = {row["pitcher_id"]: row for row in (comparison or {}).get("pitchers", [])}
         side = (comparison or {}).get("query_throwing_side", distance.get("throwing_side"))
         # compare_native_query uses query_side in its public result.
         side = (comparison or {}).get("query_side", side)
+        if side is None and comparison is None and distance["status"] == "insufficient_evidence":
+            side = _refused_query_side(query)
         people = []
         for person in self.roster:
             row = rows.get(person["id"], {})
@@ -347,7 +357,13 @@ class JobManager:
                     refs = [self.release_ref, *item.get("result_refs", [])]
                     reader = BoundReader(self.root, refs)
                     for ref in refs:
-                        reader.path(ref)
+                        path = reader.path(ref)
+                        # Older pre-distance refusals stored a null display side.
+                        # Recover it only from this job's bound automatic query.
+                        if (item["result"].get("pipeline_status") == "insufficient_evidence"
+                                and item["result"].get("throwing_side") is None
+                                and path == self.base / jobid / "pipeline/query/job.json"):
+                            item["result"]["throwing_side"] = _refused_query_side(read_json(path))
                 except (ValueError, OSError):
                     item.update(status="failed", stage="evidence_changed", result=None,
                                 reason_codes=["saved_evidence_changed"],

@@ -200,6 +200,46 @@ test("Q10 foreground ambiguity gives a reason and hides unavailable comparisons"
   assert.equal(get("evidence-link").hidden, false);
 });
 
+test("multiple movement intervals preserve the known side and show why comparison stopped", async () => {
+  for (const [side, label] of [["LEFT", "左投"], ["RIGHT", "右投"]]) {
+    const get = await submitFixture({ status: "completed", reason_codes: ["multiple_activity_windows"],
+      result: { pipeline_status: "insufficient_evidence", throwing_side: side,
+        pitchers: roster.map(person => ({ pitcher_id: person.id, status: "not_evaluated" })),
+        evidence: { overlay_url: "/media/job_fixture/overlay.mp4" } } });
+    assert.equal(get("query-side").hidden, false);
+    assert.equal(get("query-side").textContent, `本次影片：${label}`);
+    assert.equal(get("result-outcome").textContent, "證據不足 · 偵測到多段身體活動");
+    assert.match(get("result-summary").textContent, /無法確定哪一段涵蓋完整投球/);
+    assert.equal(get("comparison-table").hidden, true);
+    assert.equal(get("reference-rows").children.length, 0);
+    assert.equal(get("overlay-video").hidden, false);
+  }
+});
+
+test("ambiguous side and missing sustained activity retain their own reasons", async () => {
+  for (const [codes, title] of [
+    [["ambiguous_throwing_side"], "無法分辨投球側"],
+    [["ambiguous_throwing_side", "no_sustained_activity"], "未找到持續活動"]
+  ]) {
+    const get = await submitFixture({ status: "completed", reason_codes: codes,
+      result: { pipeline_status: "insufficient_evidence", throwing_side: null, pitchers: [], evidence: {} } });
+    assert.equal(get("result-outcome").textContent, `證據不足 · ${title}`);
+    assert.equal(get("result-summary").textContent, ui.reasonLabel(codes[codes.length - 1]));
+    assert.equal(get("query-side").textContent, "投球側尚未判定");
+    assert.equal(get("comparison-table").hidden, true);
+    assert.deepEqual(get("job-reasons").children.map(node => node.textContent), codes.map(ui.reasonLabel));
+  }
+});
+
+test("a partial comparison still shows the available distances and missing reference rows", async () => {
+  const get = await submitFixture({ status: "completed", reason_codes: ["incomplete_reference_coverage"],
+    result: { pipeline_status: "initial_distances_prepared", throwing_side: "RIGHT",
+      numerical_coverage_status: "incomplete_reference_coverage", pitchers: [pitchers[0]], evidence: {} } });
+  assert.equal(get("comparison-table").hidden, false);
+  assert.equal(get("result-outcome").textContent, "右投 · 1 位同側投手可比較");
+  assert.deepEqual(get("reference-rows").children.map(row => row.children[2].textContent), ["—", "0.1000"]);
+});
+
 test("failed work exposes its failure and does not receive a success label", async () => {
   const get = await submitFixture({ status: "failed", elapsed_seconds: 1,
     reason_codes: ["automatic_query_failed"], error: { message: "fixture failure" }, result: null });

@@ -11,7 +11,9 @@
     reference_bank_not_released: "參考版本尚未發布",
     insufficient_group_coverage: "可用關節組覆蓋不足",
     incomplete_reference_coverage: "同側參考資料不足",
-    multiple_activity_windows: "偵測到多段活動，無法確認單一投球窗口",
+    multiple_activity_windows: "骨架顯示數段分開的身體活動，無法確定哪一段涵蓋完整投球。",
+    no_sustained_activity: "骨架未提供持續活動的證據，無法定位投球區段。",
+    ambiguous_throwing_side: "左右手臂的活動證據不足以分辨投球側，無法選定同側參考投手。",
     no_single_automatic_activity_window: "尚未取得唯一動作窗口",
     throwing_side_unresolved: "無法確定投球側",
     terminal_track_break: "投手追蹤中斷",
@@ -89,6 +91,15 @@
     if (status === "failed" || pipeline === "failed") {
       return { heading: "工作未完成", kind: "limited", detail: "請查看處理狀態中的原因。" };
     }
+    if (pipeline === "insufficient_evidence") {
+      const motionReasons = [
+        ["multiple_activity_windows", "偵測到多段身體活動"],
+        ["no_sustained_activity", "未找到持續活動"],
+        ["ambiguous_throwing_side", "無法分辨投球側"]
+      ];
+      const refusal = motionReasons.find(([code]) => reasons.includes(code));
+      if (refusal) return { heading: `證據不足 · ${refusal[1]}`, kind: "limited", detail: reasonLabel(refusal[0]) };
+    }
     return { heading: "證據不足 · 無完整比較", kind: "limited",
       detail: "可查看處理原因及已有的影片證據。投球動作完整性仍待確認。" };
   }
@@ -136,11 +147,16 @@
     body.replaceChildren();
     const list = byId("roster-list");
     list.replaceChildren();
-    rows.forEach(row => list.append(element("li", [row.name, sideLabel(row.side), row.applicability].join(" · "))));
-    byId("reference-roster").hidden = rows.length === 0;
     const applicable = rows.filter(row => row.applicable);
-    byId("comparison-table").hidden = applicable.length === 0;
+    const comparisonAvailable = applicable.some(row => row.hasResult || row.total !== null);
+    rows.forEach(row => {
+      const label = row.applicable && !comparisonAvailable ? "同側參考" : row.applicability;
+      list.append(element("li", [row.name, sideLabel(row.side), label].join(" · ")));
+    });
+    byId("reference-roster").hidden = rows.length === 0;
+    byId("comparison-table").hidden = !comparisonAvailable;
     byId("distance-note").hidden = !applicable.some(row => row.hasResult);
+    if (!comparisonAvailable) return;
     applicable.forEach(row => {
       const tr = element("tr");
       tr.append(element("td", row.name));

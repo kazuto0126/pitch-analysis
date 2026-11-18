@@ -426,6 +426,46 @@ class LocalAppTests(unittest.TestCase):
         self.assertFalse(job["result"]["product_ranking_available"])
         self.assertEqual(job["reason_codes"], ["subject_ambiguous"])
 
+    def test_motion_refusal_preserves_the_bound_query_side_across_restart(self):
+        def refuse(root, upload, release, output):
+            query_path = output / "query/job.json"
+            query_path.parent.mkdir(parents=True)
+            query = {"schema_version": "automatic-query-job-v1", "status": "insufficient_evidence",
+                     "throwing_side": "LEFT", "reason_codes": ["multiple_activity_windows"]}
+            write_json(query_path, query)
+            return {"status": query["status"], "reason_codes": query["reason_codes"],
+                    "query_ref": reference(root, query_path)}
+
+        self.start(refuse)
+        job = self.completed()
+        self.assertEqual(job["result"]["throwing_side"], "LEFT")
+        self.assertEqual(job["result"]["pipeline_status"], "insufficient_evidence")
+        self.assertEqual(job["reason_codes"], ["multiple_activity_windows"])
+        self.assertTrue(all(row["distance"] is None for row in job["result"]["pitchers"]))
+        self.assertFalse(job["result"]["product_ranking_available"])
+        self.stop()
+
+        # Simulate an existing display record from before the side was preserved.
+        folder = self.root / "analysis_results/local_app/jobs" / job["job_id"]
+        display_path = folder / "ui_job.json"
+        saved = json.loads(display_path.read_bytes())
+        self.assertEqual(saved["result"]["throwing_side"], "LEFT")
+        saved["result"]["throwing_side"] = None
+        _snapshot(display_path, saved)
+        before = sha256(display_path)
+        self.start()
+        self.assertEqual(self.json_request("GET", "/api/jobs")[1]["jobs"][0]["result"]["throwing_side"], "LEFT")
+        self.assertEqual(self.json_request("GET", "/api/jobs/" + job["job_id"])[1]["result"]["throwing_side"], "LEFT")
+        self.assertEqual(sha256(display_path), before)
+
+        query_path = folder / "pipeline/query/job.json"
+        changed = json.loads(query_path.read_bytes())
+        changed["throwing_side"] = "RIGHT"
+        _snapshot(query_path, changed)
+        _, invalid = self.json_request("GET", "/api/jobs/" + job["job_id"])
+        self.assertIsNone(invalid["result"])
+        self.assertEqual(invalid["reason_codes"], ["saved_evidence_changed"])
+
     def test_bound_media_supports_video_ranges_and_rejects_invalid_range(self):
         self.start()
         job = self.completed()
