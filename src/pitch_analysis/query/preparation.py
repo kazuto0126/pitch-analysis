@@ -35,7 +35,7 @@ def _snapshot(path: Path, payload: dict) -> None:
     os.replace(temporary, path)
 
 
-def _load_runtime(root: Path, runtime_path: Path) -> tuple[dict, dict]:
+def _load_runtime(root: Path, runtime_path: Path, *, include_pose: bool = False) -> tuple[dict, dict]:
     """Bind the existing model/runtime and its declared implementation files."""
     if not runtime_path.is_relative_to(root):
         raise ValueError("Query runtime configuration must be within project")
@@ -44,16 +44,20 @@ def _load_runtime(root: Path, runtime_path: Path) -> tuple[dict, dict]:
         raise ValueError("Expected the adopted skeleton runtime configuration")
     refs = runtime.get("source_refs", [])
     reader = BoundReader(root, refs)
-    for ref in refs:
-        reader.path(ref)
+    paths = {ref["path"]: reader.path(ref) for ref in refs}
     keys = ("runtime_ref", "detector_worker_ref", "detector_model_ref")
     if any(runtime.get(key) not in refs for key in keys):
         raise ValueError("All query detector/runtime sources must be bound")
+    if include_pose:
+        pose_keys = ("model_ref", "worker_ref")
+        if any(runtime.get(key) not in refs for key in pose_keys):
+            raise ValueError("The adopted pose model and worker must be source-bound")
+        keys += pose_keys
     if runtime.get("final_detector_score_threshold") != POLICY["detector_score_threshold"]:
         raise ValueError("Adopted detector score must remain unchanged")
     if not isinstance(runtime.get("expected_runtime"), dict) or not runtime["expected_runtime"]:
         raise ValueError("Expected runtime versions are required")
-    return runtime, {key: reader.path(runtime[key]) for key in keys}
+    return runtime, {key: paths[runtime[key]["path"]] for key in keys}
 
 
 def prepare_automatic_query(root, video_path, output, *,
@@ -103,9 +107,10 @@ def prepare_automatic_query(root, video_path, output, *,
         local = output / "input.mp4"
         with source.open("rb") as original, local.open("xb") as sink:
             shutil.copyfileobj(original, sink)
-        if sha256(local) != report["source"]["sha256"] or sha256(source) != report["source"]["sha256"]:
+        local_ref = reference(root, local)
+        if local_ref["sha256"] != report["source"]["sha256"] or sha256(source) != report["source"]["sha256"]:
             raise ValueError("Query source changed while making its local snapshot")
-        job["source_ref"] = reference(root, local)
+        job["source_ref"] = local_ref
         runtime_path = Path(runtime_config)
         runtime_path = (root / runtime_path).resolve(strict=True) if not runtime_path.is_absolute() else runtime_path.resolve(strict=True)
         runtime, paths = _load_runtime(root, runtime_path)

@@ -71,18 +71,14 @@ def _prepared(root, folder):
     if (len(boxes) != count or selection["status"] != "subject_selected"
             or tracks != expected_tracks or reader.json(prep["subject_selection_ref"]) != selection):
         raise ValueError("Automatic subject evidence differs from its fixed-policy replay")
-    runtime, runtime_paths = _load_runtime(root, paths["runtime_config_ref"])
-    runtime_reader = BoundReader(root, runtime["source_refs"])
-    for key in ("model_ref", "worker_ref"):
-        if runtime.get(key) not in runtime["source_refs"]:
-            raise ValueError("The adopted pose model and worker must be source-bound")
-        runtime_paths[key] = runtime_reader.path(runtime[key])
-    refs.extend(runtime["source_refs"])
-    # Bind runtime implementations as well as the local source and saved rows.
-    bound = BoundReader(root, refs)
+    runtime, runtime_paths = _load_runtime(root, paths["runtime_config_ref"], include_pose=True)
+    all_refs = [*refs, *runtime["source_refs"]]
+    # Check for conflicting declarations and recheck preparation evidence
+    # after replay. The runtime files were just verified by _load_runtime.
+    bound = BoundReader(root, all_refs)
     for ref in refs:
         bound.path(ref)
-    return prep, technical, boxes, tracks, runtime, runtime_paths, refs
+    return prep, technical, boxes, tracks, runtime, runtime_paths, all_refs
 
 
 def read_automatic_query_pose(root, folder):
