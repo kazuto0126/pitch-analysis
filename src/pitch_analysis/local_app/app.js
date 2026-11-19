@@ -158,6 +158,7 @@
     byId("reference-roster").hidden = rows.length === 0;
     byId("comparison-table").hidden = !comparisonAvailable;
     byId("distance-note").hidden = !applicable.some(row => row.hasResult);
+    byId("comparison-basis").hidden = !applicable.some(row => row.hasResult);
     if (!comparisonAvailable) return;
     applicable.forEach(row => {
       const tr = element("tr");
@@ -290,6 +291,7 @@
     sync?.connect(null);
     alignedComparison?.connect(null);
     byId("result-panel").hidden = true;
+    byId("comparison-basis").hidden = true;
     byId("reference-roster").open = false;
     byId("query-side").textContent = "投球側尚未判定";
   }
@@ -363,7 +365,13 @@
       pitcher: byId("aligned-pitcher"), queryFrame: byId("aligned-query-frame"), referenceFrame: byId("aligned-reference-frame"),
       query: byId("aligned-query"), reference: byId("aligned-reference"), seek: byId("aligned-seek"),
       step: byId("aligned-step"), play: byId("aligned-play"), prev: byId("aligned-prev"),
-      next: byId("aligned-next"), status: byId("aligned-status")
+      next: byId("aligned-next"), status: byId("aligned-status"), angleStatus: byId("aligned-angle-status"),
+      angleRows: {
+        throwing_elbow: { query: byId("aligned-elbow-query"), reference: byId("aligned-elbow-reference"),
+          difference: byId("aligned-elbow-difference"), reason: byId("aligned-elbow-reason") },
+        lead_knee: { query: byId("aligned-knee-query"), reference: byId("aligned-knee-reference"),
+          difference: byId("aligned-knee-difference"), reason: byId("aligned-knee-reason") }
+      }
     });
     byId("upload-form").addEventListener("submit", startJob);
     byId("video-file").addEventListener("change", event => chooseFile(event.target.files[0]));

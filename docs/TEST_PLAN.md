@@ -473,3 +473,17 @@ R04完整誤判缺準備，R07完整為unknown；R08缺準備為unknown。右投
 7筆原工作紀錄前後SHA一致，服務關閉後無遺留核對程序。這輪保存展示的新分析提交／模型呼叫0，不是新MP4冷跑，也不重複宣稱瀏覽器逐格人工檢查；先前Chrome畫面覆核保留原紀錄。證據為同層`saved_display_check.json`及`saved_display_check_02.log`。
 
 交付範圍為工程距離、分項與影片證據。G1完整性未解、原型偏好未達標、正式整批五分鐘未驗收及局部手部偏移都在[交付入口](ENGINEERING_PROTOTYPE.md)明列。新增G1試驗暫停，原型交付完成不改寫Phase2／正式MVP狀態。
+
+## 比較依據與角度讀值回歸
+
+2026-11-19使用者要求在比較中加入依據，例如手肘角度。在獨立`codex/comparison-angle-evidence`分支補上方法說明與顯示用角度，不變更原距離、共同關節組／權重、模型／追蹤、品質門檻、raw或GT；工程交付基線`a821d14`保留。這是明確新要求的介面補充，不是重開G1。
+
+投球側肘角使用肩－肘－腕，前導膝使用反側髖－膝－踝，讀取保存DTW配對的原格像素座標並沿用既有`joint_angle`。原圖長寬比保留，0／180度是有效幾何值；不以模型分數冒充可信度、不插值或平滑，缺座標／畫外／退化幾何各自保持缺值與原因。API明列`pointwise_reliability=unknown`及`used_in_distance=false`。
+
+Python相關 **50 passed／0 failed／0 skipped**（3.684秒），包含原本本機HTTP／啟動器／保存結果，以及新增幾何、左右側、非方形原圖、缺值、SHA／原格／時軸綁定、快取後來源改變與不改寫原檔。JavaScript相關 **30 passed／0 failed／0 skipped**（約769ms），涵蓋上一組／下一組／拖曳／慢放連動、有效零角度、缺值原因、錯誤／舊payload與跨工作清空、不影響影片回看。
+
+本機API只讀既有Q02／Q04，逐筆角度的原格與全部202／180組配對一致。例如Q02第0／參考38格，投球肘為108.6°／81.2°，差27.4°；前導膝176.2°／176.6°，差0.4°。這只是模型投影讀值展示，不是人工準確性驗收。31筆保存資料與442筆參考來源SHA仍吻合，7筆工作紀錄未變，新增分析提交／模型推論0。
+
+日誌：`analysis_results/local_app_angle_evidence_20261119_tests_final.log`、`analysis_results/local_app_angle_evidence_20261119_ui_tests.log`；API與保存資料證據：`analysis_results/local_app_angle_evidence_20261119/saved_angle_check.json`。本次僅跑受影響測試，交付基線的完整1835／2與JS48結果另列，不宣稱功能分支已重跑完整suite。
+
+原計畫另以Computer Use檢查實際畫面；工具在讀取Chrome視窗狀態時因無法可靠確認當前網址而終止，未進行任何瀏覽器輸入，也未完成視覺覆核。沒有改用其他瀏覽器自動化繞過限制。使用者可重新整理本機頁面，從Q02／Q04的同步動作對照查看角度表；不把API／合成DOM測試當成人工畫面檢查。

@@ -2,7 +2,7 @@
 
 const assert = require("node:assert/strict");
 const test = require("node:test");
-const { mount, readComparison, seekTime } = require("../src/pitch_analysis/local_app/aligned-comparison.js");
+const { mount, readComparison, seekTime, readAngleEvidence, formatAngle } = require("../src/pitch_analysis/local_app/aligned-comparison.js");
 
 const firstJob = "0".repeat(32);
 const nextJob = "a".repeat(32);
@@ -36,12 +36,33 @@ class Video extends EventTarget {
   }
 }
 
-function component() {
+function component(withAngles = false) {
   const controls = Object.fromEntries(["panel", "link", "selection", "pitcher", "queryFrame", "referenceFrame",
     "seek", "step", "play", "prev", "next", "status"].map(name => [name, new Control()]));
   controls.query = new Video();
   controls.reference = new Video();
+  if (withAngles) {
+    controls.angleStatus = new Control();
+    controls.angleRows = Object.fromEntries(["throwing_elbow", "lead_knee"].map(name => [name,
+      Object.fromEntries(["query", "reference", "difference", "reason"].map(key => [key, new Control()]))]));
+  }
   return { ...controls, viewer: mount(controls) };
+}
+
+function joint(query, reference, queryStatus = "calculated_from_model_xy", referenceStatus = "calculated_from_model_xy") {
+  return { query_deg: query, reference_deg: reference,
+    difference_deg: query === null || reference === null ? null : Math.abs(query - reference),
+    query_status: queryStatus, reference_status: referenceStatus };
+}
+
+function resultWithAngles(jobId) {
+  const value = result(jobId);
+  value.angle_evidence = { schema_version: "aligned-model-xy-angles-v1",
+    coordinate_space: "original_image_pixels_xy", pointwise_reliability: "unknown", used_in_distance: false,
+    measurements: value.frame_pairs.map(([query_frame, reference_frame], index) => ({ query_frame, reference_frame,
+      throwing_elbow: [joint(0, 10), joint(45.25, 40), joint(120, null, "calculated_from_model_xy", "outside_source_image")][index],
+      lead_knee: [joint(100, 105), joint(null, 90, "missing_coordinates"), joint(45, 45)][index] })) };
+  return value;
 }
 
 test("alignment requires both job-bound media and an in-range monotonic pair sequence", () => {
@@ -108,5 +129,112 @@ test("slow playback holds the pair while one video is still seeking", async () =
   ui.reference.dispatchEvent(new Event("seeked"));
   await new Promise(resolve => setTimeout(resolve, 125));
   assert.notEqual(ui.seek.value, "0");
+  ui.viewer.connect(null);
+});
+
+test("model angle evidence requires exact pair identity and compatible numeric semantics", () => {
+  const valid = resultWithAngles(firstJob);
+  assert.ok(readComparison(valid, firstJob).angles);
+  assert.equal(formatAngle(0), "0.0°");
+  assert.equal(formatAngle(180), "180.0°");
+  for (const missing of [null, undefined, false, "12", -1, 181, NaN, Infinity]) {
+    assert.equal(formatAngle(missing), "—");
+  }
+  const corruptions = [
+    value => { value.measurements[1].query_frame++; },
+    value => { value.measurements[1].reference_frame++; },
+    value => { value.measurements.pop(); },
+    value => { value.coordinate_space = "normalized_xy"; },
+    value => { value.pointwise_reliability = "reliable"; },
+    value => { value.used_in_distance = true; },
+    value => { value.measurements[0].throwing_elbow.query_deg = 181; },
+    value => { value.measurements[0].throwing_elbow.query_deg = false; },
+    value => { value.measurements[0].throwing_elbow.query_deg = null; },
+    value => { value.measurements[0].throwing_elbow.query_status = "missing_coordinates"; },
+    value => { value.measurements[0].throwing_elbow.difference_deg = -10; },
+    value => { value.measurements[0].throwing_elbow.difference_deg = 11; },
+    value => { value.measurements[1].lead_knee.difference_deg = 0; }
+  ];
+  for (const corrupt of corruptions) {
+    const value = structuredClone(valid);
+    corrupt(value.angle_evidence);
+    assert.equal(readAngleEvidence(value.angle_evidence, value.frame_pairs), null);
+    assert.ok(readComparison(value, firstJob), "Invalid angles must not disable the saved video alignment");
+    assert.equal(readComparison(value, firstJob).angles, null);
+  }
+});
+
+test("angle values follow next, previous and seek targets, retaining zero and visible missing reasons", () => {
+  const ui = component(true);
+  ui.viewer.connect(resultWithAngles(firstJob), firstJob);
+  ui.query.present();
+  ui.reference.present();
+  const elbow = ui.angleRows.throwing_elbow, knee = ui.angleRows.lead_knee;
+  assert.equal(elbow.query.textContent, "0.0°");
+  assert.equal(elbow.reference.textContent, "10.0°");
+  assert.equal(elbow.difference.textContent, "10.0°");
+  ui.next.click();
+  assert.equal(elbow.query.textContent, "45.3°");
+  assert.equal(elbow.difference.textContent, "5.3°");
+  assert.equal(knee.query.textContent, "—");
+  assert.equal(knee.reference.textContent, "90.0°");
+  assert.equal(knee.difference.textContent, "—");
+  assert.match(knee.reason.textContent, /本次：缺少座標/);
+  assert.equal(knee.reason.hidden, false);
+  assert.equal(ui.angleStatus.textContent, "本次第 23 格 · 參考第 40 格");
+  ui.prev.click();
+  assert.equal(elbow.query.textContent, "0.0°");
+  assert.equal(knee.reason.textContent, "");
+  assert.equal(knee.reason.hidden, true);
+  ui.seek.value = "2";
+  ui.seek.dispatchEvent(new Event("input"));
+  assert.equal(elbow.reference.textContent, "—");
+  assert.equal(elbow.difference.textContent, "—");
+  assert.match(elbow.reason.textContent, /參考：關節在畫面外/);
+  assert.equal(knee.difference.textContent, "0.0°");
+  ui.viewer.connect(null);
+});
+
+test("angle rows also advance with slow playback and clear across absent or mismatched new-job evidence", async () => {
+  const ui = component(true);
+  ui.viewer.connect(resultWithAngles(firstJob), firstJob);
+  ui.query.present();
+  ui.reference.present();
+  ui.play.click();
+  await new Promise(resolve => setTimeout(resolve, 125));
+  assert.equal(ui.seek.value, "1");
+  assert.equal(ui.angleRows.throwing_elbow.query.textContent, "45.3°");
+  ui.viewer.connect(result(nextJob), nextJob);
+  ui.query.present();
+  ui.reference.present();
+  await new Promise(resolve => setTimeout(resolve, 125));
+  assert.equal(ui.seek.value, "0");
+  assert.equal(ui.angleRows.throwing_elbow.query.textContent, "—");
+  assert.equal(ui.angleRows.lead_knee.difference.textContent, "—");
+  assert.match(ui.angleStatus.textContent, /未提供可核對的角度/);
+  assert.equal(ui.play.disabled, false);
+  const mismatched = resultWithAngles(nextJob);
+  mismatched.angle_evidence.measurements[0].query_frame = 23;
+  ui.viewer.connect(mismatched, nextJob);
+  ui.query.present();
+  ui.reference.present();
+  ui.next.click();
+  assert.equal(ui.seek.value, "1");
+  assert.equal(ui.angleRows.throwing_elbow.query.textContent, "—");
+  ui.viewer.connect(null);
+  assert.equal(ui.angleRows.throwing_elbow.reason.textContent, "");
+  assert.equal(ui.angleRows.throwing_elbow.query.textContent, "—");
+});
+
+test("degenerate model geometry is explained without replacing a missing angle by zero", () => {
+  const value = resultWithAngles(firstJob);
+  value.angle_evidence.measurements[0].throwing_elbow = joint(null, 90, "degenerate_geometry");
+  const ui = component(true);
+  ui.viewer.connect(value, firstJob);
+  const elbow = ui.angleRows.throwing_elbow;
+  assert.equal(elbow.query.textContent, "—");
+  assert.equal(elbow.reference.textContent, "90.0°");
+  assert.equal(elbow.difference.textContent, "—");
+  assert.match(elbow.reason.textContent, /點位重合，無法計算/);
   ui.viewer.connect(null);
 });

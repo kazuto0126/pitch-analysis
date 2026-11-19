@@ -96,7 +96,7 @@ class Element {
   scrollIntoView() { this.scrolledIntoView = true; }
 }
 
-async function mountFixture(responseFor) {
+async function mountFixture(responseFor, additions = {}) {
   const nodes = new Map(), events = {}, requests = [];
   const get = id => {
     if (!nodes.has(id)) nodes.set(id, new Element());
@@ -112,7 +112,7 @@ async function mountFixture(responseFor) {
       const payload = url === "/api/config" ? { reference_version: "fixed-test-v1", roster, limitations: [] }
         : responseFor(url, options);
       return { ok: true, json: async () => payload };
-    }
+    }, ...additions
   };
   const script = fs.readFileSync(path.join(__dirname, "../src/pitch_analysis/local_app/app.js"), "utf8");
   vm.runInNewContext(script, context);
@@ -120,6 +120,25 @@ async function mountFixture(responseFor) {
   assert.deepEqual(requests.map(request => request.url), ["/api/config"]);
   return { get, requests };
 }
+
+test("the page wires optional angle controls to their real markup without changing the original mount contract", async () => {
+  let mounted;
+  const { get } = await mountFixture(() => ({}), {
+    PitchAlignedComparison: { mount(controls) { mounted = controls; return { connect() {} }; } }
+  });
+  const html = fs.readFileSync(path.join(__dirname, "../src/pitch_analysis/local_app/index.html"), "utf8");
+  const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
+  assert.equal(new Set(ids).size, ids.length);
+  assert.equal(mounted.angleStatus, get("aligned-angle-status"));
+  for (const [name, prefix] of [["throwing_elbow", "elbow"], ["lead_knee", "knee"]]) {
+    for (const kind of ["query", "reference", "difference", "reason"]) {
+      const id = `aligned-${prefix}-${kind}`;
+      assert.ok(ids.includes(id));
+      assert.equal(mounted.angleRows[name][kind], get(id));
+    }
+  }
+  assert.ok(ids.includes("comparison-basis"));
+});
 
 async function submitFixture(job) {
   const { get, requests } = await mountFixture(url =>
@@ -171,6 +190,7 @@ test("a completed development comparison keeps the completeness warning and prod
   assert.equal(get("result-outcome").textContent, "右投 · 2 位同側投手可比較");
   assert.match(get("result-summary").textContent, /完整性仍待確認/);
   assert.equal(get("result-title").focused, true);
+  assert.equal(get("comparison-basis").hidden, false);
   assert.equal(get("result-panel").scrolledIntoView, true);
   assert.deepEqual(get("reference-rows").children.map(row => row.children[0].textContent), ["Right A", "Right C"]);
   assert.deepEqual(get("roster-list").children.map(row => row.textContent), [
@@ -197,6 +217,7 @@ test("Q10 foreground ambiguity gives a reason and hides unavailable comparisons"
   assert.match(get("result-summary").textContent, /只有一位明確投手/);
   assert.equal(get("comparison-table").hidden, true);
   assert.equal(get("overlay-video").hidden, true);
+  assert.equal(get("comparison-basis").hidden, true);
   assert.equal(get("evidence-link").hidden, false);
 });
 
@@ -290,6 +311,7 @@ test("selecting another video after a completed job clears that job's completion
   assert.equal(get("analyze-button").disabled, false);
   assert.equal(get("result-panel").hidden, true);
   assert.equal(get("reference-roster").open, false);
+  assert.equal(get("comparison-basis").hidden, true);
 });
 
 test("an invalid MP4 shows its readable input failure without implying pose completeness was assessed", async () => {

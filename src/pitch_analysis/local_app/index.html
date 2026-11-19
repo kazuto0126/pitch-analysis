@@ -63,6 +63,11 @@
         </div>
         <div id="comparison-table" class="table-scroll" hidden><table><caption class="visually-hidden">同側投手，依固定名單排列</caption><thead><tr><th scope="col">參考投手</th><th scope="col">比較狀態</th><th scope="col" class="numeric">工程距離</th><th scope="col" class="numeric">有效參考</th><th scope="col">動作分項</th></tr></thead><tbody id="reference-rows"></tbody></table></div>
         <p id="distance-note" class="table-note" hidden>數字越小，代表此方法量到的二維動作差異越小。投手依固定名單順序顯示。</p>
+        <section id="comparison-basis" class="comparison-basis" aria-labelledby="comparison-basis-title" hidden>
+          <h3 id="comparison-basis-title">比較依據</h3>
+          <p>比較雙側肩、肘、腕、髖、膝、踝中共同可用的關節位置。先把髖部中心對齊，再以軀幹長度統一人物大小，依動作進度配對影格；每位投手以多顆有效參考球距離的中位數彙總。</p>
+          <p>肘／膝角度是同步影格的補充讀值。整體工程距離仍由座標計算，角度未加入權重；數值不是相似度百分比。</p>
+        </section>
         <details id="reference-roster" class="reference-roster" hidden>
           <summary>查看完整六人名單</summary>
           <ul id="roster-list"></ul>
@@ -96,6 +101,19 @@
           </div>
         </div>
         <p id="aligned-status" class="sync-status" role="status"></p>
+        <section class="angle-evidence" aria-labelledby="aligned-angle-title">
+          <div class="angle-heading"><h3 id="aligned-angle-title">角度讀值</h3><p id="aligned-angle-status">這份結果未提供可核對的角度資料。</p></div>
+          <table class="angle-table" aria-describedby="aligned-angle-note">
+            <caption class="visually-hidden">目前動作配對的二維關節角度</caption>
+            <thead><tr><th scope="col">關節角度</th><th scope="col" class="numeric">本次影片</th><th scope="col" class="numeric">參考投手</th><th scope="col" class="numeric">差值（絕對值）</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">投球側肘角<small>肩－肘－腕</small></th><td id="aligned-elbow-query" class="numeric">—</td><td id="aligned-elbow-reference" class="numeric">—</td><td id="aligned-elbow-difference" class="numeric">—</td></tr>
+              <tr><th scope="row">前導膝角<small>髖－膝－踝</small></th><td id="aligned-knee-query" class="numeric">—</td><td id="aligned-knee-reference" class="numeric">—</td><td id="aligned-knee-difference" class="numeric">—</td></tr>
+            </tbody>
+          </table>
+          <p id="aligned-elbow-reason" class="angle-reason" hidden></p><p id="aligned-knee-reason" class="angle-reason" hidden></p>
+          <p id="aligned-angle-note" class="angle-note">二維模型投影角度；逐點可靠性未知。角度未用於整體距離計算。</p>
+        </section>
       </section>
 
       <section class="panel status-panel" aria-labelledby="status-title">

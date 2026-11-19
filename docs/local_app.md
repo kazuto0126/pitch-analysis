@@ -27,6 +27,20 @@
 
 11/18 以保存結果驗證 Q02 的 Tarik Skubal（202 組）及 Q04 的 Tyler Glasnow（180 組）。Chrome 確認了兩片實際呈現的配對影格，並測過慢放、暫停和切換工作。兩支參考片的影片起點各有一格時間偏移，播放按各自的時間軸定位。
 
+### 比較依據與角度讀值
+
+11/19使用者要求在比較結果加入可理解的依據。本機介面現說明實際方法：比較共同可用的雙側肩、肘、腕、髖、膝、踝位置，以髖中心對齊、軀幹長度統一人物大小，再依動作進度配對影格；每位參考投手的距離以有效單球的中位數彙總。距離方法、權重、門檻與原結果保持。
+
+「同步動作對照」新增角度表，隨上一組／下一組、拖曳與慢放更新：
+
+- 投球側肘角：肩－肘－腕夾角。
+- 前導膝角：反側髖－膝－踝夾角。
+- 各列顯示本次影片、參考投手及絕對差，單位為度；較接近只描述這一組影格的投影角度。
+
+讀值來自同一組配對原格的已保存模型像素座標，使用原圖長寬比例；沒有新增推論、插值、平滑或人工答案。有座標仍不代表真人可見或關節可靠；遮擋與錯點可能影響數字。缺座標、畫外與退化幾何顯示缺值／原因，不補成0。這是2D模型投影，未加入整體距離權重，也不是實際3D生物力學角度。舊結果無對應骨架或來源／時軸不符時仍可看影片，角度保持未提供。
+
+已交付基線`a821d14`與11/19交付清單保留。本次角度說明在獨立`codex/comparison-angle-evidence`分支開發，是使用者要求的介面補充；不恢復新增G1試驗，也不改MVP驗收狀態。
+
 ### 判讀中途停止的結果
 
 「偵測到多段身體活動」代表系統找到數段動作，還無法選定足以比較的一次完整投球。若骨架已能判定左投或右投，結果頁會保留該側別，並提供已有的原片和骨架供回看。若側別也無法判定，頁面會顯示「無法分辨投球側」。尚未計算距離時，距離表會隱藏。
@@ -129,7 +143,7 @@ Chrome 實測 Q02（306 格）與 Q04（275 格）的首格、相鄰格、第 10
 
 11/19 工程原型交付採用[本次交付清單](dataset_selections/engineering_prototype_delivery_20261119.json)，程式基線為 `9b966e1`。舊11/18清單中的啟動器、CLI、app.js、server.py雜湊早於四執行緒入口與狀態寫入修正，因此保留舊清單，另綁定本次已測試的四個檔案；影片與442筆參考來源均未改動。新清單42筆直接引用核對成功，Q02／Q04的6個影片端點均為HTTP206，7筆既有工作未改動，未提交新分析。下方指令以本次交付版本為準。[交付入口與限制](ENGINEERING_PROTOTYPE.md)
 
-在專案根目錄執行以下檢查。若缺少檔案或雜湊不同，先按清單把原檔還原到原本的相對路徑，再用上方 `--saved-result` 指令恢復缺少的介面紀錄。`analysis_results/` 需要本機資料副本，Git checkout 只會取得程式和清單。
+在專案根目錄執行以下保存資料／參考來源檢查。交付清單同時綁定舊介面程式；新增角度功能的分支會有不同入口程式SHA，下方排除這些入口，仍核對原資料及參考庫封存來源。程式版本由對應Git commit還原，不把新程式改回舊SHA來湊核對。缺少資料或雜湊不同時，按清單把原檔還原到原本的相對路徑，再用上方 `--saved-result` 恢復缺少的介面紀錄。`analysis_results/` 需要本機資料副本，Git checkout只會取得程式和清單。
 
 ```powershell
 @'
@@ -138,7 +152,8 @@ from pitch_analysis.native_pose_io import BoundReader, read_json
 
 root = Path.cwd()
 manifest = read_json(root / 'docs/dataset_selections/engineering_prototype_delivery_20261119.json')
-direct = manifest['required_refs']
+direct = [ref for ref in manifest['required_refs']
+          if not ref['path'].startswith(('src/', 'scripts/'))]
 reader = BoundReader(root, direct)
 catalog = reader.json(manifest['reference_release_ref'])
 refs = [*direct, *catalog['closure_refs']]
@@ -148,7 +163,7 @@ for ref in refs:
         reader.path(ref)
     except (OSError, ValueError) as error:
         raise SystemExit(f"{ref['path']} | {error}") from error
-print(f'OK | {len(direct)} demo files | {len(catalog["closure_refs"])} catalog references')
+print(f'OK | {len(direct)} saved data files | {len(catalog["closure_refs"])} catalog references')
 '@ | .venv-analysis/Scripts/python.exe -B -
 ```
 

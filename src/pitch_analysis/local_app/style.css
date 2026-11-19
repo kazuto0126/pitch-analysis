@@ -52,3 +52,17 @@
 #aligned-seek{display:block;width:100%;height:24px;margin:2px 0 0;accent-color:var(--green)}
 .aligned-comparison .sync-status{margin-bottom:0}
 @media(max-width:720px){.aligned-comparison .section-heading{display:block}.aligned-comparison .section-heading>p{max-width:none;margin-top:7px}}
+.comparison-basis{margin-top:17px;padding:15px 17px;background:#f6f8f3;border-radius:9px}
+.comparison-basis h3,.angle-heading h3{font-size:13px;font-weight:700;color:#405a4a}
+.comparison-basis p{font-size:12px;line-height:1.8;color:#687962;margin-top:7px}
+.angle-evidence{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.angle-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;margin-bottom:10px}
+.angle-heading p{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;line-height:1.6}
+.angle-table{min-width:0;table-layout:fixed}
+.angle-table th,.angle-table td{padding:11px 8px;white-space:normal}
+.angle-table th:first-child{width:34%}
+.angle-table th[scope="row"]{background:transparent;border-top:0;border-radius:0;font-size:12px;color:#405a4a;line-height:1.6}
+.angle-table th small{display:block;font-size:10px;font-weight:400;color:var(--muted)}
+.angle-table td{font-size:14px;color:#344e2a}
+.angle-reason,.angle-note{font-size:11px;line-height:1.8;color:#788771;margin-top:9px}
+@media(max-width:720px){.comparison-basis{padding:12px}.angle-table th,.angle-table td{padding:10px 5px}.angle-table td{font-size:13px}}

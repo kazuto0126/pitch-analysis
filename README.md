@@ -9,6 +9,8 @@
 
 **11/19 已選定工程原型交付收尾，暫停新增 G1 試驗。** 啟動、展示、資料保存與完整限制集中在[工程原型交付入口](docs/ENGINEERING_PROTOTYPE.md)。正式 MVP 的完整性、偏好與整批效能仍未通過，不因工程原型可交付而改寫驗收。
 
+使用者後續要求補上[比較依據與角度讀值](docs/local_app.md#比較依據與角度讀值)：同步影格可查看投球側肘角、前導膝角及與參考球的差值。這是既有模型2D座標的補充說明，原距離方法保持；新增G1試驗仍暫停。已交付基線`a821d14`保留，本次介面補充位於`codex/comparison-angle-evidence`。
+
 獨立驗證已結案。12 支原片中有 9 支產生完整工程距離，偏好盲評、拒絕原因與耗時仍有缺口。G1 動作完整性未解，產品排名關閉，正式 MVP 為 `NOT_EVALUATED`。[完整結果](docs/prototype_independent_evaluation.md#原型結果)
 
 **後續依 [PROJECT_PLAN：六投手與全自動相似度主計畫](docs/PROJECT_PLAN.md) 執行，目標 2026-12-15。**

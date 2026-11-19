@@ -23,6 +23,7 @@ from ..native_pose_io import BoundReader, read_json, reference, write_json
 from ..query.comparison import run_query_with_distances
 from ..query.preparation import _snapshot
 from .comparison_evidence import closest_alignment, reference_timeline
+from .angle_evidence import build_angle_evidence
 
 
 _ID = re.compile(r"[a-f0-9]{32}\Z")
@@ -43,6 +44,38 @@ def _inside(root, path):
 
 def _bound_json(root, ref):
     return BoundReader(root, [ref]).json(ref)
+
+
+def _angle_frames(path, *, source_sha, pitch_id, frame_count, fps_fraction):
+    """Read saved original-frame XY; never resample or run a pose backend."""
+    fps = Fraction(fps_fraction)
+    if fps <= 0 or type(frame_count) is not int or frame_count <= 0:
+        raise ValueError("Angles require a positive bound source timeline")
+    frames, image_size, backend = [], None, None
+    with path.open(encoding="utf-8-sig") as stream:
+        for index, line in enumerate(stream):
+            frame = json.loads(line)
+            if not isinstance(frame, dict):
+                raise ValueError("Angle coordinates require native frame objects")
+            stamp = frame.get("timestamp_ms")
+            size = frame.get("image_size")
+            if (index >= frame_count or type(frame.get("frame_index")) is not int
+                    or frame["frame_index"] != index or frame.get("source_video_sha256") != source_sha
+                    or frame.get("pitch_id") != pitch_id or frame.get("topology") != "coco_17"
+                    or frame.get("coordinate_space") != "original_image_pixels_xy"
+                    or type(stamp) not in (int, float) or not math.isfinite(stamp)
+                    or abs(Fraction(str(stamp)) - Fraction(index * 1000, 1) / fps) >= 1
+                    or not isinstance(size, dict) or set(size) != {"width", "height"}
+                    or any(type(size[k]) is not int or size[k] <= 0 for k in size)
+                    or image_size is not None and size != image_size
+                    or not isinstance(frame.get("backend"), str) or not frame["backend"]
+                    or backend is not None and frame["backend"] != backend):
+                raise ValueError("Angle coordinates do not match the bound original source")
+            image_size, backend = size, frame["backend"]
+            frames.append(frame)
+    if len(frames) != frame_count:
+        raise ValueError("Angle coordinates must retain every original frame")
+    return frames
 
 
 def _refused_query_side(query):
@@ -107,6 +140,7 @@ class JobManager:
             reader.path(ref)
         self.reference_catalog = release
         self.reference_timelines = {}
+        self.angle_evidence_cache = {}
         if runner is None:
             if qualification_path is None:
                 reference_reuse = FixedReferenceReuse(self.root, self.release_ref, release)
@@ -278,7 +312,51 @@ class JobManager:
             pass
         return timeline
 
-    def _aligned_comparison(self, item, reader, query_timeline):
+    def _paired_angles(self, item, reader, record, pairs, query_timeline):
+        """Attach display-only angles from SHA-bound saved raw coordinates."""
+        try:
+            pose_ref = next(ref for ref in item["result_refs"] if ref["path"].endswith("/pose/job.json"))
+            pose = reader.json(pose_ref)
+            manifest = _bound_json(self.root, pose["native_manifest_ref"])
+            query_ref = pose["native_keypoints_ref"]
+            reference_ref = record["source_binding"]["source_refs"]["native_keypoints_ref"]
+            query_video = item["media_refs"]["source"]
+            if (pose.get("schema_version") != "automatic-query-pose-job-v1"
+                    or pose.get("status") != "native_pose_prepared"
+                    or manifest.get("schema_version") != "automatic-query-native-v1"
+                    or manifest.get("native_keypoints_ref") != query_ref
+                    or not isinstance(manifest.get("pitch_id"), str) or not manifest["pitch_id"]
+                    or manifest.get("query_id") != pose.get("query_id")
+                    or manifest["video"].get("frame_count") != query_timeline["frame_count"]
+                    or any(manifest["video"].get(k) != v for k, v in query_video.items())
+                    or manifest["timebase"].get("frame_index_base") != 0
+                    or Fraction(manifest["timebase"]["fps_fraction"]) != Fraction(query_timeline["fps_fraction"])
+                    or reference_ref not in self.reference_catalog["closure_refs"]):
+                return None
+            bound = BoundReader(self.root, [query_ref, reference_ref])
+            query_path, reference_path = bound.path(query_ref), bound.path(reference_ref)
+            key = (query_ref["path"], query_ref["sha256"], reference_ref["path"], reference_ref["sha256"],
+                   query_video["sha256"], manifest["pitch_id"], record["source_video_sha256"], record["pitch_id"],
+                   record["throwing_side"], query_timeline["frame_count"], query_timeline["fps_fraction"],
+                   record["frame_count"], record["fps_fraction"], tuple(map(tuple, pairs)))
+            if key not in self.angle_evidence_cache:
+                query_frames = _angle_frames(query_path, source_sha=query_video["sha256"],
+                                             pitch_id=manifest["pitch_id"], frame_count=query_timeline["frame_count"],
+                                             fps_fraction=query_timeline["fps_fraction"])
+                reference_frames = _angle_frames(reference_path, source_sha=record["source_video_sha256"],
+                                                 pitch_id=record["pitch_id"], frame_count=record["frame_count"],
+                                                 fps_fraction=record["fps_fraction"])
+                evidence = build_angle_evidence(query_frames, reference_frames, pairs, record["throwing_side"])
+                evidence["source_refs"] = {"query_keypoints": query_ref, "reference_keypoints": reference_ref}
+                # Recheck before publishing, including cached raw source identity.
+                bound.path(query_ref)
+                bound.path(reference_ref)
+                self.angle_evidence_cache[key] = evidence
+            return deepcopy(self.angle_evidence_cache[key])
+        except (StopIteration, KeyError, TypeError, ValueError, OSError, ArithmeticError):
+            return None
+
+    def _aligned_comparison(self, item, reader, query_timeline, *, include_angles=True):
         """Add optional review evidence without changing the saved comparison."""
         if not query_timeline or item["result"]["pipeline_status"] != "initial_distances_prepared":
             return None
@@ -308,6 +386,8 @@ class JobManager:
                 payload[key] = {"url": f"/media/{item['job_id']}/{kind}.mp4",
                                 "fps_fraction": timeline["fps_fraction"], "frame_count": timeline["frame_count"],
                                 "start_seconds": timeline["source_start_seconds"]}
+            if include_angles:
+                payload["angle_evidence"] = self._paired_angles(item, reader, record, payload["frame_pairs"], query_timeline)
             return payload, path
         except (StopIteration, KeyError, TypeError, ValueError, OSError, ArithmeticError):
             return None
@@ -473,7 +553,7 @@ class JobManager:
                 if not public_item.get("result"):
                     raise KeyError(kind)
                 reader = BoundReader(self.root, item["result_refs"])
-                pair = self._aligned_comparison(item, reader, self._review_timeline(item, reader))
+                pair = self._aligned_comparison(item, reader, self._review_timeline(item, reader), include_angles=False)
                 if not pair:
                     raise KeyError(kind)
                 return pair[1]

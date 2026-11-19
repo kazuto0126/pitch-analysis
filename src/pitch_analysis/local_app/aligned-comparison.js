@@ -5,6 +5,36 @@
     ? require("../review_assets/native_motion_viewer.js") : global.NativeMotionViewer;
   const finiteNonnegative = value => Number.isFinite(value) && value >= 0;
   const nonempty = value => typeof value === "string" && value.trim() !== "";
+  const angleKinds = [["throwing_elbow", "投球側肘角"], ["lead_knee", "前導膝角"]];
+  const angleReasons = { missing_coordinates: "缺少座標", outside_source_image: "關節在畫面外",
+    degenerate_geometry: "點位重合，無法計算" };
+  const validAngle = value => Number.isFinite(value) && value >= 0 && value <= 180;
+
+  function readAngleEvidence(value, pairs) {
+    if (value?.schema_version !== "aligned-model-xy-angles-v1" ||
+        value.coordinate_space !== "original_image_pixels_xy" || value.pointwise_reliability !== "unknown" ||
+        value.used_in_distance !== false || !Array.isArray(value.measurements) ||
+        value.measurements.length !== pairs.length) return null;
+    const valid = value.measurements.every((row, index) => {
+      if (row?.query_frame !== pairs[index][0] || row.reference_frame !== pairs[index][1]) return false;
+      return angleKinds.every(([name]) => {
+        const joint = row[name];
+        if (!joint || !["query", "reference"].every(side => {
+          const status = joint[`${side}_status`], angle = joint[`${side}_deg`];
+          return status === "calculated_from_model_xy" ? validAngle(angle)
+            : Object.hasOwn(angleReasons, status) && angle === null;
+        })) return false;
+        const q = joint.query_deg, r = joint.reference_deg, difference = joint.difference_deg;
+        if (q === null || r === null) return difference === null;
+        // This only checks floating-point arithmetic consistency; it is not a quality gate.
+        return validAngle(difference) && Math.abs(difference - Math.abs(q - r)) <=
+          8 * Number.EPSILON * Math.max(1, Math.abs(q), Math.abs(r));
+      });
+    });
+    return valid ? value.measurements : null;
+  }
+
+  function formatAngle(value) { return validAngle(value) ? `${value.toFixed(1)}°` : "—"; }
 
   function readClip(clip, url) {
     if (clip?.url !== url || typeof clip.fps_fraction !== "string" ||
@@ -27,7 +57,7 @@
     const valid = pairs.every((pair, index) => Array.isArray(pair) && pair.length === 2 &&
       pair.every((frame, side) => Number.isSafeInteger(frame) && frame >= 0 && frame < clips[side].count &&
         (!index || frame >= pairs[index - 1][side])));
-    return valid ? { clips, pairs } : null;
+    return valid ? { clips, pairs, angles: readAngleEvidence(value.angle_evidence, pairs) } : null;
   }
 
   function seekTime(clip, frame) {
@@ -35,20 +65,42 @@
   }
 
   function mount({ panel, link, selection, pitcher, queryFrame, referenceFrame, query, reference,
-    seek, step, play, prev, next, status }) {
+    seek, step, play, prev, next, status, angleStatus = null, angleRows = null }) {
     const videos = [query, reference];
     let dispose = null;
+
+    function drawAngles(angles, index, pairs) {
+      if (angleStatus) angleStatus.textContent = angles
+        ? `本次第 ${pairs[index][0]} 格 · 參考第 ${pairs[index][1]} 格`
+        : "這份結果未提供可核對的角度資料。";
+      angleKinds.forEach(([name, label]) => {
+        const cells = angleRows?.[name];
+        if (!cells) return;
+        const joint = angles?.[index][name];
+        for (const side of ["query", "reference", "difference"]) {
+          if (cells[side]) cells[side].textContent = formatAngle(joint?.[`${side}_deg`]);
+        }
+        if (cells.reason) {
+          const reasons = joint ? [["query", "本次"], ["reference", "參考"]]
+            .filter(([side]) => joint[`${side}_status`] !== "calculated_from_model_xy")
+            .map(([side, title]) => `${title}：${angleReasons[joint[`${side}_status`]]}`) : [];
+          cells.reason.textContent = reasons.length ? `${label}－${reasons.join("；")}` : "";
+          cells.reason.hidden = reasons.length === 0;
+        }
+      });
+    }
 
     function connect(value, jobId) {
       dispose?.();
       dispose = null;
+      drawAngles(null);
       const comparison = readComparison(value, jobId);
       panel.hidden = link.hidden = !comparison;
       if (!comparison) return;
 
       pitcher.textContent = value.pitcher_name;
       selection.textContent = `同側投手工程距離最小 · ${value.pitcher_distance.toFixed(4)} · 參考球 ${value.pitch_id}，單球距離 ${value.clip_distance.toFixed(4)}`;
-      const { clips, pairs } = comparison;
+      const { clips, pairs, angles } = comparison;
       const events = new AbortController();
       const options = { signal: events.signal };
       const last = pairs.length - 1;
@@ -76,6 +128,7 @@
         seek.setAttribute("aria-valuetext", step.textContent);
         queryFrame.textContent = `原片第 ${pairs[target][0]} 格`;
         referenceFrame.textContent = `原片第 ${pairs[target][1]} 格`;
+        drawAngles(angles, target, pairs);
         const message = failure || (!available ? "正在載入兩支影片" :
           !settled ? "正在定位配對影格" : playing ? "沿對齊影格慢放中" : "已定位這組配對影格");
         if (status.textContent !== message) status.textContent = message;
@@ -144,7 +197,7 @@
     return { connect };
   }
 
-  const api = { mount, readComparison, seekTime };
+  const api = { mount, readComparison, seekTime, readAngleEvidence, formatAngle };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   global.PitchAlignedComparison = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);

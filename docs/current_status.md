@@ -20,6 +20,16 @@ numbers, predictions, ground truth and reference version are unchanged.
 Latest concise progress: [STATUS.md](STATUS.md). Trial and regression evidence:
 [TEST_PLAN.md](TEST_PLAN.md).
 
+The subsequent user-requested UI extension adds comparison-method explanations
+and synchronized throwing-elbow / lead-knee model-XY angle readouts. It uses
+saved original-frame coordinates, preserves missing values, and does not alter
+distance weights or claim calibrated reliability. The delivery baseline
+`a821d14` is retained; the extension is isolated on
+`codex/comparison-angle-evidence`. Related Python 50 / JavaScript 30 tests pass.
+Saved Q02/Q04 API readouts are verified; Computer Use could not identify the
+current Chrome URL confidently, so real-browser visual verification remains
+uncompleted. New G1 experiments remain paused.
+
 Delivery verification completed the full Python test-ID set: 1,835 passed,
 0 failed, 2 Windows file-symlink permission skips. The first run ended without
 a summary after 1,481 terminal results; the remaining 356 tests passed in a
