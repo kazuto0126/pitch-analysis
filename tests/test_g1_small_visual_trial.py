@@ -1,6 +1,7 @@
 """Trial stop, no-retry and raw-response preservation tests; no real models."""
 
 from contextlib import ExitStack
+from copy import deepcopy
 import io
 import json
 from pathlib import Path
@@ -11,7 +12,7 @@ from unittest.mock import Mock, patch
 
 from scripts import run_g1_small_visual_trial as trial
 from scripts.g1_small_visual_protocol import SAMPLE_FIELDS
-from pitch_analysis.native_pose_io import read_json, write_json
+from pitch_analysis.native_pose_io import read_json, reference, write_json
 
 
 def prediction(status="unknown"):
@@ -85,6 +86,70 @@ class TrialControlTests(unittest.TestCase):
         self.assertEqual(len(self.calls), len(set(self.calls)))
         self.assertEqual(result["calls"]["left"]["requests_started"], 0)
         self.assertFalse(result["stage_results"]["initial"]["passed"])
+
+
+class ResourceAmendmentTests(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        self.assets = self.root / "analysis_results/g1_small_visual_model_trial_20261119_01"
+        self.assets.mkdir(parents=True)
+        self.amendment = self.root / "amendment.md"
+        self.amendment.write_text("Synthetic approval: one resource-only follow-up", encoding="utf-8")
+        self.previous = {"decision": "stopped_memory_cap", "calls": {
+            "synthetic": {"requests_started": 1, "responses_completed": 0},
+            "initial": {"requests_started": 0, "responses_completed": 0},
+            "left": {"requests_started": 0, "responses_completed": 0}}}
+        self.result = self.assets / "result.json"
+        write_json(self.result, self.previous)
+        self.config = {}
+        for key in ("server_ref", "model_ref", "projector_ref"):
+            source = self.assets / key
+            source.write_bytes(b"Non-executable synthetic asset: " + key.encode())
+            self.config[key] = reference(self.root, source)
+        for name, value in (("ROOT", self.root), ("ASSET_ROOT", self.assets), ("OUT", self.assets),
+                            ("PEAK_MIB", 1024), ("AMENDMENT", self.amendment),
+                            ("AMENDMENT_SHA", trial.sha(self.amendment)),
+                            ("PREVIOUS_RESULT_SHA", trial.sha(self.result))):
+            self.enterContext(patch.object(trial, name, value))
+
+    def test_resource_only_followup_changes_output_and_cap_but_keeps_assets_and_model_command(self):
+        command = trial.server_command(self.config, 12345)
+        sealed = {path: path.read_bytes() for path in (self.result, self.amendment,
+                  *(self.root / ref["path"] for ref in self.config.values()))}
+        trial.configure_resource_amendment()
+        self.assertEqual(trial.OUT, self.assets.with_name("g1_small_visual_model_trial_20261119_02"))
+        self.assertEqual(trial.PEAK_MIB, 1536)
+        self.assertEqual(trial.ASSET_ROOT, self.assets)
+        self.assertEqual(trial.server_command(self.config, 12345), command)
+        self.assertFalse(trial.OUT.exists(), "Configuration must not start or claim an inference")
+        for path, original in sealed.items():
+            self.assertEqual(path.read_bytes(), original)
+
+    def test_followup_rejects_changed_approval_hashes_and_ineligible_first_attempts(self):
+        for path in (self.amendment, self.result):
+            original = path.read_bytes()
+            try:
+                path.write_bytes(original + b"tampered")
+                with self.subTest(changed=path.name), self.assertRaisesRegex(ValueError, "has changed"):
+                    trial.configure_resource_amendment()
+            finally:
+                path.write_bytes(original)
+            self.assertEqual((trial.OUT, trial.PEAK_MIB, trial.ASSET_ROOT), (self.assets, 1024, self.assets))
+        for field, value in (("decision", "stopped_time_cap"), ("synthetic_started", 0),
+                             ("synthetic_completed", 1), ("initial_started", 1), ("left_started", 1)):
+            previous = deepcopy(self.previous)
+            if field == "decision":
+                previous["decision"] = value
+            else:
+                stage, count = field.split("_")
+                previous["calls"][stage]["responses_completed" if count == "completed" else "requests_started"] = value
+            self.result.write_text(json.dumps(previous), encoding="utf-8")
+            with self.subTest(ineligible=field), patch.object(trial, "PREVIOUS_RESULT_SHA", trial.sha(self.result)), \
+                    self.assertRaisesRegex(ValueError, "single resource follow-up"):
+                trial.configure_resource_amendment()
+            self.assertEqual((trial.OUT, trial.PEAK_MIB, trial.ASSET_ROOT), (self.assets, 1024, self.assets))
 
 
 class WorkerResponseTests(unittest.TestCase):

@@ -13,11 +13,16 @@ from urllib.error import HTTPError, URLError
 from urllib.request import ProxyHandler, Request, build_opener
 
 from pitch_analysis.native_pose_io import BoundReader, read_json, reference, write_json
-from scripts.prepare_g1_small_visual_runtime import ASSETS, OUT, ROOT, sha
+from scripts.prepare_g1_small_visual_runtime import ASSETS, OUT as ASSET_ROOT, ROOT, sha
 from scripts.g1_small_visual_protocol import PROMPT, RESPONSE_SCHEMA, make_request, parse_response, score_stage
 
 PLAN = ROOT / "docs/g1_small_visual_model_plan_20261119.md"
 PLAN_SHA = "08e8331e915cb369dd89cbd0bb2bef836524c6b46adc4e6323b2e199d75e422b"
+OUT = ASSET_ROOT
+PEAK_MIB = 1024
+AMENDMENT = ROOT / "docs/g1_small_visual_resource_amendment_20261119.md"
+AMENDMENT_SHA = "e5ea075ccb64e6eb4b9081615d6761159da51b1d7c8f4802d3d99ad65b2fe860"
+PREVIOUS_RESULT_SHA = "37218f2ffd5653b061c580504031aa38142a1f4341468b80c17ce94da030c1be"
 PREFLIGHT = {"path": "analysis_results/g1_small_vlm_preflight_20261119_01/preflight.json",
              "sha256": "75eca72dec5e51967f9ad8d9039fe4f1a4db0b3c7b5a74c82b09e98bc4edbcff"}
 INITIAL = tuple(f"R{i:02}" for i in range(1, 13)) + tuple(f"C{i:02}" for i in range(1, 4))
@@ -34,19 +39,38 @@ def local_request(request, *, timeout):
     return build_opener(ProxyHandler({})).open(request, timeout=timeout)
 
 
+def configure_resource_amendment():
+    """Enable only the explicitly approved second attempt, reusing its assets."""
+    global OUT, PEAK_MIB
+    if sha(AMENDMENT) != AMENDMENT_SHA or sha(ASSET_ROOT / "result.json") != PREVIOUS_RESULT_SHA:
+        raise ValueError("The approved amendment or sealed first result has changed")
+    previous = read_json(ASSET_ROOT / "result.json")
+    if (previous["decision"] != "stopped_memory_cap"
+            or previous["calls"]["synthetic"] != {"requests_started": 1, "responses_completed": 0}
+            or any(previous["calls"][stage]["requests_started"] for stage in ("initial", "left"))):
+        raise ValueError("The single resource follow-up requires the original uncompleted synthetic trial")
+    OUT = ASSET_ROOT.with_name("g1_small_visual_model_trial_20261119_02")
+    PEAK_MIB = 1536
+
+
 def freeze():
     if sha(PLAN) != PLAN_SHA:
         raise ValueError("The approved proposal has changed")
+    OUT.mkdir(exist_ok=True)
     write_json(OUT / "trial_claim.json", {"approved_plan_sha256": PLAN_SHA,
                                         "approval": "User approved this single CPU trial",
+                                        "resource_amendment": PEAK_MIB == 1536,
                                         "recorded_at_utc": datetime.now(timezone.utc).isoformat()})
-    assets = read_json(OUT / "assets.json")
+    assets = read_json(ASSET_ROOT / "assets.json")
     if assets["status"] != "portable_assets_verified":
         raise ValueError("Approved assets are not ready")
     refs = [PREFLIGHT, {"path": str(PLAN.relative_to(ROOT)).replace("\\", "/"), "sha256": PLAN_SHA},
-            reference(ROOT, OUT / "assets.json")]
+            reference(ROOT, ASSET_ROOT / "assets.json")]
+    if PEAK_MIB == 1536:
+        refs.extend([reference(ROOT, AMENDMENT), reference(ROOT, ASSET_ROOT / "result.json")])
+        (OUT / "frozen_resource_amendment.md").write_bytes(AMENDMENT.read_bytes())
     for name, _url, expected in ASSETS:
-        path = OUT / "downloads" / name
+        path = ASSET_ROOT / "downloads" / name
         if sha(path) != expected:
             raise ValueError(f"An approved asset has changed: {name}")
         refs.append(reference(ROOT, path))
@@ -64,8 +88,8 @@ def freeze():
     if set(views) != set(INITIAL + LEFT):
         raise ValueError("Unexpected development view IDs")
     config = {"server_ref": reference(ROOT, ROOT / assets["server_relative_path"]),
-              "model_ref": reference(ROOT, OUT / "downloads" / ASSETS[0][0]),
-              "projector_ref": reference(ROOT, OUT / "downloads" / ASSETS[1][0])}
+              "model_ref": reference(ROOT, ASSET_ROOT / "downloads" / ASSETS[0][0]),
+              "projector_ref": reference(ROOT, ASSET_ROOT / "downloads" / ASSETS[1][0])}
     cases = OUT / "cases"
     cases.mkdir(exist_ok=False)
     for ident in ("synthetic", *INITIAL, *LEFT):
@@ -89,7 +113,7 @@ def freeze():
         (snapshots / (name + ".py")).write_bytes((ROOT / "scripts" / (name + ".py")).read_bytes())
     write_json(OUT / "freeze.json", {"refs": refs, "python": sys.version,
                                    "model_request_budget": {"synthetic": 1, "initial": 15, "left": 4},
-                                   "seconds_per_case": 30, "seconds_total": 600, "peak_working_set_mib": 1024,
+                                   "seconds_per_case": 30, "seconds_total": 600, "peak_working_set_mib": PEAK_MIB,
                                    "new_detector_calls": 0, "new_rtmpose_calls": 0, "gt_changes": 0})
     return config
 
@@ -219,8 +243,11 @@ def execute_cases(config):
                 _verify_freeze()
                 folder = OUT / "cases" / ident
                 print(f"Starting {stage}/{ident}", flush=True)
-                monitored = monitor_case([sys.executable, "-B", "-m", "scripts.run_g1_small_visual_trial",
-                                          "worker", "--case", ident], folder, root=ROOT, deadline=deadline)
+                command = [sys.executable, "-B", "-m", "scripts.run_g1_small_visual_trial",
+                           "worker", "--case", ident]
+                if PEAK_MIB == 1536:
+                    command.append("--resource-amendment")
+                monitored = monitor_case(command, folder, root=ROOT, deadline=deadline, peak_mib=PEAK_MIB)
                 monitors[ident] = monitored
                 write_json(folder / "monitor.json", monitored)
                 print(json.dumps({"case": ident, **monitored}), flush=True)
@@ -247,7 +274,7 @@ def execute_cases(config):
         result.update(decision="stopped_error", error={"type": type(error).__name__, "message": str(error)})
         return result
     finally:
-        result.update(elapsed_seconds=monotonic() - start, calls=call_counts(),
+        result.update(elapsed_seconds=monotonic() - start, calls=call_counts(), peak_working_set_mib=PEAK_MIB,
                       new_detector_calls=0, new_rtmpose_calls=0, gt_changes=0)
 
 
@@ -268,7 +295,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=("run", "worker"))
     parser.add_argument("--case")
+    parser.add_argument("--resource-amendment", action="store_true",
+                        help="The explicitly approved single 1536 MiB follow-up; no new asset downloads")
     args = parser.parse_args()
+    if args.resource_amendment:
+        configure_resource_amendment()
     if args.mode == "worker":
         worker(args.case)
     else:

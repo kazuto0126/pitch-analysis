@@ -365,3 +365,28 @@ CPU 模型及影像投影已載入，啟用 4 threads、單 slot、context 4,096
 決策為 `stopped_memory_cap`。沒有重跑、調整模型／prompt／取格／batch，也沒有執行 19 個真人視圖或補造其分類、錯收率／漏收率。新增人物偵測、RTMPose、人工標註及 GT 修改均為 0；停止後重新核對 178 筆凍結引用，內容全部相同。private Job 已清理，模型服務數量為 0，Google 保留。G1 完整性仍未解，正式 MVP 保持 `NOT_EVALUATED`。
 
 輸出：`analysis_results/g1_small_visual_model_trial_20261119_01/`。`result.json` SHA-256 為 `37218f2ffd5653b061c580504031aa38142a1f4341468b80c17ce94da030c1be`。主要證據：`assets.json`、`freeze.json`、`cases/synthetic/monitor.json`、`server.log`、`request_started.json`、`post_run_sources.json`、`full_suite.log` 及 `runner_final_tests.log`。合成圖片、請求與原始停止紀錄保留。
+
+## G1 小型影像模型：1.5 GiB 資源補試
+
+2026-11-19 使用者明確核准[單次資源變更](g1_small_visual_resource_amendment_20261119.md)。只增加程序樹工作集預算至 1,536 MiB，使用全新 `_02` 輸出，直接引用 `_01` 的同一權重與執行檔，下載 0 bytes。其他模型、prompt、schema、取格、ROI、CPU、threads、context、batch、token、30／600 秒與判讀條件保持。Google 保留，僅關閉另獲授權的背景應用程式。
+
+補試分支必須先核對原結果及核准文件 SHA，並確認第一輪只有一個未完成合成請求、沒有真人請求；不覆蓋舊輪。43 項相關測試全過，含原41項及新增2項資源變更／拒絕非法狀態測試。這次只改隔離補試接點，完整 suite 沿用上一節的 1,803 passed、0 failed、2 skipped 及 JavaScript 47 passed；沒有重跑同一批真實影片回歸。
+
+| 唯一一次補試 | 實際值 |
+|---|---:|
+| 啟動前可用 RAM | 2,082.99 MiB |
+| 運行最低可用 RAM | 584.39 MiB |
+| 取樣程序樹工作集峰值 | 1,607.29 MiB |
+| 各程序 OS 工作集峰值總和 | 1,608.12 MiB |
+| 新核准的工作集上限 | 1,536 MiB |
+| 程序樹已提交記憶體峰值 | 2,192.18 MiB |
+| 合成程序樹停止時間 | 3.703 秒 |
+| 含 runtime 檢查及回執的工作時間 | 4.219 秒 |
+| 合成請求開始／回應完成 | 1／0 |
+| 真人初關／左投補充視圖請求 | 0／0 |
+
+再次因 `process_tree_working_set_limit` 停止，沒有分類結果。停止後 180 筆凍結引用 SHA 全部一致，合成請求位元組及三個模型／執行檔引用與第一輪完全相同，第一輪結果 SHA 保持。模型服務已全部清理，Google 仍執行。
+
+兩輪累計為 2 次未完成的合成請求，真人 0/19；人物偵測、RTMPose、新標註及 GT 修改均為 0。這兩個值是監控強制停止前的已觀測峰值，真正完成所需記憶體、耗時及棒球辨識能力仍未知。依核准條件封存這條低資源影像語意路線，不再上調、換參數或試另一個模型。G1 未解，12/15 維持已核准工程原型，正式 G5 未啟動、MVP `NOT_EVALUATED`。
+
+補試輸出：`analysis_results/g1_small_visual_model_trial_20261119_02/`；`result.json` SHA-256 為 `c8cbcaf9877d04bb7544f816ea87841269a8bb2dbf1a148849a953c7047acfcb`。主要證據為 `freeze.json`、`frozen_resource_amendment.md`、`cases/synthetic/monitor.json`、`request.json` 與 `post_run_checks.json`。43 項測試日誌另存在第一輪目錄的 `amendment_tests.log`。
