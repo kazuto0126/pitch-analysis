@@ -340,3 +340,28 @@ G5 待凍結的是正式版本與獨立素材。本機已有 20 案原型輸出�
 新增測試涵蓋啟動器／CLI 四執行緒選項、正常 runner 與工作設定、錯誤設定拒絕、衍生 runtime 及骨架重新讀取來源、來源變動拒絕、真實四執行緒握手宣告、混合 dtype 回應、次數上限、錯誤握手與模型 metadata 拒絕。均使用合成模型或 worker，不新增 RTMPose 推論。保存結果的顯示記錄最後修正後，另跑本機服務 25 項，全過；這與完整跑有重疊，不重複加總通過數。
 
 以同一保存影格完成的新入口單格實測為人物偵測 1 次、姿態 0 次，原始位元組與基線相同。以真實六人庫啟動服務，設定與七筆保存工作可讀，檔案 SHA 不變。全部輸出保存在 `analysis_results/g1_four_thread_local_entry_20261119_01/`。[接入與限制](g1_query_latency_20261108.md#1119-四執行緒接入本機服務)
+
+## G1 小型影像模型單次試驗
+
+2026-11-19 使用者核准[單次 CPU 方案](g1_small_visual_model_plan_20261119.md)，另要求保留 Google。固定兩份 Q8_0 權重與 llama.cpp b12521 CPU ZIP 均通過原 SHA，合計下載 304,383,594 bytes，35.765 秒；沒有安裝 Torch 或變更既有環境。原方案保持凍結，本次使用的逐字版本保存於輸出目錄 `frozen_plan.md`。
+
+新增隔離取圖、嚴格 schema、分關決策、單次預算與 Windows private Job 監控。41 項合成測試通過；完整既有 runner 共 1,805 項 Python，1,803 passed、0 failed、2 skipped，用時 281.752 秒，包含正式五球 E2E。兩項跳過為 Windows 檔案符號連結權限不足。JavaScript 47 項通過，`pip check` 無相依衝突，runner 退出 0。最後將 loopback 影像請求明確排除系統代理後，另補驗 runner 6 項，全過，不重複加總。
+
+| 唯一一次實跑 | 實際值 |
+|---|---:|
+| 啟動前可用 RAM | 2,041.48 MiB |
+| 運行最低可用 RAM | 1,076.23 MiB |
+| 取樣程序樹工作集峰值 | 1,044.18 MiB |
+| 各程序 OS 工作集峰值總和（保守界線） | 1,044.82 MiB |
+| 核准的工作集上限 | 1,024 MiB |
+| 程序樹已提交記憶體峰值 | 1,626.34 MiB |
+| 合成程序樹停止時間 | 2.765 秒 |
+| 含 runtime 檢查及回執的工作時間 | 3.234 秒 |
+| 合成請求開始／回應完成 | 1／0 |
+| 真人初關／左投補充視圖請求 | 0／0 |
+
+CPU 模型及影像投影已載入，啟用 4 threads、單 slot、context 4,096；生成期間因 `process_tree_working_set_limit` 終止。實際取樣和保守界線都超過 1 GiB，不是僅因背景應用程式造成可用 RAM 不足。這是事先資源預算的停止，模型自然完成時所需的真正峰值與棒球判讀能力均未知。
+
+決策為 `stopped_memory_cap`。沒有重跑、調整模型／prompt／取格／batch，也沒有執行 19 個真人視圖或補造其分類、錯收率／漏收率。新增人物偵測、RTMPose、人工標註及 GT 修改均為 0；停止後重新核對 178 筆凍結引用，內容全部相同。private Job 已清理，模型服務數量為 0，Google 保留。G1 完整性仍未解，正式 MVP 保持 `NOT_EVALUATED`。
+
+輸出：`analysis_results/g1_small_visual_model_trial_20261119_01/`。`result.json` SHA-256 為 `37218f2ffd5653b061c580504031aa38142a1f4341468b80c17ce94da030c1be`。主要證據：`assets.json`、`freeze.json`、`cases/synthetic/monitor.json`、`server.log`、`request_started.json`、`post_run_sources.json`、`full_suite.log` 及 `runner_final_tests.log`。合成圖片、請求與原始停止紀錄保留。
