@@ -151,6 +151,20 @@ class JobManager:
     def _save(self, item):
         _snapshot(self.base / item["job_id"] / "ui_job.json", item)
 
+    def _save_and_release(self, item):
+        """Keep a display-state write failure from retaining the worker slot."""
+        try:
+            self._save(item)
+        except OSError as exc:
+            previous_error = item.get("error")
+            item.update(status="failed", stage="state_save_failed",
+                        reason_codes=list(dict.fromkeys([*item.get("reason_codes", []), "local_state_save_failed"])),
+                        error={"message": "無法儲存工作狀態；目前可用的輸出已保留。",
+                               "storage_error": str(exc), "previous_error": previous_error})
+        finally:
+            if self.active == item["job_id"]:
+                self.active = None
+
     def _new(self, filename, *, saved=False):
         jobid = uuid.uuid4().hex
         (self.base / jobid).mkdir(exist_ok=False)
@@ -197,8 +211,7 @@ class JobManager:
             with self.lock:
                 item.update(status="failed", stage="upload_failed", reason_codes=["upload_failed"],
                             error={"message": str(exc)})
-                self._save(item)
-                self.active = None
+                self._save_and_release(item)
             raise
 
     def _evidence(self, item, query_ref):
@@ -362,8 +375,7 @@ class JobManager:
         finally:
             with self.lock:
                 item["elapsed_seconds"] = round(time.monotonic() - started, 3)
-                self._save(item)
-                self.active = None
+                self._save_and_release(item)
 
     def add_saved_result(self, directory):
         """Display already saved, bound diagnostics without resubmitting inference."""

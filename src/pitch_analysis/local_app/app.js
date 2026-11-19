@@ -20,7 +20,8 @@
     ambiguous_foreground_subjects: "前景人物不唯一，無法選定投手",
     subject_selection_ambiguous: "無法唯一選定投手",
     automatic_query_failed: "全自動處理未完成",
-    query_distance_preparation_failed: "比較資料準備未完成"
+    query_distance_preparation_failed: "比較資料準備未完成",
+    local_state_save_failed: "工作狀態無法儲存，已保留目前可用的輸出"
   };
 
   function formatDistance(value) {
@@ -62,7 +63,8 @@
       native_pose: "正在擷取原生骨架", pose: "正在擷取原生骨架",
       automatic_motion_assessment: "正在判讀動作證據", motion: "正在判讀動作證據",
       comparison: "正在計算工程距離", reference_comparison: "正在計算工程距離", distances: "正在計算工程距離",
-      awaiting_similarity_implementation: "動作證據已產生", processing: "正在處理影片"
+      awaiting_similarity_implementation: "動作證據已產生", processing: "正在處理影片",
+      state_save_failed: "工作狀態無法儲存"
     };
     return labels[stage] || "正在處理影片";
   }
@@ -193,7 +195,8 @@
     byId("activity-track").className = `activity-track ${running ? "active" : status === "completed" ? "done" : ""}`;
     byId("elapsed-status").hidden = job.from_saved_result === true;
     byId("elapsed-time").textContent = formatElapsed(job.elapsed_seconds);
-    byId("stage-label").textContent = status === "queued" ? stageLabel("queued") : running ? stageLabel(job.stage) : status === "failed" ? "工作未完成" : "處理結果可供檢視";
+    const stateSaveFailed = status === "failed" && job.stage === "state_save_failed";
+    byId("stage-label").textContent = stateSaveFailed ? stageLabel(job.stage) : status === "queued" ? stageLabel("queued") : running ? stageLabel(job.stage) : status === "failed" ? "工作未完成" : "處理結果可供檢視";
     const messages = {
       initial_distances_prepared: "工程距離已產生。動作完整性尚未確認，產品排名保持關閉。",
       insufficient_evidence: "目前證據不足，尚無完整的比較結果。可觀看影片與可用的骨架證據。",

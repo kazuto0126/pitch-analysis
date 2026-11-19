@@ -2,8 +2,9 @@
 from __future__ import annotations
 
 from contextlib import redirect_stdout
+from copy import deepcopy
 import http.client
-from io import StringIO
+from io import BytesIO, StringIO
 import json
 from pathlib import Path
 import shutil
@@ -241,6 +242,104 @@ class LocalAppTests(unittest.TestCase):
         self.assertNotEqual(first["job_id"], second["job_id"])
         self.assertNotEqual(first_upload, self.calls[1][1])
         self.assertEqual(first_upload.read_bytes(), first_bytes)
+
+    def test_upload_state_save_failure_releases_slot_even_if_failure_receipt_also_fails(self):
+        manager = JobManager(self.root, self.release, runner=self.runner)
+        self.addCleanup(manager.close)
+        save, schedule = manager._save, manager.executor.submit
+        futures, rejected = [], []
+
+        def capture(*args, **kwargs):
+            future = schedule(*args, **kwargs)
+            futures.append(future)
+            return future
+
+        def unwritable(item):
+            if item["stage"] in {"queued", "upload_failed", "state_save_failed"}:
+                rejected.append(item["stage"])
+                raise PermissionError("synthetic state volume is unwritable")
+            save(item)
+
+        self.enterContext(patch.object(manager.executor, "submit", side_effect=capture))
+        with patch.object(manager, "_save", side_effect=unwritable), self.assertRaises(PermissionError):
+            manager.submit("first.mp4", BytesIO(b"first source"), len(b"first source"))
+        self.assertIn("queued", rejected)
+        first = next(iter(manager.jobs.values()))
+        first_upload = manager.base / first["job_id"] / "upload.mp4"
+        original = first_upload.read_bytes()
+        self.assertEqual(original, b"first source")
+        self.assertEqual(self.calls, [], "A rejected upload must not run the analysis")
+        self.assertEqual(futures, [])
+        self.assertIsNone(manager.active, "A failed failure-receipt write must release the upload slot")
+        self.assertEqual((first["status"], first["stage"]), ("failed", "state_save_failed"))
+        self.assertIn("local_state_save_failed", first["reason_codes"])
+        self.assertEqual(first["media_refs"]["source"], reference(self.root, first_upload))
+        second = manager.submit("second.mp4", BytesIO(b"second source"), len(b"second source"))
+        futures[0].result(timeout=3)
+        self.assertNotEqual(second["job_id"], first["job_id"])
+        self.assertEqual(len(self.calls), 1)
+        self.assertEqual(self.calls[0][1].read_bytes(), b"second source")
+        self.assertEqual(first_upload.read_bytes(), original)
+        self.assertEqual(manager.get(second["job_id"])["status"], "completed")
+        self.assertIsNone(manager.active)
+
+    def test_final_state_save_failure_preserves_completed_outputs_and_releases_slot(self):
+        snapshots = {}
+
+        def runner(root, upload, release, output):
+            result = self.runner(root, upload, release, output)
+            snapshots[Path(output)] = {p: p.read_bytes() for p in Path(output).rglob("*") if p.is_file()}
+            return result
+
+        manager = JobManager(self.root, self.release, runner=runner)
+        self.addCleanup(manager.close)
+        save, schedule = manager._save, manager.executor.submit
+        futures = []
+
+        def capture(*args, **kwargs):
+            future = schedule(*args, **kwargs)
+            futures.append(future)
+            return future
+
+        def unwritable(item):
+            if item["stage"] in {"finished", "state_save_failed"}:
+                raise PermissionError("synthetic final state write failed")
+            save(item)
+
+        self.enterContext(patch.object(manager.executor, "submit", side_effect=capture))
+        with patch.object(manager, "_save", side_effect=unwritable):
+            first = manager.submit("first.mp4", BytesIO(b"first source"), len(b"first source"))
+            try:
+                futures[0].result(timeout=3)
+            except PermissionError:
+                # The old implementation leaks this exception from its finally;
+                # the regression assertions still inspect the shared manager.
+                pass
+        first_id = first["job_id"]
+        item = manager.jobs[first_id]
+        original_result = deepcopy(item["result"])
+        original_media = deepcopy(item["media_refs"])
+        original_outputs = snapshots[manager.base / first_id / "pipeline"]
+        self.assertEqual(len(self.calls), 1)
+        self.assertIsNone(manager.active, "The final UI write must not keep a completed worker's slot busy")
+        self.assertEqual((item["status"], item["stage"]), ("failed", "state_save_failed"))
+        self.assertIn("local_state_save_failed", item["reason_codes"])
+        self.assertEqual(item["result"]["pipeline_status"], "initial_distances_prepared")
+        self.assertTrue(item["result"]["evidence"]["overlay_url"])
+        self.assertTrue(item["media_refs"]["overlay"])
+        self.assertTrue(item["result_refs"])
+        self.assertEqual(manager.get(first_id, include_timeline=False)["result"], original_result)
+        second = manager.submit("second.mp4", BytesIO(b"second source"), len(b"second source"))
+        futures[1].result(timeout=3)
+        self.assertEqual(len(self.calls), 2, "Saving state must never retry the first analysis")
+        self.assertNotEqual(second["job_id"], first_id)
+        self.assertEqual(manager.get(second["job_id"])["status"], "completed")
+        self.assertEqual(manager.jobs[first_id]["result"], original_result)
+        self.assertEqual(manager.jobs[first_id]["media_refs"], original_media)
+        for path, data in original_outputs.items():
+            self.assertEqual(path.read_bytes(), data)
+        self.assertEqual((manager.base / first_id / "upload.mp4").read_bytes(), b"first source")
+        self.assertIsNone(manager.active)
 
     def test_default_worker_shares_one_fixed_reference_reuse_across_uploads(self):
         caches = []

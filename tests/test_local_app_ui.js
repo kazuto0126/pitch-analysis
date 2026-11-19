@@ -249,6 +249,25 @@ test("failed work exposes its failure and does not receive a success label", asy
   assert.equal(get("job-reasons").children[0].textContent, "全自動處理未完成");
 });
 
+test("state write failure keeps evidence available and allows choosing a new video", async () => {
+  const get = await submitFixture({ status: "failed", stage: "state_save_failed", elapsed_seconds: 5,
+    reason_codes: ["local_state_save_failed"],
+    error: { message: "無法儲存工作狀態；目前可用的輸出已保留。" },
+    result: { pipeline_status: "initial_distances_prepared", throwing_side: "RIGHT", pitchers,
+      evidence: { source_url: "/media/job_fixture/source.mp4", overlay_url: "/media/job_fixture/overlay.mp4" } } });
+  assert.equal(get("job-status").textContent, "工作失敗");
+  assert.equal(get("stage-label").textContent, "工作狀態無法儲存");
+  assert.match(get("job-detail").textContent, /可用的輸出已保留/);
+  assert.equal(get("job-reasons").children[0].textContent, "工作狀態無法儲存，已保留目前可用的輸出");
+  assert.equal(get("source-video").hidden, false);
+  assert.equal(get("overlay-video").hidden, false);
+  assert.equal(get("video-file").disabled, false);
+  get("video-file").listeners.change({ target: { files: [{ name: "next.mp4", size: 1024 }] } });
+  assert.equal(get("job-status").textContent, "等待處理");
+  assert.equal(get("analyze-button").disabled, false);
+  assert.equal(get("result-panel").hidden, true);
+});
+
 test("selecting another video after a completed job clears that job's completion and quality state", async () => {
   const get = await submitFixture({ status: "completed", elapsed_seconds: 125,
     reason_codes: [], result: { pipeline_status: "initial_distances_prepared", throwing_side: "RIGHT",

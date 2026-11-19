@@ -390,3 +390,11 @@ CPU 模型及影像投影已載入，啟用 4 threads、單 slot、context 4,096
 兩輪累計為 2 次未完成的合成請求，真人 0/19；人物偵測、RTMPose、新標註及 GT 修改均為 0。這兩個值是監控強制停止前的已觀測峰值，真正完成所需記憶體、耗時及棒球辨識能力仍未知。依核准條件封存這條低資源影像語意路線，不再上調、換參數或試另一個模型。G1 未解，12/15 維持已核准工程原型，正式 G5 未啟動、MVP `NOT_EVALUATED`。
 
 補試輸出：`analysis_results/g1_small_visual_model_trial_20261119_02/`；`result.json` SHA-256 為 `c8cbcaf9877d04bb7544f816ea87841269a8bb2dbf1a148849a953c7047acfcb`。主要證據為 `freeze.json`、`frozen_resource_amendment.md`、`cases/synthetic/monitor.json`、`request.json` 與 `post_run_checks.json`。43 項測試日誌另存在第一輪目錄的 `amendment_tests.log`。
+
+## 本機工作狀態寫入失敗回歸
+
+2026-11-19 修復既有工程原型的工作槽鎖住錯誤。舊版上傳階段寫入失敗後，若失敗回執再次寫入失敗，`active` 未清除；分析完成後最終 `ui_job.json` 寫入失敗，也會留下同樣鎖定。未修版兩項回歸測試皆失敗。修正只作用於本機工作的狀態保存與釋放，不改模型、門檻、追蹤、窗口、特徵或距離。
+
+修正後兩條路徑會將儲存失敗保留在記憶體、保留原錯誤與既有結果／證據，並釋放該工作槽。測試在同一 manager 恢復可寫後提交第二支影片，確認新工作可完成、原影片與所有分析輸出逐檔不變、原分析不自動重跑。介面另驗證儲存錯誤可讀、既有影片仍可看、可重新選檔且不顯示成功完成。
+
+本機服務 **27 passed、0 failed、0 skipped**，介面 JavaScript **17 passed、0 failed、0 skipped**。使用合成 runner／資料，新增模型推論 0 次；Python 日誌在 `analysis_results/local_app_state_write_20261119.log`。本次為局部錯誤修復，僅跑受影響測試；最近完整回歸仍為上述 1,803 passed／2 skipped，資源補試另有43項相關測試通過。
