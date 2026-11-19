@@ -81,7 +81,7 @@ def _load_runtime(root: Path, runtime_path: Path, *, include_pose: bool = False)
 
 def prepare_automatic_query(root, video_path, output, *,
                             runtime_config="config/seeded_skeleton_runtime.json",
-                            detector_factory=None, inspector=None) -> dict:
+                            detector_factory=None, inspector=None, detector_threads=1) -> dict:
     """Inspect one MP4, snapshot it, detect full frames and auto-select a subject.
 
     No metadata, seed, GT, native pose or review file is accepted. Detection is
@@ -89,6 +89,8 @@ def prepare_automatic_query(root, video_path, output, *,
     calls. A failure keeps partial evidence and is never retried automatically.
     Dependency injection is for deterministic tests, not a CLI input option.
     """
+    if type(detector_threads) is not int or detector_threads not in (1, 4):
+        raise ValueError("detector_threads must be 1 or 4")
     root = Path(root).resolve(strict=True)
     output = Path(output)
     output = (root / output).resolve() if not output.is_absolute() else output.resolve()
@@ -103,6 +105,7 @@ def prepare_automatic_query(root, video_path, output, *,
         "subject_policy": POLICY.copy(), "source": None, "source_ref": None,
         "technical_ref": None, "runtime_config_ref": None, "subject_selection_ref": None,
         "detector_calls_attempted": 0, "detector_calls_completed": 0,
+        "detector_threads": detector_threads,
         "frames_detected": 0, "detector_sessions": 0, "pose_calls": 0,
         "reason_codes": [], "error": None, "automatic_retry": False,
         "human_intervention_required": False, "human_overlay_review": None,
@@ -133,13 +136,17 @@ def prepare_automatic_query(root, video_path, output, *,
         runtime_path = Path(runtime_config)
         runtime_path = (root / runtime_path).resolve(strict=True) if not runtime_path.is_absolute() else runtime_path.resolve(strict=True)
         runtime, paths = _load_runtime(root, runtime_path)
+        factory = detector_factory or IsolatedDetectorTransport
+        if detector_threads == 4:
+            from .cpu_detector import FourThreadDetectorTransport, configure_runtime
+            runtime, paths, runtime_path = configure_runtime(root, runtime, paths, runtime_path, output)
+            factory = detector_factory or FourThreadDetectorTransport
         job["runtime_config_ref"] = reference(root, runtime_path)
         facts = report["video"]
         width, height, count = facts["width"], facts["height"], facts["frame_count"]
         fps = Fraction(report["timebase"]["fps_fraction"])
         job.update(stage="full_frame_detection", source_frame_count=count)
         _snapshot(job_path, job)
-        factory = detector_factory or IsolatedDetectorTransport
         records = []
         capture = cv2.VideoCapture(str(local))
         attempted, completed = 0, 0

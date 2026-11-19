@@ -2,12 +2,15 @@
 setlocal
 set "browser_option=--open-browser"
 set "reuse_qualified="
+set "detector_option="
 :options
 if "%~1"=="" goto start
 if /i "%~1"=="/no-browser" (
     set "browser_option="
 ) else if /i "%~1"=="/reuse-qualified" (
     set "reuse_qualified=1"
+) else if /i "%~1"=="/four-thread-detector" (
+    set "detector_option=--detector-threads 4"
 ) else (
     goto usage
 )
@@ -24,13 +27,13 @@ if not exist "%app_python%" goto missing_python
 if not exist "%app_reference%" goto missing_reference
 if defined reuse_qualified goto qualified
 
-"%app_python%" -B -m pitch_analysis.cli serve-local-app --reference-release "%app_reference%" %browser_option%
+"%app_python%" -B -m pitch_analysis.cli serve-local-app --reference-release "%app_reference%" %browser_option% %detector_option%
 set "app_exit=%ERRORLEVEL%"
 goto done
 
 :qualified
 if not exist "%app_qualification%" goto missing_qualification
-"%app_python%" -B -m pitch_analysis.cli serve-local-app --reference-release "%app_reference%" --reference-qualification "%app_qualification%" --reference-qualification-sha256 "%app_qualification_sha256%" %browser_option%
+"%app_python%" -B -m pitch_analysis.cli serve-local-app --reference-release "%app_reference%" --reference-qualification "%app_qualification%" --reference-qualification-sha256 "%app_qualification_sha256%" %browser_option% %detector_option%
 set "app_exit=%ERRORLEVEL%"
 goto done
 
@@ -54,5 +57,5 @@ if not "%app_exit%"=="0" if defined browser_option pause
 exit /b %app_exit%
 
 :usage
-echo Usage: start_local_app.cmd [/no-browser] [/reuse-qualified]
+echo Usage: start_local_app.cmd [/no-browser] [/reuse-qualified] [/four-thread-detector]
 exit /b 2

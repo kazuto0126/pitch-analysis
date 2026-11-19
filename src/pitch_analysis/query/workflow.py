@@ -18,8 +18,10 @@ from .preparation import _snapshot, prepare_automatic_query
 
 
 def run_automatic_query(root, video_path, output, *, render_overlay=True,
-                        detector_factory=None, pose_factory=None, inspector=None):
+                        detector_factory=None, pose_factory=None, inspector=None, detector_threads=1):
     """Advance one fresh query automatically; refuse rather than ask for a box."""
+    if type(detector_threads) is not int or detector_threads not in (1, 4):
+        raise ValueError("detector_threads must be 1 or 4")
     root, output = Path(root).resolve(strict=True), Path(output)
     output = (root / output).resolve() if not output.is_absolute() else output.resolve()
     if output.exists() or not output.is_relative_to(root / "analysis_results"):
@@ -40,8 +42,10 @@ def run_automatic_query(root, video_path, output, *, render_overlay=True,
                (detector_factory, pose_factory, inspector)) else "adopted_runtime"}
     _snapshot(output / "job.json", job)
     try:
+        detector_options = {"detector_threads": detector_threads} if detector_threads != 1 else {}
         prep = prepare_automatic_query(root, video_path, output / "preparation",
-                                       detector_factory=detector_factory, inspector=inspector)
+                                       detector_factory=detector_factory, inspector=inspector,
+                                       **detector_options)
         job.update(query_id=prep["query_id"], preparation_ref=reference(root, output / "preparation" / "job.json"),
                    detector_calls_attempted=prep["detector_calls_attempted"],
                    detector_calls_completed=prep["detector_calls_completed"])

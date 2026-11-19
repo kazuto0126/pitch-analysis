@@ -155,13 +155,15 @@ def write_query_distances(root, query_dir, reference_bank, output, *, reference_
 
 def run_query_with_distances(root, video_path, reference_bank, output, *,
                              render_overlay=True, detector_factory=None, pose_factory=None, inspector=None,
-                             reference_reuse=None):
+                             reference_reuse=None, detector_threads=1):
     """One MP4 path through existing automatic inference and diagnostic distance.
 
     The reference bank is installed deployment data, not query metadata. The
     original stage jobs are finalized before they become immutable inputs.
     """
     from .workflow import run_automatic_query
+    if type(detector_threads) is not int or detector_threads not in (1, 4):
+        raise ValueError("detector_threads must be 1 or 4")
     root, output = Path(root).resolve(strict=True), Path(output)
     output = (root / output).resolve() if not output.is_absolute() else output.resolve()
     if output.exists() or not output.is_relative_to(root / "analysis_results"):
@@ -173,8 +175,10 @@ def run_query_with_distances(root, video_path, reference_bank, output, *,
            "started_at_utc": datetime.now(timezone.utc).isoformat()}
     _snapshot(output / "job.json", job)
     try:
+        detector_options = {"detector_threads": detector_threads} if detector_threads != 1 else {}
         query = run_automatic_query(root, video_path, output / "query", render_overlay=render_overlay,
-                                     detector_factory=detector_factory, pose_factory=pose_factory, inspector=inspector)
+                                     detector_factory=detector_factory, pose_factory=pose_factory, inspector=inspector,
+                                     **detector_options)
         job.update(query_ref=reference(root, output / "query/job.json"), query_id=query["query_id"],
                    detector_calls_attempted=query["detector_calls_attempted"], pose_calls_attempted=query["pose_calls_attempted"])
         if query["status"] != "motion_prepared":

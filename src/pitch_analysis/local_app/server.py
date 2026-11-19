@@ -80,7 +80,12 @@ def _source_timeline(technical, source_ref):
 
 
 class JobManager:
-    def __init__(self, root, release_path, runner=None, *, qualification_path=None, qualification_sha256=None):
+    def __init__(self, root, release_path, runner=None, *, qualification_path=None, qualification_sha256=None,
+                 detector_threads=1):
+        if type(detector_threads) is not int or detector_threads not in (1, 4):
+            raise ValueError("detector_threads must be 1 or 4")
+        if detector_threads != 1 and runner is not None:
+            raise ValueError("Four-thread detection requires the default local analysis runner")
         if (qualification_path is None) != (qualification_sha256 is None):
             raise ValueError("--reference-qualification and --reference-qualification-sha256 are required together")
         if qualification_path is not None and runner is not None:
@@ -109,8 +114,10 @@ class JobManager:
                 reference_reuse = PinnedReferenceReuse(
                     self.root, self.release_ref, release, qualification_path, qualification_sha256,
                 )
-            runner = partial(run_query_with_distances, reference_reuse=reference_reuse)
+            options = {"detector_threads": detector_threads} if detector_threads != 1 else {}
+            runner = partial(run_query_with_distances, reference_reuse=reference_reuse, **options)
         self.runner = runner
+        self.detector_threads = detector_threads
         self.version, self.roster = release["release_version"], release["roster"]
         self.base = self.root / "analysis_results/local_app/jobs"
         if self.base.resolve() != self.base:
@@ -136,6 +143,7 @@ class JobManager:
 
     def config(self):
         return {"reference_version": self.version, "reference_sha256": self.release_ref["sha256"],
+                "detector_threads": self.detector_threads,
                 "roster": deepcopy(self.roster),
                 "limitations": ["投球動作完整性尚未通過自動驗證，目前不提供產品排名。",
                                 "工程距離不是相似度百分比，關節逐點可靠性仍未知。"]}
@@ -150,6 +158,7 @@ class JobManager:
                 "status": "queued", "stage": "upload", "reason_codes": [], "error": None,
                 "created_at_utc": datetime.now(timezone.utc).isoformat(), "elapsed_seconds": 0,
                 "reference_ref": deepcopy(self.release_ref), "from_saved_result": saved,
+                "detector_threads": None if saved else self.detector_threads,
                 "result": None, "media_refs": {}, "result_refs": []}
         self.jobs[jobid] = item
         self._save(item)
@@ -589,11 +598,11 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def create_server(root, release_path, *, host="127.0.0.1", port=0, runner=None,
-                  qualification_path=None, qualification_sha256=None):
+                  qualification_path=None, qualification_sha256=None, detector_threads=1):
     if host != "127.0.0.1":
         raise ValueError("Local application must bind only to 127.0.0.1")
     manager = JobManager(root, release_path, runner, qualification_path=qualification_path,
-                         qualification_sha256=qualification_sha256)
+                         qualification_sha256=qualification_sha256, detector_threads=detector_threads)
     try:
         server = LocalServer((host, port), Handler)
     except Exception:
@@ -604,15 +613,16 @@ def create_server(root, release_path, *, host="127.0.0.1", port=0, runner=None,
 
 
 def serve_local_app(root, release_path, *, port=0, open_browser=False, saved_results=(),
-                    qualification_path=None, qualification_sha256=None):
+                    qualification_path=None, qualification_sha256=None, detector_threads=1):
     server = create_server(root, release_path, port=port, qualification_path=qualification_path,
-                           qualification_sha256=qualification_sha256)
+                           qualification_sha256=qualification_sha256, detector_threads=detector_threads)
     try:
         for path in saved_results:
             server.manager.add_saved_result(path)
         url = f"http://127.0.0.1:{server.server_port}/"
         print(json.dumps({"status": "local_app_ready", "url": url,
-                          "reference_version": server.manager.version}), flush=True)
+                          "reference_version": server.manager.version,
+                          "detector_threads": server.manager.detector_threads}), flush=True)
         if open_browser:
             webbrowser.open(url)
         server.serve_forever()

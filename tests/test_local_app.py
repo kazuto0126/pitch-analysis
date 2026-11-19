@@ -184,6 +184,7 @@ class LocalAppTests(unittest.TestCase):
         self.assertEqual(code, 200)
         self.assertEqual(config["reference_version"], "test-release")
         self.assertEqual(config["reference_sha256"], sha256(self.release))
+        self.assertEqual(config["detector_threads"], 1)
         self.assertEqual(config["roster"], self.roster)
         code, headers, html = self.request("GET", "/")
         self.assertEqual(code, 200)
@@ -216,6 +217,7 @@ class LocalAppTests(unittest.TestCase):
     def test_completed_job_uses_one_pipeline_call_and_fixed_roster_without_ranking(self):
         self.start()
         job = self.completed()
+        self.assertEqual(job["detector_threads"], 1)
         self.assertEqual(len(self.calls), 1)
         root, upload, release, output = self.calls[0]
         self.assertEqual(root, self.root)
@@ -249,6 +251,8 @@ class LocalAppTests(unittest.TestCase):
 
         with patch("pitch_analysis.local_app.server.run_query_with_distances", side_effect=runner):
             self.start(use_default=True)
+            self.assertNotIn("detector_threads", self.server.manager.runner.keywords)
+            self.assertEqual(self.server.manager.detector_threads, 1)
             self.completed()
             self.completed()
         self.assertEqual(len(caches), 2)
@@ -272,6 +276,42 @@ class LocalAppTests(unittest.TestCase):
         pinned.assert_called_once_with(self.root, reference(self.root, self.release),
                                        json.loads(self.release.read_bytes()), qualification, digest)
         self.assertEqual(caches, [pinned.return_value, pinned.return_value])
+
+    def test_four_thread_default_worker_records_setting_and_forwards_it(self):
+        calls = []
+
+        def runner(root, upload, release, output, *, reference_reuse, detector_threads):
+            calls.append((reference_reuse, detector_threads))
+            return self.runner(root, upload, release, output)
+
+        with patch("pitch_analysis.local_app.server.run_query_with_distances", side_effect=runner) as pipeline:
+            self.start(use_default=True, detector_threads=4)
+            self.assertEqual(self.server.manager.runner.keywords["detector_threads"], 4)
+            code, config = self.json_request("GET", "/api/config")
+            self.assertEqual(code, 200)
+            self.assertEqual(config["detector_threads"], 4)
+            pipeline.assert_not_called()
+            job = self.completed()
+            self.assertEqual(job["detector_threads"], 4)
+            saved = self.root / "analysis_results/local_app/jobs" / job["job_id"] / "ui_job.json"
+            self.assertEqual(json.loads(saved.read_text())["detector_threads"], 4)
+        self.assertEqual(len(calls), 1)
+        self.assertIsInstance(calls[0][0], FixedReferenceReuse)
+        self.assertEqual(calls[0][1], 4)
+
+    def test_invalid_detector_threads_are_rejected_before_starting_a_worker(self):
+        for threads in (0, 2, 8, True, 4.0, "4", None):
+            with self.subTest(threads=threads):
+                with self.assertRaisesRegex(ValueError, "detector_threads must be 1 or 4"):
+                    create_server(self.root, self.release, detector_threads=threads)
+        self.assertFalse((self.root / "analysis_results/local_app/jobs").exists())
+        self.assertEqual(self.calls, [])
+
+    def test_four_threads_reject_an_injected_runner(self):
+        with self.assertRaisesRegex(ValueError, "requires the default local analysis runner"):
+            create_server(self.root, self.release, detector_threads=4, runner=self.runner)
+        self.assertFalse((self.root / "analysis_results/local_app/jobs").exists())
+        self.assertEqual(self.calls, [])
 
     def test_qualification_requires_both_options(self):
         for options in ({"qualification_path": "qualification.json"},
@@ -310,6 +350,15 @@ class LocalAppTests(unittest.TestCase):
         result = json.loads(output.getvalue())
         self.assertEqual(result["status"], "failed")
         self.assertIn("required together", result["error"])
+
+    def test_cli_passes_explicit_four_thread_detector_to_server(self):
+        arguments = ["pitch-analysis", "serve-local-app", "--reference-release", str(self.release),
+                     "--detector-threads", "4"]
+        with (patch("sys.argv", arguments),
+              patch("pitch_analysis.local_app.server.serve_local_app") as serve):
+            main()
+        serve.assert_called_once_with(Path.cwd(), str(self.release), port=0, open_browser=False, saved_results=[],
+                                      qualification_path=None, qualification_sha256=None, detector_threads=4)
 
     def test_second_upload_is_rejected_while_a_job_is_running(self):
         entered, release = threading.Event(), threading.Event()
@@ -369,6 +418,7 @@ class LocalAppTests(unittest.TestCase):
         self.assertEqual(row["result"]["throwing_side"], "RIGHT")
         snapshot = self.root / "analysis_results/local_app/jobs" / public["job_id"] / "ui_job.json"
         disk = json.loads(snapshot.read_bytes())
+        self.assertIsNone(disk["detector_threads"], "Imported results must not inherit this service's thread setting")
         self.assertNotIn("display_name", disk)
         self.assertNotIn("timeline", disk["result"])
         self.assertEqual(result["result"]["timeline"], {

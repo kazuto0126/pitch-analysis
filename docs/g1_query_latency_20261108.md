@@ -191,3 +191,19 @@ Q02、Q04、Q05、Q06 原本就在距離前超過 300 秒。最慢的 Q06 在參
 第二輪啟動可用 RAM 1,813.49 MiB、最低 1,294.35 MiB，程序樹已提交記憶體峰值約 1,921.03 MiB。兩輪累計新增人物偵測 734 次、姿態 575 次。這支既有開發片的時間與一致性條件已通過，原生逐點可靠性與 G1 完整性仍依既有驗收。四執行緒具備提出本機可選設定的證據，正式新影片集合尚待驗收。
 
 第二輪 `result.json` SHA-256 為 `2836f4a1e58d44d491ee41f064ab84740b7342754273211f8ebd16e2f41e0130`，首輪逐格核對回執為 `…_01/partial_parity.json`，SHA-256 為 `2ab10bfd7d714e885a8b01d7622d7c12dc11aff7ab3d84953d85be7b839fad3e`。
+
+## 11/19 四執行緒接入本機服務
+
+本機服務新增明確選用的四執行緒人物偵測入口，啟動器為 `/four-thread-detector`，服務 CLI 為 `--detector-threads 4`，預設保持 1。該設定透過正常查詢參數傳遞，沒有注入試驗 factory；正常工作記為 `adopted_runtime`。原 SHA 綁定的 worker、transport、runtime config 及固定六人庫均未修改。
+
+新 worker 驗證原 worker SHA 並沿用其協定、輸入、輸出與推論計數，只設定 ONNX Runtime intra-op=4、inter-op=1，且從 session 讀回核對。新 transport 要求握手中的設定確為 4／1，再核對其餘原契約，將完整握手保存為 `worker_metadata.json`。每筆新工作產生獨立的衍生 runtime，保留原來源並綁定新 worker／transport 和原設定檔，讓後續骨架可重讀並核對來源。
+
+整合時發現：先前離線篩查及 Q06 worker 的實際 session 已設為四執行緒，但 ready 封包仍沿用原本寫死的 1／1 宣告。舊試驗的實際計算設定可從已凍結 worker 原始碼核對，舊輸出保留；本次正式選項的握手宣告改為實際 4／1，遇到宣告不符會在推論前拒絕。
+
+新入口用已保存篩查來源的第 0 格完成 1 次人物偵測，姿態推論 0 次，回應形狀、dtype、原始位元組均一致，輸出 SHA-256 為 `2420038dfff65eabb15c78f9571f7675f2d11b7accab14a8197c6b19a808b203`。啟動至單格回應共 1.734 秒，含監控及前後核對為 4.328 秒；這不是整片效能量測。監控最低可用 RAM 為 1,581.55 MiB。骨架接點重新載入衍生 runtime 成功。前一次檢查程式因 module 搜尋路徑而在載入前退出，未執行推論；其紀錄另存 `launcher_failure.json`／`.log`。
+
+單格結果、真實 metadata、衍生設定及完整測試輸出位於 `analysis_results/g1_four_thread_local_entry_20261119_01/`。本輪沒有再重跑 Q06 整片，也沒有改變模型、門檻、raw 或 GT。單格接點檢查的 RTMPose 推論為 0 次；完整 suite 另含既有五片真實影片回歸。Q06 一支開發片的五分鐘證據沿用前節；G1 完整性與獨立新片驗收仍未完成。
+
+實際以固定參考庫資格啟動四執行緒本機服務，`/api/config` 回傳 HTTP 200、設定值 4、六位名單及七筆保存工作均可讀。正常 runner 同時帶入 `PinnedReferenceReuse` 與四執行緒設定。服務關閉後七筆保存紀錄逐檔 SHA 相同，新推論 0 次；結果見同目錄 `real_service.json`。另從保存結果建立的顯示工作不繼承當前服務的執行緒數，避免把舊結果標成四執行緒產出。
+
+完整 runner 退出 0，Python 執行 1,764 項，1,762 通過、0 失敗、2 項因 Windows 無檔案符號連結權限而跳過；JavaScript 47 通過，`pip check` 無相依衝突。最後的保存顯示記錄修正另補跑本機服務 25 項，全過。輸出分別是 `full_suite.log`、`local_app_final.log`。[驗證範圍](TEST_PLAN.md#四執行緒本機入口回歸)

@@ -61,6 +61,7 @@ class LocalAppLauncherTests(unittest.TestCase):
                 self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
                 self.assertEqual(argv[:3], ["serve-local-app", "--reference-release", RELEASE.replace("/", "\\")])
                 self.assertNotIn("--reference-qualification", argv)
+                self.assertNotIn("--detector-threads", argv)
                 self.assertEqual("--open-browser" in argv, not options)
 
     def test_explicit_reuse_pins_digest_in_either_argument_order(self):
@@ -71,6 +72,22 @@ class LocalAppLauncherTests(unittest.TestCase):
                 self.assertNotIn("--open-browser", argv)
                 self.assertEqual(argv[argv.index("--reference-qualification") + 1], QUALIFICATION.replace("/", "\\"))
                 self.assertEqual(argv[argv.index("--reference-qualification-sha256") + 1], QUALIFICATION_SHA)
+                self.assertNotIn("--detector-threads", argv)
+
+    def test_four_thread_detector_can_combine_with_qualified_reuse(self):
+        for options in (("/four-thread-detector", "/no-browser"),
+                        ("/reuse-qualified", "/four-thread-detector", "/no-browser")):
+            with self.subTest(options=options):
+                result, argv = self.launch(*options)
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                self.assertEqual(argv[argv.index("--detector-threads") + 1], "4")
+                self.assertNotIn("--open-browser", argv)
+                self.assertEqual("--reference-qualification" in argv, "/reuse-qualified" in options)
+                if "/reuse-qualified" in options:
+                    self.assertEqual(argv[argv.index("--reference-qualification") + 1],
+                                     QUALIFICATION.replace("/", "\\"))
+                    self.assertEqual(argv[argv.index("--reference-qualification-sha256") + 1],
+                                     QUALIFICATION_SHA)
 
     def test_missing_qualification_stops_before_cli(self):
         target = self.root / QUALIFICATION

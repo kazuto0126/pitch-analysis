@@ -8,6 +8,7 @@ import io
 import json
 import os
 from pathlib import Path
+import shutil
 import tempfile
 import unittest
 from unittest.mock import Mock, patch
@@ -213,6 +214,61 @@ class AutomaticQueryPreparationTests(unittest.TestCase):
         self.assertEqual((result["detector_calls_attempted"], result["pose_calls"]), (0, 0))
         self.assertFalse((self.output / "input.mp4").exists())
         self.assertFalse((self.output / "person_boxes.jsonl").exists())
+
+    def test_four_thread_normal_entry_binds_original_sources_and_remains_readable_by_pose(self):
+        from pitch_analysis.query import cpu_detector
+        from pitch_analysis.query.pose import _prepared
+
+        project = Path(__file__).resolve().parents[1]
+        scripts = self.root / "scripts"
+        scripts.mkdir()
+        for name in ("native_person_box_onnx_worker.py", "native_person_box_four_thread_worker.py"):
+            shutil.copyfile(project / "scripts" / name, scripts / name)
+        adapter = self.root / "cpu_detector.py"
+        shutil.copyfile(Path(cpu_detector.__file__), adapter)
+        self.runtime["detector_worker_ref"] = reference(self.root, scripts / "native_person_box_onnx_worker.py")
+        self.runtime["source_refs"].append(self.runtime["detector_worker_ref"])
+        # Pose re-reading checks dependency closure without executing this fixture.
+        self.runtime.update(worker_ref=self.runtime["detector_worker_ref"],
+                            model_ref=self.runtime["detector_model_ref"])
+        self.runtime_path.write_text(json.dumps(self.runtime), encoding="utf-8")
+        original = self.runtime_path.read_bytes()
+        with patch.object(cpu_detector, "__file__", str(adapter)), \
+                patch.object(cpu_detector, "FourThreadDetectorTransport", self.factory), \
+                patch("pitch_analysis.query.preparation.inspect_query_video", return_value=self._report()):
+            result = prepare_automatic_query(self.root, self.video, self.output,
+                                             runtime_config=self.runtime_path, detector_threads=4)
+        self.assertEqual((result["status"], result["execution_mode"], result["detector_threads"]),
+                         ("subject_prepared", "adopted_runtime", 4))
+        self.assertEqual(result["detector_calls_completed"], 20)
+        self.assertEqual(self.runtime_path.read_bytes(), original)
+        derived = read_json(self.root / result["runtime_config_ref"]["path"])
+        self.assertEqual(derived["detector_threads"], {"intra_op": 4, "inter_op": 1})
+        self.assertEqual(derived["detector_worker_ref"]["path"], "scripts/native_person_box_four_thread_worker.py")
+        self.assertTrue(all(ref in derived["source_refs"] for ref in self.runtime["source_refs"]))
+        self.assertIn(reference(self.root, adapter), derived["source_refs"])
+        self.assertIn(reference(self.root, self.runtime_path), derived["source_refs"])
+        self.assertEqual(self.factory.instances[0].worker, scripts / "native_person_box_four_thread_worker.py")
+        prep, _, _, _, loaded, _, refs = _prepared(self.root, self.output)
+        self.assertEqual((prep["detector_threads"], loaded), (4, derived))
+        self.assertIn(reference(self.root, adapter), refs)
+        adapter.write_bytes(b"modified after preparation")
+        with self.assertRaisesRegex(ValueError, "Changed or external"):
+            _prepared(self.root, self.output)
+        self.assertEqual(self.factory.attempts, 20)
+
+    def test_invalid_detector_thread_setting_creates_no_job(self):
+        for value in (True, 0, 2, "4"):
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, "detector_threads"):
+                self._prepare(detector_threads=value)
+            self.assertFalse(self.output.exists())
+        self.assertEqual(self.factory.attempts, 0)
+
+    def test_four_thread_setting_refuses_an_unbound_original_worker(self):
+        result = self._prepare(detector_threads=4)
+        self.assertEqual(result["status"], "failed")
+        self.assertIn("adopted detector worker", result["error"]["message"])
+        self.assertEqual(self.factory.attempts, 0)
 
     def test_missing_runtime_configuration_never_starts_detector(self):
         result = self._prepare(runtime_config="missing-runtime.json")

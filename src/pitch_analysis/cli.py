@@ -34,6 +34,8 @@ def main() -> None:
     local_app.add_argument("--reference-qualification-sha256", metavar="SHA256",
                            help="Expected qualification SHA-256 from a trusted source")
     local_app.add_argument("--port", type=int, default=0)
+    local_app.add_argument("--detector-threads", type=int, choices=(1, 4), default=1,
+                           help="CPU detector threads; four threads are an explicit opt-in")
     local_app.add_argument("--open-browser", action="store_true")
     local_app.add_argument("--saved-result", action="append", default=[], help="Display an existing saved distance job without rerunning inference")
     automatic_query = commands.add_parser("prepare-automatic-query", help="G1 intermediate: inspect one MP4, detect full frames and select a subject automatically; no pose or similarity yet")
@@ -241,12 +243,14 @@ def main() -> None:
     if args.command == "serve-local-app":
         from pathlib import Path
         from .local_app.server import serve_local_app
+        detector_options = {"detector_threads": args.detector_threads} if args.detector_threads != 1 else {}
         try:
             serve_local_app(
                 Path.cwd(), args.reference_release, port=args.port,
                 open_browser=args.open_browser, saved_results=args.saved_result,
                 qualification_path=args.reference_qualification,
                 qualification_sha256=args.reference_qualification_sha256,
+                **detector_options,
             )
         except (ValueError, OSError, RuntimeError, KeyError, TypeError) as error:
             _emit({"status": "failed", "error": str(error)})
