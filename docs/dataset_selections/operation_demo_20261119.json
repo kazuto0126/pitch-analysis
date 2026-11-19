@@ -1,0 +1,117 @@
+{
+  "schema_version": "operation-demo-evidence-v1",
+  "operation_date_local": "2026-11-19",
+  "packaged_date_local": "2026-11-20",
+  "timezone": "Asia/Taipei",
+  "purpose": "Engineering prototype operation recording, not independent G5 acceptance",
+  "job_id": "adf06f15da674ebca90f0d9229e0bfbf",
+  "source_sha256": "a0015d9a561c6a4dbcd415fb6bfc5899a7300c9a99da4099f600f7b55c61f158",
+  "capture_scope": "isolated headless webpage only",
+  "desktop_capture": false,
+  "recording_uninterrupted": false,
+  "recording_gap_disclosed": true,
+  "analysis_job_count_added": 1,
+  "before_ui_job_count": 7,
+  "after_ui_job_count": 8,
+  "original_ui_job_hashes_unchanged": 7,
+  "analysis_elapsed_seconds": 344.047,
+  "detector_calls_attempted": 350,
+  "detector_calls_completed": 350,
+  "pose_calls_attempted": 350,
+  "pose_calls_completed": 350,
+  "product_ranking_available": false,
+  "release_blockers": [
+    "motion_completeness_unresolved"
+  ],
+  "distances": [
+    {
+      "pitcher_id": "yoshinobu_yamamoto",
+      "distance": 0.3311742089022869,
+      "valid_reference_count": 4,
+      "reference_count": 5
+    },
+    {
+      "pitcher_id": "shohei_ohtani",
+      "distance": 0.2680687565167151,
+      "valid_reference_count": 4,
+      "reference_count": 5
+    },
+    {
+      "pitcher_id": "tyler_glasnow",
+      "distance": 0.23261512570459109,
+      "valid_reference_count": 3,
+      "reference_count": 5
+    }
+  ],
+  "video": {
+    "ref": {
+      "path": "analysis_results/operation_demo_20261119_01/operation_demo.mp4",
+      "sha256": "7ad18123bb19a68992e304eefb6136e650ebf12346f316a2c3421571526152ce"
+    },
+    "bytes": 6843901,
+    "duration_seconds": 336.32,
+    "codec": "h264",
+    "width": 1440,
+    "height": 1000,
+    "frame_rate": "25/1",
+    "frame_count": 8408,
+    "strict_full_decode_exit_code": 0
+  },
+  "artifacts": [
+    {
+      "path": "analysis_results/operation_demo_20261119_01/source_verification.json",
+      "sha256": "28e15a73741bef390cdd92f096e1da8fd6c3661c3c740a491b677164874b567a"
+    },
+    {
+      "path": "analysis_results/operation_demo_20261119_01/technical_preflight.json",
+      "sha256": "431dccac99bfae05c08486b145be7927aeaae778b791c107f32cf672abb58f04"
+    },
+    {
+      "path": "analysis_results/operation_demo_20261119_01/provenance_preflight.json",
+      "sha256": "e026c06fdd72cfe7fbf4e5a77ea0529829c3c74fcb942f7cb9176e0acb88d935"
+    },
+    {
+      "path": "analysis_results/operation_demo_20261119_01/preservation_check.json",
+      "sha256": "f2b337474e12f6ffa052e57607848815ffc128eb743b7ef48b562388ecd9e050"
+    },
+    {
+      "path": "analysis_results/operation_demo_20261119_01/upload_part_receipt.json",
+      "sha256": "294c3603cf8f2a1cce490d207b0cb274ac43f306814dd8413bfd792880751dc1"
+    },
+    {
+      "path": "analysis_results/operation_demo_20261119_01/upload_part_events.json",
+      "sha256": "5da02a54fb70784f1dc4a035bd920188f1ef2b2fa546d67d46c16284967a8685"
+    },
+    {
+      "path": "analysis_results/operation_demo_20261119_01/operation_upload_part.webm",
+      "sha256": "e34024f99cbf0dc32da8973b8d0cce4525e34adaa94694f9f916bd331a1819a2"
+    },
+    {
+      "path": "analysis_results/operation_demo_20261119_01/operation_continuation.webm",
+      "sha256": "c722efce67eddcd8553545b284d10645f086e967ecf4ddd448f4133558e6095b"
+    },
+    {
+      "path": "analysis_results/operation_demo_20261119_01/operation_receipt.json",
+      "sha256": "fab58f5c9ac92d06703498d4524c873a585a82d23ddbc52b9781845ca16bf227"
+    },
+    {
+      "path": "analysis_results/operation_demo_20261119_01/recording_events.json",
+      "sha256": "3f4d82fec069295652649556d196aa606a7d2e93e04800c8cbe26aea2fa200c9"
+    },
+    {
+      "path": "analysis_results/operation_demo_20261119_01/video_validation.json",
+      "sha256": "88255ae7c32f48ecdd68d542ad689bb9022cfb5c03cd0c89c62504f25f274707"
+    },
+    {
+      "path": "analysis_results/operation_demo_20261119_01/packaging_receipt.json",
+      "sha256": "118bfcaa34c905c899f8cf44a6ba6b90b97de7192c5218086130556059ff0588"
+    }
+  ],
+  "historical_artifact_rename": {
+    "old_name_in_upload_part_receipt": "operation_full.webm",
+    "preserved_actual_name": "operation_upload_part.webm"
+  },
+  "product_code_changed": false,
+  "tests_rerun_for_packaging": false,
+  "new_g1_method_or_formal_g5_started": false
+}
