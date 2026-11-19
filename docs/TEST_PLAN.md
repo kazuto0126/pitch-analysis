@@ -438,3 +438,38 @@ R04完整誤判缺準備，R07完整為unknown；R08缺準備為unknown。右投
 輸出：`analysis_results/g1_clip_encoder_trial_20261119_01/`，含 `split_claim.json`、`freeze.json`、`monitor/worker.log`、逐fold模型／原始分數與 `initial_scoring.json`。240筆逐樣本`.npy`與JSONL、15份完整特徵矩陣已保存；L目錄未建立。`result.json` SHA-256為 `a40f7bcdd3f170cbda17070e9ed4d204cb7b485347b654ba5266cddbf4843d41`。223筆保護引用前後一致，包括相關人工答案、來源、正式程式、既有權重與固定參考庫。
 
 下載、人物偵測、RTMPose、新標註及正式流程修改均為0，Google未關閉。這次只新增隔離scripts／合成測試與文件；未重跑無變更的整庫或完整既有suite。最近完整基線仍為Python1803 passed／0 failed／2 skipped、JavaScript47 passed，本輪28項另列。12/15維持工程距離原型，G1完整性仍未解，正式MVP為`NOT_EVALUATED`。
+
+## 工程原型交付收尾
+
+2026-11-19，使用者明確選定「工程原型交付收尾，暫停新增G1試驗」。本次只做完整回歸、目前交付版本的保存展示核對與操作／資料恢復說明，沒有新增演算法、門檻或G1試驗。正式G5不啟動，MVP保持`NOT_EVALUATED`。
+
+### 完整測試集合與中斷補完
+
+先以 `scripts/run_project_tests.cmd /full` 執行，日誌停在查詢完整性輸入測試，沒有總結或退出碼；稍後確認原程序已不存在，原因未確認，不把此狀態當成完整跑成功。日誌可按test ID辨識1481個終態，包含1479通過與2個權限跳過。
+
+以相同程式與正式五球環境發現1837個唯一test ID，只補完原日誌沒有終態的356項。補跑工具初次缺少專案root匯入路徑，停在discovery核對、未執行測試；修正工具後356項全過，用時76.353秒，程序退出0。原程式沒有變動，沒有利用結果調參或刪換案例。合併後所有1837個ID均有終態，**1835 passed／0 failed／2 skipped**，沒有重複計數；包含正式五球的`test_three_to_five_real_pitch_positive_handoff`與相關E2E回歸。
+
+兩項skip仍是Windows無法建立檔案符號連結：
+
+- `test_handoff_paths.HandoffPathTests.test_dangling_snapshot_file_link_cannot_create_external_target_when_supported`
+- `test_handoff_review.HandoffReviewTests.test_source_symlink_outside_candidate_is_rejected_when_supported`
+
+七份JavaScript測試檔均退出0，合計 **48 passed／0 failed／0 skipped**。`pip check`回報`No broken requirements found.`，退出0。這是完整集合的分段完成，不宣稱原中斷runner曾退出0。
+
+原始日誌：`analysis_results/engineering_prototype_delivery_20261119_full.log`。補跑、ID清單、總結與退出碼在 `analysis_results/engineering_prototype_delivery_20261119/` 的 `python_resume_claim.json`、`python_resume_02.log`、`python_complete.json`、`python_resume_02_exit.txt`。同層保留JavaScript逐檔退出碼與pip日誌。
+
+### 本機交付與資料核對
+
+11/18的展示清單綁定`f763e61`，目前四個程式檔（啟動器、CLI、app.js、server.py）已有後續核准的四執行緒入口及狀態寫入修正。第一次核對因此拒絕舊程式SHA，尚未啟動服務；沒有把此差異誤當影片變更，也沒有更新舊清單的預期值。保留舊清單，建立[本次交付清單](dataset_selections/engineering_prototype_delivery_20261119.json)，明列四檔前後SHA與程式基線`9b966e1`，影片及固定參考資料不變。
+
+本次42筆直接引用及442筆參考來源SHA核對成功。用實際本機服務、固定資格紀錄與4執行緒設定，只讀取已有工作，首頁與API均HTTP200：
+
+| 保存案例 | 核對結果 |
+|---|---|
+| Q02左投 | 3位同側投手、每位6組分項；Skubal同步202組；原片／overlay／參考片各HTTP206 |
+| Q04右投 | 3位同側投手、每位6組分項；Glasnow同步180組；原片／overlay／參考片各HTTP206 |
+| Q10 | 保存的`ambiguous_foreground_subjects`拒絕與覆核頁均在，不產生產品排名 |
+
+7筆原工作紀錄前後SHA一致，服務關閉後無遺留核對程序。這輪保存展示的新分析提交／模型呼叫0，不是新MP4冷跑，也不重複宣稱瀏覽器逐格人工檢查；先前Chrome畫面覆核保留原紀錄。證據為同層`saved_display_check.json`及`saved_display_check_02.log`。
+
+交付範圍為工程距離、分項與影片證據。G1完整性未解、原型偏好未達標、正式整批五分鐘未驗收及局部手部偏移都在[交付入口](ENGINEERING_PROTOTYPE.md)明列。新增G1試驗暫停，原型交付完成不改寫Phase2／正式MVP狀態。

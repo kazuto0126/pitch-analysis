@@ -125,7 +125,9 @@ Chrome 實測 Q02（306 格）與 Q04（275 格）的首格、相鄰格、第 10
 
 ### 展示前核對檔案
 
-11/18 以 `f763e61` 固定展示版本，核對 42 筆展示檔案引用與 442 筆參考庫引用。使用空白工作資料夾復原 Q02／Q04，兩案的原片、骨架與參考片共六個媒體端點均回傳 HTTP 206。Q10 的展示影片完整解碼 285 格，保存結果為「前景人物不唯一」。七筆既有介面紀錄的 SHA-256 一致，新增推論 0 次。[最新版凍結清單](dataset_selections/engineering_demo_freeze_20261118.json) · [11/15 歷史清單](dataset_selections/engineering_demo_freeze_20261115.json)
+11/18 以 `f763e61` 固定展示版本，核對 42 筆展示檔案引用與 442 筆參考庫引用。使用空白工作資料夾復原 Q02／Q04，兩案的原片、骨架與參考片共六個媒體端點均回傳 HTTP 206。Q10 的展示影片完整解碼 285 格，保存結果為「前景人物不唯一」。七筆既有介面紀錄的 SHA-256 一致，新增推論 0 次。[11/18 凍結清單](dataset_selections/engineering_demo_freeze_20261118.json) · [11/15 歷史清單](dataset_selections/engineering_demo_freeze_20261115.json)
+
+11/19 工程原型交付採用[本次交付清單](dataset_selections/engineering_prototype_delivery_20261119.json)，程式基線為 `9b966e1`。舊11/18清單中的啟動器、CLI、app.js、server.py雜湊早於四執行緒入口與狀態寫入修正，因此保留舊清單，另綁定本次已測試的四個檔案；影片與442筆參考來源均未改動。新清單42筆直接引用核對成功，Q02／Q04的6個影片端點均為HTTP206，7筆既有工作未改動，未提交新分析。下方指令以本次交付版本為準。[交付入口與限制](ENGINEERING_PROTOTYPE.md)
 
 在專案根目錄執行以下檢查。若缺少檔案或雜湊不同，先按清單把原檔還原到原本的相對路徑，再用上方 `--saved-result` 指令恢復缺少的介面紀錄。`analysis_results/` 需要本機資料副本，Git checkout 只會取得程式和清單。
 
@@ -135,7 +137,7 @@ from pathlib import Path
 from pitch_analysis.native_pose_io import BoundReader, read_json
 
 root = Path.cwd()
-manifest = read_json(root / 'docs/dataset_selections/engineering_demo_freeze_20261118.json')
+manifest = read_json(root / 'docs/dataset_selections/engineering_prototype_delivery_20261119.json')
 direct = manifest['required_refs']
 reader = BoundReader(root, direct)
 catalog = reader.json(manifest['reference_release_ref'])

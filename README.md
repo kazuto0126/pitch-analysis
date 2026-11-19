@@ -7,18 +7,20 @@
 
 **12/15 交付範圍為本機工程距離原型。** 在 Windows 雙擊 [`scripts/start_local_app.cmd`](scripts/start_local_app.cmd) 開啟本機介面，可選 MP4 或直接回看已保存的左投 Q02 與右投 Q04。介面提供處理狀態、同側工程距離、分項、原片及骨架影片。[本機展示與操作](docs/local_app.md#1215-工程原型展示)
 
+**11/19 已選定工程原型交付收尾，暫停新增 G1 試驗。** 啟動、展示、資料保存與完整限制集中在[工程原型交付入口](docs/ENGINEERING_PROTOTYPE.md)。正式 MVP 的完整性、偏好與整批效能仍未通過，不因工程原型可交付而改寫驗收。
+
 獨立驗證已結案。12 支原片中有 9 支產生完整工程距離，偏好盲評、拒絕原因與耗時仍有缺口。G1 動作完整性未解，產品排名關閉，正式 MVP 為 `NOT_EVALUATED`。[完整結果](docs/prototype_independent_evaluation.md#原型結果)
 
 **後續依 [PROJECT_PLAN：六投手與全自動相似度主計畫](docs/PROJECT_PLAN.md) 執行，目標 2026-12-15。**
 名單為山本、大谷、Tyler Glasnow、Blake Snell、Clayton Kershaw、Tarik Skubal；左右投分組比較。
 查詢限定固定後方、全身完整的單球 MP4，包含自拍；不能要求選框、標事件或填 JSON。
-G0 規劃完成，G1 自動查詢路徑實作中：[MP4-only原生骨架與動作證據入口](docs/automatic_query.md)已建立。
+G0 規劃完成，[G1 MP4-only原生骨架與動作證據入口](docs/automatic_query.md)已建立；完整性仍未解，新增試驗暫停。
 使用者已核准先推進G2動作比較與G3六人資料庫；完整性仍是正式發佈阻斷項，品質門檻與驗收數字不變。
 目前[G2比較結果基線](docs/native_similarity.md)已完成；[G3資料庫](docs/native_reference_database.md)已完成固定六位各5球的人工接受、原生接入與本機固定參考版本發布。查詢端仍全自動，參考庫的一次性離線覆核另外保存。
 
 本機介面可選用固定參考庫重用及四執行緒人物偵測。Q06 單支開發片完整流程實測 260.656 秒，輸出與基線一致；正式新片的五分鐘驗收仍待完成。[啟動方式](docs/local_app.md#可選的四執行緒人物偵測)
 
-G1 的低資源影像語意路線已依兩次核准的記憶體上限封存，真人視圖未評分，完整性仍未解。後續不自動開新模型或上調預算。最近完整回歸為 Python 1,803 通過、0 失敗、2 項環境跳過，JavaScript 47 通過；資源補試另有 43 項相關測試通過。[目前狀態](docs/STATUS.md) · [試驗結果](docs/TEST_PLAN.md#g1-小型影像模型15-gib-資源補試)
+G1的低資源語意模型路線及後續整片線性分類均已結案、不採用，不再開新試驗或上調預算。工程原型交付的完整測試集合為Python **1,835通過、0失敗、2項Windows符號連結權限跳過**（首段中斷後依test ID補完），JavaScript **48通過**，`pip check`無衝突。[目前狀態](docs/STATUS.md) · [交付測試與限制](docs/TEST_PLAN.md#工程原型交付收尾)
 
 ### 早期紀錄（依當時狀態保留）
 

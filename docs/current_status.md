@@ -1,6 +1,35 @@
-# Current status — fixed reference reuse and engineering prototype
+# Current status — engineering prototype delivery
 
-Updated: 2026-11-08 (Asia/Taipei)
+Updated: 2026-11-19 (Asia/Taipei)
+
+The user selected engineering-prototype delivery closeout and paused new G1
+experiments. The existing local MP4 workflow, six-pitcher catalog, same-hand
+engineering distances, six joint groups and synchronized video evidence remain
+available. See the [delivery entry](ENGINEERING_PROTOTYPE.md) for startup,
+saved demonstrations and restoring local data. Git alone does not include the
+videos, pose evidence, reference bank or saved workspace jobs.
+
+The one-shot clip classifier completed within its resource budget but was not
+adopted: complete acceptance 2/5, truncated false acceptance 1/10. L views were
+not encoded or scored. No parameter search or production integration followed.
+G1 completeness remains unresolved, formal G5 has not started, product ranking
+is disabled, and the formal MVP remains `NOT_EVALUATED`. Restoring full MVP
+development requires a new agreed scope and schedule. The original acceptance
+numbers, predictions, ground truth and reference version are unchanged.
+
+Latest concise progress: [STATUS.md](STATUS.md). Trial and regression evidence:
+[TEST_PLAN.md](TEST_PLAN.md).
+
+Delivery verification completed the full Python test-ID set: 1,835 passed,
+0 failed, 2 Windows file-symlink permission skips. The first run ended without
+a summary after 1,481 terminal results; the remaining 356 tests passed in a
+separate run (exit 0), with all 1,837 discovered IDs accounted for. All 48
+JavaScript tests passed and pip reported no broken requirements. The qualified
+four-thread local service read Q02/Q04, six media endpoints returned HTTP 206,
+and all seven existing workspace job records stayed unchanged. This was saved
+display verification, not a new query cold run or formal G5 evaluation.
+
+## Historical snapshot: 2026-11-08
 
 The local app can reuse its fixed six-pitcher reference bank after the first
 fully validated derivation. Both saved G3 queries matched the prior engineering
