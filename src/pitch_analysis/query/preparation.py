@@ -13,6 +13,8 @@ import json
 import os
 from pathlib import Path
 import shutil
+from tempfile import NamedTemporaryFile
+from time import sleep
 import uuid
 
 import cv2
@@ -25,14 +27,31 @@ from .subject import POLICY, select_automatic_subject
 
 
 def _snapshot(path: Path, payload: dict) -> None:
-    """Atomically update only this fresh run's own job file, never source data."""
-    temporary = path.with_suffix(".pending")
-    with temporary.open("x", encoding="utf-8", newline="\n") as sink:
-        json.dump(payload, sink, ensure_ascii=True, allow_nan=False, indent=2)
-        sink.write("\n")
-        sink.flush()
-        os.fsync(sink.fileno())
-    os.replace(temporary, path)
+    """Atomically publish a job update, even across a brief Windows read lock."""
+    temporary = None
+    try:
+        with NamedTemporaryFile(mode="w", encoding="utf-8", newline="\n", dir=path.parent,
+                                prefix=f"{path.name}.", suffix=".pending", delete=False) as sink:
+            temporary = Path(sink.name)
+            json.dump(payload, sink, ensure_ascii=True, allow_nan=False, indent=2)
+            sink.write("\n")
+            sink.flush()
+            os.fsync(sink.fileno())
+        for attempt in range(5):
+            try:
+                os.replace(temporary, path)
+                return
+            except PermissionError as error:
+                if getattr(error, "winerror", None) not in (5, 32, 33) or attempt == 4:
+                    raise
+                sleep(.05)
+    finally:
+        if temporary is not None:
+            try:
+                temporary.unlink(missing_ok=True)
+            except OSError:
+                # A stale staging file cannot block the next update.
+                pass
 
 
 def _load_runtime(root: Path, runtime_path: Path, *, include_pose: bool = False) -> tuple[dict, dict]:

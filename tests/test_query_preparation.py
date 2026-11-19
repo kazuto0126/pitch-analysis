@@ -6,6 +6,7 @@ from copy import deepcopy
 from fractions import Fraction
 import io
 import json
+import os
 from pathlib import Path
 import tempfile
 import unittest
@@ -15,10 +16,45 @@ import cv2
 import numpy as np
 
 from pitch_analysis.native_pose_io import read_json, reference, sha256, write_json
-from pitch_analysis.query.preparation import prepare_automatic_query
+from pitch_analysis.query.preparation import _snapshot, prepare_automatic_query
 
 
 EXPECTED_RUNTIME = {"python": "fixture-python", "numpy": "fixture-numpy", "onnxruntime": "fixture-onnx"}
+
+
+class QuerySnapshotTests(unittest.TestCase):
+    def test_replaces_job_after_transient_windows_sharing_violation(self):
+        error = PermissionError("sharing violation")
+        error.winerror = 32
+        replace = os.replace
+        with tempfile.TemporaryDirectory() as directory:
+            job = Path(directory) / "job.json"
+            _snapshot(job, {"status": "previous"})
+            with patch("pitch_analysis.query.preparation.os.replace") as blocked:
+                # The third attempt must use the same already-flushed staging file.
+                def replace_after_readers_close(source, target):
+                    if blocked.call_count <= 2:
+                        raise error
+                    replace(source, target)
+                blocked.side_effect = replace_after_readers_close
+                with patch("pitch_analysis.query.preparation.sleep"):
+                    _snapshot(job, {"status": "latest"})
+            self.assertEqual(blocked.call_count, 3)
+            self.assertEqual(len({call.args[0] for call in blocked.call_args_list}), 1)
+            self.assertEqual(read_json(job), {"status": "latest"})
+            self.assertEqual(list(job.parent.iterdir()), [job])
+
+    def test_failed_replace_does_not_block_a_later_failure_receipt(self):
+        with tempfile.TemporaryDirectory() as directory:
+            job = Path(directory) / "job.json"
+            _snapshot(job, {"status": "processing"})
+            with patch("pitch_analysis.query.preparation.os.replace", side_effect=PermissionError("unwritable")):
+                with self.assertRaisesRegex(PermissionError, "unwritable"):
+                    _snapshot(job, {"status": "transient"})
+            self.assertEqual(read_json(job), {"status": "processing"})
+            self.assertEqual(list(job.parent.iterdir()), [job])
+            _snapshot(job, {"status": "failed"})
+            self.assertEqual(read_json(job), {"status": "failed"})
 
 
 class FakeDetectorFactory:
