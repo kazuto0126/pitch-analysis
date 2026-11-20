@@ -14,6 +14,7 @@ from ..analysis import native_similarity, native_similarity_comparison, native_s
 from ..native_pose_io import BoundReader, read_json, reference, sha256, write_json
 from .pose import read_automatic_query_pose
 from .preparation import _snapshot
+from .result_contract import INPUT_CONDITIONED_BLOCKERS, INPUT_CONDITIONED_SCOPE, result_contract
 
 
 def write_query_distances(root, query_dir, reference_bank, output, *, reference_reuse=None):
@@ -33,8 +34,8 @@ def write_query_distances(root, query_dir, reference_bank, output, *, reference_
         raise ValueError("A fresh project analysis_results output is required")
     output.mkdir(parents=True, exist_ok=False)
     receipt = {"schema_version": "automatic-query-distance-job-v1", "status": "processing",
-               "scope": "g1_development_diagnostic", "formal_acceptance": False,
-               "development_stage": "G2", "release_blockers": ["motion_completeness_unresolved", "reference_bank_not_released"],
+               "scope": INPUT_CONDITIONED_SCOPE, "result_contract": result_contract(), "formal_acceptance": False,
+               "development_stage": "G2", "release_blockers": [*INPUT_CONDITIONED_BLOCKERS, "reference_bank_not_released"],
                "new_inference_calls": 0, "reference_promotion": False,
                "pointwise_reliability": "unknown", "usable_for_analysis": None,
                "reason_codes": [], "error": None,
@@ -113,14 +114,14 @@ def write_query_distances(root, query_dir, reference_bank, output, *, reference_
         validate_sources()
         references = bank["records"]
         comparison = compare_native_query(features, references, bank["roster"])
-        # Catalog publication alone does not establish query completeness or
-        # similarity accuracy. Product ranking remains unavailable for either
-        # kind of bank until the separate product acceptance is implemented.
+        # Complete single pitches are an input condition, not a model finding.
+        # Catalog publication does not establish comparison validity or speed.
         numerical_status = comparison["status"]
         for person in comparison["pitchers"]:
             if "rank" in person:
                 person["rank"] = None
-        comparison.update(scope="g1_development_diagnostic", numerical_coverage_status=numerical_status,
+        comparison.update(scope=INPUT_CONDITIONED_SCOPE, result_contract=result_contract(),
+                          numerical_coverage_status=numerical_status,
                           development_stage="G2", release_blockers=receipt["release_blockers"],
                           status="development_diagnostic", ranking=None, formal_acceptance=False,
                           product_ranking_available=False, bank_version=bank["bank_version"],
@@ -170,7 +171,8 @@ def run_query_with_distances(root, video_path, reference_bank, output, *,
         raise ValueError("A fresh project analysis_results output is required")
     output.mkdir(parents=True, exist_ok=False)
     job = {"schema_version": "automatic-query-distance-workflow-v1", "status": "processing",
-           "scope": "g1_development_diagnostic", "reason_codes": [], "error": None,
+           "scope": INPUT_CONDITIONED_SCOPE, "result_contract": result_contract(),
+           "release_blockers": list(INPUT_CONDITIONED_BLOCKERS), "reason_codes": [], "error": None,
            "product_ranking_available": False, "comparison": None,
            "started_at_utc": datetime.now(timezone.utc).isoformat()}
     _snapshot(output / "job.json", job)
@@ -187,7 +189,8 @@ def run_query_with_distances(root, video_path, reference_bank, output, *,
             options = {} if reference_reuse is None else {"reference_reuse": reference_reuse}
             distances = write_query_distances(root, output / "query", reference_bank, output / "distances", **options)
             job.update(status=distances["status"], reason_codes=distances["reason_codes"],
-                       error=distances.get("error"), distance_ref=reference(root, output / "distances/job.json"))
+                       error=distances.get("error"), distance_ref=reference(root, output / "distances/job.json"),
+                       release_blockers=distances.get("release_blockers", job["release_blockers"]))
         return job
     except Exception as exc:
         job.update(status="failed", reason_codes=["automatic_query_distance_workflow_failed"],

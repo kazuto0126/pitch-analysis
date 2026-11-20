@@ -8,6 +8,8 @@
   const REASONS = {
     probe_failed: "無法讀取影片格式，檔案可能損壞或不是有效 MP4",
     motion_completeness_unresolved: "投球動作完整性尚未確認",
+    comparison_validity_not_validated: "比較有效性尚未通過驗收",
+    cold_query_latency_not_validated: "整批新影片的處理速度尚未通過驗收",
     reference_bank_not_released: "參考版本尚未發布",
     insufficient_group_coverage: "可用關節組覆蓋不足",
     incomplete_reference_coverage: "同側參考資料不足",
@@ -70,6 +72,18 @@
   }
   function reasonLabel(value) { return REASONS[value] || value; }
 
+  function resultScopeNote(result) {
+    const contract = result?.result_contract;
+    if (result?.scope === "input_conditioned_single_pitch_v1" &&
+        contract?.schema_version === "query-result-contract-v1" &&
+        contract.scope === result.scope && contract.completeness_policy === "input_precondition_unverified" &&
+        contract.motion_completeness_confirmed === null && contract.formal_acceptance === false &&
+        contract.product_ranking_available === false) {
+      return "完整單球為輸入前提；系統未確認準備／收尾完整，截短影片仍可能產生距離。比較有效性與速度尚未通過驗收，產品排名關閉。";
+    }
+    return "舊版結果：投球動作完整性仍待確認，產品排名關閉。";
+  }
+
   function comparisonOutcome(status, result, rows, reasons) {
     const count = rows.filter(row => row.hasResult).length;
     const side = knownSide(result?.throwing_side);
@@ -77,7 +91,7 @@
     if (status === "completed" && pipeline === "initial_distances_prepared" && side && count) {
       return {
         heading: `${sideLabel(side)} · ${count} 位同側投手可比較`, kind: "compared",
-        detail: "投球動作完整性仍待確認，產品排名關閉。"
+        detail: resultScopeNote(result)
       };
     }
     if (reasons.includes("ambiguous_foreground_subjects")) {
@@ -106,7 +120,7 @@
       detail: "可查看處理原因及已有的影片證據。投球動作完整性仍待確認。" };
   }
 
-  const api = { formatDistance, knownSide, sideLabel, safeCount, evidenceUrl, formatElapsed, referenceRows, stageLabel, reasonLabel };
+  const api = { formatDistance, knownSide, sideLabel, safeCount, evidenceUrl, formatElapsed, referenceRows, stageLabel, reasonLabel, resultScopeNote };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   global.PitchLocalUI = api;
   if (typeof document === "undefined") return;
@@ -199,7 +213,7 @@
     const stateSaveFailed = status === "failed" && job.stage === "state_save_failed";
     byId("stage-label").textContent = stateSaveFailed ? stageLabel(job.stage) : status === "queued" ? stageLabel("queued") : running ? stageLabel(job.stage) : status === "failed" ? "工作未完成" : "處理結果可供檢視";
     const messages = {
-      initial_distances_prepared: "工程距離已產生。動作完整性尚未確認，產品排名保持關閉。",
+      initial_distances_prepared: "工程距離已產生。" + resultScopeNote(result),
       insufficient_evidence: "目前證據不足，尚無完整的比較結果。可觀看影片與可用的骨架證據。",
       unsupported_input: "這支影片不符合目前支援條件，請依下方原因檢查影片。",
       failed: "分析未完成，請查看下方原因。",
@@ -221,6 +235,8 @@
       byId("result-outcome").textContent = outcome.heading;
       byId("result-outcome").setAttribute("data-kind", outcome.kind);
       byId("result-summary").textContent = outcome.detail;
+      byId("result-scope-note").textContent = result ? resultScopeNote(result) : "";
+      byId("result-scope-note").hidden = !result || outcome.kind === "compared";
       renderRows(rows);
       alignedComparison?.connect(outcome.kind === "compared" ? result.aligned_comparison : null, job.job_id);
       const evidence = result?.evidence || {};

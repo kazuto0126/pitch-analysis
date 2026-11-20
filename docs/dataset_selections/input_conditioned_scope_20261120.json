@@ -1,0 +1,147 @@
+{
+  "schema_version": "input-conditioned-scope-verification-v1",
+  "status": "saved_query_numbers_unchanged",
+  "formal_acceptance": false,
+  "result_contract": {
+    "schema_version": "query-result-contract-v1",
+    "scope": "input_conditioned_single_pitch_v1",
+    "complete_single_pitch_required": true,
+    "completeness_policy": "input_precondition_unverified",
+    "motion_completeness_confirmed": null,
+    "truncated_input_may_produce_distances": true,
+    "pointwise_reliability": "unknown",
+    "comparison_claim": "same_side_2d_engineering_distance",
+    "formal_acceptance": false,
+    "product_ranking_available": false
+  },
+  "equal_numeric_fields": [
+    "pitchers",
+    "reference_comparisons",
+    "global_groups",
+    "counts",
+    "query_feature_evidence",
+    "numerical_coverage_status",
+    "query_motion_completeness_confirmed",
+    "query_edge_truncation_warning"
+  ],
+  "query_features_equal": true,
+  "protected_source_count": 494,
+  "new_detector_calls": 0,
+  "new_pose_calls": 0,
+  "query_feature_recomputations": 1,
+  "comparison_recomputed": true,
+  "aligned_reference_count": 11,
+  "new_ground_truth_labels": 0,
+  "cold_query_timing_performed": false,
+  "python_targeted_tests": {
+    "passed": 66,
+    "failed": 0,
+    "skipped": 0
+  },
+  "javascript_targeted_tests": {
+    "passed": 32,
+    "failed": 0,
+    "skipped": 0
+  },
+  "original_acceptance_section_unchanged": true,
+  "browser_check": {
+    "current_scope_disclosure_verified": true,
+    "legacy_result_label_verified": true,
+    "screenshot_ref": {
+      "path": "analysis_results/input_conditioned_scope_20261120_01/current_scope.jpg",
+      "sha256": "ce40f9e04568fcc863cb8b4c74efb3941628f8a6eaff2df02ff3a1fb34a425cf"
+    },
+    "new_display_job_ref": {
+      "path": "analysis_results/local_app/jobs/44814b5e768b4ec38876df245189b1ef/ui_job.json",
+      "sha256": "cd5d9fc79dfc7c788283b8b20d5b990ee66d09305f9a0ed14a8a45ab8ebb917c"
+    },
+    "legacy_display_job_ref": {
+      "path": "analysis_results/local_app/jobs/132b4a55c42d4a2ead4253c081e9d2bc/ui_job.json",
+      "sha256": "0a92a5c4990ffa7da09f9228e5f507c302fb71074febdeac5a4ea99e4642e37a"
+    },
+    "analysis_submission_count": 0
+  },
+  "historical_latency": {
+    "new_measurement": false,
+    "detector_threads": 4,
+    "saved_same_run_seconds": {
+      "preparation": 252.94835,
+      "pose": 63.969813,
+      "distance": 18.137792,
+      "whole_job": 344.047
+    },
+    "source_refs": [
+      {
+        "path": "analysis_results/local_app/jobs/adf06f15da674ebca90f0d9229e0bfbf/pipeline/query/preparation/job.json",
+        "sha256": "e2b9fc37ed3fb1de86f452e126b3429175d34c2e9b5e94efd2cdb803bd13ac09"
+      },
+      {
+        "path": "analysis_results/local_app/jobs/adf06f15da674ebca90f0d9229e0bfbf/pipeline/query/pose/job.json",
+        "sha256": "6c10c36a2f383c9bb05a70a5f1a7746ce639b8ad4524f32a0467aa8bab79262c"
+      },
+      {
+        "path": "analysis_results/local_app/jobs/adf06f15da674ebca90f0d9229e0bfbf/pipeline/distances/job.json",
+        "sha256": "0639476708184d542362ab0fef3156ffe8f3cb754c437be6279c901f743ae76d"
+      },
+      {
+        "path": "analysis_results/local_app/jobs/adf06f15da674ebca90f0d9229e0bfbf/ui_job.json",
+        "sha256": "b8b17af497b78cee546f65511b377089b19db6e9813817e2b8bd1ae31e18c965"
+      },
+      {
+        "path": "analysis_results/local_app/jobs/adf06f15da674ebca90f0d9229e0bfbf/pipeline/query/preparation/detector_worker/segment_000/worker_metadata.json",
+        "sha256": "7c747719d709f4a3af83c00f9d3ab8774f0a759a75636b56bfcb21b518738ff1"
+      },
+      {
+        "path": "analysis_results/local_app/jobs/adf06f15da674ebca90f0d9229e0bfbf/pipeline/query/preparation/detector_worker/segment_001/worker_metadata.json",
+        "sha256": "7c747719d709f4a3af83c00f9d3ab8774f0a759a75636b56bfcb21b518738ff1"
+      }
+    ],
+    "proven_output_preserving_fix_for_remaining_gap": null
+  },
+  "verification_ref": {
+    "path": "analysis_results/input_conditioned_scope_20261120_01/verification_final.json",
+    "sha256": "f8cc06de1c241f1b29d06fba8525645f6ebe1a2f337407a766ad798c8229b580"
+  },
+  "source_comparison_ref": {
+    "path": "analysis_results/local_app/jobs/adf06f15da674ebca90f0d9229e0bfbf/pipeline/distances/comparison.json",
+    "sha256": "65480daa034a6d23c1b7581c5dae4961ec5e06cc0a8f718396556f883c31b67f"
+  },
+  "new_comparison_ref": {
+    "path": "analysis_results/input_conditioned_scope_20261120_01/saved_query_distances/comparison.json",
+    "sha256": "35861daf721d272fb6da7c589009a27fc3358d434e2ad8142c168994b68ffa57"
+  },
+  "code_refs": [
+    {
+      "path": "src/pitch_analysis/query/result_contract.py",
+      "sha256": "db7e9820511b87470251840bc360b83e733a36adedd08ecdeb7f37513947a121"
+    },
+    {
+      "path": "src/pitch_analysis/query/comparison.py",
+      "sha256": "f4e5ae0060c657b5ab60481c3124a59e05ddb6d317c02146d4435026f6249248"
+    },
+    {
+      "path": "src/pitch_analysis/local_app/server.py",
+      "sha256": "28c49f6d47ca2719e14db86558764ce3ba31c0f1f875f7b99d4aa37b63f4c1d4"
+    },
+    {
+      "path": "src/pitch_analysis/local_app/app.js",
+      "sha256": "c82c0fbc8fd4a65987ed9732fa7ed258a4100977ad7924157ef05c1343142306"
+    },
+    {
+      "path": "src/pitch_analysis/local_app/index.html",
+      "sha256": "047bfcb134c9a9b89a50c1ae5120053379fc8f49e02ab5c7f1a7796bb2c6752d"
+    }
+  ],
+  "python_test_breakdown": {
+    "test_query_comparison": 23,
+    "test_local_app": 27,
+    "test_query_result_contract": 12,
+    "test_local_app_angle_sources": 4
+  },
+  "full_suite_rerun": false,
+  "local_http_tests_note": "Sandbox loopback initially denied (WinError10013); same27 tests passed with loopback permission.",
+  "local_http_log_ref": {
+    "path": "analysis_results/input_conditioned_scope_20261120_01/local_app_tests.log",
+    "sha256": "82d272bab9eeb4e514a9e64d835f8d03973b7c9cc18ff14c24cf210690bf396f"
+  }
+}

@@ -13,6 +13,7 @@ from pitch_analysis.query.comparison import run_query_with_distances, write_quer
 from pitch_analysis.analysis.native_reference import MANIFEST_NAME
 from pitch_analysis.analysis.native_similarity_comparison import compare_native_query
 from pitch_analysis.query.motion import assess_query_motion
+from pitch_analysis.query.result_contract import INPUT_CONDITIONED_BLOCKERS, INPUT_CONDITIONED_SCOPE, result_contract
 import test_native_similarity_comparison as comparison_fixtures
 import test_query_motion as motion_fixtures
 import test_query_workflow as workflow_fixtures
@@ -158,6 +159,15 @@ class QueryDistanceTests(unittest.TestCase):
         self.assertFalse(comparison["product_ranking_available"])
         self.assertFalse(comparison["formal_acceptance"])
         self.assertTrue(all(row["rank"] is None for row in comparison["pitchers"]))
+        self.assertEqual(comparison["scope"], INPUT_CONDITIONED_SCOPE)
+        self.assertEqual(comparison["result_contract"], result_contract())
+        self.assertEqual(result["result_contract"], comparison["result_contract"])
+        expected = compare_native_query(read_json(self.output / "query_features.json"),
+                                        self.bank["records"], self.bank["roster"])
+        for row in expected["pitchers"]:
+            row["rank"] = None
+        for key in ("pitchers", "reference_comparisons", "global_groups", "counts"):
+            self.assertEqual(comparison[key], expected[key])
         self.assertEqual(sum(row["distance"] is not None for row in comparison["pitchers"]), 3)
         self.assertIsNone(comparison["query_motion_completeness_confirmed"])
         self.assertEqual(comparison["bank_version"], "test-development-v1")
@@ -201,7 +211,7 @@ class QueryDistanceTests(unittest.TestCase):
         old_load.assert_not_called()
         current = read_json(output / "comparison.json")
         self.assertEqual(result["status"], "initial_distances_prepared")
-        self.assertEqual(current["release_blockers"], ["motion_completeness_unresolved"])
+        self.assertEqual(current["release_blockers"], list(INPUT_CONDITIONED_BLOCKERS))
         self.assertEqual(result["release_blockers"], current["release_blockers"])
         self.assertTrue(result["formal_reference_release"])
         self.assertEqual(result["reference_release_version"], "test-release")

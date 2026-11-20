@@ -151,6 +151,30 @@ async function submitFixture(job) {
   return get;
 }
 
+const currentContract = {
+  schema_version: "query-result-contract-v1", scope: "input_conditioned_single_pitch_v1",
+  complete_single_pitch_required: true, completeness_policy: "input_precondition_unverified",
+  motion_completeness_confirmed: null, truncated_input_may_produce_distances: true,
+  pointwise_reliability: "unknown", comparison_claim: "same_side_2d_engineering_distance",
+  formal_acceptance: false, product_ranking_available: false
+};
+
+test("scope disclosure distinguishes current input conditions from saved legacy results", () => {
+  assert.match(ui.resultScopeNote({ scope: currentContract.scope, result_contract: currentContract }), /完整單球為輸入前提/);
+  assert.match(ui.resultScopeNote({ scope: currentContract.scope, result_contract: currentContract }), /截短影片仍可能產生距離/);
+  assert.match(ui.resultScopeNote({}), /舊版結果/);
+});
+
+test("pre-distance refusal retains its current scope without weakening multiple-window rejection", async () => {
+  const get = await submitFixture({ status: "completed", reason_codes: ["multiple_activity_windows"],
+    result: { pipeline_status: "insufficient_evidence", throwing_side: "RIGHT", pitchers: [],
+      scope: currentContract.scope, result_contract: currentContract, evidence: {} } });
+  assert.match(get("result-outcome").textContent, /偵測到多段身體活動/);
+  assert.equal(get("comparison-table").hidden, true);
+  assert.equal(get("result-scope-note").hidden, false);
+  assert.match(get("result-scope-note").textContent, /未確認準備／收尾完整/);
+});
+
 test("saved picker distinguishes case names and throwing sides and opens the selected saved job", async () => {
   const q02 = { job_id: "saved_left", display_name: "Q02", filename: "distances", status: "completed",
     result: { throwing_side: "LEFT", pitchers: [], evidence: {} } };
@@ -185,8 +209,8 @@ test("a completed development comparison keeps the completeness warning and prod
       numerical_coverage_status: "compared", pitchers, release_blockers: ["motion_completeness_unresolved"],
       product_ranking_available: false, evidence: {} } });
   assert.equal(get("job-status").textContent, "處理完成");
-  assert.match(get("job-detail").textContent, /完整性尚未確認/);
-  assert.match(get("job-detail").textContent, /排名保持關閉/);
+  assert.match(get("job-detail").textContent, /舊版結果.*完整性仍待確認/);
+  assert.match(get("job-detail").textContent, /產品排名關閉/);
   assert.equal(get("result-outcome").textContent, "右投 · 2 位同側投手可比較");
   assert.match(get("result-summary").textContent, /完整性仍待確認/);
   assert.equal(get("result-title").focused, true);

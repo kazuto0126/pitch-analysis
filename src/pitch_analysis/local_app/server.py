@@ -22,6 +22,7 @@ from ..analysis.pinned_reference_reuse import PinnedReferenceReuse
 from ..native_pose_io import BoundReader, read_json, reference, write_json
 from ..query.comparison import run_query_with_distances
 from ..query.preparation import _snapshot
+from ..query.result_contract import matching_result_contract, read_result_contract, result_contract
 from .comparison_evidence import closest_alignment, reference_timeline
 from .angle_evidence import build_angle_evidence
 
@@ -178,8 +179,10 @@ class JobManager:
     def config(self):
         return {"reference_version": self.version, "reference_sha256": self.release_ref["sha256"],
                 "detector_threads": self.detector_threads,
+                "result_contract": result_contract(),
                 "roster": deepcopy(self.roster),
-                "limitations": ["投球動作完整性尚未通過自動驗證，目前不提供產品排名。",
+                "limitations": ["請提供準備到收尾完整的單球；系統未確認完整性，截短影片仍可能產生距離。",
+                                "比較有效性與整批處理速度尚未通過驗收，產品排名保持關閉。",
                                 "工程距離不是相似度百分比，關節逐點可靠性仍未知。"]}
 
     def _save(self, item):
@@ -394,6 +397,7 @@ class JobManager:
 
     def _result(self, item, distance, query_ref=None):
         comparison = None
+        contract = read_result_contract(distance)
         if distance.get("comparison_ref"):
             item["result_refs"].append(distance["comparison_ref"])
             comparison = _bound_json(self.root, distance["comparison_ref"])
@@ -403,6 +407,7 @@ class JobManager:
                     or comparison.get("formal_acceptance") is not False
                     or comparison.get("ranking") is not None):
                 raise ValueError("Saved comparison does not match the fixed development scope")
+            contract = matching_result_contract(distance, comparison)
         query = self._evidence(item, query_ref) if query_ref else {}
         for ref in item["media_refs"].values():
             BoundReader(self.root, [ref]).path(ref)
@@ -422,6 +427,7 @@ class JobManager:
         evidence = {key + "_url": f"/media/{item['job_id']}/{key}.mp4" if key in item["media_refs"] else None
                     for key in ("source", "overlay")}
         return {"pipeline_status": distance["status"], "throwing_side": side,
+                "scope": contract["scope"], "result_contract": contract,
                 "reference_version": self.version, "product_ranking_available": False,
                 "release_blockers": (comparison or distance).get("release_blockers", ["motion_completeness_unresolved"]),
                 "numerical_coverage_status": (comparison or {}).get("numerical_coverage_status"),
@@ -441,6 +447,10 @@ class JobManager:
                 prepared = deepcopy(item)
             distance = (_bound_json(self.root, outer["distance_ref"])
                         if outer.get("distance_ref") else outer)
+            matching_result_contract(outer, distance)
+            workflow_path = self.base / jobid / "pipeline/job.json"
+            if workflow_path.is_file():
+                prepared["result_refs"].append(reference(self.root, workflow_path))
             if outer.get("distance_ref"):
                 prepared["result_refs"].append(outer["distance_ref"])
             result = self._result(prepared, distance, outer.get("query_ref"))
@@ -493,17 +503,25 @@ class JobManager:
             item = deepcopy(self.jobs[jobid])
             if item.get("result") is not None:
                 try:
+                    read_result_contract(item["result"])
                     refs = [self.release_ref, *item.get("result_refs", [])]
                     reader = BoundReader(self.root, refs)
+                    contracts = [item["result"]]
                     for ref in refs:
                         path = reader.path(ref)
+                        if path.name in ("job.json", "comparison.json"):
+                            source = read_json(path)
+                            if (path.name == "comparison.json" or source.get("schema_version") in
+                                    ("automatic-query-distance-job-v1", "automatic-query-distance-workflow-v1")):
+                                contracts.append(source)
                         # Older pre-distance refusals stored a null display side.
                         # Recover it only from this job's bound automatic query.
                         if (item["result"].get("pipeline_status") == "insufficient_evidence"
                                 and item["result"].get("throwing_side") is None
                                 and path == self.base / jobid / "pipeline/query/job.json"):
                             item["result"]["throwing_side"] = _refused_query_side(read_json(path))
-                except (ValueError, OSError):
+                    matching_result_contract(*contracts)
+                except (ValueError, TypeError, OSError):
                     item.update(status="failed", stage="evidence_changed", result=None,
                                 reason_codes=["saved_evidence_changed"],
                                 error={"message": "保存的結果或參考版本已改變，無法繼續顯示。"})

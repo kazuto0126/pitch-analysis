@@ -1,6 +1,16 @@
 # 本機分析介面
 
-更新於 2026-11-19。這是已核准的 G4 最小介面。G1 動作完整性仍未解，產品排名關閉，正式 MVP 為 `NOT_EVALUATED`。
+更新於 2026-11-20。新結果已接入使用者選定的完整單球輸入前提；系統完整性仍未知，產品排名關閉，正式 MVP 為 `NOT_EVALUATED`。舊結果分開標示，不改寫歷史驗收。
+
+### 新舊結果的適用範圍
+
+11/20起新執行的比較工作會保存`scope=input_conditioned_single_pitch_v1`與獨立版本的`query-result-contract-v1`。完整準備至收尾是輸入前提，系統沒有確認影片完整；截短影片仍可能產生工程距離。比較有效性及整批cold-query速度仍未通過驗收，產品排名保持關閉。單動作歧義、技術、選人、側別與品質拒絕全部沿用；沒有新增checkbox、選框或事件填寫。
+
+此契約從工作開始就保存，因此提前拒絕與失敗也能追查範圍。新工作與比較檔的範圍須一致；未知版本、宣稱完整性已確認或開啟排名的紀錄會拒絕顯示。沒有新欄位的舊結果仍標成「舊版結果」，不繼承當前服務設定；原SHA綁定檔案與舊`motion_completeness_unresolved`保留。新範圍則把完整性列為未驗證輸入條件，另保留`comparison_validity_not_validated`及`cold_query_latency_not_validated`發佈阻斷；未發布參考庫的阻斷也保持。
+
+以已保存的350格示範骨架重算一份新結果，11支有效參考、全部投手／單球距離、六組分項、分母與查詢特徵逐值相同；494筆受保護來源SHA保持。新增人物偵測／pose皆0，這次確實重算特徵及DTW，**不是MP4冷跑或速度改善證據**。背景瀏覽器已核對新範圍與舊版標籤。[本機核對結果](../analysis_results/input_conditioned_scope_20261120_01/verification_final.json) · [結果畫面](../analysis_results/input_conditioned_scope_20261120_01/current_scope.jpg)
+
+本包相關Python66項、JavaScript32項通過，0失敗／0跳過。HTTP測試首次受沙箱loopback權限阻擋，改在允許本機連線的環境同組27項全過；不是產品測試失敗被跳過。這不是重新執行完整suite，既有全套交付數字仍屬當時版本。
 
 ## 使用方式
 
