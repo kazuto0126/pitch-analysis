@@ -1,0 +1,240 @@
+{
+  "schema_version": "input-conditioned-evaluation-wiring-check-v1",
+  "status": "implemented_synthetic_tests_passed_real_inputs_not_ready",
+  "formal_acceptance": false,
+  "scope": "input_conditioned_single_pitch_v1",
+  "input_manifest_ref": {
+    "path": "config/prototype_evaluation/input_conditioned_cases_20261120.template.json",
+    "sha256": "365d814749a5f4813e392cd79fe934e97025668c6f80fae026a86584f2caedf0"
+  },
+  "new_readiness_ref": {
+    "path": "analysis_results/input_conditioned_evaluation_toolcheck_20261120_01/final_readiness.json",
+    "sha256": "dc438dccd8c060ae7d5b2435269857009fd949c7fe86fe5444f5d5da1c3c42bd"
+  },
+  "ready_cases": 0,
+  "expected_cases": 20,
+  "freeze_refusal": "Only a qualified independent12+8 set can freeze: 0/20 ready",
+  "freeze_created": false,
+  "new_tests_passed": 23,
+  "legacy_evaluator_tests_passed": 8,
+  "result_contract_tests_passed": 12,
+  "total_distinct_tests_passed": 43,
+  "failed": 0,
+  "skipped": 0,
+  "full_suite_rerun": false,
+  "test_log_refs": [
+    {
+      "path": "analysis_results/input_conditioned_evaluation_toolcheck_20261120_01/new_tests.log",
+      "sha256": "ced484ce1a5007ac86b483ce8791726c871a1095c6d3c0c3417c7574aace82f8"
+    },
+    {
+      "path": "analysis_results/input_conditioned_evaluation_toolcheck_20261120_01/legacy_contract_tests.log",
+      "sha256": "0e84096de9c87803dd72b5c307109c14ce6c07068be940601f0cf361c2fc023a"
+    }
+  ],
+  "implementation_refs": [
+    {
+      "path": "scripts/run_prototype_independent_evaluation.py",
+      "sha256": "5cbc70d2031105b1d98222dc364ac1b1a46e4c83fd83edfed47ffb53ada8d523"
+    },
+    {
+      "path": "config/seeded_skeleton_runtime.json",
+      "sha256": "842ede08119844684dbee3b49e3978af85e777f87b7cb785ba2a63209927ca80"
+    },
+    {
+      "path": "src/pitch_analysis/query/input.py",
+      "sha256": "0aa0324d7e86f651e920f81a9780a02752b3f02d444000b5dfac624ea2333f68"
+    },
+    {
+      "path": "src/pitch_analysis/query/preparation.py",
+      "sha256": "d96a9c8e6761fd67889b5cf8662c3218a14e260b921787df6be28d13701be58e"
+    },
+    {
+      "path": "src/pitch_analysis/query/subject.py",
+      "sha256": "13d01c50bc6d032996d4ae3460ba7416b82a9e62c79070401d20a170ad8fcb94"
+    },
+    {
+      "path": "src/pitch_analysis/query/pose.py",
+      "sha256": "f4d093def3f94ec72bb7260bdd6b724dda1c7922e9b0a26d5d4eb97984ca5991"
+    },
+    {
+      "path": "src/pitch_analysis/query/overlay.py",
+      "sha256": "1cad2a92f717fac0304630a38804898d15af7bf488d877e585860b3aa6a1a330"
+    },
+    {
+      "path": "src/pitch_analysis/query/motion.py",
+      "sha256": "3fdbdba94fa8e7c5729f70bb587d8240e8b93158ec51ba1cf09c1ab4593cb8cf"
+    },
+    {
+      "path": "src/pitch_analysis/query/boundaries.py",
+      "sha256": "90283a4f971e428184c6f759a7f4e11b561b9822b0c1c6aaeed9aa79294dd4d3"
+    },
+    {
+      "path": "src/pitch_analysis/query/workflow.py",
+      "sha256": "b3fabdf8a965419d5dec81a82400dcfd6cdd76a6aef4928ca64e9cf845e53d06"
+    },
+    {
+      "path": "src/pitch_analysis/query/comparison.py",
+      "sha256": "f4e5ae0060c657b5ab60481c3124a59e05ddb6d317c02146d4435026f6249248"
+    },
+    {
+      "path": "src/pitch_analysis/analysis/native_similarity.py",
+      "sha256": "ce703cc0684fb1e4c676c9eb04661d2f829016fde61424745086245b2946db31"
+    },
+    {
+      "path": "src/pitch_analysis/analysis/native_similarity_comparison.py",
+      "sha256": "186cd49f3f56db167bebbc200c155c6d27d0822a0528b70c25607ec1617375e2"
+    },
+    {
+      "path": "src/pitch_analysis/analysis/native_similarity_dtw.py",
+      "sha256": "331922f5a40950088b12dc082c81fca80993fe0a8783bb8b0b6b8ff0aa1a64a6"
+    },
+    {
+      "path": "src/pitch_analysis/native_pose.py",
+      "sha256": "660156879512caa58856a6f81ecb37431a781fbe8a6bbf69fef04f827e5ade63"
+    },
+    {
+      "path": "src/pitch_analysis/native_pose_io.py",
+      "sha256": "99746e9e08368659cc5491e7c28c1e7d17f7bf939fa1220dc14944ee5faf6f0c"
+    },
+    {
+      "path": "src/pitch_analysis/native_person_boxes.py",
+      "sha256": "99973836ce11deb8364eb91db91af50b0bd8020333d73061590a05c675c17e4e"
+    },
+    {
+      "path": "src/pitch_analysis/native_person_box_transport.py",
+      "sha256": "325b2901ee3245ea36e876c3986962df25e7ac13ab25fb3784225b72b5cb0945"
+    },
+    {
+      "path": "src/pitch_analysis/native_pose_transport.py",
+      "sha256": "b1cbb163e96bcd858da14c61ae5b06acd4a096cc798403551f1ee5ab98010a8d"
+    },
+    {
+      "path": "src/pitch_analysis/native_seeded_track.py",
+      "sha256": "70361da4137f7b225ebaee65f8a73e2bf380927353b0309a02aa03118d4d6eaf"
+    },
+    {
+      "path": "src/pitch_analysis/analysis/native_reference_release.py",
+      "sha256": "525dc8b3a11daae536cee11413676682b406e1d86d663f5a04bd5770bfb23748"
+    },
+    {
+      "path": ".venv-rtmpose-response-20261016/Scripts/python.exe",
+      "sha256": "82264b3fe4248d1ff3564a0296cbb4a266ef968799bd85902ab5eaaf3e17eb62"
+    },
+    {
+      "path": "analysis_results/phase2_rtmpose_response_20261016_01/model/end2end.onnx",
+      "sha256": "5c0a4bf67953e6d2ac43ce15e77dc9d5d354ae18430a47d2c5963a7bc5683e3c"
+    },
+    {
+      "path": "scripts/native_pose_onnx_worker.py",
+      "sha256": "89aa8f021e14cbcacb6f4674137ab8f014c9a8fc37e1819e5245b4593f83aaa4"
+    },
+    {
+      "path": "analysis_results/phase2_person_box_preparation_20261021_01/model/20230928/yolox_onnx/yolox_m_8xb8-300e_humanart-c2c7a14a/end2end.onnx",
+      "sha256": "3dea6513388889f0fff4b77bf7a26013600321b9eb9ceb0e9a400a82572f5f23"
+    },
+    {
+      "path": "scripts/native_person_box_onnx_worker.py",
+      "sha256": "2a1f330d69aec8850f2a4af14d4af220086834806ba0bb65bfb50830a40ae089"
+    },
+    {
+      "path": "src/pitch_analysis/native_skeleton_prepare.py",
+      "sha256": "d6f13af7d88c6b6c7efad35a381b4a9997b744ee8ebaf4c61d6814aa0045a794"
+    },
+    {
+      "path": "src/pitch_analysis/native_pose_estimator.py",
+      "sha256": "534c7ba81adaee5044a816e3eec5958787d225cc37d508e6fc3e7555d3689a49"
+    },
+    {
+      "path": "src/pitch_analysis/native_progress_log.py",
+      "sha256": "c6c0c7993ec8f9abb8ddf34fc64198b542aaad0f109529471135206919769717"
+    },
+    {
+      "path": "src/pitch_analysis/input_conditioned_evaluation.py",
+      "sha256": "e8136e60e434adf483614eca5d8a0ce38392f82e13dde18180c7a6f79b07f679"
+    },
+    {
+      "path": "scripts/run_input_conditioned_evaluation.py",
+      "sha256": "86da306d0e5e9f0a961fe25e94fbadbe3bab524384de32a6c3115beb9c06d601"
+    },
+    {
+      "path": "scripts/native_person_box_four_thread_worker.py",
+      "sha256": "da9d1d47e1c387bb323e11ccdb65bb216c88e6612c4062ec502ea6799a804520"
+    },
+    {
+      "path": "scripts/run_input_conditioned_case_worker.py",
+      "sha256": "65575d117f3693eafc7e2115069bff70fd90a2f196a865c201c5bfdfde9cd896"
+    },
+    {
+      "path": "scripts/directml_full_clip_watchdog.py",
+      "sha256": "240d3a295745060aa0de65a5d6e6bc9e313e91d6d58152e9a952712f6c9cd646"
+    },
+    {
+      "path": "src/pitch_analysis/query/result_contract.py",
+      "sha256": "db7e9820511b87470251840bc360b83e733a36adedd08ecdeb7f37513947a121"
+    },
+    {
+      "path": "src/pitch_analysis/query/cpu_detector.py",
+      "sha256": "68d1f704a4e37186ff86b5dd741d03f83e2d4e3682d3c8728f955ce46620d8c0"
+    },
+    {
+      "path": "src/pitch_analysis/analysis/pinned_reference_reuse.py",
+      "sha256": "2221ebad9bd6eacab4c23441cb3aea666cae7f3b9bc3d3e4dbe1cae0b374b7dd"
+    },
+    {
+      "path": "src/pitch_analysis/local_app/server.py",
+      "sha256": "28c49f6d47ca2719e14db86558764ce3ba31c0f1f875f7b99d4aa37b63f4c1d4"
+    },
+    {
+      "path": "src/pitch_analysis/local_app/comparison_evidence.py",
+      "sha256": "91703616f5bbd260f4ec3fa15e93394798705d2018de2c53183e4c44dcad1eb5"
+    },
+    {
+      "path": "src/pitch_analysis/local_app/angle_evidence.py",
+      "sha256": "6cf587da268d495c2894b6665e723f9a189cf6480a650bc6b6775fb26ba22bf7"
+    },
+    {
+      "path": "src/pitch_analysis/local_app/index.html",
+      "sha256": "047bfcb134c9a9b89a50c1ae5120053379fc8f49e02ab5c7f1a7796bb2c6752d"
+    },
+    {
+      "path": "src/pitch_analysis/local_app/app.js",
+      "sha256": "c82c0fbc8fd4a65987ed9732fa7ed258a4100977ad7924157ef05c1343142306"
+    },
+    {
+      "path": "src/pitch_analysis/local_app/style.css",
+      "sha256": "9df8e5ad14211eb31be88a567397c264e512fbc31007afa3106401913ea85be7"
+    },
+    {
+      "path": "src/pitch_analysis/local_app/aligned-comparison.js",
+      "sha256": "6c91327bfafca3d08aa15d1a3933564b6abbe0f0220eb9a60bef749db217be67"
+    },
+    {
+      "path": "src/pitch_analysis/local_app/sync-playback.js",
+      "sha256": "72172a4e9cd4713cf8eff9e98e6ab05a7e9d7428e544f114a2d9f81ceac6e7ed"
+    },
+    {
+      "path": "src/pitch_analysis/review_assets/native_motion_viewer.js",
+      "sha256": "094db045f8e09f6fcbd335cab06095040e926faa0179d0695fe4c9d8a3e380c4"
+    }
+  ],
+  "test_ref": {
+    "path": "tests/test_input_conditioned_evaluation.py",
+    "sha256": "6c16bb08c5456e42dfc83a71c27e18771129180865f808ac1fb7253340fba488"
+  },
+  "old_evaluator_ref": {
+    "path": "scripts/run_prototype_independent_evaluation.py",
+    "sha256": "5cbc70d2031105b1d98222dc364ac1b1a46e4c83fd83edfed47ffb53ada8d523"
+  },
+  "protected_old_sources_unchanged": 494,
+  "original_acceptance_section_unchanged": true,
+  "pose_tracking_distance_thresholds_modified": false,
+  "new_real_inference_calls": 0,
+  "new_ground_truth_labels": 0,
+  "new_blind_answers": 0,
+  "real_http_or_resource_case_run": false,
+  "formal_g5_started": false,
+  "product_ranking_available": false,
+  "mvp_status": "NOT_EVALUATED",
+  "next_required_input": "new12-positive-source-qualified-clips-and-new8-error-cases-before-formal-execution"
+}

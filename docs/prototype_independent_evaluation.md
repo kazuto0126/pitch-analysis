@@ -124,3 +124,30 @@ Q05／B14人工看Glasnow `glasnow_g03`與山本`pitch_001`，兩人均選Glasno
 - 新增22項合成測試與原評估器8項回歸全過，0 failed／0 skipped；JavaScript語法檢查通過。未重跑整套suite，未新增推論、特徵擷取、DTW、偏好評分或人工標籤，排名仍關閉。
 
 本機最終回執為`analysis_results/cohort_blind_review_toolcheck_20261120_01/verification_02.json`。[程式、素材計畫與結果SHA清單](dataset_selections/cohort_blind_review_toolcheck_20261120.json)
+
+## 11/20 新範圍執行入口
+
+新入口為`scripts/run_input_conditioned_evaluation.py`；上方舊原型程式及其凍結／分數保留，**新契約不再由舊runner執行**。本輪只完成程式接線與合成回歸，未啟動正式G5、真人推論或新盲評。
+
+```powershell
+.venv-analysis/Scripts/python.exe -B scripts/run_input_conditioned_evaluation.py check config/prototype_evaluation/input_conditioned_cases_20261120.template.json
+```
+
+目前回報`not_ready`、0/20、退出2，因素材尚未備齊。新入口沿用既有12＋8組成、來源排除與數值比較條件；6支自行拍攝另需`recording_origin`為`direct_recording`或`provided_original_recording`，及SHA綁定的`recording_provenance_ref`指向拍攝／提供者來源說明。這由分析端依實際交付與既有獨立性覆核記錄，不是新增一套骨架GT，也不由程式猜測；未提供就保持未確認。一般使用者上傳仍只有MP4。
+
+只有來源、原片與上述資格已完成、並達到主計畫正式執行前提時，才使用新目錄凍結：
+
+```powershell
+.venv-analysis/Scripts/python.exe -B scripts/run_input_conditioned_evaluation.py freeze <已完成的新清單.json> --output analysis_results/<新驗收>/freeze.json --reference-qualification analysis_results/g1_reference_qualification_20261115_01/qualification.json --reference-qualification-sha256 b845f76521cea1c6e18971060262052f3851779a798508da0c0654ff5cd79f7a
+.venv-analysis/Scripts/python.exe -B scripts/run_input_conditioned_evaluation.py run analysis_results/<新驗收>/freeze.json --output analysis_results/<新驗收>/run
+```
+
+凍結會綁定完整結果契約、來源／覆核證據、模型／runtime／程式SHA、四執行緒、固定庫資格與`PinnedReferenceReuse`。每案以新的本機服務經真正HTTP上傳，只傳原MP4與檔名；離線左右投、來源資格與答案不送進pipeline。上傳至終態回應為同次計時，啟動／資格另列。每案新服務避免把同程序已載入的參考快取冒充cold query；明確標為注入依賴的測試不列cold。
+
+預設真實執行每案使用原W2私有Windows程序監控，原1024MiB啟動／512MiB執行中可用RAM保護線及600秒資源期限不變，並綁定監控程式。600秒是資源停止上限，**正式成功最慢一支≤300秒要求保持**。資源停止會保留案例並停止後續上傳，不關Google或其他應用程式；有另一個queued／running本機分析時，啟動前即拒絕，不改它的狀態。
+
+回執保存在指定驗收目錄；正常服務的實際pipeline仍在`analysis_results/local_app/jobs/<新job_id>/pipeline/`，以job ID、上傳SHA及同工作兄弟檔綁定。已有的同SHA工作也不能冒充新cold query。E02非MP4副檔名保留原名，僅精確對應正常服務的HTTP415拒收可計預期拒絕，不改名繞過入口、不把任意HTTP錯誤當成成功。
+
+每案上傳前保存開始標記，收到202即保存工作ID。重跑會讀取已完成的綁定證據並重新核對評分，不重新上傳；中斷或未明提交保留失敗／未知。真實案例缺少監控終態回執時，即使數值已完成也保持`resource_guard_unknown`、不列cold成功。跨範圍或出現產品排名宣稱會停止後續上傳。
+
+數值與冷跑摘要**不會宣告MVP通過**。新版多球盲評、整片主體覆核與正式所有門檻仍需另有證據；預設`formal_acceptance=false`、`mvp_status=NOT_EVALUATED`、排名關閉。合成測試及實際缺片拒絕記錄見[本輪接線回執](dataset_selections/input_conditioned_evaluation_wiring_20261120.json)。
