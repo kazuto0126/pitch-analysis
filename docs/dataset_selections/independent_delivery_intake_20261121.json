@@ -1,0 +1,192 @@
+{
+  "schema_version": "independent-delivery-intake-receipt-v1",
+  "date": "2026-11-21",
+  "status": "candidate_intake_complete_human_review_pending",
+  "formal_acceptance": false,
+  "formal_g5_started": false,
+  "counts": {
+    "candidate_count": 12,
+    "technical_frames": 3441,
+    "new_broadcast_imports": 6,
+    "import_rejected": 0,
+    "import_conflicts": 0,
+    "rerun_imports": 0,
+    "rerun_skipped": 6,
+    "old_review_hashes_unchanged": 44,
+    "new_reviews_pending": 6,
+    "external_file_hashes_unchanged": 25,
+    "existing_protected_source_refs_unchanged": 494,
+    "viewer_mp4_copies_hash_matched": 12,
+    "sampled_contact_sheet_frames": 96,
+    "formal_selfie_confirmed": 0,
+    "prior_source_screened_public_candidates": 3
+  },
+  "sqlite_before": {
+    "batches": 8,
+    "pitches": 44,
+    "events": 131
+  },
+  "sqlite_after": {
+    "batches": 10,
+    "pitches": 50,
+    "events": 147
+  },
+  "candidate_groups": [
+    {
+      "ids": [
+        "C01",
+        "C02",
+        "C03"
+      ],
+      "declared_pitcher": "Garrett Crochet",
+      "declared_side": "LEFT",
+      "batch_id": "20261120T124718Z_myyfpqlODso",
+      "kind": "broadcast",
+      "human_review": "pending",
+      "pitcher_id": null,
+      "metadata_blocker": "pitcher_id_unmapped"
+    },
+    {
+      "ids": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "declared_pitcher": "Roki Sasaki",
+      "declared_side": "RIGHT",
+      "batch_id": "20261010T122406Z_ZFPI3iEA4FE",
+      "kind": "broadcast",
+      "human_review": "pending",
+      "pitcher_id": null,
+      "metadata_blocker": "pitcher_id_unmapped"
+    },
+    {
+      "ids": [
+        "L01",
+        "L02",
+        "L03"
+      ],
+      "kind": "public_nonbroadcast",
+      "original_video_id": "jSVzPNko1fk",
+      "formal_selfie_eligible": false,
+      "human_review": "pending",
+      "independence_status": "prior_source_screened"
+    },
+    {
+      "ids": [
+        "R01",
+        "R02",
+        "R03"
+      ],
+      "kind": "public_nonbroadcast",
+      "original_video_id": "h9-gvsYYVfQ",
+      "formal_selfie_eligible": false,
+      "human_review": "pending",
+      "independence_status": "not_established"
+    }
+  ],
+  "readiness": {
+    "status": "not_ready",
+    "ready_cases": 0,
+    "cli_exit_code": 2
+  },
+  "exclusion_counts": {
+    "source_video_sha256": 91,
+    "source_ids": 62,
+    "original_video_ids": 23,
+    "session_ids": 5
+  },
+  "source_findings": [
+    "Six public bullpen clips remain candidates, not actual self-recorded footage; Q01-Q06 input refs remain null.",
+    "jSVzPNko1fk was already screened in development per the immutable 2026-10-30 supplier README. Prior model/DTW use was not established. Revision2 preserves the original exclusion revisions.",
+    "Supplier claims game777144 for Crochet and game813068 for the selected Sasaki batch; the raw v2 game fields remain unknown/null. Supplementary claims are preserved separately.",
+    "Another Sasaki batch (5v9Dy1qLq8o) spans game813068 and game813042; do not assign one session to the whole batch. That batch was not imported in this intake.",
+    "Official game metadata supports dates/opponents, not per-clip provenance, pitcher identity, motion completeness, or independent-source acceptance.",
+    "Supplier statements about changing this project's input conditions are not user authorization to relax formal criteria."
+  ],
+  "official_metadata_links": [
+    "https://www.mlb.com/video/game/777144",
+    "https://www.mlb.com/video/game/813068",
+    "https://www.mlb.com/video/game/813042"
+  ],
+  "verification_ref": {
+    "path": "analysis_results/independent_delivery_intake_20261120_01/verification_final.json",
+    "sha256": "edf690e1b02b20f103373a73818fc7685c88d7923dac630d6bd8dad074705d95"
+  },
+  "evidence_refs": [
+    {
+      "path": "analysis_results/independent_delivery_intake_20261120_01/intake_before.json",
+      "sha256": "969a3f0c05771a257c72153924e5d21f29b2fce773db2345b5cf5ca9eb12d8e7"
+    },
+    {
+      "path": "analysis_results/independent_delivery_intake_20261120_01/crochet_import.json",
+      "sha256": "8f8a341f5a8f299d3981265a42f836028663e5c86964fb032e0e61195f588aa9"
+    },
+    {
+      "path": "analysis_results/independent_delivery_intake_20261120_01/sasaki_import.json",
+      "sha256": "945361dad1d16e10823abbe0a5d22e261af3f71ab1560e2ad8ad3f623a904988"
+    },
+    {
+      "path": "analysis_results/independent_delivery_intake_20261120_01/import_rerun.json",
+      "sha256": "4af8bf56f6d8f0925cb72c1c017c20565dd296c09a8aeac5efcd4e875495eaa2"
+    },
+    {
+      "path": "analysis_results/independent_delivery_intake_20261120_01/intake_after.json",
+      "sha256": "3d6c8250044f7d04df9967fe81bfd7e114c3dacca2c2483d99c026a5369ce23e"
+    },
+    {
+      "path": "analysis_results/independent_delivery_intake_20261120_01/review_inputs.json",
+      "sha256": "7282d6b7b74ec22d34b007521a4681b389de4bafb9a68f359d2e7aab96a4eb67"
+    },
+    {
+      "path": "analysis_results/independent_delivery_intake_20261120_01/independent_cases.pending.json",
+      "sha256": "a7916248589d4454ca85c705904ffb7206486e2d073aaa75b8ff7c2ca7e38604"
+    },
+    {
+      "path": "analysis_results/independent_delivery_intake_20261120_01/source_protection.json",
+      "sha256": "bcd0dffb3aa81f09563a4eed6dfb0b8d260ea1eaf4ccd198ea819790f4236ddb"
+    },
+    {
+      "path": "analysis_results/independent_delivery_intake_20261120_01/readiness.json",
+      "sha256": "9d69b7afd06bdbc43b4a6366b50045fe2f0fe91ef495a6b673b27c32feaec50c"
+    },
+    {
+      "path": "analysis_results/independent_delivery_intake_20261120_01/reviewer/original_review_manifest.json",
+      "sha256": "f20090c730a3a2bd8a03ee8d8dd8c815224f04699a704988da4c8e3da9756591"
+    },
+    {
+      "path": "analysis_results/independent_delivery_intake_20261120_01/reviewer/index.html",
+      "sha256": "f9189a23e4aa1c30886f0c7b24c7064f40156caf922f1fbef796d00526310a44"
+    },
+    {
+      "path": "analysis_results/independent_delivery_intake_20261120_01/reviewer/review_checklist.md",
+      "sha256": "d8977f1d2d78a94517dc68eccaf3a29da09eac8bb36b66ea06ed668bf9b9cd44"
+    }
+  ],
+  "exclusion_ref": {
+    "path": "config/prototype_evaluation/development_exclusions_20261120_v2.json",
+    "sha256": "bf0a17ff196a4185f40a836dfbe634f2b0eb188b8e043dd6d07540f480b6ae67"
+  },
+  "viewer": {
+    "index": "analysis_results/independent_delivery_intake_20261120_01/reviewer/index.html#group-C",
+    "human_review_status": "pending",
+    "browser_playback_verified": false,
+    "browser_note": "Local browser access is unavailable for this chat; prior attempt was not executed because automatic approval review hit a usage limit. No alternative browser automation was attempted.",
+    "contact_sheet_C01_labels_visually_checked": true
+  },
+  "execution": {
+    "new_inference_calls": 0,
+    "new_feature_extractions": 0,
+    "new_dtw_calls": 0,
+    "new_ground_truth_labels": 0,
+    "human_reviews_auto_filled": false,
+    "handoff_written": false,
+    "formal_material_promoted": false,
+    "project_plan_section7_unchanged": true,
+    "legacy_runner_unchanged": true,
+    "product_code_changed": false,
+    "full_test_suite_rerun": false
+  },
+  "test_note": "Data/provenance/documentation closeout only; no production changes or model reruns. Historical 43 relevant test passes are not a newly executed test result.",
+  "next_action": "Human original-video review of C01-C03 using seven existing criteria. Record only actual answers; no automatic inference or promotion."
+}
