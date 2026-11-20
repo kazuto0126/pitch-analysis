@@ -1,0 +1,26 @@
+{
+  "schema_version": "w2-development-resource-preflight-v1",
+  "status": "not_started_insufficient_ram",
+  "frozen_commit": "2f3bb412a4b3ae8a13d0e999a76b72847fa25bcc",
+  "formal_acceptance": false,
+  "cold_query_timing_performed": false,
+  "new_detector_calls": 0,
+  "new_pose_calls": 0,
+  "new_analysis_jobs": 0,
+  "other_applications_closed": false,
+  "resource_policy_changed": false,
+  "prestart_available_mib": 749.83,
+  "required_prestart_available_mib": 1024,
+  "freeze_ref": {
+    "path": "analysis_results/w2_scope_cold_query_20261120_01/freeze.json",
+    "sha256": "98084c83e74a3e9d62517251e70edb61bee887416d6269ec34a9d8f097f6d568"
+  },
+  "watchdog_ref": {
+    "path": "analysis_results/w2_scope_cold_query_20261120_01/watchdog.json",
+    "sha256": "c2e33219bf58629789d00fdfa941f20239ca54ff40b9992980e9447c36c963e5"
+  },
+  "script_ref": {
+    "path": "analysis_results/input_conditioned_scope_20261120_01/run_cold_query.py",
+    "sha256": "8286f96ea7537b657d6ad3e9797fd050d393ecf3df10c4feef55fa6681d2ae78"
+  }
+}

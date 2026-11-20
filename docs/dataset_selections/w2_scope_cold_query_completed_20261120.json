@@ -1,0 +1,120 @@
+{
+  "schema_version": "w2-cold-query-equivalence-receipt-v1",
+  "status": "single_development_case_under_300_seconds",
+  "formal_acceptance": false,
+  "formal_g5_started": false,
+  "full_batch_latency_passed": false,
+  "frozen_code_commit": "2f3bb412a4b3ae8a13d0e999a76b72847fa25bcc",
+  "freeze_ref": {
+    "path": "analysis_results/w2_scope_cold_query_20261120_02/freeze.json",
+    "sha256": "80c8867350aeb4a198b2d08ae6b9110ab8b5db15bb82964eea76c3401a8a8eff"
+  },
+  "result_ref": {
+    "path": "analysis_results/w2_scope_cold_query_20261120_02/result.json",
+    "sha256": "6bd7f575691240c268b73063c6046e05b72f419dc65b1fba60e1fb83c8fcc293"
+  },
+  "watchdog_ref": {
+    "path": "analysis_results/w2_scope_cold_query_20261120_02/watchdog.json",
+    "sha256": "646ad26c57989d3d791fc5c8066f827c8740de51e9ef0f0030893341fb01dab9"
+  },
+  "preflight_ref": {
+    "path": "analysis_results/w2_scope_cold_query_20261120_01/watchdog.json",
+    "sha256": "c2e33219bf58629789d00fdfa941f20239ca54ff40b9992980e9447c36c963e5"
+  },
+  "upload_to_result_seconds": 181.24378039996373,
+  "startup_qualification_seconds": 0.8108390999841504,
+  "upload_submission_seconds": 0.0821330999606289,
+  "pipeline_seconds": 179.719,
+  "stage_seconds": {
+    "preparation": 125.463077,
+    "pose": 37.575682,
+    "distance": 11.29729
+  },
+  "stage_refs": [
+    {
+      "path": "analysis_results/local_app/jobs/394a95acbd9f4671b7d10add55bd711d/pipeline/query/preparation/job.json",
+      "sha256": "41f7d5139857d6814f3ceef108a2e567a5f6d9f4c3feab789f2872ef0f45f422"
+    },
+    {
+      "path": "analysis_results/local_app/jobs/394a95acbd9f4671b7d10add55bd711d/pipeline/query/pose/job.json",
+      "sha256": "491712c7d8f45914f6dd5bd54bb0a394fff8f1b3d6e11df34324a9b6243037e8"
+    },
+    {
+      "path": "analysis_results/local_app/jobs/394a95acbd9f4671b7d10add55bd711d/pipeline/distances/job.json",
+      "sha256": "c6fb9a9c6f771c1bda3893b4fb6947d21080d7b6ccedddbc4cf5444977557cdc"
+    },
+    {
+      "path": "analysis_results/local_app/jobs/394a95acbd9f4671b7d10add55bd711d/pipeline/query/preparation/detector_worker/segment_000/worker_metadata.json",
+      "sha256": "7c747719d709f4a3af83c00f9d3ab8774f0a759a75636b56bfcb21b518738ff1"
+    },
+    {
+      "path": "analysis_results/local_app/jobs/394a95acbd9f4671b7d10add55bd711d/pipeline/query/preparation/detector_worker/segment_001/worker_metadata.json",
+      "sha256": "7c747719d709f4a3af83c00f9d3ab8774f0a759a75636b56bfcb21b518738ff1"
+    }
+  ],
+  "frame_count": 350,
+  "new_detector_calls": 350,
+  "new_pose_calls": 350,
+  "raw_prediction_equal_excluding_new_pitch_id": true,
+  "model_coordinates_scores_and_missing_states_equal": true,
+  "sha_equal_outputs": [
+    {
+      "old_ref": {
+        "path": "analysis_results/local_app/jobs/adf06f15da674ebca90f0d9229e0bfbf/pipeline/query/preparation/input.mp4",
+        "sha256": "a0015d9a561c6a4dbcd415fb6bfc5899a7300c9a99da4099f600f7b55c61f158"
+      },
+      "new_ref": {
+        "path": "analysis_results/local_app/jobs/394a95acbd9f4671b7d10add55bd711d/pipeline/query/preparation/input.mp4",
+        "sha256": "a0015d9a561c6a4dbcd415fb6bfc5899a7300c9a99da4099f600f7b55c61f158"
+      }
+    },
+    {
+      "old_ref": {
+        "path": "analysis_results/local_app/jobs/adf06f15da674ebca90f0d9229e0bfbf/pipeline/query/preparation/person_boxes.jsonl",
+        "sha256": "07b496f83c53b334c38b6b9b2c0549162726a76665eba073b4061848dec877f2"
+      },
+      "new_ref": {
+        "path": "analysis_results/local_app/jobs/394a95acbd9f4671b7d10add55bd711d/pipeline/query/preparation/person_boxes.jsonl",
+        "sha256": "07b496f83c53b334c38b6b9b2c0549162726a76665eba073b4061848dec877f2"
+      }
+    },
+    {
+      "old_ref": {
+        "path": "analysis_results/local_app/jobs/adf06f15da674ebca90f0d9229e0bfbf/pipeline/query/preparation/subject_track.jsonl",
+        "sha256": "4e25ad84254ce4679a3676c7e06c022d62b54a7dd3a861bd8f50c36ef8c432d1"
+      },
+      "new_ref": {
+        "path": "analysis_results/local_app/jobs/394a95acbd9f4671b7d10add55bd711d/pipeline/query/preparation/subject_track.jsonl",
+        "sha256": "4e25ad84254ce4679a3676c7e06c022d62b54a7dd3a861bd8f50c36ef8c432d1"
+      }
+    },
+    {
+      "old_ref": {
+        "path": "analysis_results/local_app/jobs/adf06f15da674ebca90f0d9229e0bfbf/pipeline/query/pose/overlay.mp4",
+        "sha256": "849b9835219688240b2ee09d61cc7a1d69e53ae883c38b8ce92ba48a2fd445a9"
+      },
+      "new_ref": {
+        "path": "analysis_results/local_app/jobs/394a95acbd9f4671b7d10add55bd711d/pipeline/query/pose/overlay.mp4",
+        "sha256": "849b9835219688240b2ee09d61cc7a1d69e53ae883c38b8ce92ba48a2fd445a9"
+      }
+    }
+  ],
+  "motion_equal": true,
+  "query_features_equal_excluding_new_clip_id": true,
+  "comparison_values_equal": true,
+  "protected_source_count_unchanged": 494,
+  "prestart_available_mib": 2018.48,
+  "minimum_available_mib": 1350.39,
+  "job_peak_commit_mib": 1935.34765625,
+  "recording": false,
+  "google_closed": false,
+  "before_freeze_cleanup": {
+    "system_settings_closed": true,
+    "task_manager_already_not_running_at_cleanup": true
+  },
+  "applications_closed_during_measured_run": false,
+  "freeze_flag_clarification": "other_applications_closed=false in freeze describes the measured run, not earlier user-authorized cleanup.",
+  "new_method_or_optimization": false,
+  "timing_interpretation": "One known development MP4 at current load. Do not attribute the difference from recorded344.047s to code optimization or a single background application.",
+  "next_step": "independent_comparison_validity_material_qualification_not_more_speed_micro_trials"
+}
