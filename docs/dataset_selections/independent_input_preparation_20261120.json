@@ -1,0 +1,105 @@
+{
+  "schema_version": "independent-input-preparation-v1",
+  "date": "2026-11-20",
+  "status": "awaiting_source_provenance_and_new_inputs",
+  "formal_acceptance": false,
+  "exclusion_ref": {
+    "path": "config/prototype_evaluation/development_exclusions_20261120.json",
+    "sha256": "0398c1a5ad6f924f7937655eb1df06b6110712f6b46fddd186e89a0adb88489f"
+  },
+  "pending_manifest_ref": {
+    "path": "config/prototype_evaluation/input_conditioned_cases_20261120.template.json",
+    "sha256": "365d814749a5f4813e392cd79fe934e97025668c6f80fae026a86584f2caedf0"
+  },
+  "exclusion_counts": {
+    "source_video_sha256": 91,
+    "source_ids": 61,
+    "session_ids": 5,
+    "original_video_ids": 22
+  },
+  "indexed_batch_count": 13,
+  "indexed_pitch_count": 62,
+  "excluded_pitch_count": 56,
+  "unconfirmed_candidate_count": 6,
+  "confirmed_independent_count": 0,
+  "confirmed_formal_selfie_count": 0,
+  "query_delivery_groups": [
+    {
+      "folder": "g1_controlled_capture_20261112",
+      "video_count": 2,
+      "known_used_clip_sha_count": 2,
+      "formal_selfie_provenance_confirmed_count": 0
+    },
+    {
+      "folder": "g1_directml_full_clip_20261115",
+      "video_count": 2,
+      "known_used_clip_sha_count": 2,
+      "formal_selfie_provenance_confirmed_count": 0
+    },
+    {
+      "folder": "g1_self_recorded_development_20261030",
+      "video_count": 1,
+      "known_used_clip_sha_count": 1,
+      "formal_selfie_provenance_confirmed_count": 0
+    },
+    {
+      "folder": "g1_self_recorded_development_20261030_02",
+      "video_count": 1,
+      "known_used_clip_sha_count": 1,
+      "formal_selfie_provenance_confirmed_count": 0
+    },
+    {
+      "folder": "operation_demo_20261119",
+      "video_count": 1,
+      "known_used_clip_sha_count": 1,
+      "formal_selfie_provenance_confirmed_count": 0
+    },
+    {
+      "folder": "prototype_independent_20261107",
+      "video_count": 6,
+      "known_used_clip_sha_count": 6,
+      "formal_selfie_provenance_confirmed_count": 0
+    }
+  ],
+  "new_inference_calls": 0,
+  "new_feature_extractions": 0,
+  "new_dtw_calls": 0,
+  "human_ground_truth_modified": false,
+  "human_reviews_auto_filled": false,
+  "formal_g5_started": false,
+  "handoff_written": false,
+  "inventory_ref": {
+    "path": "analysis_results/independent_intake_preparation_20261120_01/source_inventory.json",
+    "sha256": "138e2a33eb84b4699730dd3bd2bb0cf50e037315352eef1e3675552d3c63c2b2"
+  },
+  "checks_ref": {
+    "path": "analysis_results/independent_intake_preparation_20261120_01/checks.json",
+    "sha256": "0c25ae606d87bd5e776d38aaba287d0bb5d8f685120c369cfe3a6d2714412487"
+  },
+  "request_ref": {
+    "path": "docs/video_requests/20261120_independent_comparison_inputs.md",
+    "sha256": "7160c8e2e87b0d5b23bffe257b284e0d3ee0e66c4c37e7a064cccccfea6a26e2"
+  },
+  "old_exclusion_ref": {
+    "path": "config/prototype_evaluation/development_exclusions_20261107.json",
+    "sha256": "94dddacd3b16f86ad25cc56f7f613c49fdc2ca0701d42931a7dfd646ca922eb9"
+  },
+  "old_manifest_ref": {
+    "path": "analysis_results/prototype_independent_20261107_01/independent_cases.pending.json",
+    "sha256": "4cbb3f56f0c38b1cb15697a487f22906eb67acc8a21691946cccf6d98e633ea4"
+  },
+  "readiness_checks": {
+    "schema_version": "independent-source-readiness-check-v1",
+    "new_template_ready_cases": 0,
+    "old_cases_rejected_by_new_sha_exclusions": 20,
+    "known_query_delivery_mp4_count": 13,
+    "known_query_deliveries_already_used": 13,
+    "human_review_fields_pending": true,
+    "pipeline_calls": 0,
+    "new_ground_truth_labels": 0,
+    "handoff_written": false
+  },
+  "full_test_suite_rerun": false,
+  "product_code_changed": false,
+  "delivery_folders_created": false
+}
