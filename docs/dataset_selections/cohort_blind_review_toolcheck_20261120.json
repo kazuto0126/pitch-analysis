@@ -1,0 +1,163 @@
+{
+  "schema_version": "cohort-blind-review-tool-evidence-v1",
+  "date_local": "2026-11-20",
+  "scope": "development_tool_check_only; no new human answers or formal G5",
+  "verification_ref": {
+    "path": "analysis_results/cohort_blind_review_toolcheck_20261120_01/verification_02.json",
+    "sha256": "dbb8097b7096b7c095397b16461b6a18ebfaf9828a4f8f417a30096af7eadfa8"
+  },
+  "plan_ref": {
+    "path": "analysis_results/cohort_blind_review_toolcheck_20261120_01/package_02/plan.json",
+    "sha256": "a2beb07129398f0c032e178e2476193e65461d003c9f08eec2510073b26e66ec"
+  },
+  "counts": {
+    "queries": 6,
+    "questions": 18,
+    "reference_sources": 30,
+    "ready_reference_clips": 22,
+    "excluded_reference_clips": 8,
+    "copied_videos": 28
+  },
+  "cohort_counts": {
+    "yoshinobu_yamamoto": 4,
+    "shohei_ohtani": 4,
+    "tyler_glasnow": 3,
+    "blake_snell": 4,
+    "clayton_kershaw": 4,
+    "tarik_skubal": 3
+  },
+  "copied_video_bytes": 90291162,
+  "membership_checks": [
+    {
+      "case_id": "Q02",
+      "status": "matched",
+      "issues": []
+    },
+    {
+      "case_id": "Q03",
+      "status": "matched",
+      "issues": []
+    },
+    {
+      "case_id": "Q04",
+      "status": "matched",
+      "issues": []
+    },
+    {
+      "case_id": "Q05",
+      "status": "matched",
+      "issues": []
+    },
+    {
+      "case_id": "Q06",
+      "status": "matched",
+      "issues": []
+    }
+  ],
+  "legacy_files_unchanged": 9,
+  "protected_legacy_refs": [
+    {
+      "path": "analysis_results/prototype_independent_private_reviews_20261107_01/blind_comparison.json",
+      "sha256": "60a742ce90e713f9f98d59384b1efba81c2a774b485d1474b69aaf29aac8c3cb"
+    },
+    {
+      "path": "analysis_results/prototype_independent_20261107_01/blind_review_20261107_01/blind_plan.json",
+      "sha256": "1f4c1c93e448a2632c035710f424e2cbb53a9de4bd5e738fe85d3cebbd14a1c6"
+    },
+    {
+      "path": "analysis_results/prototype_independent_private_reviews_20261107_01/answers_HSU_receipt.json",
+      "sha256": "9e2f81cdd5d77921d091ee7a1ff9782759504b168ed2963319ee33ead40258f9"
+    },
+    {
+      "path": "analysis_results/prototype_independent_private_reviews_20261107_01/answers_peer_01_receipt.json",
+      "sha256": "a35b1610320d01dae3a315ea0eb6e89f2185b05833da669885dcf357c45356a1"
+    },
+    {
+      "path": "analysis_results/prototype_independent_run_20261107_01/Q02/pipeline/distances/comparison.json",
+      "sha256": "79905c8f3ffa65b680caf76c666053238269e84bb9ee8fcc3d01a28ef0111f02"
+    },
+    {
+      "path": "analysis_results/prototype_independent_run_20261107_01/Q03/pipeline/distances/comparison.json",
+      "sha256": "dd73aba0ab990c8b8986b8f7efd483f4e17eb48e58d7ab0bcac9ad3c4c7dd978"
+    },
+    {
+      "path": "analysis_results/prototype_independent_run_20261107_01/Q04/pipeline/distances/comparison.json",
+      "sha256": "071d8fbe68611040c4e37a08d02ff3bbbe4a88d6245a8146cfc94b799bffbba1"
+    },
+    {
+      "path": "analysis_results/prototype_independent_run_20261107_01/Q05/pipeline/distances/comparison.json",
+      "sha256": "ea455aef07c52436dfe8375e3d01fe2ab9c37f4a4930c9d2d5b456e6e004c297"
+    },
+    {
+      "path": "analysis_results/prototype_independent_run_20261107_01/Q06/pipeline/distances/comparison.json",
+      "sha256": "84c0b361bbec498c6053c4da20f4e0e1197daec22080e0fb02ac8a78c51d0b5a"
+    }
+  ],
+  "new_model_calls": 0,
+  "new_feature_extractions": 0,
+  "new_dtw_calls": 0,
+  "new_human_labels": 0,
+  "preference_scores_computed": false,
+  "formal_g5_started": false,
+  "product_ranking_enabled": false,
+  "tests": {
+    "new_synthetic": 22,
+    "legacy_evaluator": 8,
+    "failed": 0,
+    "skipped": 0,
+    "full_suite_rerun": false,
+    "javascript_syntax_check": "passed"
+  },
+  "browser_check": {
+    "surface": "hidden in-app browser; no desktop control",
+    "initial_query_and_two_groups_loaded": true,
+    "fourth_A_clip_playback": {
+      "src": "assets/C04_04.mp4",
+      "paused": false,
+      "observed_time_seconds": 0.037073,
+      "media_error": null
+    },
+    "next_question": "CB02",
+    "next_question_group_sizes": [
+      4,
+      3
+    ],
+    "screenshot_ref": {
+      "path": "analysis_results/cohort_blind_review_toolcheck_20261120_01/preview.jpg",
+      "sha256": "ea30c56b5ffcf6a9fcaf3820e8f316aa7b1b1a182e48eb5301292654759c435e"
+    }
+  },
+  "implementation_refs": [
+    {
+      "path": "src/pitch_analysis/cohort_blind_review.py",
+      "sha256": "f26c6fa3e116fb08c147839173b49bbd03281fc69b0fb30cb424e73252cc4c8e"
+    },
+    {
+      "path": "src/pitch_analysis/review_assets/cohort_blind_review.js",
+      "sha256": "53e76ba05ab6d7b4f8ab336c5ab992572ef2568e8c61a8c2d031ba8878394439"
+    },
+    {
+      "path": "scripts/prepare_cohort_blind_review.py",
+      "sha256": "ca4fb43f59de9c4481c2ffba5cee60a69c9fe8ba8ab2a5e0f8f4b909970858e3"
+    },
+    {
+      "path": "tests/test_cohort_blind_review.py",
+      "sha256": "96ae804d5598802f71851ac6a1d199e283952b8d4b384b6f589a91266c97d344"
+    }
+  ],
+  "review_id_binds_sources": true,
+  "rendered_viewer_files_bound": [
+    {
+      "path": "analysis_results/cohort_blind_review_toolcheck_20261120_01/package_02/reviewer/index.html",
+      "sha256": "4aca0a1637cbaeaa7bd54a6e4606dab99669a919ba5b982f9a109a573798399e"
+    },
+    {
+      "path": "analysis_results/cohort_blind_review_toolcheck_20261120_01/package_02/reviewer/review.js",
+      "sha256": "337de5765b2a2c1a3177f2f19b1d0d64d7cdd58740b1498dd07d0fe97edcca3c"
+    },
+    {
+      "path": "analysis_results/cohort_blind_review_toolcheck_20261120_01/package_02/reviewer/answers_template.csv",
+      "sha256": "0f68e607f7109c8978e39372205f0f0e1e95ca5fba9974060fe71418f3506271"
+    }
+  ]
+}

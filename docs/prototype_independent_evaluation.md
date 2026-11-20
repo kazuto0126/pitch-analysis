@@ -95,3 +95,32 @@ Q05／B14人工看Glasnow `glasnow_g03`與山本`pitch_001`，兩人均選Glasno
 ## 本輪驗證邊界
 
 新增 8 項合成測試，涵蓋缺片／來源重疊、SHA 變更、錯手／部分距離、預期拒絕、排名阻擋、不得用另一案保存結果冒充冷跑，以及 20 案只呼叫一次與續跑不重複。這些合成測試沒有真人推論。既有查詢、模型、追蹤、窗口、門檻、相似度方法、人工 GT 和正式六人庫均未修改。這輪不重跑無變更的完整套件，最近完整結果仍 1,617 passed／0 failed／2 skipped。
+
+## 11/20 新版多球參考盲評工具
+
+已新增`scripts/prepare_cohort_blind_review.py`，以固定catalog的全部`ready`影片建立每位投手的參考組，先凍結集合再核對模型實際用球。現行庫各組4／4／3與4／4／3，共22球；另外8球的排除原因留在私有計畫，不挑模型距離最小的一支替代整組。
+
+觀看頁提供查詢與A／B兩組播放器，每組可依固定順序切換全部球。頁面只含匿名素材代號，不提供模型距離、方向、投手映射或私有原始路徑；影片本身可能辨認球員，並非身分雙盲。舊的B01–B18不沿用，新題號為CB01–CB18，空白CSV另外綁定包含實際影片SHA及聚合定義的`review_id`。工具不讀入答卷、不產生人工答案、不評分。
+
+### 準備與集合核對
+
+```powershell
+.venv-analysis/Scripts/python.exe -B scripts/prepare_cohort_blind_review.py prepare <版本化清單.json> --output analysis_results/<新的觀看目錄>
+.venv-analysis/Scripts/python.exe -B scripts/prepare_cohort_blind_review.py check analysis_results/<新的觀看目錄>/plan.json --case-id Q02 --comparison <保存的comparison.json> --output analysis_results/<新的觀看目錄>/check_Q02.json
+```
+
+輸入清單沿用`prototype-independent-evaluation-manifest-v1`，工具只取六項`self_recorded`、左右各三支作素材編排；**不替代20案資格檢查、來源／session獨立性或正式自拍資格審查**。只準備素材，不啟動pipeline。輸出必須是新目錄，不覆寫舊計畫或觀看資料。
+
+`check`核對全30筆來源、實際`compared/aligned`的身分＋pitch_id＋影片SHA集合、有效球數、保存中位數及關節分項分母；不只比個數。缺球、替換同數量影片或聚合不符時回報`mismatched`並列差異，缺完整數值時為`unavailable`，CLI退出2；不依查詢結果偷偷縮小人工素材。實際HTML、JS、空白CSV與影片亦綁定驗證，不能只改畫面而讓集合核對照樣通過。這些都是評估工具檢查，不修改正式查詢的拒絕條件。
+
+只分享`reviewer/`，不要提供其上層的`plan.json`、集合檢查或模型結果。可直接開本機HTML；若使用HTTP，僅服務`reviewer/`目錄並限制本機。填答時另存下載的CSV，不修改綁定的原空白模板。
+
+### 本次實際工具檢查，尚未開始新盲評
+
+- 使用已看過的Q01–Q06及固定庫，產生6查詢、22參考影片、18題空白模板，共28份原位元組副本，90,291,162 bytes；無重編碼。
+- [本機檢查頁](../analysis_results/cohort_blind_review_toolcheck_20261120_01/package_02/reviewer/index.html)是開發展示，**不需要現在重填答案，也不能作新G5**。`package/`是修正前工具檢查輸出，已由`package_02/`取代；舊原型資料與答案未改。
+- Q02–Q06五份既有比較全部`matched`；Q01沒有保存的完整comparison，不憑空補造距離。9份原盲評／答卷接收／比較檔SHA保持。
+- 隱藏瀏覽頁確認三支影片可載入、A第4球播放、下一題轉為4球／3球組。未控制使用者桌面；這不是新的整片pose人工覆核。
+- 新增22項合成測試與原評估器8項回歸全過，0 failed／0 skipped；JavaScript語法檢查通過。未重跑整套suite，未新增推論、特徵擷取、DTW、偏好評分或人工標籤，排名仍關閉。
+
+本機最終回執為`analysis_results/cohort_blind_review_toolcheck_20261120_01/verification_02.json`。[程式、素材計畫與結果SHA清單](dataset_selections/cohort_blind_review_toolcheck_20261120.json)
