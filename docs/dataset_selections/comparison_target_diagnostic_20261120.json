@@ -1,0 +1,96 @@
+{
+  "schema_version": "comparison-target-diagnostic-evidence-v1",
+  "date_local": "2026-11-20",
+  "scope_selection": {
+    "status": "user_selected_in_chat",
+    "selected": "complete single pitch as input precondition; disclose unknown completeness; focus validity and speed",
+    "scope_id": "input_conditioned_single_pitch_v1",
+    "runtime_scope_implemented": false,
+    "product_ranking_enabled": false,
+    "original_mvp_acceptance_changed": false
+  },
+  "diagnostic_scope": "post-hoc development diagnosis; not a new benchmark or replacement score",
+  "all_question_count": 18,
+  "agreed_question_count": 9,
+  "agreed_questions_with_stored_distances": 7,
+  "no_result_agreed_questions": [
+    "B01",
+    "B03"
+  ],
+  "no_result_reason": "multiple_activity_windows",
+  "target_direction_changes": [
+    "B14"
+  ],
+  "remaining_stimulus_direction_conflicts": [
+    "B07",
+    "B16"
+  ],
+  "B14": {
+    "case_id": "Q05",
+    "A": "tyler_glasnow",
+    "B": "yoshinobu_yamamoto",
+    "human_choice": "A",
+    "old_model_choice": "B",
+    "old_aggregate_distances": {
+      "A": 0.47324219396871253,
+      "B": 0.360055170677258
+    },
+    "shown_clip_distances": {
+      "A": 0.2654499540266496,
+      "B": 0.3451075093743156
+    },
+    "shown_clip_direction_diagnostic_only": "A"
+  },
+  "old_benchmark_scores_replaced": false,
+  "new_model_calls": 0,
+  "new_dtw_calls": 0,
+  "new_feature_extractions": 0,
+  "new_fits": 0,
+  "new_labels": 0,
+  "threshold_or_weight_changes": false,
+  "source_hashes_unchanged": true,
+  "source_refs": [
+    {
+      "path": "analysis_results/prototype_independent_20261107_01/blind_review_20261107_01/blind_plan.json",
+      "sha256": "1f4c1c93e448a2632c035710f424e2cbb53a9de4bd5e738fe85d3cebbd14a1c6"
+    },
+    {
+      "path": "analysis_results/prototype_independent_private_reviews_20261107_01/blind_comparison.json",
+      "sha256": "60a742ce90e713f9f98d59384b1efba81c2a774b485d1474b69aaf29aac8c3cb"
+    },
+    {
+      "path": "analysis_results/prototype_independent_run_20261107_01/Q01/pipeline/query/job.json",
+      "sha256": "70aba6ff6544d7783af9d9f78b78e57770aef0fb735e2ade501bddcf47e12102"
+    },
+    {
+      "path": "analysis_results/prototype_independent_run_20261107_01/Q01/pipeline/query/motion.json",
+      "sha256": "41ef1d19ea62c32f150b4c718f2274dd11af42e98e385a05ce3da1d3d5974af0"
+    },
+    {
+      "path": "analysis_results/prototype_independent_run_20261107_01/Q03/pipeline/distances/comparison.json",
+      "sha256": "dd73aba0ab990c8b8986b8f7efd483f4e17eb48e58d7ab0bcac9ad3c4c7dd978"
+    },
+    {
+      "path": "analysis_results/prototype_independent_run_20261107_01/Q04/pipeline/distances/comparison.json",
+      "sha256": "071d8fbe68611040c4e37a08d02ff3bbbe4a88d6245a8146cfc94b799bffbba1"
+    },
+    {
+      "path": "analysis_results/prototype_independent_run_20261107_01/Q05/pipeline/distances/comparison.json",
+      "sha256": "ea455aef07c52436dfe8375e3d01fe2ab9c37f4a4930c9d2d5b456e6e004c297"
+    },
+    {
+      "path": "analysis_results/prototype_independent_run_20261107_01/Q06/pipeline/distances/comparison.json",
+      "sha256": "84c0b361bbec498c6053c4da20f4e0e1197daec22080e0fb02ac8a78c51d0b5a"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "analysis_results/comparison_validity_diagnostic_20261120_01/audit_saved.py",
+      "sha256": "436e46e571039d7716dbaa1e9417be711c8d402724afd90b5faf79a2e9de81da"
+    },
+    {
+      "path": "analysis_results/comparison_validity_diagnostic_20261120_01/diagnostic.json",
+      "sha256": "584725e52b4c8c4e7ed376dee66caad9e7ac321c03f47fceceb5b19b77a8a3cc"
+    }
+  ]
+}
