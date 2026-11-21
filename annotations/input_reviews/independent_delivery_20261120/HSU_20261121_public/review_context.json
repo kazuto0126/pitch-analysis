@@ -1,0 +1,95 @@
+{
+  "schema_version": "candidate-original-review-confirmation-v1",
+  "reviewer": "HSU",
+  "recorded_at_utc": "2026-11-21T02:56:44.313497Z",
+  "review_time_basis": "Time chat confirmation was transcribed; exact viewing time was not supplied.",
+  "raw_answer": "L01–L03、R01–R03 七項皆符合",
+  "preceding_request": "一起看公開牛棚左投 L01–L03 與右投 R01–R03。六球是否都符合相同七項：身分與單次投球、連續後方鏡頭、正常速度無重播、未鏡像、全身與揮臂可判讀、準備完整、收尾完整？身分若無法確認請保留不確定；這些仍是公開候選，不算實際自拍。",
+  "scope": [
+    "L01",
+    "L02",
+    "L03",
+    "R01",
+    "R02",
+    "R03"
+  ],
+  "displayed_seven_criteria": [
+    "身分與單次投球",
+    "固定連續後方鏡頭",
+    "正常速度無重播或慢動作",
+    "未鏡像",
+    "全身與揮臂可判讀",
+    "準備完整",
+    "收尾與恢復平衡完整"
+  ],
+  "criterion_findings": [
+    {
+      "criterion": "身分與單次投球",
+      "conclusion": "pass"
+    },
+    {
+      "criterion": "固定連續後方鏡頭",
+      "conclusion": "pass"
+    },
+    {
+      "criterion": "正常速度無重播或慢動作",
+      "conclusion": "pass"
+    },
+    {
+      "criterion": "未鏡像",
+      "conclusion": "pass"
+    },
+    {
+      "criterion": "全身與揮臂可判讀",
+      "conclusion": "pass"
+    },
+    {
+      "criterion": "準備完整",
+      "conclusion": "pass"
+    },
+    {
+      "criterion": "收尾與恢復平衡完整",
+      "conclusion": "pass"
+    }
+  ],
+  "video_refs": [
+    {
+      "path": "analysis_results/independent_delivery_intake_20261120_01/public_candidates/L01.mp4",
+      "sha256": "1206836756dd15a326200acd0e2352c988913bdde213029ede0bd3f5ddaf1fcd"
+    },
+    {
+      "path": "analysis_results/independent_delivery_intake_20261120_01/public_candidates/L02.mp4",
+      "sha256": "6aa083ac9aafb3de1336ed0eed540d8138f209c2c555b2eb48eafb118fa6d64b"
+    },
+    {
+      "path": "analysis_results/independent_delivery_intake_20261120_01/public_candidates/L03.mp4",
+      "sha256": "3b8d271ebb763ad1086e81909908a42aacfc6064ac73b71f7b9cadcf1b5f773c"
+    },
+    {
+      "path": "analysis_results/independent_delivery_intake_20261120_01/public_candidates/R01.mp4",
+      "sha256": "5b069649b9fc95c65abba0af23b3dc396c989745e1c8b3fc75b6ebd9ac12503d"
+    },
+    {
+      "path": "analysis_results/independent_delivery_intake_20261120_01/public_candidates/R02.mp4",
+      "sha256": "3ab131b16dc622e86eaa9ce3b3b81d4cb84170393e638f812751d3d39ae708ab"
+    },
+    {
+      "path": "analysis_results/independent_delivery_intake_20261120_01/public_candidates/R03.mp4",
+      "sha256": "4523b12c5b477e286019bde548b9ab03c345ba3b7b5a996fcd8c05d3a5ca3b72"
+    }
+  ],
+  "original_viewer_ref": {
+    "path": "analysis_results/independent_delivery_intake_20261120_01/reviewer/index.html",
+    "sha256": "f9189a23e4aa1c30886f0c7b24c7064f40156caf922f1fbef796d00526310a44"
+  },
+  "previous_manifest_ref": {
+    "path": "analysis_results/independent_delivery_S_review_20261121_01/review_inputs.json",
+    "sha256": "315a3d1bb237181d582fb5e38e55da2e4b8305b0fd3ff4846cb73f394fa306f4"
+  },
+  "input_review_only": true,
+  "skeleton_acceptance": false,
+  "independence_confirmed": false,
+  "formal_selfie_eligibility_confirmed": false,
+  "formal_promotion": false,
+  "pointwise_ground_truth_created": false
+}

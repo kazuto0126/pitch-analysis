@@ -1,0 +1,52 @@
+{
+  "schema_version": "candidate-original-review-confirmation-v1",
+  "reviewer": "HSU",
+  "recorded_at_utc": "2026-11-21T02:51:48.225564Z",
+  "review_time_basis": "Time chat confirmation was transcribed; exact viewing time was not supplied.",
+  "raw_answer": "都正確",
+  "preceding_request": "現在請先看原片頁 C01–C03，確認身分、連續後方視角、正常速度、未鏡像、全身可判讀、準備與收尾完整。看完回「七項皆符合」，或列出球號與問題。",
+  "scope": [
+    "C01",
+    "C02",
+    "C03"
+  ],
+  "scope_basis": "The immediately preceding assistant request and pending question explicitly named C01-C03 only and the seven original-input criteria.",
+  "seven_criteria_to_existing_nine_items": {
+    "pitcher_identity": "投手身分與供片宣告相符。",
+    "single_motion_event": "確有單次投球。",
+    "continuous_shot": "固定後方單一連續鏡頭，沒有切鏡或跳接。",
+    "not_replay_or_slow_motion": "正常速度，無明顯重播或慢動作。",
+    "not_mirrored": "未鏡像。",
+    "full_body_in_frame": "全身可判讀。",
+    "pitch_delivery_visible": "揮臂及單次投球可判讀；不涉及隱藏關節座標判定。",
+    "preparation_complete": "準備階段完整。",
+    "follow_through_complete": "follow-through及恢復平衡完整。"
+  },
+  "video_refs": [
+    {
+      "path": "data/intake/handoff/candidates/h_7c34be99e6ec69078472b818e8668c2aa90beb30f0ec4754d5dc0d8b1a2b0e1a/source/20261120T124718Z_myyfpqlODso_p01.mp4",
+      "sha256": "2c5a9be185f3d2f9945702fd02b892d58b98015d6929bf88a2ad08a3b022a031"
+    },
+    {
+      "path": "data/intake/handoff/candidates/h_eae973d9168c9af79ed9f5066545bb73c4cbb15347bd03fd9d6944d4d972aac8/source/20261120T124718Z_myyfpqlODso_p02.mp4",
+      "sha256": "12445184c265e32a99fbd3b75cc217ddea72813ade57f5bbd04304a530341782"
+    },
+    {
+      "path": "data/intake/handoff/candidates/h_f643a6e03dc2e2b6921b4b2eb1855ec71ca79711942bb8704df77685f00522b7/source/20261120T124718Z_myyfpqlODso_p03.mp4",
+      "sha256": "d1e4d612ed0444b0e17009e64f32868a80e881d52f534f0bbeea659ef2a6ca8e"
+    }
+  ],
+  "intake_manifest_ref": {
+    "path": "analysis_results/independent_delivery_intake_20261120_01/review_inputs.json",
+    "sha256": "7282d6b7b74ec22d34b007521a4681b389de4bafb9a68f359d2e7aab96a4eb67"
+  },
+  "original_viewer_ref": {
+    "path": "analysis_results/independent_delivery_intake_20261120_01/reviewer/index.html",
+    "sha256": "f9189a23e4aa1c30886f0c7b24c7064f40156caf922f1fbef796d00526310a44"
+  },
+  "input_review_only": true,
+  "skeleton_acceptance": false,
+  "independence_confirmed": false,
+  "formal_promotion": false,
+  "pointwise_ground_truth_created": false
+}

@@ -1,0 +1,39 @@
+{
+  "schema": "handoff-input-review-v1",
+  "internal_pitch_id": "h_4b0024fbca19c7190498bdbabe3f5a72b92c4bc1e631951d0463628cf82a2834",
+  "original_pitch_id": "20261010T122406Z_ZFPI3iEA4FE_p02",
+  "original_batch_id": "20261010T122406Z_ZFPI3iEA4FE",
+  "source_video_sha256": "5123ddccad6946ad6ed4d22ea82231215c361d2c28574a0a1da4c87b8c1ac4bf",
+  "source_json_sha256": "8efab08544c77cb46b8ad8421a51ec1aa6b268d9ce88c4c8497d7f9248718e9f",
+  "overall_status": "pending",
+  "items": {
+    "pitch_delivery_visible": {
+      "history": [],
+      "latest": null
+    },
+    "not_replay_or_slow_motion": {
+      "history": [],
+      "latest": null
+    },
+    "not_mirrored": {
+      "history": [],
+      "latest": null
+    },
+    "full_body_in_frame": {
+      "history": [],
+      "latest": null
+    },
+    "pitcher_identity": {
+      "history": [],
+      "latest": null
+    },
+    "preparation_complete": {
+      "history": [],
+      "latest": null
+    },
+    "follow_through_complete": {
+      "history": [],
+      "latest": null
+    }
+  }
+}

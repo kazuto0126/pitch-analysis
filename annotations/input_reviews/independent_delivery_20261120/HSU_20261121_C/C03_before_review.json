@@ -1,0 +1,47 @@
+{
+  "schema": "handoff-input-review-v1",
+  "internal_pitch_id": "h_f643a6e03dc2e2b6921b4b2eb1855ec71ca79711942bb8704df77685f00522b7",
+  "original_pitch_id": "20261120T124718Z_myyfpqlODso_p03",
+  "original_batch_id": "20261120T124718Z_myyfpqlODso",
+  "source_video_sha256": "d1e4d612ed0444b0e17009e64f32868a80e881d52f534f0bbeea659ef2a6ca8e",
+  "source_json_sha256": "5b5a51503fcef1a54ba0203841c82f3d0ecb842e7360269b8ec6113dd86c63be",
+  "overall_status": "pending",
+  "items": {
+    "single_motion_event": {
+      "history": [],
+      "latest": null
+    },
+    "pitch_delivery_visible": {
+      "history": [],
+      "latest": null
+    },
+    "continuous_shot": {
+      "history": [],
+      "latest": null
+    },
+    "not_replay_or_slow_motion": {
+      "history": [],
+      "latest": null
+    },
+    "not_mirrored": {
+      "history": [],
+      "latest": null
+    },
+    "full_body_in_frame": {
+      "history": [],
+      "latest": null
+    },
+    "pitcher_identity": {
+      "history": [],
+      "latest": null
+    },
+    "preparation_complete": {
+      "history": [],
+      "latest": null
+    },
+    "follow_through_complete": {
+      "history": [],
+      "latest": null
+    }
+  }
+}

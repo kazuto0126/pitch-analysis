@@ -1,0 +1,155 @@
+{
+  "schema": "handoff-input-review-v1",
+  "internal_pitch_id": "h_eae973d9168c9af79ed9f5066545bb73c4cbb15347bd03fd9d6944d4d972aac8",
+  "original_pitch_id": "20261120T124718Z_myyfpqlODso_p02",
+  "original_batch_id": "20261120T124718Z_myyfpqlODso",
+  "source_video_sha256": "12445184c265e32a99fbd3b75cc217ddea72813ade57f5bbd04304a530341782",
+  "source_json_sha256": "6b8fdcc084ffa275fa09b8246c6ac7afe04474ff377565622933435393143466",
+  "overall_status": "review_complete",
+  "items": {
+    "single_motion_event": {
+      "history": [
+        {
+          "reviewer": "HSU",
+          "reviewed_at_utc": "2026-11-21T02:51:48.225564Z",
+          "conclusion": "pass",
+          "note": "HSU在C01-C03原片七項覆核請求後回覆『都正確』。確有單次投球。僅轉錄人工原片判讀；不是骨架、逐點GT或來源獨立性接受。Context: annotations/input_reviews/independent_delivery_20261120/HSU_20261121_C/review_context.json"
+        }
+      ],
+      "latest": {
+        "reviewer": "HSU",
+        "reviewed_at_utc": "2026-11-21T02:51:48.225564Z",
+        "conclusion": "pass",
+        "note": "HSU在C01-C03原片七項覆核請求後回覆『都正確』。確有單次投球。僅轉錄人工原片判讀；不是骨架、逐點GT或來源獨立性接受。Context: annotations/input_reviews/independent_delivery_20261120/HSU_20261121_C/review_context.json"
+      }
+    },
+    "pitch_delivery_visible": {
+      "history": [
+        {
+          "reviewer": "HSU",
+          "reviewed_at_utc": "2026-11-21T02:51:48.225564Z",
+          "conclusion": "pass",
+          "note": "HSU在C01-C03原片七項覆核請求後回覆『都正確』。揮臂及單次投球可判讀；不涉及隱藏關節座標判定。僅轉錄人工原片判讀；不是骨架、逐點GT或來源獨立性接受。Context: annotations/input_reviews/independent_delivery_20261120/HSU_20261121_C/review_context.json"
+        }
+      ],
+      "latest": {
+        "reviewer": "HSU",
+        "reviewed_at_utc": "2026-11-21T02:51:48.225564Z",
+        "conclusion": "pass",
+        "note": "HSU在C01-C03原片七項覆核請求後回覆『都正確』。揮臂及單次投球可判讀；不涉及隱藏關節座標判定。僅轉錄人工原片判讀；不是骨架、逐點GT或來源獨立性接受。Context: annotations/input_reviews/independent_delivery_20261120/HSU_20261121_C/review_context.json"
+      }
+    },
+    "continuous_shot": {
+      "history": [
+        {
+          "reviewer": "HSU",
+          "reviewed_at_utc": "2026-11-21T02:51:48.225564Z",
+          "conclusion": "pass",
+          "note": "HSU在C01-C03原片七項覆核請求後回覆『都正確』。固定後方單一連續鏡頭，沒有切鏡或跳接。僅轉錄人工原片判讀；不是骨架、逐點GT或來源獨立性接受。Context: annotations/input_reviews/independent_delivery_20261120/HSU_20261121_C/review_context.json"
+        }
+      ],
+      "latest": {
+        "reviewer": "HSU",
+        "reviewed_at_utc": "2026-11-21T02:51:48.225564Z",
+        "conclusion": "pass",
+        "note": "HSU在C01-C03原片七項覆核請求後回覆『都正確』。固定後方單一連續鏡頭，沒有切鏡或跳接。僅轉錄人工原片判讀；不是骨架、逐點GT或來源獨立性接受。Context: annotations/input_reviews/independent_delivery_20261120/HSU_20261121_C/review_context.json"
+      }
+    },
+    "not_replay_or_slow_motion": {
+      "history": [
+        {
+          "reviewer": "HSU",
+          "reviewed_at_utc": "2026-11-21T02:51:48.225564Z",
+          "conclusion": "pass",
+          "note": "HSU在C01-C03原片七項覆核請求後回覆『都正確』。正常速度，無明顯重播或慢動作。僅轉錄人工原片判讀；不是骨架、逐點GT或來源獨立性接受。Context: annotations/input_reviews/independent_delivery_20261120/HSU_20261121_C/review_context.json"
+        }
+      ],
+      "latest": {
+        "reviewer": "HSU",
+        "reviewed_at_utc": "2026-11-21T02:51:48.225564Z",
+        "conclusion": "pass",
+        "note": "HSU在C01-C03原片七項覆核請求後回覆『都正確』。正常速度，無明顯重播或慢動作。僅轉錄人工原片判讀；不是骨架、逐點GT或來源獨立性接受。Context: annotations/input_reviews/independent_delivery_20261120/HSU_20261121_C/review_context.json"
+      }
+    },
+    "not_mirrored": {
+      "history": [
+        {
+          "reviewer": "HSU",
+          "reviewed_at_utc": "2026-11-21T02:51:48.225564Z",
+          "conclusion": "pass",
+          "note": "HSU在C01-C03原片七項覆核請求後回覆『都正確』。未鏡像。僅轉錄人工原片判讀；不是骨架、逐點GT或來源獨立性接受。Context: annotations/input_reviews/independent_delivery_20261120/HSU_20261121_C/review_context.json"
+        }
+      ],
+      "latest": {
+        "reviewer": "HSU",
+        "reviewed_at_utc": "2026-11-21T02:51:48.225564Z",
+        "conclusion": "pass",
+        "note": "HSU在C01-C03原片七項覆核請求後回覆『都正確』。未鏡像。僅轉錄人工原片判讀；不是骨架、逐點GT或來源獨立性接受。Context: annotations/input_reviews/independent_delivery_20261120/HSU_20261121_C/review_context.json"
+      }
+    },
+    "full_body_in_frame": {
+      "history": [
+        {
+          "reviewer": "HSU",
+          "reviewed_at_utc": "2026-11-21T02:51:48.225564Z",
+          "conclusion": "pass",
+          "note": "HSU在C01-C03原片七項覆核請求後回覆『都正確』。全身可判讀。僅轉錄人工原片判讀；不是骨架、逐點GT或來源獨立性接受。Context: annotations/input_reviews/independent_delivery_20261120/HSU_20261121_C/review_context.json"
+        }
+      ],
+      "latest": {
+        "reviewer": "HSU",
+        "reviewed_at_utc": "2026-11-21T02:51:48.225564Z",
+        "conclusion": "pass",
+        "note": "HSU在C01-C03原片七項覆核請求後回覆『都正確』。全身可判讀。僅轉錄人工原片判讀；不是骨架、逐點GT或來源獨立性接受。Context: annotations/input_reviews/independent_delivery_20261120/HSU_20261121_C/review_context.json"
+      }
+    },
+    "pitcher_identity": {
+      "history": [
+        {
+          "reviewer": "HSU",
+          "reviewed_at_utc": "2026-11-21T02:51:48.225564Z",
+          "conclusion": "pass",
+          "note": "HSU在C01-C03原片七項覆核請求後回覆『都正確』。投手身分與供片宣告相符。僅轉錄人工原片判讀；不是骨架、逐點GT或來源獨立性接受。Context: annotations/input_reviews/independent_delivery_20261120/HSU_20261121_C/review_context.json"
+        }
+      ],
+      "latest": {
+        "reviewer": "HSU",
+        "reviewed_at_utc": "2026-11-21T02:51:48.225564Z",
+        "conclusion": "pass",
+        "note": "HSU在C01-C03原片七項覆核請求後回覆『都正確』。投手身分與供片宣告相符。僅轉錄人工原片判讀；不是骨架、逐點GT或來源獨立性接受。Context: annotations/input_reviews/independent_delivery_20261120/HSU_20261121_C/review_context.json"
+      }
+    },
+    "preparation_complete": {
+      "history": [
+        {
+          "reviewer": "HSU",
+          "reviewed_at_utc": "2026-11-21T02:51:48.225564Z",
+          "conclusion": "pass",
+          "note": "HSU在C01-C03原片七項覆核請求後回覆『都正確』。準備階段完整。僅轉錄人工原片判讀；不是骨架、逐點GT或來源獨立性接受。Context: annotations/input_reviews/independent_delivery_20261120/HSU_20261121_C/review_context.json"
+        }
+      ],
+      "latest": {
+        "reviewer": "HSU",
+        "reviewed_at_utc": "2026-11-21T02:51:48.225564Z",
+        "conclusion": "pass",
+        "note": "HSU在C01-C03原片七項覆核請求後回覆『都正確』。準備階段完整。僅轉錄人工原片判讀；不是骨架、逐點GT或來源獨立性接受。Context: annotations/input_reviews/independent_delivery_20261120/HSU_20261121_C/review_context.json"
+      }
+    },
+    "follow_through_complete": {
+      "history": [
+        {
+          "reviewer": "HSU",
+          "reviewed_at_utc": "2026-11-21T02:51:48.225564Z",
+          "conclusion": "pass",
+          "note": "HSU在C01-C03原片七項覆核請求後回覆『都正確』。follow-through及恢復平衡完整。僅轉錄人工原片判讀；不是骨架、逐點GT或來源獨立性接受。Context: annotations/input_reviews/independent_delivery_20261120/HSU_20261121_C/review_context.json"
+        }
+      ],
+      "latest": {
+        "reviewer": "HSU",
+        "reviewed_at_utc": "2026-11-21T02:51:48.225564Z",
+        "conclusion": "pass",
+        "note": "HSU在C01-C03原片七項覆核請求後回覆『都正確』。follow-through及恢復平衡完整。僅轉錄人工原片判讀；不是骨架、逐點GT或來源獨立性接受。Context: annotations/input_reviews/independent_delivery_20261120/HSU_20261121_C/review_context.json"
+      }
+    }
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "schema_version": "candidate-original-review-receipt-v1",
+  "date": "2026-11-21",
+  "reviewer": "HSU",
+  "recorded_at_utc": "2026-11-21T02:56:44.313497Z",
+  "raw_answer": "L01–L03、R01–R03 七項皆符合",
+  "review_scope": [
+    "L01",
+    "L02",
+    "L03",
+    "R01",
+    "R02",
+    "R03"
+  ],
+  "context_ref": {
+    "path": "annotations/input_reviews/independent_delivery_20261120/HSU_20261121_public/review_context.json",
+    "sha256": "7f1a5bc4480b3cee096fed13d5a9e9fbe8b9b784f6d200dfa4a78df734500f5a"
+  },
+  "records": [
+    {
+      "review_id": "L01",
+      "archived_review_ref": {
+        "path": "annotations/input_reviews/independent_delivery_20261120/HSU_20261121_public/L01.json",
+        "sha256": "9b192fed30db7c6ec1a6b72e17cc3d6445fc071ddc5fb80885c13e01520d2e49"
+      },
+      "video_ref": {
+        "path": "analysis_results/independent_delivery_intake_20261120_01/public_candidates/L01.mp4",
+        "sha256": "1206836756dd15a326200acd0e2352c988913bdde213029ede0bd3f5ddaf1fcd"
+      },
+      "original_review_status": "accepted",
+      "material_status": "candidate",
+      "formal_selfie_eligible": false,
+      "independence_status": "prior_source_screened"
+    },
+    {
+      "review_id": "L02",
+      "archived_review_ref": {
+        "path": "annotations/input_reviews/independent_delivery_20261120/HSU_20261121_public/L02.json",
+        "sha256": "955ca7a7b176c450426e7163eaf2e800691d2fc8d1fc5b7dea17a597b6b4ff7c"
+      },
+      "video_ref": {
+        "path": "analysis_results/independent_delivery_intake_20261120_01/public_candidates/L02.mp4",
+        "sha256": "6aa083ac9aafb3de1336ed0eed540d8138f209c2c555b2eb48eafb118fa6d64b"
+      },
+      "original_review_status": "accepted",
+      "material_status": "candidate",
+      "formal_selfie_eligible": false,
+      "independence_status": "prior_source_screened"
+    },
+    {
+      "review_id": "L03",
+      "archived_review_ref": {
+        "path": "annotations/input_reviews/independent_delivery_20261120/HSU_20261121_public/L03.json",
+        "sha256": "7b680d6d34561c9287f9419055adaae4eef1c82a9d33449e03ee14e3c34888ea"
+      },
+      "video_ref": {
+        "path": "analysis_results/independent_delivery_intake_20261120_01/public_candidates/L03.mp4",
+        "sha256": "3b8d271ebb763ad1086e81909908a42aacfc6064ac73b71f7b9cadcf1b5f773c"
+      },
+      "original_review_status": "accepted",
+      "material_status": "candidate",
+      "formal_selfie_eligible": false,
+      "independence_status": "prior_source_screened"
+    },
+    {
+      "review_id": "R01",
+      "archived_review_ref": {
+        "path": "annotations/input_reviews/independent_delivery_20261120/HSU_20261121_public/R01.json",
+        "sha256": "2ee3f5535222478e427195a4882406b48546cba7d62dc5a2231d89bed83591a5"
+      },
+      "video_ref": {
+        "path": "analysis_results/independent_delivery_intake_20261120_01/public_candidates/R01.mp4",
+        "sha256": "5b069649b9fc95c65abba0af23b3dc396c989745e1c8b3fc75b6ebd9ac12503d"
+      },
+      "original_review_status": "accepted",
+      "material_status": "candidate",
+      "formal_selfie_eligible": false,
+      "independence_status": "not_established"
+    },
+    {
+      "review_id": "R02",
+      "archived_review_ref": {
+        "path": "annotations/input_reviews/independent_delivery_20261120/HSU_20261121_public/R02.json",
+        "sha256": "012f51e0366850881977f6a97c2120a6733bf8182ca428fd10a577e0addf0ea5"
+      },
+      "video_ref": {
+        "path": "analysis_results/independent_delivery_intake_20261120_01/public_candidates/R02.mp4",
+        "sha256": "3ab131b16dc622e86eaa9ce3b3b81d4cb84170393e638f812751d3d39ae708ab"
+      },
+      "original_review_status": "accepted",
+      "material_status": "candidate",
+      "formal_selfie_eligible": false,
+      "independence_status": "not_established"
+    },
+    {
+      "review_id": "R03",
+      "archived_review_ref": {
+        "path": "annotations/input_reviews/independent_delivery_20261120/HSU_20261121_public/R03.json",
+        "sha256": "965829513f7d1658c403cb094cfcadb572c02ef0c25fdf42fbf465449d3a4383"
+      },
+      "video_ref": {
+        "path": "analysis_results/independent_delivery_intake_20261120_01/public_candidates/R03.mp4",
+        "sha256": "4523b12c5b477e286019bde548b9ab03c345ba3b7b5a996fcd8c05d3a5ca3b72"
+      },
+      "original_review_status": "accepted",
+      "material_status": "candidate",
+      "formal_selfie_eligible": false,
+      "independence_status": "not_established"
+    }
+  ],
+  "human_original_clips_newly_accepted": 6,
+  "human_original_clips_accepted": 12,
+  "human_original_clips_pending": 0,
+  "local_handoff_review_files_changed_in_public_step": 0,
+  "input_review_only": true,
+  "formal_selfie_eligible": false,
+  "formal_selfie_confirmed_count": 0,
+  "prior_source_screened_public_candidates": 3,
+  "independence_confirmed": false,
+  "formal_material_promotions": 0,
+  "human_overlay_acceptances": 0,
+  "new_ground_truth_labels": 0,
+  "new_inference_calls": 0,
+  "new_feature_extractions": 0,
+  "new_dtw_calls": 0,
+  "handoff_written": false,
+  "working_inputs_ref": {
+    "path": "analysis_results/independent_delivery_public_review_20261121_01/review_inputs.json",
+    "sha256": "d44cf833ddfab8372c27c38c076c151321f2e609a30805991e1829ed0a43b800"
+  },
+  "working_manifest_ref": {
+    "path": "analysis_results/independent_delivery_S_review_20261121_01/independent_cases.pending.json",
+    "sha256": "0c0d7e5248200eedfe28169557f47f940594495dc24481d86a950de7c5274fc8"
+  },
+  "readiness_ref": {
+    "path": "analysis_results/independent_delivery_S_review_20261121_01/readiness.json",
+    "sha256": "9d69b7afd06bdbc43b4a6366b50045fe2f0fe91ef495a6b673b27c32feaec50c"
+  },
+  "readiness_status": "not_ready",
+  "ready_cases": 0,
+  "readiness_note": "Formal manifest unchanged by this public review; six selfie input refs remain null, broadcast independence reviews pending, person_id null. No repeated readiness execution was needed.",
+  "formal_g5_started": false,
+  "formal_acceptance": false,
+  "product_code_changed": false,
+  "full_test_suite_rerun": false,
+  "previous_group_receipt_refs": [
+    {
+      "path": "docs/dataset_selections/independent_delivery_C_original_review_20261121.json",
+      "sha256": "ae8e7132e3787058d4c37561ba2f53a67b2eeebf5e16ad3183000b7f554ed322"
+    },
+    {
+      "path": "docs/dataset_selections/independent_delivery_S_original_review_20261121.json",
+      "sha256": "e46067c938ade205890818249f4716358ab7c97ad1dffa5cd2e4b72bdc8329fc"
+    }
+  ],
+  "historic_snapshot_note": "Original viewer remains a frozen intake page with pending labels; all twelve original-video decisions are now recorded separately. Earlier receipts and source metadata remain unchanged.",
+  "next_action": "Original review complete. Resolve existing source-qualification/material requirements before freezing an independent evaluation set. Do not request these twelve original reviews again or start model analysis automatically."
+}

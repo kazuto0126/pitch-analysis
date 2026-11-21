@@ -1,0 +1,123 @@
+{
+  "schema": "handoff-input-review-v1",
+  "internal_pitch_id": "h_46be4434179fccb92a049985ff9b4acd8103df9f1d8d51071619054070bfb370",
+  "original_pitch_id": "20261010T122406Z_ZFPI3iEA4FE_p03",
+  "original_batch_id": "20261010T122406Z_ZFPI3iEA4FE",
+  "source_video_sha256": "44753a144de76ff30cc00e16528d4d7ed0be0c25c0d513312fc39f672ed3cd53",
+  "source_json_sha256": "1e946addcab44fc4141b8ae355d58d1d15f0c02018981706c2114baa21b08891",
+  "overall_status": "review_complete",
+  "items": {
+    "pitch_delivery_visible": {
+      "history": [
+        {
+          "reviewer": "HSU",
+          "reviewed_at_utc": "2026-11-21T02:54:39.140987Z",
+          "conclusion": "pass",
+          "note": "HSU回覆『S01–S03 七項皆符合』。揮臂及單次投球可判讀；不涉及隱藏關節座標判定。同時明確確認單次投球、固定連續後方、無切鏡。只轉錄原片判讀，非骨架、GT或來源獨立性接受。Context: annotations/input_reviews/independent_delivery_20261120/HSU_20261121_S/review_context.json"
+        }
+      ],
+      "latest": {
+        "reviewer": "HSU",
+        "reviewed_at_utc": "2026-11-21T02:54:39.140987Z",
+        "conclusion": "pass",
+        "note": "HSU回覆『S01–S03 七項皆符合』。揮臂及單次投球可判讀；不涉及隱藏關節座標判定。同時明確確認單次投球、固定連續後方、無切鏡。只轉錄原片判讀，非骨架、GT或來源獨立性接受。Context: annotations/input_reviews/independent_delivery_20261120/HSU_20261121_S/review_context.json"
+      }
+    },
+    "not_replay_or_slow_motion": {
+      "history": [
+        {
+          "reviewer": "HSU",
+          "reviewed_at_utc": "2026-11-21T02:54:39.140987Z",
+          "conclusion": "pass",
+          "note": "HSU回覆『S01–S03 七項皆符合』。正常速度，無明顯重播或慢動作。同時明確確認單次投球、固定連續後方、無切鏡。只轉錄原片判讀，非骨架、GT或來源獨立性接受。Context: annotations/input_reviews/independent_delivery_20261120/HSU_20261121_S/review_context.json"
+        }
+      ],
+      "latest": {
+        "reviewer": "HSU",
+        "reviewed_at_utc": "2026-11-21T02:54:39.140987Z",
+        "conclusion": "pass",
+        "note": "HSU回覆『S01–S03 七項皆符合』。正常速度，無明顯重播或慢動作。同時明確確認單次投球、固定連續後方、無切鏡。只轉錄原片判讀，非骨架、GT或來源獨立性接受。Context: annotations/input_reviews/independent_delivery_20261120/HSU_20261121_S/review_context.json"
+      }
+    },
+    "not_mirrored": {
+      "history": [
+        {
+          "reviewer": "HSU",
+          "reviewed_at_utc": "2026-11-21T02:54:39.140987Z",
+          "conclusion": "pass",
+          "note": "HSU回覆『S01–S03 七項皆符合』。未鏡像。同時明確確認單次投球、固定連續後方、無切鏡。只轉錄原片判讀，非骨架、GT或來源獨立性接受。Context: annotations/input_reviews/independent_delivery_20261120/HSU_20261121_S/review_context.json"
+        }
+      ],
+      "latest": {
+        "reviewer": "HSU",
+        "reviewed_at_utc": "2026-11-21T02:54:39.140987Z",
+        "conclusion": "pass",
+        "note": "HSU回覆『S01–S03 七項皆符合』。未鏡像。同時明確確認單次投球、固定連續後方、無切鏡。只轉錄原片判讀，非骨架、GT或來源獨立性接受。Context: annotations/input_reviews/independent_delivery_20261120/HSU_20261121_S/review_context.json"
+      }
+    },
+    "full_body_in_frame": {
+      "history": [
+        {
+          "reviewer": "HSU",
+          "reviewed_at_utc": "2026-11-21T02:54:39.140987Z",
+          "conclusion": "pass",
+          "note": "HSU回覆『S01–S03 七項皆符合』。全身可判讀。同時明確確認單次投球、固定連續後方、無切鏡。只轉錄原片判讀，非骨架、GT或來源獨立性接受。Context: annotations/input_reviews/independent_delivery_20261120/HSU_20261121_S/review_context.json"
+        }
+      ],
+      "latest": {
+        "reviewer": "HSU",
+        "reviewed_at_utc": "2026-11-21T02:54:39.140987Z",
+        "conclusion": "pass",
+        "note": "HSU回覆『S01–S03 七項皆符合』。全身可判讀。同時明確確認單次投球、固定連續後方、無切鏡。只轉錄原片判讀，非骨架、GT或來源獨立性接受。Context: annotations/input_reviews/independent_delivery_20261120/HSU_20261121_S/review_context.json"
+      }
+    },
+    "pitcher_identity": {
+      "history": [
+        {
+          "reviewer": "HSU",
+          "reviewed_at_utc": "2026-11-21T02:54:39.140987Z",
+          "conclusion": "pass",
+          "note": "HSU回覆『S01–S03 七項皆符合』。投手身分與供片宣告相符。同時明確確認單次投球、固定連續後方、無切鏡。只轉錄原片判讀，非骨架、GT或來源獨立性接受。Context: annotations/input_reviews/independent_delivery_20261120/HSU_20261121_S/review_context.json"
+        }
+      ],
+      "latest": {
+        "reviewer": "HSU",
+        "reviewed_at_utc": "2026-11-21T02:54:39.140987Z",
+        "conclusion": "pass",
+        "note": "HSU回覆『S01–S03 七項皆符合』。投手身分與供片宣告相符。同時明確確認單次投球、固定連續後方、無切鏡。只轉錄原片判讀，非骨架、GT或來源獨立性接受。Context: annotations/input_reviews/independent_delivery_20261120/HSU_20261121_S/review_context.json"
+      }
+    },
+    "preparation_complete": {
+      "history": [
+        {
+          "reviewer": "HSU",
+          "reviewed_at_utc": "2026-11-21T02:54:39.140987Z",
+          "conclusion": "pass",
+          "note": "HSU回覆『S01–S03 七項皆符合』。準備完整。同時明確確認單次投球、固定連續後方、無切鏡。只轉錄原片判讀，非骨架、GT或來源獨立性接受。Context: annotations/input_reviews/independent_delivery_20261120/HSU_20261121_S/review_context.json"
+        }
+      ],
+      "latest": {
+        "reviewer": "HSU",
+        "reviewed_at_utc": "2026-11-21T02:54:39.140987Z",
+        "conclusion": "pass",
+        "note": "HSU回覆『S01–S03 七項皆符合』。準備完整。同時明確確認單次投球、固定連續後方、無切鏡。只轉錄原片判讀，非骨架、GT或來源獨立性接受。Context: annotations/input_reviews/independent_delivery_20261120/HSU_20261121_S/review_context.json"
+      }
+    },
+    "follow_through_complete": {
+      "history": [
+        {
+          "reviewer": "HSU",
+          "reviewed_at_utc": "2026-11-21T02:54:39.140987Z",
+          "conclusion": "pass",
+          "note": "HSU回覆『S01–S03 七項皆符合』。follow-through及恢復平衡完整。同時明確確認單次投球、固定連續後方、無切鏡。只轉錄原片判讀，非骨架、GT或來源獨立性接受。Context: annotations/input_reviews/independent_delivery_20261120/HSU_20261121_S/review_context.json"
+        }
+      ],
+      "latest": {
+        "reviewer": "HSU",
+        "reviewed_at_utc": "2026-11-21T02:54:39.140987Z",
+        "conclusion": "pass",
+        "note": "HSU回覆『S01–S03 七項皆符合』。follow-through及恢復平衡完整。同時明確確認單次投球、固定連續後方、無切鏡。只轉錄原片判讀，非骨架、GT或來源獨立性接受。Context: annotations/input_reviews/independent_delivery_20261120/HSU_20261121_S/review_context.json"
+      }
+    }
+  }
+}

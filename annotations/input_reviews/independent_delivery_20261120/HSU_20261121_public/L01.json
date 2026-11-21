@@ -1,0 +1,15 @@
+{
+  "status": "accepted",
+  "reviewer": "HSU",
+  "reviewed_at_utc": "2026-11-21T02:56:44.313497Z",
+  "note": "HSU explicitly confirmed all seven original-input criteria. Public nonbroadcast candidate only; not selfie provenance, independence, overlay acceptance or joint GT.",
+  "review_id": "L01",
+  "video_ref": {
+    "path": "analysis_results/independent_delivery_intake_20261120_01/public_candidates/L01.mp4",
+    "sha256": "1206836756dd15a326200acd0e2352c988913bdde213029ede0bd3f5ddaf1fcd"
+  },
+  "context_ref": {
+    "path": "annotations/input_reviews/independent_delivery_20261120/HSU_20261121_public/review_context.json",
+    "sha256": "7f1a5bc4480b3cee096fed13d5a9e9fbe8b9b784f6d200dfa4a78df734500f5a"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "schema": "handoff-input-review-v1",
+  "internal_pitch_id": "h_eae973d9168c9af79ed9f5066545bb73c4cbb15347bd03fd9d6944d4d972aac8",
+  "original_pitch_id": "20261120T124718Z_myyfpqlODso_p02",
+  "original_batch_id": "20261120T124718Z_myyfpqlODso",
+  "source_video_sha256": "12445184c265e32a99fbd3b75cc217ddea72813ade57f5bbd04304a530341782",
+  "source_json_sha256": "6b8fdcc084ffa275fa09b8246c6ac7afe04474ff377565622933435393143466",
+  "overall_status": "pending",
+  "items": {
+    "single_motion_event": {
+      "history": [],
+      "latest": null
+    },
+    "pitch_delivery_visible": {
+      "history": [],
+      "latest": null
+    },
+    "continuous_shot": {
+      "history": [],
+      "latest": null
+    },
+    "not_replay_or_slow_motion": {
+      "history": [],
+      "latest": null
+    },
+    "not_mirrored": {
+      "history": [],
+      "latest": null
+    },
+    "full_body_in_frame": {
+      "history": [],
+      "latest": null
+    },
+    "pitcher_identity": {
+      "history": [],
+      "latest": null
+    },
+    "preparation_complete": {
+      "history": [],
+      "latest": null
+    },
+    "follow_through_complete": {
+      "history": [],
+      "latest": null
+    }
+  }
+}
