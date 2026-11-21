@@ -176,3 +176,5 @@ docs/dataset_selections/prototype_independent_preparation_20261107.json text eol
 # Human review evidence binds exact original bytes, including before snapshots.
 annotations/input_reviews/independent_delivery_20261120/** -text whitespace=trailing-space,space-before-tab,cr-at-eol
 docs/dataset_selections/independent_delivery_*_original_review_20261121.json -text whitespace=trailing-space,space-before-tab,cr-at-eol
+docs/video_requests/20261121_remaining_independent_inputs.md text eol=lf
+docs/dataset_selections/independent_source_qualification_20261121.json text eol=lf

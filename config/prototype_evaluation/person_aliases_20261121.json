@@ -1,0 +1,48 @@
+{
+  "schema_version": "evaluation-person-aliases-v1",
+  "date": "2026-11-21",
+  "affects_handoff_mapping": false,
+  "affects_reference_roster": false,
+  "entries": [
+    {
+      "person_id": "eval_person_crochet",
+      "display_name": "Garrett Crochet",
+      "purpose": "offline_evaluation_identity",
+      "review_ids": [
+        "C01",
+        "C02",
+        "C03"
+      ],
+      "original_pitch_ids": [
+        "20261120T124718Z_myyfpqlODso_p01",
+        "20261120T124718Z_myyfpqlODso_p02",
+        "20261120T124718Z_myyfpqlODso_p03"
+      ],
+      "identity_confirmation_ref": {
+        "path": "annotations/input_reviews/independent_delivery_20261120/HSU_20261121_C/review_context.json",
+        "sha256": "dcdf39bde0cf7d07c3e5a391b2b48f40031f588c1728f3546271e7deaf38e969"
+      },
+      "basis": "HSU explicitly accepted the named three clips against the pitcher-identity criterion; alias is a local label, not new model evidence."
+    },
+    {
+      "person_id": "eval_person_sasaki",
+      "display_name": "Roki Sasaki",
+      "purpose": "offline_evaluation_identity",
+      "review_ids": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "original_pitch_ids": [
+        "20261010T122406Z_ZFPI3iEA4FE_p01",
+        "20261010T122406Z_ZFPI3iEA4FE_p02",
+        "20261010T122406Z_ZFPI3iEA4FE_p03"
+      ],
+      "identity_confirmation_ref": {
+        "path": "annotations/input_reviews/independent_delivery_20261120/HSU_20261121_S/review_context.json",
+        "sha256": "b6a85a30850ee31929a0fc3d5d4eb9d615d3f89c5d030d93dd3b3be4758057d9"
+      },
+      "basis": "HSU explicitly accepted the named three clips against the pitcher-identity criterion; alias is a local label, not new model evidence."
+    }
+  ]
+}

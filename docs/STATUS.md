@@ -2,6 +2,8 @@
 
 本頁按時間倒序保留歷史。「待核准／待執行」只代表該筆紀錄當時的狀態；目前工作以最上方進度及[主計畫執行表](PROJECT_PLAN.md#11-執行狀態與變更紀錄)為準。已結案的方案不因下方歷史文字而重新啟動。
 
+**11/21，六球驗收用人員代號已補齊，剩餘補片縮為6支。** 依HSU既有身分確認，建立Crochet／佐佐木各一個僅供離線驗收使用的穩定代號；新版清單六個unknown_person缺漏已消除，未改匯入pitcher map、原始metadata或六人庫。逐球整理原片ID、供片場次宣告、來源起訖與SHA；Crochet本機原長片SHA與交付宣告一致，逐格對齊仍明確標為供片證明而非本輪重跑。六球已知排除命中0，但舊參考session有未知及補充場次仍需證據核對，獨立性不自動通過，正式清單仍0/20。12支原片接受保持，50份本地review及25份原交付檔未變，新模型／GT／分析／測試重跑0。剩餘影片只需實際拍攝來源的左3＋右3；不再要求新轉播MP4、重看或骨架標註，八錯誤案由分析端處理。[剩餘需求與新交付位置](video_requests/20261121_remaining_independent_inputs.md) · [逐球來源與欄位核對](dataset_selections/independent_source_qualification_20261121.json)
+
 **11/21，本批12支原片人工覆核全部完成。** HSU先回覆C01–C03「都正確」，再明確確認S01–S03及L01–L03／R01–R03七項皆符合。Crochet追加27筆、佐佐木追加21筆既有本地review，公開6支各另存原片接受紀錄；三次原句、問題、影片SHA、登錄時間及轉播review前後快照皆保存，沒有要求重看或新逐格標註。合計12支原片完成／0支待看；轉播6球仍是candidate，原始資料與正式六人庫不變。公開牛棚不改標自拍、左3球舊來源篩選紀錄保留；來源獨立性與正式自拍來源仍未確認，正式清單0/20就緒，未凍結或執行G5。沒有新模型、特徵、DTW、骨架接受或GT，未改產品碼、門檻，未重跑suite；僅為新人工證據加上精確位元組保存規則。下一項只處理既有來源資格／素材缺口，不再要求這12支原片覆核。[全部完成的人工紀錄](dataset_selections/independent_delivery_public_original_review_20261121.json) · [現有素材需求](video_requests/20261120_independent_comparison_inputs.md)
 
 **11/21，HSU完成C01–C03原片覆核。** 使用者在七項原片檢查請求後回覆「都正確」，僅對Crochet三球轉錄至既有本地review：每球9項pass、共27筆，狀態為review_complete；保留原句、問題、影片SHA與修改前後快照，登錄時間不冒稱實際觀看起迄。只有這3份review變更，其餘47份review、200份本地非review資料及25份交付檔保持。三球仍為candidate，來源獨立性／person_id／內部投手映射仍待處理，不算骨架接受或正式提升；12候選中3支原片完成、9支待看。新清單仍0/20就緒，未開G5、新分析／GT／測試重跑0。觀看頁為初次收片的固定素材頁，不顯示即時覆核狀態；下一組看S01–S03。[下一組原片](../analysis_results/independent_delivery_intake_20261120_01/reviewer/index.html#group-S) · [人工覆核回執](dataset_selections/independent_delivery_C_original_review_20261121.json)

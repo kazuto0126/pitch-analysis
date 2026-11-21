@@ -165,3 +165,11 @@ Q05／B14人工看Glasnow `glasnow_g03`與山本`pitch_001`，兩人均選Glasno
 本輪只有收片、技術／來源核對及觀看資料，沒有新推論、特徵、DTW、GT、人工代答或產品碼變更，未重跑測試套件；先前43項相關通過為歷史結果。[收片回執](dataset_selections/independent_delivery_intake_20261121.json)
 
 原片覆核結束後，下一項仍是[既有需求](video_requests/20261120_independent_comparison_inputs.md)的來源資格與素材缺口：實際自行拍攝來源尚缺6支，不能以這6支公開候選代填正式自拍欄位；轉播獨立性與人員對照也保持未確認。不再要求使用者重複這12支的原片判讀，不自行開模型分析、放寬資格或凍結正式驗收集。新人工JSON與前後快照使用限定路徑的`-text`屬性，避免Git換行轉換改變其SHA。
+
+### 11/21 來源資格續處理
+
+驗收用人員代號已依HSU確認補齊，每位投手的三球共用一個代號，紀錄在`config/prototype_evaluation/person_aliases_20261121.json`，不改匯入map、provenance或參考名單。最新清單為`analysis_results/independent_source_qualification_20261121_01/independent_cases.pending.json`；唯讀check已消除六個`unknown_person_or_throwing_side`問題。轉播剩餘的合併提示`missing_original_or_independence_review`在本批實際只指獨立性待確認，六份原片接受紀錄已存在；正式清單仍0/20，未凍結或開G5。
+
+逐球來源表保留原片ID、供片場次宣告與起訖。Crochet原長片本機SHA與宣告相符，其來源格數範圍與三份交付一致；逐格對齊是供片方證明，本輪沒有重跑。佐佐木來源秒數保留既有精度，不猜來源格號；原長片SHA與精確來源格號屬可用時補充的追查資訊，不新增為拒收門檻。已知來源排除未命中不代表未知舊session已被排除，獨立性仍pending。
+
+補片只保留[六支實際拍攝來源](video_requests/20261121_remaining_independent_inputs.md)，新交付位置`D:/project/pitch-query-handoff/input_conditioned_independent_20261121/`；公開候選與已收六支轉播不重交，也不再做原片七項覆核。[欄位、來源與檢查回執](dataset_selections/independent_source_qualification_20261121.json)

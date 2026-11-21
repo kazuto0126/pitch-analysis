@@ -1,0 +1,157 @@
+{
+  "schema_version": "independent-source-qualification-v1",
+  "date": "2026-11-21",
+  "parent_commit": "2c1503948b764e7104d2e3522dba5c193e17fbdd",
+  "status": "identity_aliases_resolved_independence_pending",
+  "person_aliases_resolved_clips": 6,
+  "before_unknown_person_issues": 6,
+  "after_unknown_person_issues": 0,
+  "broadcast_original_reviews_accepted": 6,
+  "all_original_reviews_accepted": 12,
+  "known_exclusion_hits": 0,
+  "formal_selfie_inputs_missing": 6,
+  "new_broadcast_mp4s_requested": 0,
+  "formal_ready_cases": 0,
+  "formal_expected_cases": 20,
+  "source_map_ref": {
+    "path": "analysis_results/independent_source_qualification_20261121_01/person_aliases_source_map.json",
+    "sha256": "df1563efd6c373c6ed49136724926d48aa41419dc6875829cb666efe002d80a7"
+  },
+  "person_aliases_ref": {
+    "path": "config/prototype_evaluation/person_aliases_20261121.json",
+    "sha256": "2f7b6f20a906a08391add68dc7e2833cc9cc94d15ca7df959caaa43a70d46a37"
+  },
+  "previous_manifest_ref": {
+    "path": "analysis_results/independent_delivery_S_review_20261121_01/independent_cases.pending.json",
+    "sha256": "0c0d7e5248200eedfe28169557f47f940594495dc24481d86a950de7c5274fc8"
+  },
+  "previous_readiness_ref": {
+    "path": "analysis_results/independent_delivery_S_review_20261121_01/readiness.json",
+    "sha256": "9d69b7afd06bdbc43b4a6366b50045fe2f0fe91ef495a6b673b27c32feaec50c"
+  },
+  "working_manifest_ref": {
+    "path": "analysis_results/independent_source_qualification_20261121_01/independent_cases.pending.json",
+    "sha256": "eb5b4a2330ad0ec5d8fe05099388f195b0928f0617d8cd6002e8031845ce459a"
+  },
+  "readiness_ref": {
+    "path": "analysis_results/independent_source_qualification_20261121_01/readiness.json",
+    "sha256": "9b23fdae9ada719fba39144858f1a3fe96d6351bf114497b28c08db88891e2c0"
+  },
+  "all_candidate_reviews_unchanged": 50,
+  "initial_intake_old_reviews_unchanged": 44,
+  "old_handoff_file_hashes_unchanged": 25,
+  "supplier_sidecar_copies_hash_matched": 2,
+  "new_inference_calls": 0,
+  "new_feature_extractions": 0,
+  "new_dtw_calls": 0,
+  "new_ground_truth_labels": 0,
+  "new_human_review_answers": 0,
+  "handoff_written": false,
+  "handoff_pitcher_map_changed": false,
+  "raw_metadata_changed": false,
+  "reference_roster_changed": false,
+  "formal_g5_started": false,
+  "formal_acceptance": false,
+  "product_code_changed": false,
+  "full_test_suite_rerun": false,
+  "recorded_at_utc": "2026-11-21T03:09:19.922947+00:00",
+  "request_ref": {
+    "path": "docs/video_requests/20261121_remaining_independent_inputs.md",
+    "sha256": "2207b50d78875618870abbdd24c485cf6f33325a6bdd089348c748ba0f26950a"
+  },
+  "new_delivery_directory": "D:/project/pitch-query-handoff/input_conditioned_independent_20261121/",
+  "delivery_directory_created": false,
+  "scope_note": "Evaluation-only aliases resolve clerical person fields based on existing HSU identity reviews; independence remains pending. No importer map, reference roster, metadata, quality gate, models or thresholds changed.",
+  "test_note": "Metadata/source/request-document update only. Readiness check ran without pipeline calls; full suite was not rerun.",
+  "qualification_summary_ref": {
+    "path": "analysis_results/independent_source_qualification_20261121_01/qualification_summary.json",
+    "sha256": "7ea5f987e5c9e7cb2ab31bd5462d3b89058b5ca4c2c39aa3796773f1d7f97b3e"
+  },
+  "input_requirements_path": "docs/INPUT_REQUIREMENTS.md",
+  "broadcast_sources": [
+    {
+      "review_id": "C01",
+      "case_id": "Q07",
+      "person_id": "eval_person_crochet",
+      "original_video_id": "myyfpqlODso",
+      "supplied_game_id": "777144",
+      "supplied_game_date": "2025-07-12",
+      "game_claim_status": "supplier_supplement_not_raw_metadata",
+      "known_exclusion_hits": {},
+      "original_review": "accepted",
+      "independence_review": "pending",
+      "material_status": "candidate"
+    },
+    {
+      "review_id": "C02",
+      "case_id": "Q08",
+      "person_id": "eval_person_crochet",
+      "original_video_id": "myyfpqlODso",
+      "supplied_game_id": "777144",
+      "supplied_game_date": "2025-07-12",
+      "game_claim_status": "supplier_supplement_not_raw_metadata",
+      "known_exclusion_hits": {},
+      "original_review": "accepted",
+      "independence_review": "pending",
+      "material_status": "candidate"
+    },
+    {
+      "review_id": "C03",
+      "case_id": "Q09",
+      "person_id": "eval_person_crochet",
+      "original_video_id": "myyfpqlODso",
+      "supplied_game_id": "777144",
+      "supplied_game_date": "2025-07-12",
+      "game_claim_status": "supplier_supplement_not_raw_metadata",
+      "known_exclusion_hits": {},
+      "original_review": "accepted",
+      "independence_review": "pending",
+      "material_status": "candidate"
+    },
+    {
+      "review_id": "S01",
+      "case_id": "Q10",
+      "person_id": "eval_person_sasaki",
+      "original_video_id": "ZFPI3iEA4FE",
+      "supplied_game_id": "813068",
+      "supplied_game_date": "2025-10-01",
+      "game_claim_status": "supplier_supplement_not_raw_metadata",
+      "known_exclusion_hits": {},
+      "original_review": "accepted",
+      "independence_review": "pending",
+      "material_status": "candidate"
+    },
+    {
+      "review_id": "S02",
+      "case_id": "Q11",
+      "person_id": "eval_person_sasaki",
+      "original_video_id": "ZFPI3iEA4FE",
+      "supplied_game_id": "813068",
+      "supplied_game_date": "2025-10-01",
+      "game_claim_status": "supplier_supplement_not_raw_metadata",
+      "known_exclusion_hits": {},
+      "original_review": "accepted",
+      "independence_review": "pending",
+      "material_status": "candidate"
+    },
+    {
+      "review_id": "S03",
+      "case_id": "Q12",
+      "person_id": "eval_person_sasaki",
+      "original_video_id": "ZFPI3iEA4FE",
+      "supplied_game_id": "813068",
+      "supplied_game_date": "2025-10-01",
+      "game_claim_status": "supplier_supplement_not_raw_metadata",
+      "known_exclusion_hits": {},
+      "original_review": "accepted",
+      "independence_review": "pending",
+      "material_status": "candidate"
+    }
+  ],
+  "source_limitations": [
+    "No known exclusion hit is not proof of full session independence. Four legacy Yamamoto original IDs/dates remain unknown.",
+    "Supplier scene comparisons and producer acquisition-history claims remain supplier statements; producer repository was not accessed.",
+    "Sasaki parent SHA/exact parent frame indices are optional traceability fields, not new rejection gates.",
+    "Public L01-L03 retain prior-screened-source exclusion; all public clips remain ineligible as formal selfies without actual recording provenance."
+  ]
+}
