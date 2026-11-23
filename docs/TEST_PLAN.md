@@ -499,3 +499,11 @@ Python相關 **50 passed／0 failed／0 skipped**（3.684秒），包含原本�
 原始與補完證據在`analysis_results/input_conditioned_independent_20261121_02/preflight_20261121_01/`及`preflight_20261121_02/`，最終為`final_verification.json`；全部115份凍結程式／來源／資格引用不變。這是分段完整集合完成，不宣稱首次受限runner曾退出0。
 
 其後新20案冷跑另列：2/12完整工程比較，錯誤案預定原因6/8，並非測試套件通過就代表模型／比較有效性達標。20案保存證據重讀沒有新上傳，8份骨架1,515格技術檢查通過；單人偏好、缺結果及兩項錯誤案限制見[本批交付回執](dataset_selections/independent_cold_run_20261121.json)。
+
+## 11/23 傳輸修正與範本差異提示受影響測試
+
+- **E02傳輸修正**（`0e90d99`）：新增大檔串流415／409兩項，修正前皆`WinError 10053`、修正後通過；受影響7模組87項通過。詳見[診斷紀錄](prototype_independent_evaluation.md#1123-e02傳輸錯誤診斷開發分析)。
+- **範本差異提示**（設計`docs/superpowers/specs/2026-11-23-template-difference-hints-design.md`）：新增`test_local_app_template_measures.py`6、`test_local_app_template_differences.py`10、`test_local_app_template_sources.py`6、`test_local_app_comparison_evidence.py`+5、`test_local_app_template_differences.js`6、`test_local_app_aligned_comparison.js`+2、`test_local_app_ui.js`+1；各項先確認失敗再實作。
+- 受影響集合：Python `test_local_app*.py`（含launcher 6）、`test_query_result_contract.py`、`test_input_conditioned_evaluation.py`共**114 passed／0 failed**；JavaScript `tests/*.js`共**64 passed／0 failed**。在代理環境執行launcher測試時需清除`NoDefaultCurrentDirectoryInExePath`，且worktree以接點暫用主目錄`.venv-analysis`；測完已移除。
+- 瀏覽器開發檢查：以worktree程式、主目錄保存資料（非資格重用模式，因資格檢查要求程式位於已資格化專案路徑）開啟Q03／Q04，選範本、卡片、跳轉、範本球影片皆正常；但兩支側面拍攝輸入產生視角造成的假差異，見[已知限制](local_app.md#選擇範本與差異提示1123開發中)。
+- 未跑完整套件；依本檔規則於最終候選固定後另跑。MVP仍`NOT_EVALUATED`、產品排名關閉。
