@@ -1,0 +1,94 @@
+{
+  "schema_version": "candidate-original-review-confirmation-v1",
+  "reviewer": "user_20261121",
+  "reviewer_name_note": "Stable identifier for the user who submitted this chat confirmation; no real name inferred.",
+  "recorded_at_utc": "2026-11-21T08:17:03.189056Z",
+  "review_time_basis": "Time explicit chat confirmation was transcribed; exact viewing time was not supplied or observed.",
+  "raw_answers": [
+    {
+      "question": "請完整播放新六支覆核頁的 Q01–Q06，回報各片是否接受七項原片條件：投手／一次投球、固定後方連續鏡頭、正常速度、未鏡像、全身與揮臂可判讀、準備完整、收尾至恢復平衡完整。可直接回報全部接受或列出有疑問的片號。覆核頁：D:/project/pitch-analysis/analysis_results/independent_recorded_intake_20261121_01/reviewer/index.html",
+      "answer": "可以",
+      "scope": "Q01-Q06 seven original-input criteria"
+    },
+    {
+      "question": "來源說明記錄了棒球學院→BaseballCV→固定版本HF原錄影的提供鏈，實際拍攝日期與相機直出狀態仍為unknown。請回報是否接受這六支為可確認提供來源、且未參與本專案開發／示範／參考庫的獨立原錄影；不確定的項目可保留待確認。來源說明：D:/project/pitch-analysis/analysis_results/independent_recorded_intake_20261121_01/source/supplier_README.md",
+      "answer": "可以",
+      "scope": "Q01-Q06 institution-provided original-recording provenance and independence"
+    }
+  ],
+  "additional_plain_chat_reply": "可以",
+  "scope": [
+    "Q01",
+    "Q02",
+    "Q03",
+    "Q04",
+    "Q05",
+    "Q06"
+  ],
+  "displayed_seven_criteria": [
+    "投手／一次投球",
+    "固定後方連續鏡頭",
+    "正常速度",
+    "未鏡像",
+    "全身與揮臂可判讀",
+    "準備完整",
+    "收尾至恢復平衡完整"
+  ],
+  "criterion_findings": [
+    {
+      "criterion": "投手／一次投球",
+      "conclusion": "pass",
+      "basis": "Explicit user answer to the seven-criteria question."
+    },
+    {
+      "criterion": "固定後方連續鏡頭",
+      "conclusion": "pass",
+      "basis": "Explicit user answer to the seven-criteria question."
+    },
+    {
+      "criterion": "正常速度",
+      "conclusion": "pass",
+      "basis": "Explicit user answer to the seven-criteria question."
+    },
+    {
+      "criterion": "未鏡像",
+      "conclusion": "pass",
+      "basis": "Explicit user answer to the seven-criteria question."
+    },
+    {
+      "criterion": "全身與揮臂可判讀",
+      "conclusion": "pass",
+      "basis": "Explicit user answer to the seven-criteria question."
+    },
+    {
+      "criterion": "準備完整",
+      "conclusion": "pass",
+      "basis": "Explicit user answer to the seven-criteria question."
+    },
+    {
+      "criterion": "收尾至恢復平衡完整",
+      "conclusion": "pass",
+      "basis": "Explicit user answer to the seven-criteria question."
+    }
+  ],
+  "input_manifest_ref": {
+    "path": "analysis_results/independent_recorded_intake_20261121_01/independent_cases.pending.json",
+    "sha256": "8cc679875041ed0ee1de5763293e35a425a740c193af591312cafeeb816f8483"
+  },
+  "reviewer_index_ref": {
+    "path": "analysis_results/independent_recorded_intake_20261121_01/reviewer/index.html",
+    "sha256": "aac844f8a19e15eb4b915ce5159b7621dec85e35457280b24d48d2e04ee434b4"
+  },
+  "recording_provenance_ref": {
+    "path": "analysis_results/independent_recorded_intake_20261121_01/source/supplier_README.md",
+    "sha256": "ae41b26f0e565bd297e497a5f975c48454c27a50eea668d99c9ff3102d369ca2"
+  },
+  "no_exact_biomechanical_events_or_overlay_acceptance": true,
+  "unknowns_retained": [
+    "recording date",
+    "individual camera operator",
+    "camera-original/re-encoding generation",
+    "video license"
+  ],
+  "not_a_whole_evaluation_or_MVP_acceptance": true
+}

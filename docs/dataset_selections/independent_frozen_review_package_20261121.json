@@ -1,0 +1,50 @@
+{
+  "schema_version": "independent-frozen-review-package-receipt-v1",
+  "date": "2026-11-21",
+  "status": "frozen_materials_and_blank_blind_package_verified",
+  "code_commit_at_freeze": "99ebb8737f8f5c060d5b31bd00193f97ae698e8a",
+  "freeze_ref": {
+    "path": "analysis_results/input_conditioned_independent_20261121_01/freeze.json",
+    "sha256": "04e5fd8d1bb4b54ecbe0ad60f6348b8cc2f9de4d6d3aa93c5f729625b05c1871"
+  },
+  "manifest_ref": {
+    "path": "analysis_results/independent_preflight_ready_20261121_01/independent_cases.ready.json",
+    "sha256": "2da063d429d0461027bf142a5ab2efa1d68519dbc3e1199d7d062137602e077e"
+  },
+  "blind_plan_ref": {
+    "path": "analysis_results/independent_cohort_blind_review_20261121_01/plan.json",
+    "sha256": "6189c2a2e434fe198c48756172c596cb5d04a99b4542a5b78e99e43759c72dc5"
+  },
+  "review_id": "09ff193344433ea092a860f73ecd7918ceb05182cb0888104bc16ee6aaea3d73",
+  "reviewer_page_ref": {
+    "path": "analysis_results/independent_cohort_blind_review_20261121_01/reviewer/index.html",
+    "sha256": "4aca0a1637cbaeaa7bd54a6e4606dab99669a919ba5b982f9a109a573798399e"
+  },
+  "blank_answer_template_ref": {
+    "path": "analysis_results/independent_cohort_blind_review_20261121_01/reviewer/answers_template.csv",
+    "sha256": "d135ee5c3ab0ab1ecdd7ed4ee46de04ae636ce1e35077df03600c485fc960246"
+  },
+  "reviewer_archive_ref": {
+    "path": "analysis_results/independent_cohort_blind_review_20261121_01/reviewer_package.zip",
+    "sha256": "3c2c21b3f24b19166ea8c2c66fbc805fc9338c116c40d9c8c425ec4bf1d276f6"
+  },
+  "instructions_ref": {
+    "path": "analysis_results/independent_cohort_blind_review_20261121_01/README.md",
+    "sha256": "9f9c5851cedf8e921736430086671b130dfc99b200b04dcd385fdcedad1ced97"
+  },
+  "verification_ref": {
+    "path": "analysis_results/independent_cohort_blind_review_20261121_01/verification.json",
+    "sha256": "cca7a3fc7ded54d9f90d06b4daf4532603a28887e8d380b7c9694ffe7baada7e"
+  },
+  "ready_cases": 20,
+  "queries": 6,
+  "ready_reference_clips": 22,
+  "questions": 18,
+  "actual_reviewer_answers_received": 0,
+  "new_inference_calls": 0,
+  "new_feature_extractions": 0,
+  "new_dtw_calls": 0,
+  "formal_g5_started": false,
+  "formal_acceptance": false,
+  "product_code_changed": false
+}

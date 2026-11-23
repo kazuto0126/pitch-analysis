@@ -487,3 +487,15 @@ Python相關 **50 passed／0 failed／0 skipped**（3.684秒），包含原本�
 日誌：`analysis_results/local_app_angle_evidence_20261119_tests_final.log`、`analysis_results/local_app_angle_evidence_20261119_ui_tests.log`；API與保存資料證據：`analysis_results/local_app_angle_evidence_20261119/saved_angle_check.json`。本次僅跑受影響測試，交付基線的完整1835／2與JS48結果另列，不宣稱功能分支已重跑完整suite。
 
 原計畫另以Computer Use檢查實際畫面；工具在讀取Chrome視窗狀態時因無法可靠確認當前網址而終止，未進行任何瀏覽器輸入，也未完成視覺覆核。沒有改用其他瀏覽器自動化繞過限制。使用者可重新整理本機頁面，從Q02／Q04的同步動作對照查看角度表；不把API／合成DOM測試當成人工畫面檢查。
+
+## 11/21批次凍結候選完整回歸，11/22整理
+
+候選程式commit為`99ebb8737f8f5c060d5b31bd00193f97ae698e8a`，本輪產品程式沒有修改。先以既有`run_project_tests.cmd /full`跑完整集合及正式五球環境；沙箱拒絕本機HTTP通訊端（WinError10013），另在既有真實影片回歸途中因可用RAM降至504.92MiB觸發原512MiB保護，保留停止日誌，不計為完整通過。
+
+使用者同意關閉原詢問的嗶哩嗶哩／手機連結，並另明確表示Google也可關閉。完成關閉仍留在背景的授權程序後，以相同程式及五球環境於允許loopback的本機環境補驗。1907個唯一test ID中保留1626個既有終態，只補完281個未結束／受權限限制的ID，281項全部通過；再針對沙箱跳過的12項檔案連結測試核對，10項通過，2項仍因Windows無法建立檔案符號連結而skip。未重跑已保留的通過項目，無程式或案例變更。
+
+合併結果為**Python1905 passed／0 failed／2 skipped**，全部1907個ID均有終態；包含正式五球E2E。2項skip為`test_handoff_paths.HandoffPathTests.test_dangling_snapshot_file_link_cannot_create_external_target_when_supported`及`test_handoff_review.HandoffReviewTests.test_source_symlink_outside_candidate_is_rejected_when_supported`。7份JavaScript測試檔合計**55 passed／0 failed／0 skipped**；`pip check`退出0。JS數字取自spec reporter的實際日誌，初次彙整僅辨識TAP而產生的0計數已以最終驗證說明，不將其當成0項執行。
+
+原始與補完證據在`analysis_results/input_conditioned_independent_20261121_02/preflight_20261121_01/`及`preflight_20261121_02/`，最終為`final_verification.json`；全部115份凍結程式／來源／資格引用不變。這是分段完整集合完成，不宣稱首次受限runner曾退出0。
+
+其後新20案冷跑另列：2/12完整工程比較，錯誤案預定原因6/8，並非測試套件通過就代表模型／比較有效性達標。20案保存證據重讀沒有新上傳，8份骨架1,515格技術檢查通過；單人偏好、缺結果及兩項錯誤案限制見[本批交付回執](dataset_selections/independent_cold_run_20261121.json)。

@@ -1,0 +1,24 @@
+{
+  "status": "accepted",
+  "reviewer": "user_20261121",
+  "reviewed_at_utc": "2026-11-21T08:17:03.189056Z",
+  "note": "User answered 可以 to the explicit Q01-Q06 institution-provided original-recording provenance and project-independence question. Unknown recording date/camera generation/license remain unchanged; not an acceptance of the whole evaluation.",
+  "review_id": "AAHH_R03",
+  "case_id": "Q06",
+  "video_ref": {
+    "path": "analysis_results/independent_recorded_intake_20261121_01/source/R03.mp4",
+    "sha256": "11cc7eeaf97273511335b5fa2e29097d724f75f9882839291204c888a356d60f"
+  },
+  "recording_origin": "provided_original_recording",
+  "recording_provenance_ref": {
+    "path": "analysis_results/independent_recorded_intake_20261121_01/source/supplier_README.md",
+    "sha256": "ae41b26f0e565bd297e497a5f975c48454c27a50eea668d99c9ff3102d369ca2"
+  },
+  "source_id": "AAHH_GAME_VID_000002_f1560_1734",
+  "session_id": "AAHH_GAME_VID_000002",
+  "original_video_id": "GAME_VID_000002.mp4",
+  "context_ref": {
+    "path": "annotations/input_reviews/independent_recorded_delivery_20261121/user_confirmation_01/review_context.json",
+    "sha256": "b3976f8bcb96726140229479356ed20beec357da800c909f97fa55d9e2941d2a"
+  }
+}

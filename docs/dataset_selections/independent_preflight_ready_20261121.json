@@ -1,0 +1,67 @@
+{
+  "schema_version": "independent-preflight-ready-receipt-v1",
+  "date": "2026-11-21",
+  "recorded_at_utc": "2026-11-21T08:30:11.892239Z",
+  "status": "20_case_materials_ready",
+  "previous_manifest_ref": {
+    "path": "analysis_results/independent_recorded_review_20261121_01/independent_cases.pending.json",
+    "sha256": "db5196b6f43c437a90564b8354634107d6cebe71642a638fc2da2e72d1e15959"
+  },
+  "working_manifest_ref": {
+    "path": "analysis_results/independent_preflight_ready_20261121_01/independent_cases.ready.json",
+    "sha256": "2da063d429d0461027bf142a5ab2efa1d68519dbc3e1199d7d062137602e077e"
+  },
+  "readiness_ref": {
+    "path": "analysis_results/independent_preflight_ready_20261121_01/readiness.json",
+    "sha256": "5ad75ef1c60e922d04bb5506e9d9a55049c125e33f5dff2721cd6acf95c775e1"
+  },
+  "broadcast_source_review_refs": [
+    {
+      "path": "analysis_results/independent_preflight_ready_20261121_01/reviews/Q07.independence.json",
+      "sha256": "3239ceca2921bb093cc02f82ab0fe3fecbf9c13edaed952698d5f7011d2baba0"
+    },
+    {
+      "path": "analysis_results/independent_preflight_ready_20261121_01/reviews/Q08.independence.json",
+      "sha256": "3b0b9c643a5bdd52d86ef46f6522b319b34ea5c315b6273e8fe4602bbe318218"
+    },
+    {
+      "path": "analysis_results/independent_preflight_ready_20261121_01/reviews/Q09.independence.json",
+      "sha256": "b1c6c1083d2ae121bd6f64218cf1132efe58739420edbc36edbf8d2de42aa6d6"
+    },
+    {
+      "path": "analysis_results/independent_preflight_ready_20261121_01/reviews/Q10.independence.json",
+      "sha256": "8af1fa39ad721c4da93373fc8c618351ecb153490fbfa06469a4546c42d0313a"
+    },
+    {
+      "path": "analysis_results/independent_preflight_ready_20261121_01/reviews/Q11.independence.json",
+      "sha256": "8da55178230b78067aa5b4651804ba605b4555ea580d7fcfe843d6028cba14fa"
+    },
+    {
+      "path": "analysis_results/independent_preflight_ready_20261121_01/reviews/Q12.independence.json",
+      "sha256": "810be0c95aa3ed064fa6fe8d0b4b3ee31cb805dfa0709504ca4711340d392d4f"
+    }
+  ],
+  "new_negative_fixture_manifest_ref": {
+    "path": "analysis_results/independent_preflight_ready_20261121_01/negative_fixtures.reviewed.json",
+    "sha256": "e0be35eac0af548eb15304b22780679a90be051c3ef0a08e1aff195c5706140d"
+  },
+  "positive_source_counts": {
+    "provided_recordings": 6,
+    "broadcast": 6
+  },
+  "negative_fixture_count": 8,
+  "ready_cases": 20,
+  "expected_cases": 20,
+  "old_protected_file_hashes_unchanged": 78,
+  "old_original_review_answers_unchanged": true,
+  "reference_roster_and_exclusions_unchanged": true,
+  "new_human_answers": 0,
+  "new_inference_calls": 0,
+  "new_feature_extractions": 0,
+  "new_dtw_calls": 0,
+  "formal_freeze_created": false,
+  "formal_g5_started": false,
+  "formal_acceptance": false,
+  "product_code_changed": false,
+  "test_note": "Technical inspection of eight new fixed-condition negatives and one existing readiness check; no query/model results used to adjust inputs or expected reasons."
+}

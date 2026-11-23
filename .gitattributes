@@ -178,3 +178,10 @@ annotations/input_reviews/independent_delivery_20261120/** -text whitespace=trai
 docs/dataset_selections/independent_delivery_*_original_review_20261121.json -text whitespace=trailing-space,space-before-tab,cr-at-eol
 docs/video_requests/20261121_remaining_independent_inputs.md text eol=lf
 docs/dataset_selections/independent_source_qualification_20261121.json text eol=lf
+
+# Preserve the new six-clip user's exact confirmation bytes bound by SHA.
+annotations/input_reviews/independent_recorded_delivery_20261121/** -text whitespace=trailing-space,space-before-tab,cr-at-eol
+docs/dataset_selections/independent_frozen_review_package_20261121*.json text eol=lf
+docs/dataset_selections/independent_cohort_answer_intake_20261121*.json text eol=lf
+docs/dataset_selections/independent_cohort_single_reviewer_20261121.json text eol=lf
+docs/dataset_selections/independent_cold_run_20261121.json text eol=lf

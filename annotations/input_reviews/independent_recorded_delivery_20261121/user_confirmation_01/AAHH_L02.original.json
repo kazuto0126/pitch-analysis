@@ -1,0 +1,16 @@
+{
+  "status": "accepted",
+  "reviewer": "user_20261121",
+  "reviewed_at_utc": "2026-11-21T08:17:03.189056Z",
+  "note": "User answered 可以 to the explicit Q01-Q06 seven-criteria original-input question. Timestamp is transcription time; no claim of observed viewing time or biomechanics/overlay acceptance.",
+  "review_id": "AAHH_L02",
+  "case_id": "Q02",
+  "video_ref": {
+    "path": "analysis_results/independent_recorded_intake_20261121_01/source/L02.mp4",
+    "sha256": "75f7c5c4704be35b8d4f921f86cc0613ab42ee7d2a0529582ea15cc23a071321"
+  },
+  "context_ref": {
+    "path": "annotations/input_reviews/independent_recorded_delivery_20261121/user_confirmation_01/review_context.json",
+    "sha256": "b3976f8bcb96726140229479356ed20beec357da800c909f97fa55d9e2941d2a"
+  }
+}

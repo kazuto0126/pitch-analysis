@@ -173,3 +173,94 @@ Q05／B14人工看Glasnow `glasnow_g03`與山本`pitch_001`，兩人均選Glasno
 逐球來源表保留原片ID、供片場次宣告與起訖。Crochet原長片本機SHA與宣告相符，其來源格數範圍與三份交付一致；逐格對齊是供片方證明，本輪沒有重跑。佐佐木來源秒數保留既有精度，不猜來源格號；原長片SHA與精確來源格號屬可用時補充的追查資訊，不新增為拒收門檻。已知來源排除未命中不代表未知舊session已被排除，獨立性仍pending。
 
 補片只保留[六支實際拍攝來源](video_requests/20261121_remaining_independent_inputs.md)，新交付位置`D:/project/pitch-query-handoff/input_conditioned_independent_20261121/`；公開候選與已收六支轉播不重交，也不再做原片七項覆核。[欄位、來源與檢查回執](dataset_selections/independent_source_qualification_20261121.json)
+
+
+## 11/21 學院提供原錄影六支候選收片
+
+已從新交付目錄讀入左投3支／右投3支，共6支機構提供的實拍單球，綁到新版本候選清單Q01–Q06。兩位投手為穩定代號AHH-W47及AHH-T11；來源為Alfredo Harp Helú Baseball Academy提供給BaseballCV、由官方列示HF固定版本分發的原錄影。日期、個人攝影者、相機直出／轉碼世代及影片授權維持unknown；原檔ID與session追溯代號、提供者證據及SHA均另存，沒有把公開提供鏈直接改成正式來源資格接受。
+
+6支專案內複本的SHA均與交付相符，既有query技術檢查6/6為`ready_for_detection`，共1,012格，原生1920×1080、30000/1001 FPS。Q01–Q06已補`provided_original_recording`與SHA綁定的`recording_provenance_ref`；兩人及左右投為供片宣告／穩定外觀代號，原片與獨立性正式覆核皆保留pending。
+
+新清單為`analysis_results/independent_recorded_intake_20261121_01/independent_cases.pending.json`。新契約check已消除這六案的`missing_input`，目前各案只餘`missing_original_or_independence_review`；整體仍`not_ready`、0/20。原Q07–Q12的原片接受紀錄及獨立性pending均保持，E01–E08仍待分析端另行準備。既有已收12片不重看或重交；原20案及舊回執保留。
+
+[新六支原片覆核頁](../analysis_results/independent_recorded_intake_20261121_01/reviewer/index.html) · [覆核清單](../analysis_results/independent_recorded_intake_20261121_01/review_checklist.md) · [收片回執](dataset_selections/independent_recorded_intake_20261121.json)
+
+觀看頁6個影片與來源連結均已驗證指向本批專案內檔案；尚未另行驗證瀏覽器播放。本輪只有收片、技術檢查、來源證據與候選清單，沒有代填人工答案、新推論、特徵、DTW、凍結、正式G5或產品碼變更；未重跑完整測試套件。供片資料夾、原批次、來源排除表、person aliases與既有原片覆核檔皆保持。
+
+
+## 11/21 新六支原片與來源資格接受
+
+使用者對新六支Q01–Q06的七項原片條件，以及可確認機構提供來源／未參與本專案開發、示範、參考庫的獨立性，兩個明確問題均回覆「可以」。已逐片綁定影片SHA及原始問題／回答，登錄原片與獨立性accepted。覆核者以本輪穩定代號`user_20261121`記錄，不推定真名；UTC欄為回覆轉錄時間，不宣稱實際觀看時間。拍攝日期、個人攝影者、相機直出／轉碼世代及影片授權仍unknown，沒有補成已知。
+
+最新清單為`analysis_results/independent_recorded_review_20261121_01/independent_cases.pending.json`。新契約check已為Q01–Q06清除全部缺項，自行拍攝類別（提供者原片）6/6就緒；整體為6/20、`not_ready`，尚有6支轉播來源獨立性pending及8支錯誤案例待分析端準備。原14案欄位與原片接受紀錄保持，舊候選觀看頁的pending文字為收片時快照；本段與新回執為最新狀態。
+
+[本輪接受回執](dataset_selections/independent_recorded_review_20261121.json) · [最新覆核狀態](../analysis_results/independent_recorded_review_20261121_01/review_status.md)
+
+本次只轉錄實際使用者覆核及執行唯讀來源check，沒有新骨架、特徵、DTW、逐格GT、盲評作答、正式凍結／G5或產品碼變更。整體正式驗收仍未完成。
+
+
+## 11/21 二十案素材與來源就緒
+
+六支轉播已按既有Codex source verification流程完成本分析專案範圍的來源獨立性核對。Crochet為2025-07-12 TB@BOS／777144，與已記錄的參考、開發與舊原型來源不同；9/23供片工具取材保留為供片聲明，不宣稱從未被外部工具使用。佐佐木為2025-10-01 CIN@LAD／813068，11/7曾列入來源盤點與候選資格預檢，但未被納入當時凍結／query／比較案例。對照圖上六份已用參考影片SHA均與固定release綁定相符，場景與本次比賽不同；四份舊山本父影片ID及日期仍unknown，不補造，也不以零排除命中單獨當作接受依據。HSU既有七項原片接受紀錄保持。
+
+E01–E08已依既定八種錯誤條件重新生成：損毀、非MP4、31秒、變格率、空畫面、合成等大雙前景、主要身體裁切、靜止無投球。使用既有負例專用原錄影YWXd-ZXNkcc衍生視覺負例，來源排除標記保留；不是重用舊fixture檔或舊答案，也未用新六支正例生成開發資料。E01–E04的技術檢查符合預定錯誤，E05–E08可通過技術入口；E06–E08構造畫面及E08唯一解碼格已核對。構造review由Codex fixture preparation記錄，只確認已生成的物理條件，未宣稱實際query或模型已拒絕。
+
+最新清單為`analysis_results/independent_preflight_ready_20261121_01/independent_cases.ready.json`，新契約check為`ready`、20/20，組成為提供者原錄影6、轉播6、錯誤8。此次就緒指素材／來源與清單資格；尚未凍結、執行新推論／DTW、啟動正式G5或宣稱驗收通過。參考名單、門檻、既有人工答案、來源排除表與供片資料夾不改。
+
+[二十案就緒回執](dataset_selections/independent_preflight_ready_20261121.json)
+
+## 11/21 素材凍結與新多球盲評包
+
+最新素材清單為`analysis_results/independent_preflight_ready_20261121_02/independent_cases.ready.json`，既有check仍為20/20 ready、pipeline calls 0。`_02`只更正E07的構造說明：保留頭、軀幹與部分上緣褲部，主要下半身受到裁切，支撐腿／腳無法連續完整判讀；follow-through時局部腿／鞋仍可能入框。影片、錯誤類型、預期原因及其他19案皆不變。初次`_01`素材、freeze及盲評包保留為被取代的快照，不覆寫。[更正紀錄](../analysis_results/independent_preflight_ready_20261121_02/metadata_correction.json)
+
+已用新範圍入口凍結`analysis_results/input_conditioned_independent_20261121_02/freeze.json`，綁定46份程式／設定及67份來源／覆核引用、固定庫資格與四執行緒HTTP計時／資源政策。當時程式commit為`99ebb8737f8f5c060d5b31bd00193f97ae698e8a`，產品程式沒有未提交變更；本次只增加素材、證據及文件。新增限定路徑的Git屬性，保留本次六支使用者確認JSON及凍結包回執的位元組，避免換行轉換破壞已綁定SHA。
+
+新盲評包包含這批Q01–Q06及固定庫全部22支ready參考，共28份MP4原位元組副本、342,606,444 bytes，18題左右各9。8支排除參考保留在私有計畫，不按結果換片。答卷18列全部留白；review_id為`09ff193344433ea092a860f73ecd7918ceb05182cb0888104bc16ee6aaea3d73`，與初次包相同，因本次更正未改動任何盲評刺激或聚合定義。
+
+[新盲評觀看頁](../analysis_results/independent_cohort_blind_review_20261121_02/reviewer/index.html) · [完整觀看素材ZIP](../analysis_results/independent_cohort_blind_review_20261121_02/reviewer_package.zip) · [作答與分享說明](../analysis_results/independent_cohort_blind_review_20261121_02/README.md) · [凍結與交付回執](dataset_selections/independent_frozen_review_package_20261121_02.json)
+
+變更前安排為兩位實際覆核者各自完成18題A／B／U，另存答卷，不討論答案、不看模型結果，也不沿用舊18題；本批後續改採單人，見下方使用者決定。只分享`reviewer/`或ZIP；上層plan、來源映射及模型輸出不交給覆核者。原片七項接受不代表這次動作偏好答案。
+
+本次既有plan驗證器、所有SHA綁定、素材／題目集合、空白CSV及ZIP內32項檔案位元組一致性均通過。觀看頁程式與先前已驗證的工具相同；本新包未另外做瀏覽器實播，不登錄為已實播。打包當時沒有新推論、特徵、DTW、盲評作答或正式cold query；沒有重跑無變更的完整suite。當時正式G5安排仍要求兩位盲評及其他進入條件／最終檢查；本批最新覆核人數以下方變更為準。20/20素材ready與凍結不代表比較有效性／效能或MVP通過，產品排名保持關閉。
+
+### 11/21 新盲評第一份答卷接收
+
+已接收使用者提供的`Downloads/answers_template.csv`，署名HSU，18/18題有效。protocol、review_id、CB01–CB18順序均與本批`_02/plan.json`相符，沒有缺題、重複題或非法選項。原始CSV逐位元組保存於`analysis_results/input_conditioned_private_reviews_20261121_01/HSU_01/original_answers.csv`，SHA為`899b419480b4e8553ce6560c14b4e22696711a56eaf1dce20b2a97414c76178f`；答卷及逐題解析均在可分享的`reviewer/`及ZIP之外。
+
+原檔BOM、CRLF、日期空白與空尾列保留。第20列全空，僅於解析時忽略；第5列日期有前導空白。`reviewed_at_utc`實際只填2026/11/21，因此另記日期精度及精確時間／時區unknown，不補造UTC觀看時間。接收回執的UTC欄只代表本次登錄時間。
+
+接收當時實際收到1/2位覆核者，各18題，另一份獨立答卷尚未收到；未將同一份複製為第二人，也未重用11/7舊答案。本次核對149組凍結／觀看素材引用不變，未改Downloads原檔、空白答卷、影片、清單、凍結或舊答案；未計算兩人一致性／偏好符合率，沒有新推論、特徵、DTW或正式cold query。[答卷接收回執](dataset_selections/independent_cohort_answer_intake_20261121_01.json)
+
+### 11/21 本批改採一份單人覆核
+
+使用者明確決定「算了只要一份就夠了」。本批只採HSU這一份有效18題，所需／收到覆核者為1/1，作答18/18已收齊，**不再等待第二份**。上方雙人安排及1/2接收回執保留為變更前狀態。此變更只適用review_id `09ff193344433ea092a860f73ecd7918ceb05182cb0888104bc16ee6aaea3d73`，不複製答案或生造第二位覆核者。[本批單人範圍決定與最新狀態](dataset_selections/independent_cohort_single_reviewer_20261121.json)
+
+後續人工對照須標示單人偏好；雙人一致性不適用，不能將單人的明確答案題數改稱雙人一致題數或宣告原雙人驗收通過。尚未建立本批模型偏好符合率，也未另設單人通過門檻。原MVP歷史契約、11/7結果、原答卷、凍結、觀看包與模型／距離設定皆保持；本次僅記錄範圍決定，151組受保護引用核對不變，沒有新推論、特徵、DTW或正式cold query。
+
+## 11/21批次冷跑結果，11/22完成整理
+
+本批20案已依凍結版本完成一次執行，**工程比較目標未達**。使用者確認本批採HSU單人答卷，並允許關閉Chrome及原已詢問的嗶哩嗶哩／手機連結以滿足RAM保護；未錄影、未改模型、追蹤、窗口、距離或數值門檻。執行入口為新範圍runner，原11/7分數及原MVP契約保持。
+
+|項目|本批結果|既定工程條件|
+|---|---:|---|
+|完整工程比較|2/12，Q03、Q04|至少10/12，未達|
+|提供者原錄影|2/6|至少5/6，未達|
+|轉播|0/6|失敗／拒絕保留分母|
+|錯誤案符合預定拒絕原因|6/8|8/8，未達|
+|最慢完整cold query|95.786秒，僅2支完整案例|成功案例最慢≤300秒；不代表整批比較已過|
+
+10支正例未取得完整比較：片尾主體追蹤中斷3支、多活動窗口3支、投球側不明2支、前景人物歧義2支。這些是已接受原片在現有自動流程的結果，不改原片接受，也不事後換片、縮短窗口或放寬門檻。
+
+E02保留`.mkv`原檔名，實際發生`ConnectionAbortedError / WinError 10053`，沒有可綁定的HTTP415終態回覆，故列傳輸／證據錯誤，不補算成預期拒絕；根因尚未證明。E07確有主要身體裁切，但實際因`ambiguous_foreground_subjects`停止，未取得原定出框／覆蓋原因，列`unexpected_outcome`。其餘六案符合預定拒絕，未補跑任何已上傳案例。
+
+HSU的18題保留全部題目：16題明確A／B中，2題符合、3題相反、11題缺完整模型結果；另2題U。左右分別為1符合／1相反／5缺模型／2U，以及1符合／2相反／6缺模型。Q03、Q04的完整同側11球集合、全30筆來源清單與中位數／分項分母均通過既有cohort核對；其他查詢不以刪參考球取得方向。這是單人描述性對照，未另設單人通過門檻，雙人一致性不適用。
+
+正常服務產生19個新job ID；E02僅保留傳輸錯誤，模型次數unknown。其餘可核對的偵測3,123次、pose1,515次均完成。20案皆有資源監控、冷跑無資源停止，原1024／512MiB與每案600秒資源上限保持。重新讀取全20案的保存結果及評分後，140份執行檔案SHA不變，新增上傳0；執行程序退出0只代表案例流程結束，不代表工程目標通過。
+
+8份新骨架影片共1,515格，嚴格解碼、原生時間軸、格數與格率對應均通過；其中7份來自正例、1份為靜止負例。結果頁20個本機媒體／文字連結已驗證。沒有另做本結果頁的瀏覽器實播，整片主體身分覆核仍pending，逐點可靠性unknown；不將工程距離當作已接受的人體點位或相似度排名。
+
+凍結候選完整測試集合1907個ID已分段核對：**Python1905 passed／0 failed／2個Windows符號連結權限skip；JavaScript55 passed；pip check正常**。首次沙箱HTTP受限及512MiB資源停止、281項補完與12項權限補驗各自保留，未重跑已保留通過項目。詳見[測試紀錄](TEST_PLAN.md#1121批次凍結候選完整回歸1122整理)。
+
+[結果與原片／骨架回看](../analysis_results/input_conditioned_independent_20261121_02/delivery_report_01/index.html) · [逐案文字結果](../analysis_results/input_conditioned_independent_20261121_02/delivery_report_01/summary.md) · [本批交付回執](dataset_selections/independent_cold_run_20261121.json)
+
+本輪受限工程評估已完成且目標未達；產品排名保持關閉，原MVP仍`NOT_EVALUATED`，未宣告正式驗收通過，也未用本批結果調參。

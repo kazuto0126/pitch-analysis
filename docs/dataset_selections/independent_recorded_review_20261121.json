@@ -1,0 +1,178 @@
+{
+  "schema_version": "candidate-original-review-receipt-v1",
+  "date": "2026-11-21",
+  "reviewer": "user_20261121",
+  "recorded_at_utc": "2026-11-21T08:17:03.189056Z",
+  "status": "six_original_and_independent_recording_inputs_accepted",
+  "raw_answers": [
+    "可以",
+    "可以"
+  ],
+  "context_ref": {
+    "path": "annotations/input_reviews/independent_recorded_delivery_20261121/user_confirmation_01/review_context.json",
+    "sha256": "b3976f8bcb96726140229479356ed20beec357da800c909f97fa55d9e2941d2a"
+  },
+  "review_scope": [
+    "AAHH_L01",
+    "AAHH_L02",
+    "AAHH_L03",
+    "AAHH_R01",
+    "AAHH_R02",
+    "AAHH_R03"
+  ],
+  "records": [
+    {
+      "case_id": "Q01",
+      "review_id": "AAHH_L01",
+      "video_ref": {
+        "path": "analysis_results/independent_recorded_intake_20261121_01/source/L01.mp4",
+        "sha256": "266d82b9eb7e0cf41919a00eadab51c9643a4ba242f746b607bd2c20549f15e1"
+      },
+      "original_review_ref": {
+        "path": "annotations/input_reviews/independent_recorded_delivery_20261121/user_confirmation_01/AAHH_L01.original.json",
+        "sha256": "cd1d587fd54634a18ef2145720b545ff1f83ea20abc768cc39de1db6e6f9ef98"
+      },
+      "independence_review_ref": {
+        "path": "annotations/input_reviews/independent_recorded_delivery_20261121/user_confirmation_01/AAHH_L01.independence.json",
+        "sha256": "abb0f58c019f173f9a01ca07c7f20cdf721c87d0876b3daf73d2dc21d7de4b00"
+      },
+      "original_review_status": "accepted",
+      "independence_review_status": "accepted",
+      "formal_selfie_eligible": true
+    },
+    {
+      "case_id": "Q02",
+      "review_id": "AAHH_L02",
+      "video_ref": {
+        "path": "analysis_results/independent_recorded_intake_20261121_01/source/L02.mp4",
+        "sha256": "75f7c5c4704be35b8d4f921f86cc0613ab42ee7d2a0529582ea15cc23a071321"
+      },
+      "original_review_ref": {
+        "path": "annotations/input_reviews/independent_recorded_delivery_20261121/user_confirmation_01/AAHH_L02.original.json",
+        "sha256": "fe87f0f65038ba40d53ef0ee806a26a9e03f5060c880eefcaea6a2fe4f157266"
+      },
+      "independence_review_ref": {
+        "path": "annotations/input_reviews/independent_recorded_delivery_20261121/user_confirmation_01/AAHH_L02.independence.json",
+        "sha256": "fdb1b1fe803ab14d5d7acc3d63878da58d27e7ec422649ddc2fc7c5059575c5f"
+      },
+      "original_review_status": "accepted",
+      "independence_review_status": "accepted",
+      "formal_selfie_eligible": true
+    },
+    {
+      "case_id": "Q03",
+      "review_id": "AAHH_L03",
+      "video_ref": {
+        "path": "analysis_results/independent_recorded_intake_20261121_01/source/L03.mp4",
+        "sha256": "a1545704160a128cf40b1204f5101eb4802e98c703ecc85bf693f24304809436"
+      },
+      "original_review_ref": {
+        "path": "annotations/input_reviews/independent_recorded_delivery_20261121/user_confirmation_01/AAHH_L03.original.json",
+        "sha256": "0961a381f273e4b1902d417551a95b3fec836ff617b5bc86e712530ff816a9e5"
+      },
+      "independence_review_ref": {
+        "path": "annotations/input_reviews/independent_recorded_delivery_20261121/user_confirmation_01/AAHH_L03.independence.json",
+        "sha256": "f8b555a87d58158c523bc455ab8ac20b7f3dc77ed26c49cd449d35a42ec54687"
+      },
+      "original_review_status": "accepted",
+      "independence_review_status": "accepted",
+      "formal_selfie_eligible": true
+    },
+    {
+      "case_id": "Q04",
+      "review_id": "AAHH_R01",
+      "video_ref": {
+        "path": "analysis_results/independent_recorded_intake_20261121_01/source/R01.mp4",
+        "sha256": "bb70c3ac93f0cc13ead3f16636a74c345b7aa60f500cbc55c0e53bd3c83bbc6c"
+      },
+      "original_review_ref": {
+        "path": "annotations/input_reviews/independent_recorded_delivery_20261121/user_confirmation_01/AAHH_R01.original.json",
+        "sha256": "7b69428804c3aba539c2534a69ee65d4be621a164bfd0530a5e600e70dc98954"
+      },
+      "independence_review_ref": {
+        "path": "annotations/input_reviews/independent_recorded_delivery_20261121/user_confirmation_01/AAHH_R01.independence.json",
+        "sha256": "e50868fb4b895e0ef476d046f252a624221025d28aeccc6b8d1ec87b35004411"
+      },
+      "original_review_status": "accepted",
+      "independence_review_status": "accepted",
+      "formal_selfie_eligible": true
+    },
+    {
+      "case_id": "Q05",
+      "review_id": "AAHH_R02",
+      "video_ref": {
+        "path": "analysis_results/independent_recorded_intake_20261121_01/source/R02.mp4",
+        "sha256": "ab16f9152e59655206029cded6eb25e289191b9c24126341629223a5d07cad02"
+      },
+      "original_review_ref": {
+        "path": "annotations/input_reviews/independent_recorded_delivery_20261121/user_confirmation_01/AAHH_R02.original.json",
+        "sha256": "919bd4713210dad6ecba89ee304d9d85a7440a9e05cef29b6391b0242eb5c60a"
+      },
+      "independence_review_ref": {
+        "path": "annotations/input_reviews/independent_recorded_delivery_20261121/user_confirmation_01/AAHH_R02.independence.json",
+        "sha256": "783a5c9c964e21fefb1bfba35409c80ccf2aa22891e16f59a8eb118861c38a8f"
+      },
+      "original_review_status": "accepted",
+      "independence_review_status": "accepted",
+      "formal_selfie_eligible": true
+    },
+    {
+      "case_id": "Q06",
+      "review_id": "AAHH_R03",
+      "video_ref": {
+        "path": "analysis_results/independent_recorded_intake_20261121_01/source/R03.mp4",
+        "sha256": "11cc7eeaf97273511335b5fa2e29097d724f75f9882839291204c888a356d60f"
+      },
+      "original_review_ref": {
+        "path": "annotations/input_reviews/independent_recorded_delivery_20261121/user_confirmation_01/AAHH_R03.original.json",
+        "sha256": "167819c15511a2cd30b1adf51d9e1ba8c9d4dfa813ce9a932299472f63c64c3d"
+      },
+      "independence_review_ref": {
+        "path": "annotations/input_reviews/independent_recorded_delivery_20261121/user_confirmation_01/AAHH_R03.independence.json",
+        "sha256": "7bf7c05cc6da9374225bb1846c587279a9b35e455f7b5e06416407385f68f5c9"
+      },
+      "original_review_status": "accepted",
+      "independence_review_status": "accepted",
+      "formal_selfie_eligible": true
+    }
+  ],
+  "source_map_ref": {
+    "path": "analysis_results/independent_recorded_review_20261121_01/source_map.json",
+    "sha256": "82bd019a56b317bff9525a31ebbccb1ecd1cef3d7af3fa03d83a811824866cd1"
+  },
+  "working_manifest_ref": {
+    "path": "analysis_results/independent_recorded_review_20261121_01/independent_cases.pending.json",
+    "sha256": "db5196b6f43c437a90564b8354634107d6cebe71642a638fc2da2e72d1e15959"
+  },
+  "previous_manifest_ref": {
+    "path": "analysis_results/independent_recorded_intake_20261121_01/independent_cases.pending.json",
+    "sha256": "8cc679875041ed0ee1de5763293e35a425a740c193af591312cafeeb816f8483"
+  },
+  "readiness_ref": {
+    "path": "analysis_results/independent_recorded_review_20261121_01/readiness.json",
+    "sha256": "17b16b6149e57c29971872a51470f7ea1a8bc1023f01b7cd7864aead96775e5f"
+  },
+  "original_reviews_accepted": 6,
+  "independence_reviews_accepted": 6,
+  "self_recorded_ready": 6,
+  "formal_ready_cases": 6,
+  "formal_expected_cases": 20,
+  "broadcast_independence_pending": 6,
+  "error_cases_missing": 8,
+  "old_review_files_and_intake_hashes_unchanged": 65,
+  "other_14_cases_unchanged": true,
+  "new_inference_calls": 0,
+  "new_feature_extractions": 0,
+  "new_dtw_calls": 0,
+  "new_human_chat_answers_transcribed": 2,
+  "new_biomechanical_ground_truth": 0,
+  "formal_g5_started": false,
+  "formal_acceptance": false,
+  "product_code_changed": false,
+  "unknowns_retained": [
+    "recording date",
+    "individual camera operator",
+    "camera-original/re-encoding generation",
+    "video license"
+  ]
+}

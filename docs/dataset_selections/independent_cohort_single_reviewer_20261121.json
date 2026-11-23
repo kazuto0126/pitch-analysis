@@ -1,0 +1,37 @@
+{
+  "schema_version": "cohort-single-reviewer-status-index-v1",
+  "date": "2026-11-21",
+  "status": "single_reviewer_submission_complete",
+  "review_id": "09ff193344433ea092a860f73ecd7918ceb05182cb0888104bc16ee6aaea3d73",
+  "decision_ref": {
+    "path": "analysis_results/input_conditioned_private_reviews_20261121_01/single_reviewer_decision_01.json",
+    "sha256": "9ef7fe6aa7c3e4e8c091572d4e95924428eeb6f16954cbf7d796646d4093a1a8"
+  },
+  "supersedes_status_of_intake_ref": {
+    "path": "docs/dataset_selections/independent_cohort_answer_intake_20261121_01.json",
+    "sha256": "3925a92446c2d1f4215199a9519fa3fa8ff9d317eb2c0caa7ff7424203efdbe9"
+  },
+  "submission_receipt_ref": {
+    "path": "analysis_results/input_conditioned_private_reviews_20261121_01/HSU_01/receipt.json",
+    "sha256": "e693893ebb3383e1bde9a866c2b6a0e099d87e924022fc30806b31e0f2bea416"
+  },
+  "blind_plan_ref": {
+    "path": "analysis_results/independent_cohort_blind_review_20261121_02/plan.json",
+    "sha256": "4025759325df6c9498e68713f3d8c70905c76f7d94423bb215fa78ca85b2cc17"
+  },
+  "freeze_ref": {
+    "path": "analysis_results/input_conditioned_independent_20261121_02/freeze.json",
+    "sha256": "350b5f9c183b5b0a395a397bc80ae6a34227d5e0b995ce5b12b9864e8e6f9f38"
+  },
+  "actual_reviewers_received": 1,
+  "current_reviewers_required": 1,
+  "questions_answered": 18,
+  "questions_expected": 18,
+  "pending_second_submission": false,
+  "inter_reviewer_agreement_status": "not_applicable_single_reviewer",
+  "model_preference_agreement_status": "not_evaluated",
+  "preference_scores_computed": false,
+  "formal_acceptance": false,
+  "new_inference_calls": 0,
+  "product_ranking_available": false
+}

@@ -1,0 +1,65 @@
+{
+  "schema_version": "independent-cold-run-delivery-index-v1",
+  "date": "2026-11-21",
+  "status": "completed_engineering_evaluation_targets_not_met",
+  "receipt_ref": {
+    "path": "analysis_results/input_conditioned_independent_20261121_02/delivery_report_01/delivery_receipt.json",
+    "sha256": "20a7466943002296b8e37fd3e23ff699364a52103a98447a3b07df2217e7af73"
+  },
+  "evaluation_summary_ref": {
+    "path": "analysis_results/input_conditioned_independent_20261121_02/run/evaluation_summary.json",
+    "sha256": "5dd569c19f7c1dbc5077bdbdbe4b91277dd415e86e6b5cb5b7dbe0a3ee1e759c"
+  },
+  "report_ref": {
+    "path": "analysis_results/input_conditioned_independent_20261121_02/delivery_report_01/index.html",
+    "sha256": "62d15ed4b96adea972595732997a4da3d3dcc8968d31c518dce9a590cccf84d9"
+  },
+  "single_reviewer_assessment_ref": {
+    "path": "analysis_results/input_conditioned_private_reviews_20261121_01/single_reviewer_comparison_01/single_reviewer_comparison.json",
+    "sha256": "c2598944c52d1d886f4d86e4e9fdf08ea1dcd88e5895839c3b6aa010165d2cdf"
+  },
+  "test_verification_ref": {
+    "path": "analysis_results/input_conditioned_independent_20261121_02/preflight_20261121_02/final_verification.json",
+    "sha256": "d448ddc58cb1bac62b559b8e60d40b881dbbe2ae3a35e5bba3fe2420de7e2949"
+  },
+  "metrics": {
+    "positive_total": 12,
+    "complete_engineering_comparisons": 2,
+    "provided_recording_complete": 2,
+    "provided_recording_total": 6,
+    "broadcast_complete": 0,
+    "broadcast_total": 6,
+    "expected_error_refusals": 6,
+    "error_total": 8,
+    "errors_without_complete_comparison": 8,
+    "slowest_complete_cold_seconds": 95.78642619994935,
+    "engineering_10_of_12_met": false,
+    "provided_5_of_6_met": false,
+    "all_8_expected_error_reasons_met": false,
+    "complete_cases_under_300_seconds": true,
+    "outcomes": {
+      "comparison_incomplete": 10,
+      "complete_engineering_comparison": 2,
+      "expected_refusal": 6,
+      "runtime_or_evidence_failure": 1,
+      "unexpected_outcome": 1
+    }
+  },
+  "overlay_subject_review_status": "pending",
+  "formal_acceptance": false,
+  "product_ranking_available": false,
+  "text_report_ref": {
+    "path": "analysis_results/input_conditioned_independent_20261121_02/delivery_report_01/summary.md",
+    "sha256": "d03c67bee08cf63bcf8b721e9c123f2835635163338172723539a4a8da40b710"
+  },
+  "known_findings_ref": {
+    "path": "analysis_results/input_conditioned_independent_20261121_02/delivery_report_01/known_findings.json",
+    "sha256": "6612cc4de94e0932864ff936533e91f5007955c3ae3bcc80fcb3336a63e525ad"
+  },
+  "final_verification_ref": {
+    "path": "analysis_results/input_conditioned_independent_20261121_02/delivery_report_01/final_verification.json",
+    "sha256": "3e9d6f928f64e8633c549d1bd6760fe81c9ad0664350fab96462c556c2b01d5e"
+  },
+  "batch_local_date": "2026-11-21",
+  "delivery_review_local_date": "2026-11-22"
+}

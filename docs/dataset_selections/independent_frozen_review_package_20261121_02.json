@@ -1,0 +1,58 @@
+{
+  "schema_version": "independent-frozen-review-package-receipt-v1",
+  "date": "2026-11-21",
+  "status": "frozen_materials_and_blank_blind_package_verified",
+  "code_commit_at_freeze": "99ebb8737f8f5c060d5b31bd00193f97ae698e8a",
+  "metadata_correction_ref": {
+    "path": "analysis_results/independent_preflight_ready_20261121_02/metadata_correction.json",
+    "sha256": "64d3895ae3b62f4a0a85ab05d5d7e5d77fb012298cc9829d52c969079fa8a3ac"
+  },
+  "supersedes_receipt_ref": {
+    "path": "docs/dataset_selections/independent_frozen_review_package_20261121.json",
+    "sha256": "486c58868816fa8685dedade8719ed4db0d9e9ce2607412765ae365295202657"
+  },
+  "freeze_ref": {
+    "path": "analysis_results/input_conditioned_independent_20261121_02/freeze.json",
+    "sha256": "350b5f9c183b5b0a395a397bc80ae6a34227d5e0b995ce5b12b9864e8e6f9f38"
+  },
+  "manifest_ref": {
+    "path": "analysis_results/independent_preflight_ready_20261121_02/independent_cases.ready.json",
+    "sha256": "2ea098eb0d576310b9e460c762b7c3286b3851da95a2c1247aec3b8a3380ebfc"
+  },
+  "blind_plan_ref": {
+    "path": "analysis_results/independent_cohort_blind_review_20261121_02/plan.json",
+    "sha256": "4025759325df6c9498e68713f3d8c70905c76f7d94423bb215fa78ca85b2cc17"
+  },
+  "review_id": "09ff193344433ea092a860f73ecd7918ceb05182cb0888104bc16ee6aaea3d73",
+  "reviewer_page_ref": {
+    "path": "analysis_results/independent_cohort_blind_review_20261121_02/reviewer/index.html",
+    "sha256": "4aca0a1637cbaeaa7bd54a6e4606dab99669a919ba5b982f9a109a573798399e"
+  },
+  "blank_answer_template_ref": {
+    "path": "analysis_results/independent_cohort_blind_review_20261121_02/reviewer/answers_template.csv",
+    "sha256": "d135ee5c3ab0ab1ecdd7ed4ee46de04ae636ce1e35077df03600c485fc960246"
+  },
+  "reviewer_archive_ref": {
+    "path": "analysis_results/independent_cohort_blind_review_20261121_02/reviewer_package.zip",
+    "sha256": "b30496025790bb1a572b499c0c8b193423b2ca673f5d3c83d6815a9e9b978385"
+  },
+  "instructions_ref": {
+    "path": "analysis_results/independent_cohort_blind_review_20261121_02/README.md",
+    "sha256": "9f9c5851cedf8e921736430086671b130dfc99b200b04dcd385fdcedad1ced97"
+  },
+  "verification_ref": {
+    "path": "analysis_results/independent_cohort_blind_review_20261121_02/verification.json",
+    "sha256": "c4d1700d628364e26fca06d3e8e1ef3de608f8d40446267af95085ff86ca844f"
+  },
+  "ready_cases": 20,
+  "queries": 6,
+  "ready_reference_clips": 22,
+  "questions": 18,
+  "actual_reviewer_answers_received": 0,
+  "new_inference_calls": 0,
+  "new_feature_extractions": 0,
+  "new_dtw_calls": 0,
+  "formal_g5_started": false,
+  "formal_acceptance": false,
+  "product_code_changed": false
+}
