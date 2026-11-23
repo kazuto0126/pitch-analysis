@@ -264,3 +264,50 @@ HSU的18題保留全部題目：16題明確A／B中，2題符合、3題相反、
 [結果與原片／骨架回看](../analysis_results/input_conditioned_independent_20261121_02/delivery_report_01/index.html) · [逐案文字結果](../analysis_results/input_conditioned_independent_20261121_02/delivery_report_01/summary.md) · [本批交付回執](dataset_selections/independent_cold_run_20261121.json)
 
 本輪受限工程評估已完成且目標未達；產品排名保持關閉，原MVP仍`NOT_EVALUATED`，未宣告正式驗收通過，也未用本批結果調參。
+
+## 11/23 E02傳輸錯誤診斷（開發分析）
+
+本節是看過本批結果後的開發分析，不改寫上方冷跑結果：E02仍為`runtime_or_evidence_failure`，不補算預期拒絕、不重送、不改`known_findings.json`或任何`run/`檔案。產品碼、模型、追蹤、窗口與門檻均未變更。
+
+### 保存證據
+
+- `run/E02/`只有`started.json`、`worker_entered.json`、`process_watchdog.json`、`case_worker.log`與`result.json`；**沒有`submission.json`／`terminal_response.json`**，即用戶端在取得任何HTTP回覆前就失敗。對照E01（62位元組損壞MP4）有202提交與`probe_failed`終態。
+- 監控退出0、無資源停止、全程2.843秒、最低可用RAM 2087.52MiB，排除資源保護中止。
+- 輸入為1,538,861位元組的`E02_unsupported.mkv`（SHA `25b055b4…a809`）。
+
+### 根因
+
+1. 伺服器`do_POST`在讀取上傳內容前呼叫`JobManager.submit`；`submit`先檢查檔名，副檔名非`.mp4`即拋`TypeError`（`src/pitch_analysis/local_app/server.py`，`submit`開頭），**未讀取任何請求本文**。
+2. `do_POST`隨即回覆415並結束請求；連線關閉時接收緩衝仍有未讀的上傳內容，Windows回送RST。
+3. 評估用戶端`_HttpSession.upload`以**檔案物件**作為本文，`http.client`分段（8KiB）持續送出；伺服器已關閉時，下一次送出即得`ConnectionAbortedError / WinError 10053`，415回覆無從讀取。
+
+### 重現（開發診斷，不屬本批結果）
+
+以既有`tests/test_local_app.py`的`LocalAppTests`測試夾具啟動真正的本機伺服器（假runner，無模型呼叫），依`_HttpSession.upload`相同方式（檔案物件本文＋明確`Content-Length`）各送20次：
+
+|上傳內容|檔名|20次結果|
+|---|---|---|
+|真實E02檔案，1,538,861位元組|`E02_unsupported.mkv`|20次`WinError 10053`，0次取得HTTP回覆|
+|62位元組|`tiny.mkv`|20次HTTP415|
+|同大小但以單一bytes本文送出（5次）|`E02_unsupported.mkv`|5次HTTP415|
+
+錯誤可穩定重現，且只在「提前拒絕＋大型串流本文」同時成立時發生。既有測試未覆蓋：`test_local_app`的非MP4案例只送4位元組，評估器測試直接注入415回覆。
+
+### 影響範圍
+
+凡是在讀完本文前就拒絕的路徑都有相同風險，不只E02：
+
+- 非`.mp4`副檔名（415）、`Content-Type`不符（415）、無效檔名或長度（400）；
+- **已有工作處理中時再上傳（409）**：使用者在處理期間送出一般大小MP4，可能只看到連線中斷，而非「目前已有工作正在處理」。
+
+拒絕判斷本身正確（沒有啟動pipeline、沒有寫入檔案）；錯誤在於拒絕訊息送不到用戶端。
+
+### 最小修正方案（待核准，尚未實作）
+
+只動傳輸層，不涉及模型、追蹤、窗口、距離、gate或門檻：
+
+1. **伺服器**：在`do_POST`的提前拒絕分支（409／415／400）回覆前，依`Content-Length`把剩餘本文讀取丟棄，設固定丟棄上限（目前伺服器沒有上傳大小限制，上限值需另定）並沿用現有30秒逾時；超過上限則回覆後加`Connection: close`並關閉。正常202路徑不變。
+2. **回歸測試**：在`tests/test_local_app.py`新增以檔案物件串流約1.5MB本文的案例，涵蓋非MP4（415）與忙碌中（409），要求用戶端取得正確狀態碼與錯誤訊息且pipeline呼叫為0。修正前此測試應失敗。
+3. **評估器不改判定**：`_result_from_transport`的E02精確比對保持；修正後若要確認E02，只能作為開發驗證另行標示，不改寫11/21批次的6/8。
+
+修正後先跑受影響的`test_local_app`與`test_input_conditioned_evaluation`；依TEST_PLAN，最終候選固定後才跑完整套件。
