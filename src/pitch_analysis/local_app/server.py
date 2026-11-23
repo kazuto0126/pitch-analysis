@@ -13,7 +13,7 @@ from pathlib import Path
 import re
 import threading
 import time
-from urllib.parse import unquote, urlsplit
+from urllib.parse import parse_qs, quote, unquote, urlsplit
 import uuid
 import webbrowser
 
@@ -23,8 +23,9 @@ from ..native_pose_io import BoundReader, read_json, reference, write_json
 from ..query.comparison import run_query_with_distances
 from ..query.preparation import _snapshot
 from ..query.result_contract import matching_result_contract, read_result_contract, result_contract
-from .comparison_evidence import closest_alignment, reference_timeline
+from .comparison_evidence import closest_alignment, reference_timeline, template_alignment
 from .angle_evidence import build_angle_evidence
+from .template_differences import build_template_differences
 
 
 _ID = re.compile(r"[a-f0-9]{32}\Z")
@@ -142,6 +143,7 @@ class JobManager:
         self.reference_catalog = release
         self.reference_timelines = {}
         self.angle_evidence_cache = {}
+        self.template_cache = {}
         if runner is None:
             if qualification_path is None:
                 reference_reuse = FixedReferenceReuse(self.root, self.release_ref, release)
@@ -315,27 +317,34 @@ class JobManager:
             pass
         return timeline
 
+    def _query_points(self, item, reader, query_timeline):
+        """(query keypoints ref, manifest, query video ref) after the saved pose checks, or None."""
+        pose_ref = next(ref for ref in item["result_refs"] if ref["path"].endswith("/pose/job.json"))
+        pose = reader.json(pose_ref)
+        manifest = _bound_json(self.root, pose["native_manifest_ref"])
+        query_ref = pose["native_keypoints_ref"]
+        query_video = item["media_refs"]["source"]
+        if (pose.get("schema_version") != "automatic-query-pose-job-v1"
+                or pose.get("status") != "native_pose_prepared"
+                or manifest.get("schema_version") != "automatic-query-native-v1"
+                or manifest.get("native_keypoints_ref") != query_ref
+                or not isinstance(manifest.get("pitch_id"), str) or not manifest["pitch_id"]
+                or manifest.get("query_id") != pose.get("query_id")
+                or manifest["video"].get("frame_count") != query_timeline["frame_count"]
+                or any(manifest["video"].get(k) != v for k, v in query_video.items())
+                or manifest["timebase"].get("frame_index_base") != 0
+                or Fraction(manifest["timebase"]["fps_fraction"]) != Fraction(query_timeline["fps_fraction"])):
+            return None
+        return query_ref, manifest, query_video
+
     def _paired_angles(self, item, reader, record, pairs, query_timeline):
         """Attach display-only angles from SHA-bound saved raw coordinates."""
         try:
-            pose_ref = next(ref for ref in item["result_refs"] if ref["path"].endswith("/pose/job.json"))
-            pose = reader.json(pose_ref)
-            manifest = _bound_json(self.root, pose["native_manifest_ref"])
-            query_ref = pose["native_keypoints_ref"]
+            checked = self._query_points(item, reader, query_timeline)
             reference_ref = record["source_binding"]["source_refs"]["native_keypoints_ref"]
-            query_video = item["media_refs"]["source"]
-            if (pose.get("schema_version") != "automatic-query-pose-job-v1"
-                    or pose.get("status") != "native_pose_prepared"
-                    or manifest.get("schema_version") != "automatic-query-native-v1"
-                    or manifest.get("native_keypoints_ref") != query_ref
-                    or not isinstance(manifest.get("pitch_id"), str) or not manifest["pitch_id"]
-                    or manifest.get("query_id") != pose.get("query_id")
-                    or manifest["video"].get("frame_count") != query_timeline["frame_count"]
-                    or any(manifest["video"].get(k) != v for k, v in query_video.items())
-                    or manifest["timebase"].get("frame_index_base") != 0
-                    or Fraction(manifest["timebase"]["fps_fraction"]) != Fraction(query_timeline["fps_fraction"])
-                    or reference_ref not in self.reference_catalog["closure_refs"]):
+            if checked is None or reference_ref not in self.reference_catalog["closure_refs"]:
                 return None
+            query_ref, manifest, query_video = checked
             bound = BoundReader(self.root, [query_ref, reference_ref])
             query_path, reference_path = bound.path(query_ref), bound.path(reference_ref)
             key = (query_ref["path"], query_ref["sha256"], reference_ref["path"], reference_ref["sha256"],
@@ -359,36 +368,118 @@ class JobManager:
         except (StopIteration, KeyError, TypeError, ValueError, OSError, ArithmeticError):
             return None
 
-    def _aligned_comparison(self, item, reader, query_timeline, *, include_angles=True):
-        """Add optional review evidence without changing the saved comparison."""
+    def _saved_comparison(self, item, reader, query_timeline):
+        """The bound saved comparison for display evidence, or None."""
         if not query_timeline or item["result"]["pipeline_status"] != "initial_distances_prepared":
             return None
+        comparison_ref = next(ref for ref in item["result_refs"] if ref["path"].endswith("/comparison.json"))
+        comparison = reader.json(comparison_ref)
+        if (comparison.get("schema_version") != "native-similarity-comparison-v1"
+                or comparison.get("reference_release_ref") != self.release_ref
+                or comparison.get("bank_version") != self.version):
+            return None
+        return comparison
+
+    def _attach_clips(self, item, payload, video_ref, record, query_timeline, media_query=""):
+        """Add both video clocks to payload; return the bound reference MP4 path or None."""
+        path = BoundReader(self.root, [video_ref]).path(video_ref)
+        if path.suffix.lower() != ".mp4":
+            return None
+        sha = video_ref["sha256"]
+        if sha not in self.reference_timelines:
+            self.reference_timelines[sha] = reference_timeline(path, record["frame_count"], record["fps_fraction"])
+        reference_clock = self.reference_timelines[sha]
+        if not reference_clock:
+            return None
+        for key, timeline in (("query", query_timeline), ("reference", reference_clock)):
+            kind = "source" if key == "query" else "reference"
+            payload[key] = {"url": f"/media/{item['job_id']}/{kind}.mp4" + (media_query if key == "reference" else ""),
+                            "fps_fraction": timeline["fps_fraction"], "frame_count": timeline["frame_count"],
+                            "start_seconds": timeline["source_start_seconds"]}
+        return path
+
+    def _template_comparison(self, item, reader, query_timeline, pitcher_id, *, include_differences=True):
+        """((payload, reference path) or None, template_differences) for a user-chosen pitcher."""
+        def unavailable(reason):
+            return {"schema_version": "template-differences-v1", "status": "unavailable",
+                    "pitcher_id": pitcher_id, "reason": reason}
         try:
-            comparison_ref = next(ref for ref in item["result_refs"] if ref["path"].endswith("/comparison.json"))
-            comparison = reader.json(comparison_ref)
-            if (comparison.get("schema_version") != "native-similarity-comparison-v1"
-                    or comparison.get("reference_release_ref") != self.release_ref
-                    or comparison.get("bank_version") != self.version):
+            comparison = self._saved_comparison(item, reader, query_timeline)
+            if comparison is None:
+                return None, unavailable("evidence_mismatch")
+            found, reason = template_alignment(comparison, self.reference_catalog,
+                                               item["media_refs"]["source"]["sha256"], query_timeline, pitcher_id)
+            if found is None:
+                return None, unavailable(reason)
+            payload = found["payload"]
+            path = self._attach_clips(item, payload, found["video_ref"], found["record"], query_timeline,
+                                      "?template=" + quote(pitcher_id, safe=""))
+            if path is None:
+                return None, unavailable("evidence_mismatch")
+            if not include_differences:
+                return (payload, path), None
+            payload["angle_evidence"] = self._paired_angles(item, reader, found["record"], payload["frame_pairs"],
+                                                            query_timeline)
+            differences = self._template_differences(item, reader, found, query_timeline)
+            return (payload, path), differences or unavailable("evidence_mismatch")
+        except (StopIteration, KeyError, TypeError, ValueError, OSError, ArithmeticError):
+            return None, unavailable("evidence_mismatch")
+
+    def _template_differences(self, item, reader, found, query_timeline):
+        """Display-only differences from SHA-bound saved coordinates of every template ball."""
+        try:
+            checked = self._query_points(item, reader, query_timeline)
+            if checked is None:
+                return None
+            query_ref, manifest, query_video = checked
+            refs = [ball["record"]["source_binding"]["source_refs"]["native_keypoints_ref"] for ball in found["balls"]]
+            if any(ref not in self.reference_catalog["closure_refs"] for ref in refs):
+                return None
+            bound = BoundReader(self.root, [query_ref, *refs])
+            paths = [bound.path(ref) for ref in (query_ref, *refs)]
+            payload = found["payload"]
+            key = (query_ref["path"], query_ref["sha256"], query_video["sha256"], manifest["pitch_id"],
+                   query_timeline["frame_count"], query_timeline["fps_fraction"], payload["pitcher_id"],
+                   payload["pitch_id"],
+                   tuple((ball["pitch_id"], ref["path"], ref["sha256"], tuple(map(tuple, ball["pairs"])))
+                         for ball, ref in zip(found["balls"], refs)))
+            if key not in self.template_cache:
+                query_frames = _angle_frames(paths[0], source_sha=query_video["sha256"],
+                                             pitch_id=manifest["pitch_id"], frame_count=query_timeline["frame_count"],
+                                             fps_fraction=query_timeline["fps_fraction"])
+                balls = []
+                for ball, path in zip(found["balls"], paths[1:]):
+                    record = ball["record"]
+                    balls.append({"pitch_id": ball["pitch_id"], "pairs": ball["pairs"],
+                                  "frames": _angle_frames(path, source_sha=record["source_video_sha256"],
+                                                          pitch_id=record["pitch_id"], frame_count=record["frame_count"],
+                                                          fps_fraction=record["fps_fraction"])})
+                result = build_template_differences(query_frames, balls, found["record"]["throwing_side"],
+                                                    pitcher_id=payload["pitcher_id"],
+                                                    pitcher_name=payload["pitcher_name"],
+                                                    display_pitch_id=payload["pitch_id"])
+                self.template_cache[key] = result
+            # Recheck before publishing, including cached raw source identity.
+            for ref in (query_ref, *refs):
+                bound.path(ref)
+            return deepcopy(self.template_cache[key])
+        except (KeyError, TypeError, ValueError, OSError, ArithmeticError):
+            return None
+
+    def _aligned_comparison(self, item, reader, query_timeline, *, include_angles=True):
+        """Add optional review evidence without changing the saved comparison."""
+        try:
+            comparison = self._saved_comparison(item, reader, query_timeline)
+            if comparison is None:
                 return None
             source_ref = item["media_refs"]["source"]
             picked = closest_alignment(comparison, self.reference_catalog, source_ref["sha256"], query_timeline)
             if not picked:
                 return None
             payload, video_ref, record = picked
-            path = BoundReader(self.root, [video_ref]).path(video_ref)
-            if path.suffix.lower() != ".mp4":
+            path = self._attach_clips(item, payload, video_ref, record, query_timeline)
+            if path is None:
                 return None
-            sha = video_ref["sha256"]
-            if sha not in self.reference_timelines:
-                self.reference_timelines[sha] = reference_timeline(path, record["frame_count"], record["fps_fraction"])
-            reference_clock = self.reference_timelines[sha]
-            if not reference_clock:
-                return None
-            for key, timeline in (("query", query_timeline), ("reference", reference_clock)):
-                kind = "source" if key == "query" else "reference"
-                payload[key] = {"url": f"/media/{item['job_id']}/{kind}.mp4",
-                                "fps_fraction": timeline["fps_fraction"], "frame_count": timeline["frame_count"],
-                                "start_seconds": timeline["source_start_seconds"]}
             if include_angles:
                 payload["angle_evidence"] = self._paired_angles(item, reader, record, payload["frame_pairs"], query_timeline)
             return payload, path
@@ -496,7 +587,7 @@ class JobManager:
                 raise
         return self.get(item["job_id"])
 
-    def get(self, jobid, *, include_timeline=True):
+    def get(self, jobid, *, include_timeline=True, template=None):
         with self.lock:
             if not _ID.fullmatch(jobid) or jobid not in self.jobs:
                 raise KeyError(jobid)
@@ -529,7 +620,11 @@ class JobManager:
                     if include_timeline:
                         timeline = self._review_timeline(item, reader)
                         item["result"]["timeline"] = timeline
-                        pair = self._aligned_comparison(item, reader, timeline)
+                        if template is None:
+                            pair = self._aligned_comparison(item, reader, timeline)
+                        else:
+                            pair, differences = self._template_comparison(item, reader, timeline, template)
+                            item["result"]["template_differences"] = differences
                         if pair:
                             item["result"]["aligned_comparison"] = pair[0]
             if item.get("from_saved_result") and item["filename"] == "distances":
@@ -561,7 +656,7 @@ class JobManager:
         with self.lock:
             return [self.get(key, include_timeline=False) for key in reversed(self.jobs)]
 
-    def media(self, jobid, kind):
+    def media(self, jobid, kind, *, template=None):
         with self.lock:
             public_item = self.get(jobid, include_timeline=False)
             if public_item["stage"] == "evidence_changed":
@@ -571,7 +666,11 @@ class JobManager:
                 if not public_item.get("result"):
                     raise KeyError(kind)
                 reader = BoundReader(self.root, item["result_refs"])
-                pair = self._aligned_comparison(item, reader, self._review_timeline(item, reader), include_angles=False)
+                timeline = self._review_timeline(item, reader)
+                if template is None:
+                    pair = self._aligned_comparison(item, reader, timeline, include_angles=False)
+                else:
+                    pair, _ = self._template_comparison(item, reader, timeline, template, include_differences=False)
                 if not pair:
                     raise KeyError(kind)
                 return pair[1]
@@ -661,7 +760,10 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if not self._local():
             return
-        path = urlsplit(self.path).path
+        parts = urlsplit(self.path)
+        path = parts.path
+        # One optional template pitcher id; an empty value means no template.
+        template = (parse_qs(parts.query).get("template") or [None])[0] or None
         try:
             if path in _ASSETS:
                 filename, kind = _ASSETS[path]
@@ -673,9 +775,9 @@ class Handler(BaseHTTPRequestHandler):
             elif path == "/api/jobs":
                 self._json({"jobs": self.server.manager.list()})
             elif re.fullmatch(r"/api/jobs/[a-f0-9]{32}", path):
-                self._json(self.server.manager.get(path.rsplit("/", 1)[1]))
+                self._json(self.server.manager.get(path.rsplit("/", 1)[1], template=template))
             elif match := re.fullmatch(r"/media/([a-f0-9]{32})/(source|overlay|reference)\.mp4", path):
-                self._video(self.server.manager.media(*match.groups()))
+                self._video(self.server.manager.media(*match.groups(), template=template))
             else:
                 self._json({"error": "找不到此項目。"}, 404)
         except (KeyError, FileNotFoundError):
