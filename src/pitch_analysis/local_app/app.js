@@ -288,7 +288,7 @@
       if (activeJob !== jobId || !requestGate.current(token)) return;
       if (renderJob(job)) pollTimer = setTimeout(pollJob, 1000);
     } catch (error) {
-      if (activeJob !== jobId) return;
+      if (activeJob !== jobId || !requestGate.current(token)) return;
       byId("stage-label").textContent = "暫時無法取得工作狀態";
       byId("job-detail").textContent = "工作可能仍在執行。重新讀取狀態不會重新分析影片。";
       setError(error.message);

@@ -52,7 +52,16 @@ class TemplateDifferenceTests(unittest.TestCase):
         partial = ball("b1", [40])
         point(partial["frames"][0], "RIGHT_SHOULDER")["coordinate_state"] = "missing"
         result = build([-40], [ball("b0", [40]), partial])
-        self.assertEqual((result["judged_frame_count"], result["segments"]), (0, []))
+        self.assertEqual((result["status"], result["reason"], result["pitcher_id"]),
+                         ("unavailable", "no_judgeable_frames", "p"))
+        self.assertNotIn("segments", result)
+
+    def test_no_judgeable_frame_is_never_reported_as_no_difference(self):
+        query = [pose(0, elbow=-40)]
+        point(query[0], "RIGHT_SHOULDER")["coordinate_state"] = "missing"
+        result = build_template_differences(query, [ball("b0", [40]), ball("b1", [40])], "RIGHT",
+                                            pitcher_id="p", pitcher_name="範本", display_pitch_id="b0")
+        self.assertEqual((result["status"], result["reason"]), ("unavailable", "no_judgeable_frames"))
 
     def test_missing_query_point_is_not_judged_even_when_references_exist(self):
         query = [pose(0, elbow=-40)]

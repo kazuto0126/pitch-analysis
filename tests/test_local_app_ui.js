@@ -383,3 +383,33 @@ test("choosing a template refetches with it, renders its cards and resets for th
   await get("upload-form").listeners.submit({ preventDefault() {} });
   assert.equal(requests.at(-1).url, "/api/jobs/job_fixture");
 });
+
+test("a superseded poll that fails late cannot show an error over the newer template result", async () => {
+  const templates = require("../src/pitch_analysis/local_app/template-differences.js");
+  const rows = [{ pitcher_id: "right_a", display_name: "Right A", throwing_side: "RIGHT", status: "compared", distance: .8 }];
+  const base = { job_id: "job_fixture", status: "completed", elapsed_seconds: 2, reason_codes: [],
+    result: { pipeline_status: "initial_distances_prepared", throwing_side: "RIGHT", numerical_coverage_status: "compared",
+      pitchers: rows, release_blockers: [], product_ranking_available: false, evidence: {} } };
+  let plainCalls = 0, failLate;
+  const { get } = await mountFixture(url => {
+    if (url === "/api/jobs") return { job_id: "job_fixture", status: "queued" };
+    if (url.includes("?template=")) return base;
+    plainCalls += 1;
+    return plainCalls === 1 ? base : new Promise((_, reject) => { failLate = reject; });
+  }, { PitchTemplateDifferences: templates });
+  get("video-file").listeners.change({ target: { files: [{ name: "pitch.mp4", size: 2048 }] } });
+  await get("upload-form").listeners.submit({ preventDefault() {} });
+
+  const stale = get("retry-status").listeners.click();
+  await new Promise(resolve => setImmediate(resolve));
+  get("template-select").value = "right_a";
+  get("template-select").listeners.change();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(get("job-status").textContent, "處理完成");
+  failLate(new Error("late network failure"));
+  await stale;
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(get("retry-status").hidden, true);
+  assert.notEqual(get("stage-label").textContent, "暫時無法取得工作狀態");
+  assert.equal(get("video-file").disabled, false);
+});

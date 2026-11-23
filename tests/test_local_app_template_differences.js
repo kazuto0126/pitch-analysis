@@ -118,6 +118,18 @@ test("no selection, no difference and unusable templates each explain themselves
   assert.equal(parts.list.children.length, 0);
 });
 
+test("no judgeable frame is explained, never rendered as no difference", () => {
+  assert.equal(view.reasonText("no_judgeable_frames"), "可判定的影格不足（骨架點缺漏或在畫面外），無法判定。");
+  const { parts, mounted } = ui();
+  mounted.render({ schema_version: "template-differences-v1", status: "unavailable", pitcher_id: "a",
+    reason: "no_judgeable_frames" });
+  assert.equal(parts.prompt.textContent, "可判定的影格不足（骨架點缺漏或在畫面外），無法判定。");
+  mounted.render({ ...ready([]), judged_frame_count: 0 });
+  assert.equal(parts.prompt.textContent, "可判定的影格不足（骨架點缺漏或在畫面外），無法判定。");
+  assert.equal(parts.header.textContent, "");
+  assert.ok(!FORBIDDEN.test(view.reasonText("no_judgeable_frames")));
+});
+
 test("only the latest template request may render", () => {
   const gate = view.createRequestGate();
   const first = gate.next();

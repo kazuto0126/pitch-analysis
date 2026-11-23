@@ -8,6 +8,7 @@
   const REASONS = {
     insufficient_aligned_balls: "範本有效球少於 2 球，無法判定。",
     pitcher_not_compared: "此投手沒有完整比較結果，無法判定。",
+    no_judgeable_frames: "可判定的影格不足（骨架點缺漏或在畫面外），無法判定。",
     unknown_or_other_side_pitcher: "只能選擇同慣用手的投手。",
     evidence_mismatch: "保存的證據無法核對，無法判定。"
   };
@@ -98,6 +99,7 @@
       const value = readTemplateDifferences(raw);
       if (!value) { show(reasonText("evidence_mismatch")); return; }
       if (value.status === "unavailable") { show(reasonText(value.reason)); return; }
+      if (value.judged_frame_count === 0) { show(reasonText("no_judgeable_frames")); return; }
       header.textContent = headerText(value);
       note.textContent = noteText(value);
       show(value.segments.length ? "" : emptyText(value));

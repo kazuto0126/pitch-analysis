@@ -83,6 +83,10 @@ def build_template_differences(query_frames, balls, throwing_side, *, pitcher_id
             else:
                 current = None
 
+    if not judged:
+        # Never let "nothing could be judged" read as "no difference".
+        return {"schema_version": "template-differences-v1", "status": "unavailable",
+                "pitcher_id": pitcher_id, "reason": "no_judgeable_frames"}
     output = []
     for segment in segments:
         best = segment.pop("best")
