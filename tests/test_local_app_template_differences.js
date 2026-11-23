@@ -30,14 +30,27 @@ function texts(node) {
   return [node.textContent, ...node.children.flatMap(texts)].filter(Boolean);
 }
 
-function ui() {
+function ui(options = {}) {
   const parts = Object.fromEntries(["panel", "picker", "prompt", "header", "note", "list"]
     .map(name => [name, new Element(name)]));
   const calls = { select: [], jump: [] };
   const mounted = view.mount(parts, { onSelect: id => calls.select.push(id),
-    onJump: (q, r) => calls.jump.push([q, r]), createElement: tag => new Element(tag) });
+    onJump: (q, r) => calls.jump.push([q, r]), createElement: tag => new Element(tag), ...options });
   return { parts, calls, mounted };
 }
+
+test("picker-only mode names the chosen template and never renders difference cards", () => {
+  const { parts, mounted } = ui({ showDifferences: false });
+  mounted.render(null);
+  assert.equal(parts.prompt.textContent, "請選擇範本選手，下方「同步動作對照」會改用這位投手並排比較。");
+  mounted.render(ready([segment("elbow_height", "below")]));
+  assert.equal(parts.prompt.textContent, "已選範本：山本由伸。請在下方「同步動作對照」並排比較。");
+  assert.deepEqual([parts.header.textContent, parts.note.textContent, parts.list.children.length], ["", "", 0]);
+  mounted.render({ schema_version: "template-differences-v1", status: "unavailable", pitcher_id: "a",
+    reason: "insufficient_aligned_balls" });
+  assert.equal(parts.prompt.textContent, "範本有效球少於 2 球，無法判定。");
+  assert.equal(parts.list.children.length, 0);
+});
 
 test("segment descriptions are fixed, signed and free of prescriptive words", () => {
   assert.equal(view.describeSegment(segment("shoulder_tilt", "above")), "你的投球側肩膀比範本低約 18°");

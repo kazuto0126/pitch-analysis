@@ -349,7 +349,7 @@ test("an invalid MP4 shows its readable input failure without implying pose comp
     ["無法讀取影片格式，檔案可能損壞或不是有效 MP4"]);
 });
 
-test("choosing a template refetches with it, renders its cards and resets for the next job", async () => {
+test("choosing a template refetches with it, names it without cards and resets for the next job", async () => {
   const templates = require("../src/pitch_analysis/local_app/template-differences.js");
   const rows = [
     { pitcher_id: "right_a", display_name: "Right A", throwing_side: "RIGHT", status: "compared", distance: .8 },
@@ -368,14 +368,16 @@ test("choosing a template refetches with it, renders its cards and resets for th
   await get("upload-form").listeners.submit({ preventDefault() {} });
   assert.equal(get("template-differences").hidden, false);
   assert.deepEqual(get("template-select").children.map(option => option.value), ["", "right_a", "right_c"]);
-  assert.equal(get("template-prompt").textContent, "請選擇範本選手以查看差異。");
+  // The page runs the template picker without difference cards (demo scope, 11/23).
+  assert.equal(get("template-prompt").textContent, "請選擇範本選手，下方「同步動作對照」會改用這位投手並排比較。");
 
   get("template-select").value = "right_a";
   get("template-select").listeners.change();
   await new Promise(resolve => setImmediate(resolve));
   assert.equal(requests.at(-1).url, "/api/jobs/job_fixture?template=right_a");
-  assert.equal(get("template-header").textContent, "與 Right A 的主要差異（範本 3 球，樣本少，僅供參考）");
-  assert.equal(get("template-prompt").textContent, "在可判定的 9 格中，兩個部位都落在範本各球的範圍內。");
+  assert.equal(get("template-header").textContent, "");
+  assert.equal(get("template-prompt").textContent, "已選範本：Right A。請在下方「同步動作對照」並排比較。");
+  assert.equal(get("template-list").children.length, 0);
   assert.equal(get("template-select").value, "right_a");
 
   get("video-file").listeners.change({ target: { files: [{ name: "next.mp4", size: 2048 }] } });

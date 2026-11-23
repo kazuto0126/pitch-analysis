@@ -412,6 +412,8 @@
       header: byId("template-header"), note: byId("template-note"), list: byId("template-list")
     }, {
       createElement: tag => document.createElement(tag),
+      // 12/15 demo scope: choose a template for the synced view; difference cards stay off.
+      showDifferences: false,
       onSelect: id => { templatePitcher = id; if (pollTimer) clearTimeout(pollTimer); pollJob(); },
       onJump: (queryFrame, referenceFrame) => {
         if (alignedComparison?.jumpTo(queryFrame, referenceFrame)) {

@@ -66,7 +66,10 @@
     return { next: () => ++latest, current: token => token === latest };
   }
 
-  function mount({ panel, picker, prompt, header, note, list }, { onSelect, onJump, createElement }) {
+  function mount({ panel, picker, prompt, header, note, list },
+    { onSelect, onJump, createElement, showDifferences = true }) {
+    // showDifferences=false keeps only the template picker: the cards' image-horizontal
+    // measures flip when the trunk bends (follow-through), so the 12/15 demo hides them.
     const make = createElement || (tag => global.document.createElement(tag));
 
     picker.addEventListener("change", () => onSelect(picker.value || null));
@@ -97,10 +100,17 @@
       header.textContent = "";
       note.textContent = "";
       list.replaceChildren();
-      if (raw === null || raw === undefined) { show(promptText()); return; }
+      if (raw === null || raw === undefined) {
+        show(showDifferences ? promptText() : "請選擇範本選手，下方「同步動作對照」會改用這位投手並排比較。");
+        return;
+      }
       const value = readTemplateDifferences(raw);
       if (!value) { show(reasonText("evidence_mismatch")); return; }
       if (value.status === "unavailable") { show(reasonText(value.reason)); return; }
+      if (!showDifferences) {
+        show(`已選範本：${value.pitcher_name}。請在下方「同步動作對照」並排比較。`);
+        return;
+      }
       if (value.judged_frame_count === 0) { show(reasonText("no_judgeable_frames")); return; }
       header.textContent = headerText(value);
       note.textContent = noteText(value);
