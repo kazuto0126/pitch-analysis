@@ -32,6 +32,7 @@ _ID = re.compile(r"[a-f0-9]{32}\Z")
 _ASSETS = {"/": ("index.html", "text/html; charset=utf-8"),
            "/app.js": ("app.js", "text/javascript; charset=utf-8"),
            "/aligned-comparison.js": ("aligned-comparison.js", "text/javascript; charset=utf-8"),
+           "/template-differences.js": ("template-differences.js", "text/javascript; charset=utf-8"),
            "/sync-playback.js": ("sync-playback.js", "text/javascript; charset=utf-8"),
            "/native-motion-viewer.js": ("../review_assets/native_motion_viewer.js", "text/javascript; charset=utf-8"),
            "/style.css": ("style.css", "text/css; charset=utf-8")}

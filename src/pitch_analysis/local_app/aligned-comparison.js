@@ -50,8 +50,12 @@
     if (!value || typeof jobId !== "string" || !/^[a-f0-9]{32}$/.test(jobId) ||
         !nonempty(value.pitcher_name) || !nonempty(value.pitch_id) ||
         !finiteNonnegative(value.pitcher_distance) || !finiteNonnegative(value.clip_distance)) return null;
-    const clips = [readClip(value.query, `/media/${jobId}/source.mp4`),
-      readClip(value.reference, `/media/${jobId}/reference.mp4`)];
+    const template = value.selection === "template";
+    if (template && !nonempty(value.pitcher_id)) return null;
+    // A chosen template serves its own reference ball; the closest view keeps the plain URL.
+    const referenceUrl = `/media/${jobId}/reference.mp4` +
+      (template ? `?template=${encodeURIComponent(value.pitcher_id)}` : "");
+    const clips = [readClip(value.query, `/media/${jobId}/source.mp4`), readClip(value.reference, referenceUrl)];
     const pairs = value.frame_pairs;
     if (clips.some(clip => !clip) || !Array.isArray(pairs) || !pairs.length) return null;
     const valid = pairs.every((pair, index) => Array.isArray(pair) && pair.length === 2 &&
@@ -67,7 +71,7 @@
   function mount({ panel, link, selection, pitcher, queryFrame, referenceFrame, query, reference,
     seek, step, play, prev, next, status, angleStatus = null, angleRows = null }) {
     const videos = [query, reference];
-    let dispose = null;
+    let dispose = null, jump = null;
 
     function drawAngles(angles, index, pairs) {
       if (angleStatus) angleStatus.textContent = angles
@@ -93,13 +97,16 @@
     function connect(value, jobId) {
       dispose?.();
       dispose = null;
+      jump = null;
       drawAngles(null);
       const comparison = readComparison(value, jobId);
       panel.hidden = link.hidden = !comparison;
       if (!comparison) return;
 
       pitcher.textContent = value.pitcher_name;
-      selection.textContent = `同側投手工程距離最小 · ${value.pitcher_distance.toFixed(4)} · 參考球 ${value.pitch_id}，單球距離 ${value.clip_distance.toFixed(4)}`;
+      selection.textContent = value.selection === "template"
+        ? `使用者選定範本 · 參考球 ${value.pitch_id}，單球距離 ${value.clip_distance.toFixed(4)}`
+        : `同側投手工程距離最小 · ${value.pitcher_distance.toFixed(4)} · 參考球 ${value.pitch_id}，單球距離 ${value.clip_distance.toFixed(4)}`;
       const { clips, pairs, angles } = comparison;
       const events = new AbortController();
       const options = { signal: events.signal };
@@ -153,6 +160,15 @@
 
       function manualMove(index) { stop(); move(index); }
 
+      jump = (queryIndex, referenceIndex) => {
+        const index = pairs.findIndex(([q, r]) => q === queryIndex && r === referenceIndex);
+        if (index < 0) return false;
+        stop();
+        target = index;
+        if (ready()) move(index); else draw();
+        return true;
+      };
+
       function fail(message) {
         failure = message;
         stop();
@@ -194,7 +210,7 @@
       };
     }
 
-    return { connect };
+    return { connect, jumpTo: (queryIndex, referenceIndex) => Boolean(jump?.(queryIndex, referenceIndex)) };
   }
 
   const api = { mount, readComparison, seekTime, readAngleEvidence, formatAngle };

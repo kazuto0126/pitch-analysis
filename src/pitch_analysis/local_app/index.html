@@ -8,6 +8,7 @@
   <script src="/native-motion-viewer.js" defer></script>
   <script src="/sync-playback.js" defer></script>
   <script src="/aligned-comparison.js" defer></script>
+  <script src="/template-differences.js" defer></script>
   <script src="/app.js" defer></script>
 </head>
 <body>
@@ -73,6 +74,16 @@
           <summary>查看完整六人名單</summary>
           <ul id="roster-list"></ul>
         </details>
+      </section>
+
+      <section id="template-differences" class="panel template-differences" aria-labelledby="template-title" hidden>
+        <div class="section-heading">
+          <div><h2 id="template-title">與範本的差異</h2><p class="result-summary" id="template-header"></p></div>
+          <label class="template-picker">範本選手 <select id="template-select"></select></label>
+        </div>
+        <p id="template-prompt" class="template-prompt"></p>
+        <ol id="template-list" class="template-list"></ol>
+        <p id="template-note" class="angle-note"></p>
       </section>
 
       <section id="aligned-comparison" class="panel aligned-comparison" aria-labelledby="aligned-title" hidden>

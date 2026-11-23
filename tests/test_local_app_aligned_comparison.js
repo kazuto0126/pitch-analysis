@@ -74,6 +74,32 @@ test("alignment requires both job-bound media and an in-range monotonic pair seq
   assert.equal(readComparison({ ...value, frame_pairs: [[22, 40], [23, 360]] }, firstJob), null);
 });
 
+test("a template selection accepts only its own template reference URL and labels the choice", () => {
+  const value = { ...result(firstJob), selection: "template",
+    reference: { ...result(firstJob).reference, url: `/media/${firstJob}/reference.mp4?template=tarik_skubal` } };
+  assert.ok(readComparison(value, firstJob));
+  assert.equal(readComparison({ ...value, selection: "closest" }, firstJob), null);
+  assert.equal(readComparison({ ...value, pitcher_id: "other" }, firstJob), null);
+  const ui = component();
+  ui.viewer.connect(value, firstJob);
+  assert.equal(ui.selection.textContent, "使用者選定範本 · 參考球 reference_001，單球距離 0.2012");
+  ui.viewer.connect({ ...result(firstJob), selection: "closest" }, firstJob);
+  assert.match(ui.selection.textContent, /^同側投手工程距離最小/);
+});
+
+test("jumpTo moves to an existing pair and refuses unknown pairs", () => {
+  const ui = component();
+  assert.equal(ui.viewer.jumpTo(23, 40), false);
+  ui.viewer.connect(result(firstJob), firstJob);
+  ui.query.present();
+  ui.reference.present();
+  assert.equal(ui.viewer.jumpTo(25, 43), true);
+  assert.equal(ui.queryFrame.textContent, "原片第 25 格");
+  assert.equal(ui.referenceFrame.textContent, "原片第 43 格");
+  assert.equal(ui.viewer.jumpTo(24, 40), false);
+  assert.equal(ui.queryFrame.textContent, "原片第 25 格");
+});
+
 test("adjacent pairs use independent FPS, origins and frame indices", () => {
   const value = result(firstJob);
   const ui = component();

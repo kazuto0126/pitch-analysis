@@ -129,6 +129,12 @@
   let config = null, selectedFile = null, previewUrl = null, activeJob = null, pollTimer = null;
   let waitingForResult = false;
   let sync = null, alignedComparison = null;
+  // The user-chosen template pitcher for the active job; null shows the original view.
+  let templateView = null, templatePitcher = null;
+  const requestGate = global.PitchTemplateDifferences?.createRequestGate() ||
+    { next: () => 0, current: () => true };
+  const jobUrl = jobId => `/api/jobs/${encodeURIComponent(jobId)}` +
+    (templatePitcher ? `?template=${encodeURIComponent(templatePitcher)}` : "");
 
   function element(tag, text, className) {
     const node = document.createElement(tag);
@@ -239,6 +245,15 @@
       byId("result-scope-note").hidden = !result || outcome.kind === "compared";
       renderRows(rows);
       alignedComparison?.connect(outcome.kind === "compared" ? result.aligned_comparison : null, job.job_id);
+      if (templateView) {
+        const compared = outcome.kind === "compared";
+        byId("template-differences").hidden = !compared;
+        if (compared) {
+          templateView.setOptions(result.pitchers, side, templatePitcher);
+          // A chosen template without evidence renders as unverifiable, never as "no difference".
+          templateView.render(templatePitcher ? (result.template_differences || {}) : null);
+        }
+      }
       const evidence = result?.evidence || {};
       const sourceUrl = evidenceUrl(evidence.source_url), overlayUrl = evidenceUrl(evidence.overlay_url);
       sync?.connect(null);
@@ -266,9 +281,11 @@
     if (!activeJob) return;
     if (pollTimer) clearTimeout(pollTimer);
     const jobId = activeJob;
+    const token = requestGate.next();
     try {
-      const job = await jsonResponse(await fetch(`/api/jobs/${encodeURIComponent(jobId)}`, { cache: "no-store" }));
-      if (activeJob !== jobId) return;
+      const job = await jsonResponse(await fetch(jobUrl(jobId), { cache: "no-store" }));
+      // A later request (another poll or template choice) supersedes this response.
+      if (activeJob !== jobId || !requestGate.current(token)) return;
       if (renderJob(job)) pollTimer = setTimeout(pollJob, 1000);
     } catch (error) {
       if (activeJob !== jobId) return;
@@ -283,7 +300,7 @@
     if (byId("video-file").disabled || !file) return;
     if (!/\.mp4$/i.test(file.name)) { setError("請選擇 MP4 影片。"); return; }
     if (pollTimer) clearTimeout(pollTimer);
-    pollTimer = null; activeJob = null;
+    pollTimer = null; activeJob = null; templatePitcher = null;
     selectedFile = file; setError("");
     byId("file-label").textContent = file.name;
     byId("file-detail").textContent = `${(file.size / (1024 * 1024)).toFixed(1)} MB · 已選擇本機影片`;
@@ -306,6 +323,7 @@
   function clearResult() {
     sync?.connect(null);
     alignedComparison?.connect(null);
+    templateView?.reset();
     byId("result-panel").hidden = true;
     byId("comparison-basis").hidden = true;
     byId("reference-roster").open = false;
@@ -336,7 +354,7 @@
     const id = byId("saved-job-select").value;
     if (!id || byId("video-file").disabled) return;
     if (pollTimer) clearTimeout(pollTimer);
-    activeJob = id; selectedFile = null;
+    activeJob = id; selectedFile = null; templatePitcher = null;
     if (previewUrl) { URL.revokeObjectURL(previewUrl); previewUrl = null; }
     byId("video-file").value = "";
     byId("file-label").textContent = "選擇或拖入 MP4 影片";
@@ -359,7 +377,7 @@
       const job = await jsonResponse(await fetch("/api/jobs", {
         method: "POST", headers: { "Content-Type": "application/octet-stream", "X-Filename": encodeURIComponent(selectedFile.name) }, body: selectedFile
       }));
-      activeJob = job.job_id;
+      activeJob = job.job_id; templatePitcher = null;
       if (typeof activeJob !== "string" || !activeJob) throw new Error("本機服務沒有提供工作識別資料。");
       waitingForResult = true;
       await pollJob();
@@ -389,6 +407,18 @@
           difference: byId("aligned-knee-difference"), reason: byId("aligned-knee-reason") }
       }
     });
+    templateView = global.PitchTemplateDifferences?.mount({
+      panel: byId("template-differences"), picker: byId("template-select"), prompt: byId("template-prompt"),
+      header: byId("template-header"), note: byId("template-note"), list: byId("template-list")
+    }, {
+      createElement: tag => document.createElement(tag),
+      onSelect: id => { templatePitcher = id; if (pollTimer) clearTimeout(pollTimer); pollJob(); },
+      onJump: (queryFrame, referenceFrame) => {
+        if (alignedComparison?.jumpTo(queryFrame, referenceFrame)) {
+          byId("aligned-comparison").scrollIntoView({ block: "start" });
+        }
+      }
+    }) || null;
     byId("upload-form").addEventListener("submit", startJob);
     byId("video-file").addEventListener("change", event => chooseFile(event.target.files[0]));
     byId("retry-status").addEventListener("click", () => { setError(""); pollJob(); });

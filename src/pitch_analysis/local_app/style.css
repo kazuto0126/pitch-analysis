@@ -66,3 +66,14 @@
 .angle-table td{font-size:14px;color:#344e2a}
 .angle-reason,.angle-note{font-size:11px;line-height:1.8;color:#788771;margin-top:9px}
 @media(max-width:720px){.comparison-basis{padding:12px}.angle-table th,.angle-table td{padding:10px 5px}.angle-table td{font-size:13px}}
+.template-differences{margin-bottom:22px;scroll-margin-top:16px}
+.template-differences .result-summary{margin-bottom:0}
+.template-picker{display:flex;align-items:center;gap:8px;font-size:12px;color:#53675a;white-space:nowrap}
+.template-picker select{font:inherit;font-size:12px;padding:6px 8px;border:1px solid #dce5d5;border-radius:7px;background:white;color:#34462e}
+.template-prompt{font-size:12px;color:#74826b;line-height:1.8}
+.template-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.template-list li{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:#f9fbf7}
+.template-list li p{font-size:12px;line-height:1.8;color:#5e6c56}
+.template-list li p:first-child{font-size:14px;font-weight:650;color:#34462e}
+.template-list li button{margin-top:8px;background:#f6f8f3;border:1px solid #dce5d5;color:#4c6944;border-radius:7px;font-size:11px;padding:7px 11px}
+@media(max-width:720px){.template-differences .section-heading{flex-direction:column}.template-picker{white-space:normal}}

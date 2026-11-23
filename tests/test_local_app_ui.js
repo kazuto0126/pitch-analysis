@@ -348,3 +348,38 @@ test("an invalid MP4 shows its readable input failure without implying pose comp
   assert.deepEqual(get("job-reasons").children.map(node => node.textContent),
     ["無法讀取影片格式，檔案可能損壞或不是有效 MP4"]);
 });
+
+test("choosing a template refetches with it, renders its cards and resets for the next job", async () => {
+  const templates = require("../src/pitch_analysis/local_app/template-differences.js");
+  const rows = [
+    { pitcher_id: "right_a", display_name: "Right A", throwing_side: "RIGHT", status: "compared", distance: .8 },
+    { pitcher_id: "right_c", display_name: "Right C", throwing_side: "RIGHT", status: "compared", distance: .1 },
+    { pitcher_id: "left_b", display_name: "Left B", throwing_side: "LEFT", status: "compared", distance: .001 }];
+  const base = { job_id: "job_fixture", status: "completed", elapsed_seconds: 2, reason_codes: [],
+    result: { pipeline_status: "initial_distances_prepared", throwing_side: "RIGHT", numerical_coverage_status: "compared",
+      pitchers: rows, release_blockers: [], product_ranking_available: false, evidence: {} } };
+  const differences = { schema_version: "template-differences-v1", status: "ready", pitcher_id: "right_a",
+    pitcher_name: "Right A", display_pitch_id: "a1", reference_ball_count: 3, judged_frame_count: 9, segments: [],
+    coordinate_space: "original_image_pixels_xy", pointwise_reliability: "unknown", used_in_distance: false };
+  const { get, requests } = await mountFixture(url => url === "/api/jobs" ? { job_id: "job_fixture", status: "queued" }
+    : url.endsWith("?template=right_a") ? { ...base, result: { ...base.result, template_differences: differences } }
+      : base, { PitchTemplateDifferences: templates });
+  get("video-file").listeners.change({ target: { files: [{ name: "pitch.mp4", size: 2048 }] } });
+  await get("upload-form").listeners.submit({ preventDefault() {} });
+  assert.equal(get("template-differences").hidden, false);
+  assert.deepEqual(get("template-select").children.map(option => option.value), ["", "right_a", "right_c"]);
+  assert.equal(get("template-prompt").textContent, "請選擇範本選手以查看差異。");
+
+  get("template-select").value = "right_a";
+  get("template-select").listeners.change();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(requests.at(-1).url, "/api/jobs/job_fixture?template=right_a");
+  assert.equal(get("template-header").textContent, "與 Right A 的主要差異（範本 3 球，樣本少，僅供參考）");
+  assert.equal(get("template-prompt").textContent, "在可判定的 9 格中，兩個部位都落在範本各球的範圍內。");
+  assert.equal(get("template-select").value, "right_a");
+
+  get("video-file").listeners.change({ target: { files: [{ name: "next.mp4", size: 2048 }] } });
+  assert.equal(get("template-differences").hidden, true);
+  await get("upload-form").listeners.submit({ preventDefault() {} });
+  assert.equal(requests.at(-1).url, "/api/jobs/job_fixture");
+});
