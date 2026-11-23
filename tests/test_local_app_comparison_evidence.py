@@ -2,7 +2,7 @@ import unittest
 from copy import deepcopy
 from unittest.mock import patch
 
-from pitch_analysis.local_app.comparison_evidence import closest_alignment, reference_timeline
+from pitch_analysis.local_app.comparison_evidence import closest_alignment, reference_timeline, template_alignment
 
 
 class AlignedComparisonEvidenceTests(unittest.TestCase):
@@ -61,6 +61,53 @@ class AlignedComparisonEvidenceTests(unittest.TestCase):
         self.comparison["source_refs"] = [self.video]
         self.catalog["closure_refs"] = []
         self.assertIsNone(self.selected())
+
+    def add_ball(self, pitcher_id, pitch_id, distance):
+        self.comparison["reference_comparisons"].append(
+            {**deepcopy(self.clip), "pitcher_id": pitcher_id, "pitch_id": pitch_id,
+             "alignment": {**deepcopy(self.clip["alignment"]), "distance": distance}})
+        self.catalog["records"].append({**deepcopy(self.record), "pitcher_id": pitcher_id, "pitch_id": pitch_id})
+
+    def template(self, pitcher_id):
+        return template_alignment(self.comparison, self.catalog, self.query_sha, self.timeline, pitcher_id)
+
+    def test_closest_alignment_payload_marks_selection(self):
+        self.assertEqual(self.selected()[0]["selection"], "closest")
+
+    def test_template_alignment_uses_named_pitcher_not_closest(self):
+        self.add_ball("one", "o1", .05)
+        self.add_ball("one", "o2", .02)
+        result, reason = self.template("one")
+        self.assertIsNone(reason)
+        self.assertEqual((result["payload"]["pitcher_id"], result["payload"]["pitch_id"]), ("one", "o2"))
+        self.assertEqual(result["payload"]["selection"], "template")
+        self.assertEqual(result["video_ref"], self.video)
+        self.assertEqual(sorted(b["pitch_id"] for b in result["balls"]), ["o1", "o2"])
+
+    def test_template_alignment_collects_all_aligned_balls_and_picks_display_ball(self):
+        self.catalog["records"].append({**deepcopy(self.record), "pitch_id": "farther"})
+        result, reason = self.template("two")
+        self.assertIsNone(reason)
+        self.assertEqual(result["payload"]["pitch_id"], "p02")
+        self.assertEqual(result["record"]["pitch_id"], "p02")
+        self.assertEqual({b["pitch_id"]: b["pairs"] for b in result["balls"]},
+                         {"p02": [[0, 4], [0, 5], [2, 6]], "farther": [[0, 4], [0, 5], [2, 6]]})
+
+    def test_template_alignment_does_not_require_other_same_side_pitchers(self):
+        self.catalog["records"].append({**deepcopy(self.record), "pitch_id": "farther"})
+        self.comparison["pitchers"][0]["status"] = "insufficient_reference_pitches"
+        self.assertIsNone(self.template("two")[1])
+
+    def test_template_alignment_reports_reasons(self):
+        self.assertEqual(self.template("other_side"), (None, "unknown_or_other_side_pitcher"))
+        self.assertEqual(self.template("missing"), (None, "unknown_or_other_side_pitcher"))
+        self.assertEqual(self.template("two"), (None, "insufficient_aligned_balls"))  # farther lacks a record
+        self.catalog["records"].append({**deepcopy(self.record), "pitch_id": "farther"})
+        self.comparison["pitchers"][1]["status"] = "insufficient_reference_pitches"
+        self.assertEqual(self.template("two"), (None, "pitcher_not_compared"))
+        self.comparison["pitchers"][1]["status"] = "compared"
+        self.comparison["query_source_video_sha256"] = "c" * 64
+        self.assertEqual(self.template("two"), (None, "evidence_mismatch"))
 
     def test_rejects_alignment_that_backtracks_or_escapes_original_frames(self):
         last = self.clip["alignment"]["path"][-1]
