@@ -12,6 +12,13 @@ from .angle_evidence import _finite_number
 
 MEASURES = ("shoulder_tilt", "elbow_height")
 
+# Shoulder tilt is not judged when the shoulders' on-screen horizontal separation
+# is below this fraction of torso length (mid-shoulder to mid-hip). Set a priori
+# from geometry (1-2 px of point error swings the angle widely when the shoulders
+# overlap), approved in view_mismatch_proposal_20261123; never tuned on an
+# evaluated cohort.
+SHOULDER_MIN_SEPARATION_RATIO = 0.3
+
 
 def _point(frame, name):
     size = frame.get("image_size")
@@ -56,6 +63,18 @@ def measure(frame, throwing_side, kind):
     if math.hypot(bx - ax, by - ay) < 1:
         return None, "degenerate_geometry"
     if kind == "shoulder_tilt":
+        hips = []
+        for name in ("LEFT_HIP", "RIGHT_HIP"):
+            value, status = _point(frame, name)
+            if value is None:
+                return None, status
+            hips.append(value)
+        torso = math.hypot((ax + bx) / 2 - (hips[0][0] + hips[1][0]) / 2,
+                           (ay + by) / 2 - (hips[0][1] + hips[1][1]) / 2)
+        if torso < 1:
+            return None, "degenerate_geometry"
+        if abs(bx - ax) < SHOULDER_MIN_SEPARATION_RATIO * torso:
+            return None, "shoulders_overlap"
         # a = lead shoulder, b = throwing shoulder; image y grows downward.
         return math.degrees(math.atan2(by - ay, abs(bx - ax))), "calculated_from_model_xy"
     # a = throwing shoulder, b = throwing elbow.

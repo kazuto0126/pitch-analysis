@@ -505,6 +505,7 @@ Python相關 **50 passed／0 failed／0 skipped**（3.684秒），包含原本�
 - **E02傳輸修正**（`0e90d99`）：新增大檔串流415／409兩項，修正前皆`WinError 10053`、修正後通過；受影響7模組87項通過。詳見[診斷紀錄](prototype_independent_evaluation.md#1123-e02傳輸錯誤診斷開發分析)。
 - **範本差異提示**（設計`docs/superpowers/specs/2026-11-23-template-difference-hints-design.md`）：新增`test_local_app_template_measures.py`6、`test_local_app_template_differences.py`10、`test_local_app_template_sources.py`6、`test_local_app_comparison_evidence.py`+5、`test_local_app_template_differences.js`6、`test_local_app_aligned_comparison.js`+2、`test_local_app_ui.js`+1；各項先確認失敗再實作。
 - 最終審查後修正兩項（各先寫失敗測試）：無可判定影格時改回`unavailable／no_judgeable_frames`而非顯示「沒有差異」；被新請求取代的舊輪詢晚失敗時不再顯示錯誤或鎖住頁面。
-- 受影響集合：Python `test_local_app*.py`（含launcher 6）、`test_query_result_contract.py`、`test_input_conditioned_evaluation.py`共**115 passed／0 failed**；JavaScript `tests/*.js`共**66 passed／0 failed**。在代理環境執行launcher測試時需清除`NoDefaultCurrentDirectoryInExePath`，且worktree以接點暫用主目錄`.venv-analysis`；測完已移除。
+- 受影響集合：Python `test_local_app*.py`（含launcher 6）、`test_query_result_contract.py`、`test_input_conditioned_evaluation.py`共**115 passed／0 failed**（加入鏡位方案C後為**117 passed／0 failed**）；JavaScript `tests/*.js`共**66 passed／0 failed**。在代理環境執行launcher測試時需清除`NoDefaultCurrentDirectoryInExePath`，且worktree以接點暫用主目錄`.venv-analysis`；測完已移除。
 - 瀏覽器開發檢查：以worktree程式、主目錄保存資料（非資格重用模式，因資格檢查要求程式位於已資格化專案路徑）開啟Q03／Q04，選範本、卡片、跳轉、範本球影片皆正常；但兩支斜後方（後方偏側）鏡位輸入與置中後方參考的鏡位差異造成假差異，見[已知限制](local_app.md#選擇範本與差異提示1123開發中)（稍早誤記為側面拍攝，已更正）。
+- **鏡位方案C與過渡提醒**（11/23核准）：`test_local_app_template_measures.py`新增兩肩重疊不判定、缺髖不判定兩項；`test_local_app_template_differences.js`的固定說明改含鏡位提醒。三項皆先確認失敗再實作，結果併入上方受影響測試行。
 - 未跑完整套件；依本檔規則於最終候選固定後另跑。MVP仍`NOT_EVALUATED`、產品排名關閉。

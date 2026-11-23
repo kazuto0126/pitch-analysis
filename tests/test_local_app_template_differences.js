@@ -49,7 +49,8 @@ test("segment descriptions are fixed, signed and free of prescriptive words", ()
     ...["insufficient_aligned_balls", "pitcher_not_compared", "unknown_or_other_side_pitcher", "evidence_mismatch"]
       .map(view.reasonText)];
   assert.equal(view.headerText(ready()), "與 山本由伸 的主要差異（範本 4 球，樣本少，僅供參考）");
-  assert.equal(view.noteText(ready()), "二維模型投影，逐點可靠性未知；範本範圍來自 4 球。不是投球好壞或傷害判斷。");
+  assert.equal(view.noteText(ready()), "只適用於站在投手正後方拍攝的影片；斜後方拍攝時，差異可能來自鏡位而非動作。" +
+    "二維模型投影，逐點可靠性未知；範本範圍來自 4 球。不是投球好壞或傷害判斷。");
   assert.equal(view.emptyText(ready()), "在可判定的 140 格中，兩個部位都落在範本各球的範圍內。");
   assert.equal(view.reasonText("insufficient_aligned_balls"), "範本有效球少於 2 球，無法判定。");
   assert.ok(all.every(text => typeof text === "string" && text && !FORBIDDEN.test(text)));

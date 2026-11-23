@@ -52,7 +52,9 @@
     `（範本此時為 ${signed(item.reference_min_deg)} 至 ${signed(item.reference_max_deg)}，你為 ${signed(item.query_deg)}）`;
   const headerText = value =>
     `與 ${value.pitcher_name} 的主要差異（範本 ${value.reference_ball_count} 球，樣本少，僅供參考）`;
+  // Interim reminder until centered-rear recordings exist (view_mismatch_proposal_20261123).
   const noteText = value =>
+    "只適用於站在投手正後方拍攝的影片；斜後方拍攝時，差異可能來自鏡位而非動作。" +
     `二維模型投影，逐點可靠性未知；範本範圍來自 ${value.reference_ball_count} 球。不是投球好壞或傷害判斷。`;
   const emptyText = value =>
     `在可判定的 ${value.judged_frame_count} 格中，兩個部位都落在範本各球的範圍內。`;

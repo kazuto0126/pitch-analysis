@@ -61,6 +61,21 @@ class TemplateMeasureTests(unittest.TestCase):
         self.assertEqual(measure(value, "RIGHT", "elbow_height"), (None, "degenerate_geometry"))
         self.assertEqual(measure(None, "RIGHT", "shoulder_tilt"), (None, "missing_coordinates"))
 
+    def test_shoulder_tilt_not_judged_when_shoulders_overlap_on_screen(self):
+        # Torso (mid-shoulder to mid-hip) is 40 px; 0.3 x 40 = 12 px minimum separation.
+        hips = dict(LEFT_HIP=(50, 80), RIGHT_HIP=(54, 80))
+        narrow = frame(LEFT_SHOULDER=(46, 40), RIGHT_SHOULDER=(56, 40), **hips)
+        self.assertEqual(measure(narrow, "RIGHT", "shoulder_tilt"), (None, "shoulders_overlap"))
+        wide = frame(LEFT_SHOULDER=(44, 40), RIGHT_SHOULDER=(60, 44), **hips)
+        self.assertAlmostEqual(measure(wide, "RIGHT", "shoulder_tilt")[0], math.degrees(math.atan2(4, 16)))
+        # Overlap only gates shoulder tilt; elbow height still uses its own points.
+        self.assertEqual(measure(narrow, "RIGHT", "elbow_height")[1], "calculated_from_model_xy")
+
+    def test_shoulder_tilt_needs_both_hips_for_the_overlap_check(self):
+        value = frame(LEFT_SHOULDER=(20, 20), RIGHT_SHOULDER=(60, 30))
+        point(value, "LEFT_HIP")["coordinate_state"] = "missing"
+        self.assertEqual(measure(value, "RIGHT", "shoulder_tilt"), (None, "missing_coordinates"))
+
     def test_rejects_unknown_side_or_kind(self):
         with self.assertRaises(ValueError):
             measure(frame(), "BOTH", "elbow_height")
