@@ -587,6 +587,22 @@ class JobManager:
         self.executor.shutdown(wait=True)
 
 
+# A refused upload's unread body is discarded up to this size so the client
+# can read the refusal; an unread socket buffer makes Windows reset the
+# connection (WinError 10053) while the client is still sending.
+_REFUSAL_DRAIN_LIMIT = 256 * 1024 * 1024
+
+
+class _CountingReader:
+    def __init__(self, raw):
+        self.raw, self.count = raw, 0
+
+    def read(self, size=-1):
+        data = self.raw.read(size)
+        self.count += len(data)
+        return data
+
+
 class LocalServer(ThreadingHTTPServer):
     daemon_threads = True
 
@@ -610,10 +626,29 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header(key, value)
         self.end_headers()
 
-    def _json(self, value, status=200):
+    def _json(self, value, status=200, extra=None):
         data = json.dumps(value, ensure_ascii=False, allow_nan=False).encode("utf-8")
-        self._headers(status, "application/json; charset=utf-8", len(data))
+        self._headers(status, "application/json; charset=utf-8", len(data), extra)
         self.wfile.write(data)
+
+    def _refuse_upload(self, status, message, length, body):
+        """Reply to a refused upload after discarding its unread body."""
+        remaining = None if length is None else length - (body.count if body else 0)
+        if remaining is not None and remaining <= _REFUSAL_DRAIN_LIMIT:
+            try:
+                self.connection.settimeout(30)
+                while remaining > 0:
+                    chunk = self.rfile.read(min(65536, remaining))
+                    if not chunk:
+                        break
+                    remaining -= len(chunk)
+            except OSError:
+                remaining = None
+        if remaining is None or remaining > 0:
+            self.close_connection = True
+            self._json({"error": message}, status, {"Connection": "close"})
+        else:
+            self._json({"error": message}, status)
 
     def _local(self):
         expected = f"127.0.0.1:{self.server.server_port}"
@@ -687,24 +722,27 @@ class Handler(BaseHTTPRequestHandler):
         if urlsplit(self.path).path != "/api/jobs":
             self._json({"error": "找不到此項目。"}, 404)
             return
+        declared = self.headers.get("Content-Length", "")
+        length = int(declared) if re.fullmatch(r"\d+", declared) else None
+        body = None
         try:
             if self.headers.get("Content-Type", "").split(";", 1)[0] != "application/octet-stream":
                 raise TypeError("請從頁面選擇 MP4 影片。")
-            length = self.headers.get("Content-Length", "")
-            if not re.fullmatch(r"\d+", length):
+            if length is None:
                 raise ValueError("影片傳輸長度無效。")
             self.connection.settimeout(30)
             name = unquote(self.headers.get("X-Filename", ""), errors="strict")
-            item = self.server.manager.submit(name, self.rfile, int(length))
+            body = _CountingReader(self.rfile)
+            item = self.server.manager.submit(name, body, length)
             self._json(item, 202)
         except BlockingIOError as exc:
-            self._json({"error": str(exc)}, 409)
+            self._refuse_upload(409, str(exc), length, body)
         except TypeError as exc:
-            self._json({"error": str(exc)}, 415)
+            self._refuse_upload(415, str(exc), length, body)
         except (ValueError, UnicodeError) as exc:
-            self._json({"error": str(exc)}, 400)
+            self._refuse_upload(400, str(exc), length, body)
         except OSError:
-            self._json({"error": "影片傳輸或儲存失敗。"}, 400)
+            self._refuse_upload(400, "影片傳輸或儲存失敗。", length, body)
 
 
 def create_server(root, release_path, *, host="127.0.0.1", port=0, runner=None,

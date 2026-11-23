@@ -302,7 +302,7 @@ HSU的18題保留全部題目：16題明確A／B中，2題符合、3題相反、
 
 拒絕判斷本身正確（沒有啟動pipeline、沒有寫入檔案）；錯誤在於拒絕訊息送不到用戶端。
 
-### 最小修正方案（待核准，尚未實作）
+### 最小修正方案（11/23使用者核准並實作，見下節）
 
 只動傳輸層，不涉及模型、追蹤、窗口、距離、gate或門檻：
 
@@ -311,3 +311,10 @@ HSU的18題保留全部題目：16題明確A／B中，2題符合、3題相反、
 3. **評估器不改判定**：`_result_from_transport`的E02精確比對保持；修正後若要確認E02，只能作為開發驗證另行標示，不改寫11/21批次的6/8。
 
 修正後先跑受影響的`test_local_app`與`test_input_conditioned_evaluation`；依TEST_PLAN，最終候選固定後才跑完整套件。
+
+### 11/23 實作與受影響測試
+
+- `src/pitch_analysis/local_app/server.py`：`do_POST`以計數讀取器包裝本文；409／415／400拒絕改由`_refuse_upload`回覆，先依`Content-Length`扣除已讀量、丟棄剩餘本文（上限`_REFUSAL_DRAIN_LIMIT`＝256MiB，沿用30秒逾時）再回覆。長度無效、超過上限或丟棄時連線錯誤，則回覆加`Connection: close`並結束連線。202正常路徑、拒絕條件、錯誤訊息與狀態碼均不變。
+- `tests/test_local_app.py`新增兩項：以檔案物件串流1,538,861位元組的`E02_unsupported.mkv`連送3次須得415與原訊息；工作處理中串流同大小MP4須得409與原訊息；pipeline呼叫皆為0。**修正前兩項皆以`WinError 10053`失敗，修正後通過。**
+- 受影響模組：`test_input_conditioned_evaluation`23、`test_local_app`29、`test_local_app_angle_sources`4、`test_local_app_angles`9、`test_local_app_comparison_evidence`4、`test_query_result_contract`12、`test_local_app_launcher`6，共87項通過。launcher測試在代理環境需清除`NoDefaultCurrentDirectoryInExePath`才能讓`cmd.exe`執行當前目錄的`.cmd`；未修改前的主目錄在同一環境亦同樣失敗，屬執行環境而非本修正。
+- 未跑完整套件；未重送E02，11/21批次結果（E02為`runtime_or_evidence_failure`、錯誤案6/8）不變。本修正不屬於該批凍結候選`99ebb87`，日後若以修正版重驗E02，只能標為開發驗證。

@@ -477,6 +477,38 @@ class LocalAppTests(unittest.TestCase):
         self.wait(first["job_id"])
         self.assertEqual(len(self.calls), 1)
 
+    def stream_submit(self, filename, size=1_538_861):
+        """Upload like the evaluation client: a file-object body sent in blocks."""
+        return self.json_request("POST", "/api/jobs", BytesIO(b"\0" * size), {
+            "Content-Type": "application/octet-stream", "Content-Length": str(size),
+            "X-Filename": quote(filename, safe=""),
+        })
+
+    def test_streamed_large_non_mp4_receives_415_instead_of_connection_abort(self):
+        self.start()
+        for _ in range(3):
+            code, payload = self.stream_submit("E02_unsupported.mkv")
+            self.assertEqual((code, payload), (415, {"error": "請選擇單球 MP4 影片。"}))
+        self.assertEqual(self.calls, [])
+
+    def test_streamed_large_upload_while_busy_receives_409(self):
+        entered, release = threading.Event(), threading.Event()
+        def blocking(*args):
+            entered.set()
+            release.wait(5)
+            return self.runner(*args)
+        self.start(blocking)
+        try:
+            status, first = self.submit()
+            self.assertEqual(status, 202)
+            self.assertTrue(entered.wait(3))
+            code, payload = self.stream_submit("second.mp4")
+            self.assertEqual((code, payload), (409, {"error": "目前已有工作正在處理，請等待完成。"}))
+        finally:
+            release.set()
+        self.wait(first["job_id"])
+        self.assertEqual(len(self.calls), 1)
+
     def test_invalid_filename_empty_upload_and_non_mp4_do_not_start_pipeline(self):
         self.start()
         for filename, payload in (("wrong.txt", b"data"), ("pitch.mp4", b""),
