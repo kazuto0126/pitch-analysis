@@ -4,11 +4,15 @@
 
 ## 1. 事前準備（demo前一天）
 
-1. 在專案根目錄啟動本機介面：
+1. 在專案資料夾的`scripts`裡雙擊`start_demo.cmd`（或在專案根目錄執行下列指令）。它會先檢查五筆demo工作與備案錄影是否都在，再準備拒絕示範用的`not_a_video.txt`並開啟它所在的資料夾，最後以正式模式啟動本機介面並開啟瀏覽器。demo結束後關閉黑色視窗即可。
 
    ```powershell
-   .\scripts\start_local_app.cmd /reuse-qualified /four-thread-detector
+   .\scripts\start_demo.cmd
    ```
+
+   - `.\scripts\start_demo.cmd /check`：只檢查、不啟動；全部`[OK]`才算準備好。
+   - `.\scripts\start_demo.cmd /backup`：現場無法啟動時，直接播放備案錄影。
+   - 等同於手動執行`.\scripts\start_local_app.cmd /reuse-qualified /four-thread-detector`，只是多了檢查與準備。
 
 2. 按「查看已保存工作」，確認下列四筆都在：
 
@@ -29,7 +33,7 @@
      --open-browser
    ```
 
-3. 準備一個非MP4檔（例如任意`.mkv`或`.txt`），放在桌面等容易拖曳的位置，用來示範拒絕。
+3. 非MP4示範檔由`start_demo.cmd`自動準備在`analysis_results\demo_recording_20261124_01\not_a_video.txt`，啟動時會開啟該資料夾，方便拖曳。
 4. 已保存工作清單約有30多筆，Q12／Q07混在中間：展開下拉選單後按鍵盤`Q`可快速跳到Q開頭的項目。
 5. 備案：[期末demo錄影（11/24）](demo_recording_20261124.md)，大聯盟投手Paul Skenes與高中選手Logan Starnes各一支，3分18秒。現場無法啟動時改播放這支錄影；較舊的[背景操作錄影](operation_demo_20261119.md)含實際等待處理的過程。
 6. 注意：`Q12`的投手就是Clayton Kershaw本人（與參考庫不同場比賽），所以Q12選Kershaw當範本，是「同一人不同場」的對照，不要說成「找到相似的職業投手」。
