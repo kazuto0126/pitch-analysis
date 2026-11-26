@@ -3,6 +3,10 @@
 接收已整理好的單次投球影片，分析投手的姿勢、動作時序與特徵。
 目前產品目標是六位參考投手資料庫，加上使用者自行傳入影片的全自動動作相似度比較。
 
+## 目前主線（2026-11-26）
+
+**11/26新增：自選時刻的練習建議。** 在「同步動作對照」拖到想看的時刻，按「看這一刻的建議」，會比較前導膝角與所選範本各球在同一時刻的角度範圍；超出10°以上才給「可以試試看」的練習方向，否則顯示在範本範圍內。投球側肘角從後方拍攝易失真，只顯示數字不給方向。demo主線改為大聯盟投手Paul Skenes（Q07）與高中選手Logan Starnes，範本皆選Tyler Glasnow。一鍵啟動：雙擊`scripts\start_demo.cmd`（`/check`只檢查、`/backup`播放備案錄影）。[設計](docs/superpowers/specs/2026-11-26-pick-a-moment-suggestions-design.md) · [demo腳本](docs/demo_script_20261215.md) · [備案錄影](docs/demo_recording_20261126.md)
+
 ## 目前主線（2026-11-23）
 
 **期末demo（12/15前完成）：** 範圍已凍結為「上傳單球 → 自動骨架 → 同慣用手三位職業投手的工程距離 → 自選範本選手並排對照（含肘角、膝角讀值）」，並示範不合格輸入的拒絕訊息。demo使用已保存結果回放：Q12（左投轉播）、Q07（右投轉播）、Q02／Q04（牛棚）。啟動：`.\scripts\start_local_app.cmd /reuse-qualified /four-thread-detector`，再按「查看已保存工作」。台上流程與備案見[demo腳本](docs/demo_script_20261215.md)，做／不做清單見[範圍凍結](docs/MVP_NEXT_STAGE_PLAN_20261120.md#1123-期末demo範圍凍結1215前完成)。差異卡片已實作但demo中隱藏（量值以畫面水平為基準，收尾前彎時會翻轉），列入demo後待辦。

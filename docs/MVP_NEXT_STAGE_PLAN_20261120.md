@@ -258,6 +258,7 @@ Crochet宣告場次777144、選用佐佐木批次宣告813068，官方比賽資�
 2. 介面只做讓demo更明確的小整理：保留範本選擇與同步並排，差異卡片隱藏（`showDifferences: false`）。
 3. demo前跑一次完整測試套件（`scripts\run_project_tests.cmd /full`），push並同步README／STATUS為demo版本說明。
 4. 依腳本完整排練一次，確認四筆保存工作與備案錄影都可用。
+5. 11/26使用者追加：自選時刻的練習建議（只有前導膝角給方向，肘角只供參考）；demo主線改為Skenes（Q07）與高中選手Starnes，範本Glasnow。[設計](superpowers/specs/2026-11-26-pick-a-moment-suggestions-design.md)
 
 **12/15前不做（列入待辦）：**
 

@@ -16,8 +16,8 @@ DEMO_JOBS = {
     "Q04": "10bf0af6263a424ca39b3989b24864b2",
     "Starnes": "adf06f15da674ebca90f0d9229e0bfbf",
 }
-BACKUP = "analysis_results/demo_recording_20261124_01/demo.mp4"
-SAMPLE = "analysis_results/demo_recording_20261124_01/not_a_video.txt"
+BACKUP = "analysis_results/demo_recording_20261126_01/demo.mp4"
+SAMPLE = "analysis_results/demo_recording_20261126_01/not_a_video.txt"
 
 
 @unittest.skipUnless(os.name == "nt", "Requires Windows cmd.exe")

@@ -500,6 +500,14 @@ Python相關 **50 passed／0 failed／0 skipped**（3.684秒），包含原本�
 
 其後新20案冷跑另列：2/12完整工程比較，錯誤案預定原因6/8，並非測試套件通過就代表模型／比較有效性達標。20案保存證據重讀沒有新上傳，8份骨架1,515格技術檢查通過；單人偏好、缺結果及兩項錯誤案限制見[本批交付回執](dataset_selections/independent_cold_run_20261121.json)。
 
+## 11/26 自選時刻練習建議
+
+- 新增`tests/test_local_app_template_angle_ranges.py`（8項）：範圍為各球中位數的最小～最大、同球多格取中位數、少於2球無範圍、參考關節缺漏不計、本次關節在畫面外回報原因、只輸出要求的格。
+- `tests/test_local_app_template_sources.py`加4項：範本回應含每組配對的範圍、最接近模式與只選範本請求不含、快取回傳副本、來源被改後不再提供。
+- 新增`tests/test_local_app_moment_suggestions.js`（8項）：10°為嚴格大於、無法判斷原因、膝角四句固定文字、肘角只供參考、卡片內容、禁用詞檢查、資料格式驗證。
+- `tests/test_local_app_aligned_comparison.js`加1項（換組回報）、`tests/test_local_app_ui.js`加2項（按鈕狀態、換組／換範本／換工作清空、範本無資料提示）、`tests/test_local_app.py`資產路由加`/moment-suggestions.js`、`tests/test_local_app_demo_launcher.py`改指向11/26備案錄影。
+- 完整套件（主目錄`scripts\run_project_tests.cmd /full`）：Python 1,956項，1項失敗為`test_g1_small_visual_monitor`的殘留子程序檢查（與demo錄影同時執行），單獨重跑3次皆通過；2項symlink權限略過。JavaScript 78項全過。pip check無誤。
+
 ## 11/23 傳輸修正與範本差異提示受影響測試
 
 - **E02傳輸修正**（`0e90d99`）：新增大檔串流415／409兩項，修正前皆`WinError 10053`、修正後通過；受影響7模組87項通過。詳見[診斷紀錄](prototype_independent_evaluation.md#1123-e02傳輸錯誤診斷開發分析)。
