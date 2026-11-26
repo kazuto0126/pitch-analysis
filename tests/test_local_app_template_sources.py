@@ -152,6 +152,35 @@ class TemplateSourceTests(unittest.TestCase):
             self.assertEqual(len(second["segments"]), 1)
         self.assertEqual({path: path.read_bytes() for path in paths}, original)
 
+    def test_template_payload_carries_angle_ranges_for_every_paired_query_frame(self):
+        payload = self.template("right_a")[0][0]
+        ranges = payload["template_angle_ranges"]
+        self.assertEqual(ranges["schema_version"], "template-angle-ranges-v1")
+        self.assertIs(ranges["used_in_distance"], False)
+        self.assertEqual(sorted(ranges["frames"]), sorted({str(q) for q, _ in payload["frame_pairs"]}))
+        knee = ranges["frames"]["0"]["lead_knee"]
+        self.assertEqual(knee["ball_count"], 3)
+        self.assertAlmostEqual(knee["low_deg"], knee["high_deg"])
+
+    def test_closest_selection_and_picker_only_requests_have_no_ranges(self):
+        payload, _ = self.manager._aligned_comparison(self.item, self.reader, self.timeline)
+        self.assertNotIn("template_angle_ranges", payload)
+        picker_only = self.template("right_a", include_differences=False)[0][0]
+        self.assertNotIn("template_angle_ranges", picker_only)
+
+    def test_cached_ranges_are_copies(self):
+        first = self.template("right_a")[0][0]["template_angle_ranges"]
+        first["frames"].clear()
+        second = self.template("right_a")[0][0]["template_angle_ranges"]
+        self.assertEqual(len(second["frames"]), FRAMES)
+
+    def test_ranges_are_dropped_after_source_tampering(self):
+        self.template("right_a")
+        (self.root / self.records[0]["source_binding"]["source_refs"]["native_keypoints_ref"]["path"]).write_text(
+            "changed", encoding="utf-8")
+        pair = self.template("right_a")[0]
+        self.assertTrue(pair is None or "template_angle_ranges" not in pair[0])
+
     def test_cached_differences_are_not_served_after_source_tampering(self):
         self.assertEqual(self.template("right_a")[1]["status"], "ready")
         (self.root / self.records[0]["source_binding"]["source_refs"]["native_keypoints_ref"]["path"]).write_text(

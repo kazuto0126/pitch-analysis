@@ -25,6 +25,7 @@ from ..query.preparation import _snapshot
 from ..query.result_contract import matching_result_contract, read_result_contract, result_contract
 from .comparison_evidence import closest_alignment, reference_timeline, template_alignment
 from .angle_evidence import build_angle_evidence
+from .template_angle_ranges import build_template_angle_ranges
 from .template_differences import build_template_differences
 
 
@@ -421,13 +422,15 @@ class JobManager:
                 return (payload, path), None
             payload["angle_evidence"] = self._paired_angles(item, reader, found["record"], payload["frame_pairs"],
                                                             query_timeline)
-            differences = self._template_differences(item, reader, found, query_timeline)
+            differences, ranges = self._template_differences(item, reader, found, query_timeline) or (None, None)
+            if ranges is not None:
+                payload["template_angle_ranges"] = ranges
             return (payload, path), differences or unavailable("evidence_mismatch")
         except (StopIteration, KeyError, TypeError, ValueError, OSError, ArithmeticError):
             return None, unavailable("evidence_mismatch")
 
     def _template_differences(self, item, reader, found, query_timeline):
-        """Display-only differences from SHA-bound saved coordinates of every template ball."""
+        """(differences, angle ranges) from SHA-bound saved coordinates of every template ball, or None."""
         try:
             checked = self._query_points(item, reader, query_timeline)
             if checked is None:
@@ -455,11 +458,14 @@ class JobManager:
                                   "frames": _angle_frames(path, source_sha=record["source_video_sha256"],
                                                           pitch_id=record["pitch_id"], frame_count=record["frame_count"],
                                                           fps_fraction=record["fps_fraction"])})
-                result = build_template_differences(query_frames, balls, found["record"]["throwing_side"],
+                side = found["record"]["throwing_side"]
+                result = build_template_differences(query_frames, balls, side,
                                                     pitcher_id=payload["pitcher_id"],
                                                     pitcher_name=payload["pitcher_name"],
                                                     display_pitch_id=payload["pitch_id"])
-                self.template_cache[key] = result
+                ranges = build_template_angle_ranges(query_frames, balls, side,
+                                                     [q for q, _ in payload["frame_pairs"]])
+                self.template_cache[key] = (result, ranges)
             # Recheck before publishing, including cached raw source identity.
             for ref in (query_ref, *refs):
                 bound.path(ref)
