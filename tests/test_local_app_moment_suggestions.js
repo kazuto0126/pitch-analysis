@@ -43,10 +43,8 @@ test("unavailable reasons", () => {
   assert.deepEqual(advice.judge(undefined), { state: "unavailable", reason: "template_insufficient" });
 });
 
-test("four directions use the exact spec wording with a rounded integer", () => {
+test("knee directions use the exact spec wording with a rounded integer", () => {
   const cases = [
-    ["throwing_elbow", "above", "你的手臂比範本伸得更直約 11°。", "可以試試看：這個時刻讓手肘多彎一點，對照範本畫面練習。"],
-    ["throwing_elbow", "below", "你的手肘比範本彎得更多約 11°。", "可以試試看：這個時刻讓手臂多伸展一點，對照範本畫面練習。"],
     ["lead_knee", "above", "你的前腳膝蓋比範本更直約 11°。", "可以試試看：這個時刻前腳膝蓋保留多一點彎曲，對照範本畫面練習。"],
     ["lead_knee", "below", "你的前腳膝蓋比範本彎得更多約 11°。", "可以試試看：這個時刻前腳撐得更穩、更直一點，對照範本畫面練習。"],
   ];
@@ -57,10 +55,18 @@ test("four directions use the exact spec wording with a rounded integer", () => 
     { comparison: "在範本的正常範圍內。", practice: null });
   assert.deepEqual(advice.describe("lead_knee", { state: "unavailable", reason: "template_insufficient" }),
     { comparison: "範本這一刻資料不足（少於 2 顆球），無法比較。", practice: null });
-  assert.equal(advice.describe("throwing_elbow", { state: "unavailable", reason: "query_missing" }).comparison,
+  assert.equal(advice.describe("lead_knee", { state: "unavailable", reason: "query_missing" }).comparison,
     "本次這一刻缺少座標，無法比較。");
-  assert.equal(advice.describe("throwing_elbow", { state: "unavailable", reason: "query_outside" }).comparison,
+  assert.equal(advice.describe("lead_knee", { state: "unavailable", reason: "query_outside" }).comparison,
     "本次這一刻關節在畫面外，無法比較。");
+});
+
+test("the throwing elbow is shown for reference only, never with a practice direction", () => {
+  assert.equal(advice.ELBOW_NOTE, "從後方拍攝時，肘角容易因手臂朝向鏡頭而失真，僅供參考。");
+  for (const verdict of [{ state: "outside", direction: "above", excess: 120 }, { state: "outside", direction: "below", excess: 30 },
+    { state: "inside" }, { state: "unavailable", reason: "template_insufficient" }]) {
+    assert.deepEqual(advice.describe("throwing_elbow", verdict), { comparison: advice.ELBOW_NOTE, practice: null });
+  }
 });
 
 test("card model for a picked pair", () => {
@@ -72,7 +78,8 @@ test("card model for a picked pair", () => {
   assert.equal(elbow.label, "投球側肘角");
   assert.equal(elbow.queryText, "你 104.8°");
   assert.equal(elbow.rangeText, "範本 3 球在這一刻：61–68°");
-  assert.equal(elbow.comparison, "你的手臂比範本伸得更直約 37°。");
+  assert.equal(elbow.comparison, advice.ELBOW_NOTE);
+  assert.equal(elbow.practice, null);
   assert.equal(knee.label, "前導膝角");
   assert.equal(knee.comparison, "在範本的正常範圍內。");
   assert.equal(model.caveat, advice.CAVEAT);
@@ -83,19 +90,19 @@ test("card model for a picked pair", () => {
 test("card model for a frame without data", () => {
   const model = advice.cardModel(ranges({}), [3, 4]);
   assert.equal(model.rows.length, 2);
-  assert.ok(model.rows.every(row => row.comparison === "範本這一刻資料不足（少於 2 顆球），無法比較。"));
+  assert.equal(model.rows[1].comparison, "範本這一刻資料不足（少於 2 顆球），無法比較。");
   assert.equal(model.rows[0].queryText, "你 —");
   assert.equal(model.rows[0].rangeText, "範本這一刻：—");
 });
 
 test("no displayed string uses judging words", () => {
-  for (const kind of ["throwing_elbow", "lead_knee"]) {
+  for (const kind of ["lead_knee"]) {
     for (const direction of ["above", "below"]) {
       const { comparison, practice } = advice.describe(kind, { state: "outside", direction, excess: 30 });
       assert.doesNotMatch(comparison + practice, FORBIDDEN);
     }
   }
-  assert.doesNotMatch(advice.CAVEAT + advice.PROMPT, FORBIDDEN);
+  assert.doesNotMatch(advice.CAVEAT + advice.PROMPT + advice.NO_RANGES + advice.ELBOW_NOTE, FORBIDDEN);
 });
 
 test("readAngleRanges validates the contract", () => {

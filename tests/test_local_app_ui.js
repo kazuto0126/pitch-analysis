@@ -459,7 +459,8 @@ test("pick-a-moment suggestions follow the current pair, template and job", asyn
   const text = JSON.stringify(card.children.map(function flat(node) {
     return [node.textContent, ...node.children.map(flat)]; }));
   assert.match(text, /這一刻的比較（本次第 124 格 · 範本第 58 格）/);
-  assert.match(text, /你的手臂比範本伸得更直約 37°。/);
+  assert.match(text, /肘角容易因手臂朝向鏡頭而失真，僅供參考/);
+  assert.doesNotMatch(text, /讓手肘|讓手臂/);
   assert.match(text, /在範本的正常範圍內。/);
   assert.match(text, /不是唯一正確的動作/);
 

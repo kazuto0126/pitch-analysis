@@ -8,11 +8,10 @@
   const CAVEAT = "這是和你選的範本比較，不是唯一正確的動作。二維畫面角度會受鏡頭角度影響；逐點可靠性未驗證。";
   const PROMPT = "請先在上方選擇範本選手，才能看這一刻的建議。";
   const NO_RANGES = "這個範本目前沒有可比較的角度資料。";
+  // Rear-view 2D elbow angles collapse when the arm points toward the camera (11/26 check on
+  // the demo clips), so the elbow row is reference-only; only the lead knee gets a direction.
+  const ELBOW_NOTE = "從後方拍攝時，肘角容易因手臂朝向鏡頭而失真，僅供參考。";
   const WORDS = {
-    throwing_elbow: {
-      above: ["你的手臂比範本伸得更直約 N°。", "可以試試看：這個時刻讓手肘多彎一點，對照範本畫面練習。"],
-      below: ["你的手肘比範本彎得更多約 N°。", "可以試試看：這個時刻讓手臂多伸展一點，對照範本畫面練習。"],
-    },
     lead_knee: {
       above: ["你的前腳膝蓋比範本更直約 N°。", "可以試試看：這個時刻前腳膝蓋保留多一點彎曲，對照範本畫面練習。"],
       below: ["你的前腳膝蓋比範本彎得更多約 N°。", "可以試試看：這個時刻前腳撐得更穩、更直一點，對照範本畫面練習。"],
@@ -53,6 +52,7 @@
   }
 
   function describe(kind, verdict) {
+    if (kind === "throwing_elbow") return { comparison: ELBOW_NOTE, practice: null };
     if (verdict.state === "inside") return { comparison: "在範本的正常範圍內。", practice: null };
     if (verdict.state !== "outside") return { comparison: UNAVAILABLE[verdict.reason], practice: null };
     const [comparison, practice] = WORDS[kind][verdict.direction];
@@ -79,7 +79,7 @@
     };
   }
 
-  const api = { ADVICE_EXCESS_DEG, CAVEAT, PROMPT, NO_RANGES, readAngleRanges, judge, describe, cardModel };
+  const api = { ADVICE_EXCESS_DEG, CAVEAT, PROMPT, NO_RANGES, ELBOW_NOTE, readAngleRanges, judge, describe, cardModel };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   global.PitchMomentSuggestions = api;
 })(typeof window !== "undefined" ? window : globalThis);
