@@ -7,6 +7,7 @@
   const KINDS = [["throwing_elbow", "投球側肘角"], ["lead_knee", "前導膝角"]];
   const CAVEAT = "這是和你選的範本比較，不是唯一正確的動作。二維畫面角度會受鏡頭角度影響；逐點可靠性未驗證。";
   const PROMPT = "請先在上方選擇範本選手，才能看這一刻的建議。";
+  const NO_RANGES = "這個範本目前沒有可比較的角度資料。";
   const WORDS = {
     throwing_elbow: {
       above: ["你的手臂比範本伸得更直約 N°。", "可以試試看：這個時刻讓手肘多彎一點，對照範本畫面練習。"],
@@ -78,7 +79,7 @@
     };
   }
 
-  const api = { ADVICE_EXCESS_DEG, CAVEAT, PROMPT, readAngleRanges, judge, describe, cardModel };
+  const api = { ADVICE_EXCESS_DEG, CAVEAT, PROMPT, NO_RANGES, readAngleRanges, judge, describe, cardModel };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   global.PitchMomentSuggestions = api;
 })(typeof window !== "undefined" ? window : globalThis);

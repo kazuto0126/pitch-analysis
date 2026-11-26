@@ -144,7 +144,8 @@
   function setMomentRanges(value) {
     momentRanges = moment && templatePitcher ? moment.readAngleRanges(value) : null;
     byId("moment-advice-button").disabled = !momentRanges;
-    byId("moment-advice-prompt").textContent = momentRanges || !moment ? "" : moment.PROMPT;
+    byId("moment-advice-prompt").textContent = momentRanges || !moment ? ""
+      : templatePitcher ? moment.NO_RANGES : moment.PROMPT;
     clearMomentCard();
   }
 
@@ -455,7 +456,13 @@
       createElement: tag => document.createElement(tag),
       // 12/15 demo scope: choose a template for the synced view; difference cards stay off.
       showDifferences: false,
-      onSelect: id => { templatePitcher = id; if (pollTimer) clearTimeout(pollTimer); pollJob(); },
+      onSelect: id => {
+        templatePitcher = id;
+        // The previous template's card and ranges never outlive the choice, even if the refetch fails.
+        setMomentRanges(null);
+        if (pollTimer) clearTimeout(pollTimer);
+        pollJob();
+      },
       onJump: (queryFrame, referenceFrame) => {
         if (alignedComparison?.jumpTo(queryFrame, referenceFrame)) {
           byId("aligned-comparison").scrollIntoView({ block: "start" });

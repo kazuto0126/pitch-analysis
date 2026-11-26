@@ -475,3 +475,55 @@ test("pick-a-moment suggestions follow the current pair, template and job", asyn
   assert.equal(card.hidden, true);
   assert.equal(get("moment-advice-button").disabled, true);
 });
+
+test("changing template clears the old suggestion at once and a template without ranges says so", async () => {
+  const templates = require("../src/pitch_analysis/local_app/template-differences.js");
+  const moment = require("../src/pitch_analysis/local_app/moment-suggestions.js");
+  let current = null;
+  const aligned = { mount: value => ({
+    connect: payload => { current = payload ? [124, 58] : null; value.onMove?.(current); },
+    jumpTo: () => false, currentPair: () => current }) };
+  const rows = [
+    { pitcher_id: "right_a", display_name: "Right A", throwing_side: "RIGHT", status: "compared", distance: .8 },
+    { pitcher_id: "right_c", display_name: "Right C", throwing_side: "RIGHT", status: "compared", distance: .1 }];
+  const joint = (query, low, high) => ({ query_deg: query, query_status: "calculated_from_model_xy",
+    low_deg: low, high_deg: high, ball_count: 3 });
+  const ranges = { schema_version: "template-angle-ranges-v1", used_in_distance: false, pointwise_reliability: "unknown",
+    minimum_balls: 2, frames: { "124": { throwing_elbow: joint(104.8, 61.2, 67.9), lead_knee: joint(166.4, 160, 175) } } };
+  const base = { job_id: "job_fixture", status: "completed", elapsed_seconds: 2, reason_codes: [],
+    result: { pipeline_status: "initial_distances_prepared", throwing_side: "RIGHT", numerical_coverage_status: "compared",
+      pitchers: rows, release_blockers: [], product_ranking_available: false, evidence: {},
+      aligned_comparison: { selection: "closest" } } };
+  const withRanges = { ...base, result: { ...base.result,
+    template_differences: { schema_version: "template-differences-v1", status: "ready" },
+    aligned_comparison: { selection: "template", template_angle_ranges: ranges } } };
+  const withoutRanges = { ...base, result: { ...base.result,
+    template_differences: { schema_version: "template-differences-v1", status: "unavailable", reason: "evidence_mismatch" },
+    aligned_comparison: { selection: "template" } } };
+  let release;
+  const { get } = await mountFixture(url => url === "/api/jobs" ? { job_id: "job_fixture", status: "queued" }
+    : url.endsWith("?template=right_a") ? withRanges
+      : url.endsWith("?template=right_c") ? new Promise(resolve => { release = () => resolve(withoutRanges); })
+        : base,
+  { PitchTemplateDifferences: templates, PitchMomentSuggestions: moment, PitchAlignedComparison: aligned });
+  get("video-file").listeners.change({ target: { files: [{ name: "pitch.mp4", size: 2048 }] } });
+  await get("upload-form").listeners.submit({ preventDefault() {} });
+  get("template-select").value = "right_a";
+  get("template-select").listeners.change();
+  await new Promise(resolve => setImmediate(resolve));
+  get("moment-advice-button").listeners.click();
+  assert.equal(get("moment-advice-card").hidden, false);
+
+  // Picking another template clears the old card before the new response arrives.
+  get("template-select").value = "right_c";
+  get("template-select").listeners.change();
+  assert.equal(get("moment-advice-card").hidden, true);
+  assert.equal(get("moment-advice-button").disabled, true);
+
+  release();
+  await new Promise(resolve => setImmediate(resolve));
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(get("moment-advice-button").disabled, true);
+  assert.equal(get("moment-advice-prompt").textContent, moment.NO_RANGES);
+  assert.equal(moment.NO_RANGES, "這個範本目前沒有可比較的角度資料。");
+});
