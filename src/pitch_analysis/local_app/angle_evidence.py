@@ -67,14 +67,24 @@ def _angle(frame, names):
     return angle, "calculated_from_model_xy"
 
 
+def angle_roles(throwing_side):
+    """Joint triples for the two display angles of a LEFT or RIGHT thrower."""
+    if throwing_side not in ("LEFT", "RIGHT"):
+        raise ValueError("Explicit LEFT or RIGHT throwing_side is required")
+    lead_side = "LEFT" if throwing_side == "RIGHT" else "RIGHT"
+    return {
+        "throwing_elbow": [f"{throwing_side}_{joint}" for joint in ("SHOULDER", "ELBOW", "WRIST")],
+        "lead_knee": [f"{lead_side}_{joint}" for joint in ("HIP", "KNEE", "ANKLE")],
+    }
+
+
 def build_angle_evidence(query_frames, reference_frames, frame_pairs, throwing_side):
     """Compute two display-only angles at every saved original-frame pair.
 
     Frame storage order is irrelevant; IDs must be unique. Pair order and
     repeated pairs are retained exactly. An absent ID never borrows a frame.
     """
-    if throwing_side not in ("LEFT", "RIGHT"):
-        raise ValueError("Explicit LEFT or RIGHT throwing_side is required")
+    roles = angle_roles(throwing_side)
     query = _frames_by_index(query_frames)
     reference = _frames_by_index(reference_frames)
     if isinstance(frame_pairs, (str, bytes, dict)):
@@ -83,11 +93,6 @@ def build_angle_evidence(query_frames, reference_frames, frame_pairs, throwing_s
         pairs = list(frame_pairs)
     except TypeError as exc:
         raise ValueError("Original-frame pairs are required") from exc
-    lead_side = "LEFT" if throwing_side == "RIGHT" else "RIGHT"
-    roles = {
-        "throwing_elbow": [f"{throwing_side}_{joint}" for joint in ("SHOULDER", "ELBOW", "WRIST")],
-        "lead_knee": [f"{lead_side}_{joint}" for joint in ("HIP", "KNEE", "ANKLE")],
-    }
     measurements = []
     for pair in pairs:
         if (not isinstance(pair, (list, tuple)) or len(pair) != 2
