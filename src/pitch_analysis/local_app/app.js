@@ -131,6 +131,44 @@
   let sync = null, alignedComparison = null;
   // The user-chosen template pitcher for the active job; null shows the original view.
   let templateView = null, templatePitcher = null;
+  // Template joint-angle ranges for pick-a-moment suggestions; null keeps the button off.
+  const moment = global.PitchMomentSuggestions || null;
+  let momentRanges = null;
+
+  function clearMomentCard() {
+    const card = byId("moment-advice-card");
+    card.replaceChildren();
+    card.hidden = true;
+  }
+
+  function setMomentRanges(value) {
+    momentRanges = moment && templatePitcher ? moment.readAngleRanges(value) : null;
+    byId("moment-advice-button").disabled = !momentRanges;
+    byId("moment-advice-prompt").textContent = momentRanges || !moment ? "" : moment.PROMPT;
+    clearMomentCard();
+  }
+
+  function showMomentCard() {
+    const pair = alignedComparison?.currentPair?.();
+    if (!momentRanges || !pair) return;
+    const model = moment.cardModel(momentRanges, pair);
+    const make = (tag, text, className) => {
+      const node = document.createElement(tag);
+      node.textContent = text;
+      if (className) node.className = className;
+      return node;
+    };
+    const rows = model.rows.map(row => {
+      const item = make("div", "", "moment-row");
+      item.append(make("h4", row.label), make("p", `${row.queryText} · ${row.rangeText}`, "moment-values"),
+        make("p", row.comparison, "moment-comparison"));
+      if (row.practice) item.append(make("p", row.practice, "moment-practice"));
+      return item;
+    });
+    const card = byId("moment-advice-card");
+    card.replaceChildren(make("h3", model.title), ...rows, make("p", model.caveat, "moment-caveat"));
+    card.hidden = false;
+  }
   const requestGate = global.PitchTemplateDifferences?.createRequestGate() ||
     { next: () => 0, current: () => true };
   const jobUrl = jobId => `/api/jobs/${encodeURIComponent(jobId)}` +
@@ -245,6 +283,7 @@
       byId("result-scope-note").hidden = !result || outcome.kind === "compared";
       renderRows(rows);
       alignedComparison?.connect(outcome.kind === "compared" ? result.aligned_comparison : null, job.job_id);
+      setMomentRanges(outcome.kind === "compared" ? result.aligned_comparison?.template_angle_ranges : null);
       if (templateView) {
         const compared = outcome.kind === "compared";
         byId("template-differences").hidden = !compared;
@@ -324,6 +363,7 @@
     sync?.connect(null);
     alignedComparison?.connect(null);
     templateView?.reset();
+    setMomentRanges(null);
     byId("result-panel").hidden = true;
     byId("comparison-basis").hidden = true;
     byId("reference-roster").open = false;
@@ -400,6 +440,7 @@
       query: byId("aligned-query"), reference: byId("aligned-reference"), seek: byId("aligned-seek"),
       step: byId("aligned-step"), play: byId("aligned-play"), prev: byId("aligned-prev"),
       next: byId("aligned-next"), status: byId("aligned-status"), angleStatus: byId("aligned-angle-status"),
+      onMove: () => clearMomentCard(),
       angleRows: {
         throwing_elbow: { query: byId("aligned-elbow-query"), reference: byId("aligned-elbow-reference"),
           difference: byId("aligned-elbow-difference"), reason: byId("aligned-elbow-reason") },
@@ -422,6 +463,7 @@
       }
     }) || null;
     byId("upload-form").addEventListener("submit", startJob);
+    byId("moment-advice-button").addEventListener("click", showMomentCard);
     byId("video-file").addEventListener("change", event => chooseFile(event.target.files[0]));
     byId("retry-status").addEventListener("click", () => { setError(""); pollJob(); });
     byId("load-saved-jobs").addEventListener("click", loadSavedJobs);

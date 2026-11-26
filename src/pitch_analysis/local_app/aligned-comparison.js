@@ -69,9 +69,18 @@
   }
 
   function mount({ panel, link, selection, pitcher, queryFrame, referenceFrame, query, reference,
-    seek, step, play, prev, next, status, angleStatus = null, angleRows = null }) {
+    seek, step, play, prev, next, status, angleStatus = null, angleRows = null, onMove = null }) {
     const videos = [query, reference];
-    let dispose = null, jump = null;
+    let dispose = null, jump = null, current = null, notified;
+
+    // Report the current pair only when it changes; null when evidence is cleared.
+    function setCurrent(pair) {
+      current = pair ? [pair[0], pair[1]] : null;
+      const key = current ? current.join(":") : null;
+      if (key === notified) return;
+      notified = key;
+      onMove?.(current ? [...current] : null);
+    }
 
     function drawAngles(angles, index, pairs) {
       if (angleStatus) angleStatus.textContent = angles
@@ -98,6 +107,7 @@
       dispose?.();
       dispose = null;
       jump = null;
+      setCurrent(null);
       drawAngles(null);
       const comparison = readComparison(value, jobId);
       panel.hidden = link.hidden = !comparison;
@@ -136,6 +146,7 @@
         queryFrame.textContent = `原片第 ${pairs[target][0]} 格`;
         referenceFrame.textContent = `原片第 ${pairs[target][1]} 格`;
         drawAngles(angles, target, pairs);
+        setCurrent(pairs[target]);
         const message = failure || (!available ? "正在載入兩支影片" :
           !settled ? "正在定位配對影格" : playing ? "沿對齊影格慢放中" : "已定位這組配對影格");
         if (status.textContent !== message) status.textContent = message;
@@ -210,7 +221,8 @@
       };
     }
 
-    return { connect, jumpTo: (queryIndex, referenceIndex) => Boolean(jump?.(queryIndex, referenceIndex)) };
+    return { connect, jumpTo: (queryIndex, referenceIndex) => Boolean(jump?.(queryIndex, referenceIndex)),
+      currentPair: () => (current ? [...current] : null) };
   }
 
   const api = { mount, readComparison, seekTime, readAngleEvidence, formatAngle };

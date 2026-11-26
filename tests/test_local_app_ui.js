@@ -415,3 +415,63 @@ test("a superseded poll that fails late cannot show an error over the newer temp
   assert.notEqual(get("stage-label").textContent, "暫時無法取得工作狀態");
   assert.equal(get("video-file").disabled, false);
 });
+
+test("pick-a-moment suggestions follow the current pair, template and job", async () => {
+  const templates = require("../src/pitch_analysis/local_app/template-differences.js");
+  const moment = require("../src/pitch_analysis/local_app/moment-suggestions.js");
+  let options = null, current = null;
+  const aligned = { mount: value => { options = value; return {
+    connect: payload => { current = payload ? [124, 58] : null; options.onMove?.(current); },
+    jumpTo: () => false, currentPair: () => current }; } };
+  const rows = [{ pitcher_id: "right_a", display_name: "Right A", throwing_side: "RIGHT", status: "compared", distance: .8 }];
+  const joint = (query, low, high) => ({ query_deg: query, query_status: "calculated_from_model_xy",
+    low_deg: low, high_deg: high, ball_count: 3 });
+  const ranges = { schema_version: "template-angle-ranges-v1", used_in_distance: false, pointwise_reliability: "unknown",
+    minimum_balls: 2, frames: { "124": { throwing_elbow: joint(104.8, 61.2, 67.9), lead_knee: joint(166.4, 160, 175) } } };
+  const base = { job_id: "job_fixture", status: "completed", elapsed_seconds: 2, reason_codes: [],
+    result: { pipeline_status: "initial_distances_prepared", throwing_side: "RIGHT", numerical_coverage_status: "compared",
+      pitchers: rows, release_blockers: [], product_ranking_available: false, evidence: {},
+      aligned_comparison: { selection: "closest" } } };
+  const withTemplate = { ...base, result: { ...base.result,
+    template_differences: { schema_version: "template-differences-v1", status: "ready" },
+    aligned_comparison: { selection: "template", template_angle_ranges: ranges } } };
+  const { get, requests } = await mountFixture(url => url === "/api/jobs" ? { job_id: "job_fixture", status: "queued" }
+    : url.endsWith("?template=right_a") ? withTemplate : base,
+  { PitchTemplateDifferences: templates, PitchMomentSuggestions: moment, PitchAlignedComparison: aligned });
+  get("video-file").listeners.change({ target: { files: [{ name: "pitch.mp4", size: 2048 }] } });
+  await get("upload-form").listeners.submit({ preventDefault() {} });
+
+  // Closest comparison: no template ranges, so the button stays off with a prompt.
+  assert.equal(get("moment-advice-button").disabled, true);
+  assert.equal(get("moment-advice-prompt").textContent, moment.PROMPT);
+  assert.equal(get("moment-advice-card").hidden, true);
+
+  get("template-select").value = "right_a";
+  get("template-select").listeners.change();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(requests.at(-1).url, "/api/jobs/job_fixture?template=right_a");
+  assert.equal(get("moment-advice-button").disabled, false);
+  assert.equal(get("moment-advice-prompt").textContent, "");
+
+  get("moment-advice-button").listeners.click();
+  const card = get("moment-advice-card");
+  assert.equal(card.hidden, false);
+  const text = JSON.stringify(card.children.map(function flat(node) {
+    return [node.textContent, ...node.children.map(flat)]; }));
+  assert.match(text, /這一刻的比較（本次第 124 格 · 範本第 58 格）/);
+  assert.match(text, /你的手臂比範本伸得更直約 37°。/);
+  assert.match(text, /在範本的正常範圍內。/);
+  assert.match(text, /不是唯一正確的動作/);
+
+  // Moving to another pair clears the card.
+  options.onMove([125, 59]);
+  assert.equal(card.hidden, true);
+  assert.equal(card.children.length, 0);
+
+  // A new job clears everything and disables the button again.
+  get("moment-advice-button").listeners.click();
+  assert.equal(card.hidden, false);
+  get("video-file").listeners.change({ target: { files: [{ name: "next.mp4", size: 2048 }] } });
+  assert.equal(card.hidden, true);
+  assert.equal(get("moment-advice-button").disabled, true);
+});

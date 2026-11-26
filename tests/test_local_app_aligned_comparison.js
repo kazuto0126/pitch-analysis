@@ -36,9 +36,10 @@ class Video extends EventTarget {
   }
 }
 
-function component(withAngles = false) {
+function component(withAngles = false, extra = {}) {
   const controls = Object.fromEntries(["panel", "link", "selection", "pitcher", "queryFrame", "referenceFrame",
     "seek", "step", "play", "prev", "next", "status"].map(name => [name, new Control()]));
+  Object.assign(controls, extra);
   controls.query = new Video();
   controls.reference = new Video();
   if (withAngles) {
@@ -98,6 +99,25 @@ test("jumpTo moves to an existing pair and refuses unknown pairs", () => {
   assert.equal(ui.referenceFrame.textContent, "原片第 43 格");
   assert.equal(ui.viewer.jumpTo(24, 40), false);
   assert.equal(ui.queryFrame.textContent, "原片第 25 格");
+});
+
+test("onMove reports each new current pair once and null when evidence is cleared", () => {
+  const moves = [];
+  const ui = component(false, { onMove: pair => moves.push(pair) });
+  assert.equal(ui.viewer.currentPair(), null);
+  ui.viewer.connect(result(firstJob), firstJob);
+  ui.query.present();
+  ui.reference.present();
+  assert.deepEqual(ui.viewer.currentPair(), [22, 40]);
+  ui.next.click();
+  assert.deepEqual(ui.viewer.currentPair(), [23, 40]);
+  ui.seek.value = "2";
+  ui.seek.dispatchEvent(new Event("input"));
+  assert.deepEqual(ui.viewer.currentPair(), [25, 43]);
+  ui.prev.click();
+  ui.viewer.connect(null);
+  assert.equal(ui.viewer.currentPair(), null);
+  assert.deepEqual(moves, [null, [22, 40], [23, 40], [25, 43], [23, 40], null]);
 });
 
 test("adjacent pairs use independent FPS, origins and frame indices", () => {

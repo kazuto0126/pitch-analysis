@@ -9,6 +9,7 @@
   <script src="/sync-playback.js" defer></script>
   <script src="/aligned-comparison.js" defer></script>
   <script src="/template-differences.js" defer></script>
+  <script src="/moment-suggestions.js" defer></script>
   <script src="/app.js" defer></script>
 </head>
 <body>
@@ -125,6 +126,14 @@
           </table>
           <p id="aligned-elbow-reason" class="angle-reason" hidden></p><p id="aligned-knee-reason" class="angle-reason" hidden></p>
           <p id="aligned-angle-note" class="angle-note">二維模型投影角度；逐點可靠性未知。角度未用於整體距離計算。</p>
+        </section>
+        <section class="moment-advice" aria-labelledby="moment-advice-title">
+          <div class="moment-advice-heading">
+            <h3 id="moment-advice-title">這一刻的建議</h3>
+            <button id="moment-advice-button" class="secondary-button" type="button" disabled>看這一刻的建議</button>
+          </div>
+          <p id="moment-advice-prompt" class="moment-advice-prompt">請先在上方選擇範本選手，才能看這一刻的建議。</p>
+          <div id="moment-advice-card" class="moment-advice-card" role="region" aria-live="polite" aria-label="這一刻的建議" hidden></div>
         </section>
       </section>
 
