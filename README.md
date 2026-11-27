@@ -5,6 +5,8 @@
 
 ## 目前主線（2026-11-26）
 
+**11/27：** 介面字體全面放大（最小14px），免責說明集中到頁面最下方「使用限制與說明」；備案錄影改為[11/27新版面](docs/demo_recording_20261127.md)。
+
 **11/26新增：自選時刻的練習建議。** 在「同步動作對照」拖到想看的時刻，按「看這一刻的建議」，會比較前導膝角與所選範本各球在同一時刻的角度範圍；超出10°以上才給「可以試試看」的練習方向，否則顯示在範本範圍內。投球側肘角從後方拍攝易失真，只顯示數字不給方向。demo主線改為大聯盟投手Paul Skenes（Q07）與高中選手Logan Starnes，範本皆選Tyler Glasnow。一鍵啟動：雙擊`scripts\start_demo.cmd`（`/check`只檢查、`/backup`播放備案錄影）。[設計](docs/superpowers/specs/2026-11-26-pick-a-moment-suggestions-design.md) · [demo腳本](docs/demo_script_20261215.md) · [備案錄影](docs/demo_recording_20261126.md)
 
 ## 目前主線（2026-11-23）

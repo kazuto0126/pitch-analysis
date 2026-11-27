@@ -4,8 +4,8 @@ setlocal
 rem 期末 demo 一鍵啟動：檢查已保存工作 → 準備拒絕示範檔 → 正式模式啟動本機介面
 pushd "%~dp0.." || exit /b 1
 set "jobs=analysis_results\local_app\jobs"
-set "backup=analysis_results\demo_recording_20261126_01\demo.mp4"
-set "sample=analysis_results\demo_recording_20261126_01\not_a_video.txt"
+set "backup=analysis_results\demo_recording_20261127_01\demo.mp4"
+set "sample=analysis_results\demo_recording_20261127_01\not_a_video.txt"
 set "mode=start"
 if /i "%~1"=="/check" set "mode=check"
 if /i "%~1"=="/backup" set "mode=backup"
@@ -32,7 +32,7 @@ if "%mode%"=="check" goto done_check
 if "%mode%"=="backup" goto play_backup
 
 if not exist "%sample%" (
-    if not exist "analysis_results\demo_recording_20261126_01" mkdir "analysis_results\demo_recording_20261126_01"
+    if not exist "analysis_results\demo_recording_20261127_01" mkdir "analysis_results\demo_recording_20261127_01"
     > "%sample%" echo 這不是影片，只用來示範：非 MP4 檔會被拒絕。
 )
 echo 拒絕示範用檔案：%CD%\%sample%
