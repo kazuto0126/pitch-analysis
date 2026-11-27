@@ -167,7 +167,7 @@
       return item;
     });
     const card = byId("moment-advice-card");
-    card.replaceChildren(make("h3", model.title), ...rows, make("p", model.caveat, "moment-caveat"));
+    card.replaceChildren(make("h3", model.title), ...rows);
     card.hidden = false;
   }
   const requestGate = global.PitchTemplateDifferences?.createRequestGate() ||
@@ -258,7 +258,7 @@
     const stateSaveFailed = status === "failed" && job.stage === "state_save_failed";
     byId("stage-label").textContent = stateSaveFailed ? stageLabel(job.stage) : status === "queued" ? stageLabel("queued") : running ? stageLabel(job.stage) : status === "failed" ? "工作未完成" : "處理結果可供檢視";
     const messages = {
-      initial_distances_prepared: "工程距離已產生。" + resultScopeNote(result),
+      initial_distances_prepared: "工程距離已產生。限制說明見頁面最下方。",
       insufficient_evidence: "目前證據不足，尚無完整的比較結果。可觀看影片與可用的骨架證據。",
       unsupported_input: "這支影片不符合目前支援條件，請依下方原因檢查影片。",
       failed: "分析未完成，請查看下方原因。",
@@ -268,7 +268,10 @@
     byId("job-detail").textContent = error || (running ? "這個工作正在本機執行。請等待處理結果。" : result ? (messages[result.pipeline_status] || "已保留處理結果與資料限制。") : "工作已停止，尚未產生比較結果。");
     const reasons = [...(Array.isArray(job.reason_codes) ? job.reason_codes : []), ...((result && Array.isArray(result.release_blockers)) ? result.release_blockers : [])];
     const inputOrJobFailed = status === "failed" || (result && ["failed", "unsupported_input"].includes(result.pipeline_status));
-    renderReasons(inputOrJobFailed ? reasons.filter(reason => !["motion_completeness_unresolved", "reference_bank_not_released"].includes(reason)) : reasons);
+    // Failed input hides release blockers; a completed comparison states them in the bottom section (11/27).
+    const compared = status === "completed" && result?.pipeline_status === "initial_distances_prepared";
+    renderReasons(inputOrJobFailed || compared
+      ? reasons.filter(reason => !["motion_completeness_unresolved", "reference_bank_not_released"].includes(reason)) : reasons);
     byId("retry-status").hidden = true;
     setLocked(running);
     if (!running) {
@@ -279,7 +282,11 @@
       byId("query-side").hidden = outcome.kind === "compared";
       byId("result-outcome").textContent = outcome.heading;
       byId("result-outcome").setAttribute("data-kind", outcome.kind);
-      byId("result-summary").textContent = outcome.detail;
+      byId("result-summary").textContent = outcome.kind === "compared" ? "" : outcome.detail;
+      byId("result-summary").hidden = outcome.kind === "compared";
+      // Scope and completeness limits are listed once, in the bottom disclaimer section (11/27).
+      byId("disclaimer-scope").textContent = result ? resultScopeNote(result) : "";
+      byId("disclaimer-scope").hidden = !result;
       byId("result-scope-note").textContent = result ? resultScopeNote(result) : "";
       byId("result-scope-note").hidden = !result || outcome.kind === "compared";
       renderRows(rows);
@@ -369,6 +376,8 @@
     byId("comparison-basis").hidden = true;
     byId("reference-roster").open = false;
     byId("query-side").textContent = "投球側尚未判定";
+    byId("disclaimer-scope").textContent = "";
+    byId("disclaimer-scope").hidden = true;
   }
   async function loadSavedJobs() {
     const button = byId("load-saved-jobs"); button.disabled = true;

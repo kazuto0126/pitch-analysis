@@ -209,10 +209,12 @@ test("a completed development comparison keeps the completeness warning and prod
       numerical_coverage_status: "compared", pitchers, release_blockers: ["motion_completeness_unresolved"],
       product_ranking_available: false, evidence: {} } });
   assert.equal(get("job-status").textContent, "處理完成");
-  assert.match(get("job-detail").textContent, /舊版結果.*完整性仍待確認/);
-  assert.match(get("job-detail").textContent, /產品排名關閉/);
+  // The scope disclaimer moves to the bottom section; the result header stays clean (11/27).
+  assert.equal(get("job-detail").textContent, "工程距離已產生。限制說明見頁面最下方。");
   assert.equal(get("result-outcome").textContent, "右投 · 2 位同側投手可比較");
-  assert.match(get("result-summary").textContent, /完整性仍待確認/);
+  assert.equal(get("result-summary").hidden, true);
+  assert.match(get("disclaimer-scope").textContent, /舊版結果.*完整性仍待確認/);
+  assert.match(get("disclaimer-scope").textContent, /產品排名關閉/);
   assert.equal(get("result-title").focused, true);
   assert.equal(get("comparison-basis").hidden, false);
   assert.equal(get("result-panel").scrolledIntoView, true);
@@ -220,7 +222,9 @@ test("a completed development comparison keeps the completeness warning and prod
   assert.deepEqual(get("roster-list").children.map(row => row.textContent), [
     "Right A · 右投 · 同側比較", "Left B · 左投 · 不適用", "Right C · 右投 · 同側比較"
   ]);
-  assert.equal(get("job-reasons").children[0].textContent, "投球動作完整性尚未確認");
+  // Release blockers of a completed comparison are stated once, in the bottom section.
+  assert.equal(get("job-reasons").children.length, 0);
+  assert.equal(get("job-reasons").hidden, true);
 });
 
 test("completed evidence-insufficient work is not rendered as an accepted comparison", async () => {
@@ -315,13 +319,16 @@ test("state write failure keeps evidence available and allows choosing a new vid
 
 test("selecting another video after a completed job clears that job's completion and quality state", async () => {
   const get = await submitFixture({ status: "completed", elapsed_seconds: 125,
-    reason_codes: [], result: { pipeline_status: "initial_distances_prepared", throwing_side: "RIGHT",
+    reason_codes: ["query_edge_truncation_warning"], result: { pipeline_status: "initial_distances_prepared", throwing_side: "RIGHT",
       numerical_coverage_status: "compared", pitchers, release_blockers: ["motion_completeness_unresolved"],
       evidence: { source_url: "/media/job_fixture/source.mp4", overlay_url: "/media/job_fixture/overlay.mp4" } } });
   assert.equal(get("job-status").textContent, "處理完成");
   assert.equal(get("elapsed-time").textContent, "2:05");
   assert.equal(get("job-reasons").hidden, false);
+  assert.equal(get("disclaimer-scope").hidden, false);
   get("video-file").listeners.change({ target: { files: [{ name: "next.mp4", size: 1024 }] } });
+  assert.equal(get("disclaimer-scope").hidden, true);
+  assert.equal(get("disclaimer-scope").textContent, "");
   assert.equal(get("job-status").textContent, "等待處理");
   assert.equal(get("job-status").className, "status-pill neutral");
   assert.equal(get("elapsed-time").textContent, "—");
@@ -459,10 +466,10 @@ test("pick-a-moment suggestions follow the current pair, template and job", asyn
   const text = JSON.stringify(card.children.map(function flat(node) {
     return [node.textContent, ...node.children.map(flat)]; }));
   assert.match(text, /這一刻的比較（本次第 124 格 · 範本第 58 格）/);
-  assert.match(text, /肘角容易因手臂朝向鏡頭而失真，僅供參考/);
+  assert.match(text, /肘角僅供參考，不給練習方向/);
+  assert.doesNotMatch(text, /不是唯一正確的動作/);
   assert.doesNotMatch(text, /讓手肘|讓手臂/);
   assert.match(text, /在範本的正常範圍內。/);
-  assert.match(text, /不是唯一正確的動作/);
 
   // Moving to another pair clears the card.
   options.onMove([125, 59]);
@@ -527,4 +534,24 @@ test("changing template clears the old suggestion at once and a template without
   assert.equal(get("moment-advice-button").disabled, true);
   assert.equal(get("moment-advice-prompt").textContent, moment.NO_RANGES);
   assert.equal(moment.NO_RANGES, "這個範本目前沒有可比較的角度資料。");
+});
+
+test("disclaimers sit in one bottom section after the evidence videos", () => {
+  const html = fs.readFileSync(path.join(__dirname, "../src/pitch_analysis/local_app/index.html"), "utf8");
+  const bottom = html.indexOf('id="disclaimers"');
+  assert.ok(bottom > html.indexOf('id="evidence-title"'));
+  assert.ok(bottom < html.indexOf("</main>"));
+  const after = html.slice(bottom);
+  for (const text of ["請提供準備到收尾完整的單球", "肘／膝角度是同步影格的補充讀值", "二維模型投影角度；逐點可靠性未知",
+    "不是唯一正確的動作", "手臂常朝鏡頭方向伸", 'id="disclaimer-scope"', 'id="config-limitations"', 'id="aligned-angle-note"']) {
+    assert.ok(after.includes(text), text);
+    assert.equal(html.indexOf(text), html.lastIndexOf(text), text);
+  }
+});
+
+test("page text is at least 14px everywhere", () => {
+  const css = fs.readFileSync(path.join(__dirname, "../src/pitch_analysis/local_app/style.css"), "utf8");
+  const sizes = [...css.matchAll(/font-size:\s*([\d.]+)px/g)].map(match => Number(match[1]));
+  assert.ok(sizes.length > 20);
+  assert.ok(sizes.every(size => size >= 14), `smallest ${Math.min(...sizes)}px`);
 });

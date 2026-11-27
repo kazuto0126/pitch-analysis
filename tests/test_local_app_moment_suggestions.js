@@ -17,7 +17,7 @@ function ranges(frames) {
 }
 
 function allText(model) {
-  return [model.title, model.caveat, ...model.rows.flatMap(row =>
+  return [model.title, ...model.rows.flatMap(row =>
     [row.label, row.queryText, row.rangeText, row.comparison, row.practice])].filter(Boolean).join("\n");
 }
 
@@ -62,7 +62,7 @@ test("knee directions use the exact spec wording with a rounded integer", () => 
 });
 
 test("the throwing elbow is shown for reference only, never with a practice direction", () => {
-  assert.equal(advice.ELBOW_NOTE, "從後方拍攝時，肘角容易因手臂朝向鏡頭而失真，僅供參考。");
+  assert.equal(advice.ELBOW_NOTE, "肘角僅供參考，不給練習方向（原因見頁面最下方說明）。");
   for (const verdict of [{ state: "outside", direction: "above", excess: 120 }, { state: "outside", direction: "below", excess: 30 },
     { state: "inside" }, { state: "unavailable", reason: "template_insufficient" }]) {
     assert.deepEqual(advice.describe("throwing_elbow", verdict), { comparison: advice.ELBOW_NOTE, practice: null });
@@ -82,8 +82,8 @@ test("card model for a picked pair", () => {
   assert.equal(elbow.practice, null);
   assert.equal(knee.label, "前導膝角");
   assert.equal(knee.comparison, "在範本的正常範圍內。");
-  assert.equal(model.caveat, advice.CAVEAT);
-  assert.equal(advice.CAVEAT, "這是和你選的範本比較，不是唯一正確的動作。二維畫面角度會受鏡頭角度影響；逐點可靠性未驗證。");
+  // Disclaimers live in the page's bottom section, not inside the card (11/27).
+  assert.equal("caveat" in model, false);
   assert.doesNotMatch(allText(model), FORBIDDEN);
 });
 
@@ -102,7 +102,7 @@ test("no displayed string uses judging words", () => {
       assert.doesNotMatch(comparison + practice, FORBIDDEN);
     }
   }
-  assert.doesNotMatch(advice.CAVEAT + advice.PROMPT + advice.NO_RANGES + advice.ELBOW_NOTE, FORBIDDEN);
+  assert.doesNotMatch(advice.PROMPT + advice.NO_RANGES + advice.ELBOW_NOTE, FORBIDDEN);
 });
 
 test("readAngleRanges validates the contract", () => {

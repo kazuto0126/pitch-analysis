@@ -25,11 +25,6 @@
         <div class="version-card"><span>固定參考版本</span><strong id="reference-version">載入中…</strong><small>六位投手 · 左右投分組比較</small></div>
       </section>
 
-      <aside class="limitation-banner" aria-label="目前分析限制">
-        <span class="banner-icon" aria-hidden="true">!</span>
-        <div><strong>請提供準備到收尾完整的單球，系統尚未確認完整性。</strong><p>截短影片仍可能產生距離。比較有效性與處理速度尚未通過驗收，產品排名保持關閉；關節座標的實際準確性仍未知。數值不代表相似度百分比。</p><ul id="config-limitations" hidden></ul></div>
-      </aside>
-
       <div class="workspace">
         <section class="panel input-panel" aria-labelledby="input-title">
           <div class="panel-heading"><div><h2 id="input-title">分析新影片</h2><p>每個檔案一顆球，保留準備到收尾。</p></div></div>
@@ -69,7 +64,6 @@
         <section id="comparison-basis" class="comparison-basis" aria-labelledby="comparison-basis-title" hidden>
           <h3 id="comparison-basis-title">比較依據</h3>
           <p>比較雙側肩、肘、腕、髖、膝、踝中共同可用的關節位置。先把髖部中心對齊，再以軀幹長度統一人物大小，依動作進度配對影格；每位投手以多顆有效參考球距離的中位數彙總。</p>
-          <p>肘／膝角度是同步影格的補充讀值。整體工程距離仍由座標計算，角度未加入權重；數值不是相似度百分比。</p>
         </section>
         <details id="reference-roster" class="reference-roster" hidden>
           <summary>查看完整六人名單</summary>
@@ -125,7 +119,6 @@
             </tbody>
           </table>
           <p id="aligned-elbow-reason" class="angle-reason" hidden></p><p id="aligned-knee-reason" class="angle-reason" hidden></p>
-          <p id="aligned-angle-note" class="angle-note">二維模型投影角度；逐點可靠性未知。角度未用於整體距離計算。</p>
         </section>
         <section class="moment-advice" aria-labelledby="moment-advice-title">
           <div class="moment-advice-heading">
@@ -166,6 +159,19 @@
           <article class="video-card"><div class="video-label"><h3>原始影片</h3><span>單次投球</span></div><div class="video-stage"><video id="source-video" controls playsinline preload="metadata" aria-label="原始投球影片" hidden></video><div id="source-placeholder" class="video-placeholder"><span aria-hidden="true">▷</span><p>選擇影片後可先觀看原片</p></div></div></article>
           <article class="video-card"><div class="video-label"><h3>骨架 overlay</h3><span>原生關節點</span></div><div class="video-stage"><video id="overlay-video" controls playsinline preload="metadata" aria-label="骨架 overlay 影片" hidden></video><div id="overlay-placeholder" class="video-placeholder"><span aria-hidden="true">◎</span><p id="overlay-placeholder-text">處理後顯示可用的骨架影片</p></div></div></article>
         </div>
+      </section>
+      <section id="disclaimers" class="panel disclaimer-panel" aria-labelledby="disclaimer-title">
+        <h2 id="disclaimer-title">使用限制與說明</h2>
+        <ul class="disclaimer-list">
+          <li><strong>請提供準備到收尾完整的單球，系統尚未確認完整性。</strong>截短影片仍可能產生距離。比較有效性與處理速度尚未通過驗收，產品排名保持關閉；關節座標的實際準確性仍未知。數值不代表相似度百分比。</li>
+          <li id="disclaimer-scope" hidden></li>
+          <li>肘／膝角度是同步影格的補充讀值。整體工程距離仍由座標計算，角度未加入權重；數值不是相似度百分比。</li>
+          <li id="aligned-angle-note">二維模型投影角度；逐點可靠性未知。角度未用於整體距離計算。</li>
+          <li>「這一刻的建議」是和你選的範本比較，不是唯一正確的動作。前導膝角超出範本各球在同一時刻的範圍10°以上才給練習方向；二維畫面角度會受鏡頭角度影響，逐點可靠性未驗證。</li>
+          <li>投球側肘角只顯示數字、不給練習方向：從後方拍攝時，手臂常朝鏡頭方向伸，二維畫面上的肘角容易失真。</li>
+          <li>參考庫每位投手目前只有3–4顆有效球，範本範圍與工程距離都只供參考。</li>
+        </ul>
+        <ul id="config-limitations" class="disclaimer-list" hidden></ul>
       </section>
     </main>
     <footer><span>Pitch Analysis · 本機開發版</span><span>來源、版本與資料限制隨結果保留</span></footer>

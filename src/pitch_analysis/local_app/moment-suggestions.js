@@ -5,12 +5,12 @@
   // joint angles with the chosen template's own per-ball range; never a judgement of quality.
   const ADVICE_EXCESS_DEG = 10;
   const KINDS = [["throwing_elbow", "投球側肘角"], ["lead_knee", "前導膝角"]];
-  const CAVEAT = "這是和你選的範本比較，不是唯一正確的動作。二維畫面角度會受鏡頭角度影響；逐點可靠性未驗證。";
   const PROMPT = "請先在上方選擇範本選手，才能看這一刻的建議。";
   const NO_RANGES = "這個範本目前沒有可比較的角度資料。";
   // Rear-view 2D elbow angles collapse when the arm points toward the camera (11/26 check on
   // the demo clips), so the elbow row is reference-only; only the lead knee gets a direction.
-  const ELBOW_NOTE = "從後方拍攝時，肘角容易因手臂朝向鏡頭而失真，僅供參考。";
+  // The full reason is in the page's bottom disclaimer section (11/27).
+  const ELBOW_NOTE = "肘角僅供參考，不給練習方向（原因見頁面最下方說明）。";
   const WORDS = {
     lead_knee: {
       above: ["你的前腳膝蓋比範本更直約 N°。", "可以試試看：這個時刻前腳膝蓋保留多一點彎曲，對照範本畫面練習。"],
@@ -75,11 +75,10 @@
           ...describe(kind, judge(entry)),
         };
       }),
-      caveat: CAVEAT,
     };
   }
 
-  const api = { ADVICE_EXCESS_DEG, CAVEAT, PROMPT, NO_RANGES, ELBOW_NOTE, readAngleRanges, judge, describe, cardModel };
+  const api = { ADVICE_EXCESS_DEG, PROMPT, NO_RANGES, ELBOW_NOTE, readAngleRanges, judge, describe, cardModel };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   global.PitchMomentSuggestions = api;
 })(typeof window !== "undefined" ? window : globalThis);
