@@ -502,7 +502,7 @@ Python相關 **50 passed／0 failed／0 skipped**（3.684秒），包含原本�
 
 ## 11/27 字體與免責說明版面
 
-- `tests/test_local_app_ui.js`新增：頁面最下方的說明區塊位於影片證據之後且各句只出現一次；所有CSS字體至少14px。調整：比較完成時結果摘要隱藏、範圍說明改到`#disclaimer-scope`、狀態區不再列完整性提醒、建議卡不含免責句；換新檔時清空範圍說明。
+- `tests/test_local_app_ui.js`新增：頁面最下方的說明區塊位於影片證據之後且各句只出現一次；所有CSS字體至少14px（11/28提高為至少17px）。調整：比較完成時結果摘要隱藏、範圍說明改到`#disclaimer-scope`、狀態區不再列完整性提醒、建議卡不含免責句；換新檔時清空範圍說明。
 - `tests/test_local_app_moment_suggestions.js`：卡片模型不再含免責句，肘角提示改為短句。
 - 結果：JavaScript 80項全過；`test_local_app*.py`全過。
 

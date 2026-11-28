@@ -549,9 +549,9 @@ test("disclaimers sit in one bottom section after the evidence videos", () => {
   }
 });
 
-test("page text is at least 14px everywhere", () => {
+test("page text is at least 17px everywhere", () => {
   const css = fs.readFileSync(path.join(__dirname, "../src/pitch_analysis/local_app/style.css"), "utf8");
   const sizes = [...css.matchAll(/font-size:\s*([\d.]+)px/g)].map(match => Number(match[1]));
   assert.ok(sizes.length > 20);
-  assert.ok(sizes.every(size => size >= 14), `smallest ${Math.min(...sizes)}px`);
+  assert.ok(sizes.every(size => size >= 17), `smallest ${Math.min(...sizes)}px`);
 });
