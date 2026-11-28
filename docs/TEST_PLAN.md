@@ -500,6 +500,13 @@ Python相關 **50 passed／0 failed／0 skipped**（3.684秒），包含原本�
 
 其後新20案冷跑另列：2/12完整工程比較，錯誤案預定原因6/8，並非測試套件通過就代表模型／比較有效性達標。20案保存證據重讀沒有新上傳，8份骨架1,515格技術檢查通過；單人偏好、缺結果及兩項錯誤案限制見[本批交付回執](dataset_selections/independent_cold_run_20261121.json)。
 
+## 11/28 各球範圍、demo工作名稱與載入提示
+
+- `tests/test_local_app_template_sources.py`加3項：各球範圍只取同側且已對齊的球、未對齊的球與異側投手不計、比較版本不符時不提供。
+- `tests/test_local_app.py`加1項：`/api/config`的`demo_jobs`來自專案檔，無效ID與空名稱略過，檔案損壞時為空。
+- `tests/test_local_app_ui.js`加2項：各球範圍文字（範圍顛倒或異側時為「—」）、demo工作排最前並顯示名稱、開啟時的載入提示在結果出現後消失。
+- 結果：JavaScript 82項全過；`test_local_app*.py`全過。
+
 ## 11/27 字體與免責說明版面
 
 - `tests/test_local_app_ui.js`新增：頁面最下方的說明區塊位於影片證據之後且各句只出現一次；所有CSS字體至少14px（11/28提高為至少17px）。調整：比較完成時結果摘要隱藏、範圍說明改到`#disclaimer-scope`、狀態區不再列完整性提醒、建議卡不含免責句；換新檔時清空範圍說明。

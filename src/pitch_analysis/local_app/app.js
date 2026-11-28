@@ -40,6 +40,12 @@
     const seconds = Math.floor(value);
     return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
   }
+  // Per-ball min..max distance; overlapping ranges mean the ordering is not clear-cut.
+  function rangeText(value) {
+    const low = value?.low_distance, high = value?.high_distance;
+    if (formatDistance(low) === "—" || formatDistance(high) === "—" || low > high) return "—";
+    return `${formatDistance(low)}–${formatDistance(high)}`;
+  }
   function referenceRows(roster, pitchers, querySide) {
     const map = new Map((Array.isArray(pitchers) ? pitchers : []).map(row => [row.pitcher_id, row]));
     const side = knownSide(querySide);
@@ -53,7 +59,8 @@
         valid: applicable && row ? safeCount(row.valid_reference_count) : null,
         total: applicable && row ? safeCount(row.reference_count) : null,
         groups: applicable && row && row.per_group_median_distances && typeof row.per_group_median_distances === "object" ? row.per_group_median_distances : {},
-        hasResult: applicable && row && formatDistance(row.distance) !== "—"
+        hasResult: applicable && row && formatDistance(row.distance) !== "—",
+        range: applicable && row ? rangeText(row.ball_distance_range) : "—"
       };
     });
   }
@@ -224,7 +231,7 @@
       tr.append(element("td", row.name));
       const state = element("td");
       state.append(element("span", row.hasResult ? "距離已產生" : "證據不足", "table-status"));
-      tr.append(state, element("td", row.distance, "numeric distance-value"),
+      tr.append(state, element("td", row.distance, "numeric distance-value"), element("td", row.range, "numeric"),
         element("td", `${row.valid ?? "—"} / ${row.total ?? "—"} 球`, "numeric"));
       const groupCell = element("td");
       if (row.applicable && GROUPS.some(([key]) => formatDistance(row.groups[key]) !== "—")) {
@@ -324,6 +331,13 @@
     if (!response.ok) throw new Error(payload.error && (payload.error.message || payload.error) || "本機服務無法完成這項操作。");
     return payload;
   }
+  let savedLoading = false;
+  function endSavedLoading() {
+    if (!savedLoading) return;
+    savedLoading = false;
+    byId("saved-job-note").hidden = true;
+    byId("saved-job-note").textContent = "";
+  }
   async function pollJob() {
     if (!activeJob) return;
     if (pollTimer) clearTimeout(pollTimer);
@@ -333,9 +347,11 @@
       const job = await jsonResponse(await fetch(jobUrl(jobId), { cache: "no-store" }));
       // A later request (another poll or template choice) supersedes this response.
       if (activeJob !== jobId || !requestGate.current(token)) return;
+      endSavedLoading();
       if (renderJob(job)) pollTimer = setTimeout(pollJob, 1000);
     } catch (error) {
       if (activeJob !== jobId || !requestGate.current(token)) return;
+      endSavedLoading();
       byId("stage-label").textContent = "暫時無法取得工作狀態";
       byId("job-detail").textContent = "工作可能仍在執行。重新讀取狀態不會重新分析影片。";
       setError(error.message);
@@ -386,8 +402,15 @@
       const payload = await jsonResponse(await fetch("/api/jobs", { cache: "no-store" }));
       const jobs = Array.isArray(payload.jobs) ? payload.jobs : [];
       const select = byId("saved-job-select"); select.replaceChildren();
-      jobs.filter(job => typeof job.job_id === "string" && job.job_id).forEach(job => {
-        const name = job.display_name || job.filename || "已保存工作";
+      // Jobs named in the project's demo list come first, in that order, with readable names.
+      const demo = new Map((Array.isArray(config?.demo_jobs) ? config.demo_jobs : [])
+        .filter(item => typeof item?.job_id === "string" && typeof item.label === "string")
+        .map((item, index) => [item.job_id, { label: item.label, index }]));
+      const listed = jobs.filter(job => typeof job.job_id === "string" && job.job_id);
+      const ordered = [...listed.filter(job => demo.has(job.job_id)).sort((a, b) => demo.get(a.job_id).index - demo.get(b.job_id).index),
+        ...listed.filter(job => !demo.has(job.job_id))];
+      ordered.forEach(job => {
+        const name = demo.has(job.job_id) ? `★ ${demo.get(job.job_id).label}` : job.display_name || job.filename || "已保存工作";
         const side = knownSide(job.result?.throwing_side);
         const state = job.status === "running" || job.status === "queued" ? "處理中" :
           job.status === "failed" ? "未完成" : job.result?.pipeline_status === "insufficient_evidence" ? "證據不足" : "已保存";
@@ -413,6 +436,8 @@
     setVideo("overlay-video", "overlay-placeholder", null);
     clearResult();
     waitingForResult = true;
+    const note = byId("saved-job-note"); note.hidden = false; note.textContent = "正在載入結果，約需數秒…";
+    savedLoading = true;
     setError(""); setLocked(true); pollJob();
   }
   async function startJob(event) {

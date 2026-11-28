@@ -181,6 +181,26 @@ class TemplateSourceTests(unittest.TestCase):
         pair = self.template("right_a")[0]
         self.assertTrue(pair is None or "template_angle_ranges" not in pair[0])
 
+    def test_ball_distance_ranges_use_each_aligned_same_side_ball(self):
+        ranges = self.manager._ball_distance_ranges(self.item, self.reader)
+        self.assertEqual(ranges, {"right_a": {"low_distance": .1, "high_distance": .3, "ball_count": 3}})
+
+    def test_ball_distance_ranges_skip_unaligned_balls_and_other_sides(self):
+        path = self.root / self.item["result_refs"][1]["path"]
+        comparison = json.loads(path.read_text(encoding="utf-8"))
+        comparison["reference_comparisons"][0]["alignment"]["status"] = "unaligned"
+        comparison["reference_comparisons"].append({**comparison["reference_comparisons"][1], "pitcher_id": "left_a",
+                                                    "throwing_side": "LEFT"})
+        path.write_text(json.dumps(comparison), encoding="utf-8")
+        self.item["result_refs"][1] = reference(self.root, path)
+        reader = BoundReader(self.root, self.item["result_refs"])
+        ranges = self.manager._ball_distance_ranges(self.item, reader)
+        self.assertEqual(ranges, {"right_a": {"low_distance": .1, "high_distance": .3, "ball_count": 2}})
+
+    def test_ball_distance_ranges_are_empty_for_a_mismatched_comparison(self):
+        self.manager.version = "other-bank"
+        self.assertEqual(self.manager._ball_distance_ranges(self.item, self.reader), {})
+
     def test_cached_differences_are_not_served_after_source_tampering(self):
         self.assertEqual(self.template("right_a")[1]["status"], "ready")
         (self.root / self.records[0]["source_binding"]["source_refs"]["native_keypoints_ref"]["path"]).write_text(

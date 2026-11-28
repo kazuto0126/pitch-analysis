@@ -178,6 +178,20 @@ class LocalAppTests(unittest.TestCase):
         self.assertEqual(job["status"], "completed", job)
         return job
 
+    def test_config_lists_demo_jobs_from_the_project_file(self):
+        self.start()
+        code, config = self.json_request("GET", "/api/config")
+        self.assertEqual((code, config["demo_jobs"]), (200, []))
+        demo = self.root / "config/local_app/demo_jobs.json"
+        demo.parent.mkdir(parents=True, exist_ok=True)
+        demo.write_text(json.dumps({"schema_version": "local-app-demo-jobs-v1", "jobs": [
+            {"job_id": "a" * 32, "label": "Paul Skenes（大聯盟，Q07）"},
+            {"job_id": "not-an-id", "label": "bad"}, {"job_id": "b" * 32, "label": ""}]}), encoding="utf-8")
+        code, config = self.json_request("GET", "/api/config")
+        self.assertEqual(config["demo_jobs"], [{"job_id": "a" * 32, "label": "Paul Skenes（大聯盟，Q07）"}])
+        demo.write_text("{broken", encoding="utf-8")
+        self.assertEqual(self.json_request("GET", "/api/config")[1]["demo_jobs"], [])
+
     def test_page_and_configuration_do_not_launch_analysis(self):
         self.start()
         before = self.release.read_bytes()

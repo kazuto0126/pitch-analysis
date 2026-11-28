@@ -1,0 +1,11 @@
+{
+  "schema_version": "local-app-demo-jobs-v1",
+  "note": "Saved jobs used in the 12/15 demo; listed first in the saved-job picker with these names.",
+  "jobs": [
+    {"job_id": "7fefc267cbab4d668f6f082b4822212f", "label": "Paul Skenes（大聯盟，Q07）"},
+    {"job_id": "adf06f15da674ebca90f0d9229e0bfbf", "label": "Logan Starnes（高中選手）"},
+    {"job_id": "8eff8458e6dc4cc0a2de5a4e3b2eff96", "label": "Clayton Kershaw 另一場（Q12）"},
+    {"job_id": "66961ac9741a441a8f4891960914376c", "label": "牛棚左投（Q02）"},
+    {"job_id": "10bf0af6263a424ca39b3989b24864b2", "label": "牛棚右投（Q04）"}
+  ]
+}

@@ -96,7 +96,7 @@ class Element {
   scrollIntoView() { this.scrolledIntoView = true; }
 }
 
-async function mountFixture(responseFor, additions = {}) {
+async function mountFixture(responseFor, additions = {}, configExtra = {}) {
   const nodes = new Map(), events = {}, requests = [];
   const get = id => {
     if (!nodes.has(id)) nodes.set(id, new Element());
@@ -109,7 +109,7 @@ async function mountFixture(responseFor, additions = {}) {
     setTimeout: () => 1, clearTimeout() {},
     fetch: async (url, options = {}) => {
       requests.push({ url, options });
-      const payload = url === "/api/config" ? { reference_version: "fixed-test-v1", roster, limitations: [] }
+      const payload = url === "/api/config" ? { reference_version: "fixed-test-v1", roster, limitations: [], ...configExtra }
         : responseFor(url, options);
       return { ok: true, json: async () => payload };
     }, ...additions
@@ -554,4 +554,47 @@ test("page text is at least 17px everywhere", () => {
   const sizes = [...css.matchAll(/font-size:\s*([\d.]+)px/g)].map(match => Number(match[1]));
   assert.ok(sizes.length > 20);
   assert.ok(sizes.every(size => size >= 17), `smallest ${Math.min(...sizes)}px`);
+});
+
+test("each same-side pitcher shows its per-ball distance range when the server supplies it", () => {
+  const rows = ui.referenceRows(roster, [
+    { pitcher_id: "right_a", distance: .4, valid_reference_count: 3, reference_count: 5,
+      ball_distance_range: { low_distance: .3835, high_distance: .4061, ball_count: 3 } },
+    { pitcher_id: "right_c", distance: .1, valid_reference_count: 3, reference_count: 5,
+      ball_distance_range: { low_distance: .2, high_distance: .05, ball_count: 3 } },
+    { pitcher_id: "left_b", distance: .1, ball_distance_range: { low_distance: .1, high_distance: .2, ball_count: 2 } }
+  ], "RIGHT");
+  assert.equal(rows[0].range, "0.3835–0.4061");
+  assert.equal(rows[1].range, "—");
+  assert.equal(rows[2].range, "—");
+  assert.equal(ui.referenceRows(roster, [{ pitcher_id: "right_a", distance: .4 }], "RIGHT")[0].range, "—");
+});
+
+test("demo jobs are listed first with readable names, and opening one shows a loading note", async () => {
+  const skenes = "7".repeat(32), starnes = "a".repeat(32);
+  const jobs = [
+    { job_id: "other_job", filename: "L03.mp4", status: "completed", result: { throwing_side: "LEFT" } },
+    { job_id: starnes, filename: "adf06f15.mp4", status: "completed", result: { throwing_side: "RIGHT" } },
+    { job_id: skenes, display_name: "Q07", filename: "distances", status: "completed", result: { throwing_side: "RIGHT" } }];
+  let release;
+  const { get } = await mountFixture(url => url === "/api/jobs" ? { jobs }
+    : new Promise(resolve => { release = () => resolve({ job_id: skenes, status: "completed", reason_codes: [],
+      result: { pipeline_status: "insufficient_evidence", throwing_side: "RIGHT", pitchers: [], evidence: {} } }); }),
+  {}, { demo_jobs: [{ job_id: skenes, label: "Paul Skenes（大聯盟，Q07）" },
+    { job_id: starnes, label: "Logan Starnes（高中）" }, { job_id: "f".repeat(32), label: "不存在的工作" }] });
+  await get("load-saved-jobs").listeners.click();
+  const select = get("saved-job-select");
+  assert.deepEqual(select.children.map(option => [option.value, option.textContent]), [
+    [skenes, "★ Paul Skenes（大聯盟，Q07） · 右投 · 已保存"],
+    [starnes, "★ Logan Starnes（高中） · 右投 · 已保存"],
+    ["other_job", "L03.mp4 · 左投 · 已保存"]
+  ]);
+  select.value = skenes;
+  get("open-saved-job").listeners.click();
+  assert.equal(get("saved-job-note").hidden, false);
+  assert.equal(get("saved-job-note").textContent, "正在載入結果，約需數秒…");
+  release();
+  await new Promise(resolve => setImmediate(resolve));
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(get("saved-job-note").hidden, true);
 });

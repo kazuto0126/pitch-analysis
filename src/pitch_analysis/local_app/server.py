@@ -188,7 +188,44 @@ class JobManager:
                 "roster": deepcopy(self.roster),
                 "limitations": ["請提供準備到收尾完整的單球；系統未確認完整性，截短影片仍可能產生距離。",
                                 "比較有效性與整批處理速度尚未通過驗收，產品排名保持關閉。",
-                                "工程距離不是相似度百分比，關節逐點可靠性仍未知。"]}
+                                "工程距離不是相似度百分比，關節逐點可靠性仍未知。"],
+                "demo_jobs": self._demo_jobs()}
+
+    def _demo_jobs(self):
+        """Readable names for the saved jobs used on stage; a missing or malformed file lists none."""
+        try:
+            value = read_json(self.root / "config/local_app/demo_jobs.json")
+        except (OSError, ValueError, TypeError):
+            return []
+        if not isinstance(value, dict) or value.get("schema_version") != "local-app-demo-jobs-v1":
+            return []
+        jobs = value.get("jobs") if isinstance(value.get("jobs"), list) else []
+        return [{"job_id": job["job_id"], "label": job["label"].strip()} for job in jobs
+                if isinstance(job, dict) and isinstance(job.get("job_id"), str) and _ID.fullmatch(job["job_id"])
+                and isinstance(job.get("label"), str) and job["label"].strip()]
+
+    def _ball_distance_ranges(self, item, reader):
+        """Per same-side pitcher, min..max of each aligned reference ball's distance; display only."""
+        try:
+            comparison_ref = next(ref for ref in item["result_refs"] if ref["path"].endswith("/comparison.json"))
+            comparison = reader.json(comparison_ref)
+            if (comparison.get("schema_version") != "native-similarity-comparison-v1"
+                    or comparison.get("reference_release_ref") != self.release_ref
+                    or comparison.get("bank_version") != self.version):
+                return {}
+            side = comparison.get("query_throwing_side")
+            found = {}
+            for clip in comparison.get("reference_comparisons") or []:
+                alignment = clip.get("alignment") or {}
+                distance = alignment.get("distance")
+                if (clip.get("status") == "compared" and clip.get("throwing_side") == side
+                        and alignment.get("status") == "aligned" and isinstance(distance, (int, float))
+                        and not isinstance(distance, bool) and math.isfinite(distance)):
+                    found.setdefault(clip["pitcher_id"], []).append(float(distance))
+            return {pitcher: {"low_distance": min(values), "high_distance": max(values), "ball_count": len(values)}
+                    for pitcher, values in found.items()}
+        except (StopIteration, KeyError, TypeError, ValueError, OSError, AttributeError):
+            return {}
 
     def _save(self, item):
         _snapshot(self.base / item["job_id"] / "ui_job.json", item)
@@ -625,6 +662,11 @@ class JobManager:
                                 reason_codes=["saved_evidence_changed"],
                                 error={"message": "保存的結果或參考版本已改變，無法繼續顯示。"})
                 else:
+                    if item["result"].get("pipeline_status") == "initial_distances_prepared":
+                        ranges = self._ball_distance_ranges(item, reader)
+                        for row in item["result"].get("pitchers") or []:
+                            if isinstance(row, dict) and row.get("pitcher_id") in ranges:
+                                row["ball_distance_range"] = ranges[row["pitcher_id"]]
                     if include_timeline:
                         timeline = self._review_timeline(item, reader)
                         item["result"]["timeline"] = timeline
