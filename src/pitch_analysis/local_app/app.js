@@ -332,11 +332,26 @@
     return payload;
   }
   let savedLoading = false;
+  // Hide the "loading" notes once a requested result (saved job or template) arrives or fails.
   function endSavedLoading() {
+    byId("template-loading").hidden = true;
     if (!savedLoading) return;
     savedLoading = false;
     byId("saved-job-note").hidden = true;
     byId("saved-job-note").textContent = "";
+  }
+  // Stage keys for the aligned view; form controls and buttons keep their own keys.
+  const ALIGNED_KEYS = { ArrowRight: "aligned-next", ArrowLeft: "aligned-prev", " ": "aligned-play",
+    Enter: "moment-advice-button" };
+  function alignedKeys(event) {
+    const tag = event.target?.tagName;
+    if (["INPUT", "SELECT", "TEXTAREA", "BUTTON", "SUMMARY", "A"].includes(tag) || event.target?.isContentEditable) return;
+    if (byId("aligned-comparison").hidden) return;
+    const id = ALIGNED_KEYS[event.key];
+    const control = id && byId(id);
+    if (!control || control.disabled) return;
+    event.preventDefault();
+    control.click();
   }
   async function pollJob() {
     if (!activeJob) return;
@@ -494,6 +509,8 @@
         templatePitcher = id;
         // The previous template's card and ranges never outlive the choice, even if the refetch fails.
         setMomentRanges(null);
+        byId("template-loading").textContent = "正在載入範本，約需數秒…";
+        byId("template-loading").hidden = !id;
         if (pollTimer) clearTimeout(pollTimer);
         pollJob();
       },
@@ -504,6 +521,7 @@
       }
     }) || null;
     byId("upload-form").addEventListener("submit", startJob);
+    document.addEventListener("keydown", alignedKeys);
     byId("moment-advice-button").addEventListener("click", showMomentCard);
     byId("video-file").addEventListener("change", event => chooseFile(event.target.files[0]));
     byId("retry-status").addEventListener("click", () => { setError(""); pollJob(); });

@@ -93,6 +93,7 @@ class Element {
   pause() {}
   load() {}
   focus() { this.focused = true; }
+  click() { this.clicks = (this.clicks || 0) + 1; }
   scrollIntoView() { this.scrolledIntoView = true; }
 }
 
@@ -118,7 +119,7 @@ async function mountFixture(responseFor, additions = {}, configExtra = {}) {
   vm.runInNewContext(script, context);
   await events.DOMContentLoaded();
   assert.deepEqual(requests.map(request => request.url), ["/api/config"]);
-  return { get, requests };
+  return { get, requests, events };
 }
 
 test("the page wires optional angle controls to their real markup without changing the original mount contract", async () => {
@@ -597,4 +598,77 @@ test("demo jobs are listed first with readable names, and opening one shows a lo
   await new Promise(resolve => setImmediate(resolve));
   await new Promise(resolve => setImmediate(resolve));
   assert.equal(get("saved-job-note").hidden, true);
+});
+
+function templateFixture() {
+  const rows = [{ pitcher_id: "right_a", display_name: "Right A", throwing_side: "RIGHT", status: "compared", distance: .8 }];
+  const base = { job_id: "job_fixture", status: "completed", elapsed_seconds: 2, reason_codes: [],
+    result: { pipeline_status: "initial_distances_prepared", throwing_side: "RIGHT", numerical_coverage_status: "compared",
+      pitchers: rows, release_blockers: [], product_ranking_available: false, evidence: {},
+      aligned_comparison: { selection: "closest" } } };
+  return base;
+}
+
+test("choosing a template shows a loading note until the new result arrives", async () => {
+  const templates = require("../src/pitch_analysis/local_app/template-differences.js");
+  const base = templateFixture();
+  let release;
+  const { get } = await mountFixture(url => url === "/api/jobs" ? { job_id: "job_fixture", status: "queued" }
+    : url.endsWith("?template=right_a") ? new Promise(resolve => { release = () => resolve(base); }) : base,
+  { PitchTemplateDifferences: templates });
+  get("video-file").listeners.change({ target: { files: [{ name: "pitch.mp4", size: 2048 }] } });
+  await get("upload-form").listeners.submit({ preventDefault() {} });
+  assert.equal(get("template-loading").hidden, true);
+  get("template-select").value = "right_a";
+  get("template-select").listeners.change();
+  assert.equal(get("template-loading").hidden, false);
+  assert.equal(get("template-loading").textContent, "正在載入範本，約需數秒…");
+  release();
+  await new Promise(resolve => setImmediate(resolve));
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(get("template-loading").hidden, true);
+});
+
+test("keyboard drives the aligned view without stealing keys from form controls", async () => {
+  const base = templateFixture();
+  const { get, events } = await mountFixture(url => url === "/api/jobs" ? { job_id: "job_fixture", status: "queued" } : base);
+  get("video-file").listeners.change({ target: { files: [{ name: "pitch.mp4", size: 2048 }] } });
+  await get("upload-form").listeners.submit({ preventDefault() {} });
+  const press = (key, tagName = "BODY") => {
+    const event = { key, target: { tagName }, prevented: false, preventDefault() { this.prevented = true; } };
+    events.keydown(event);
+    return event;
+  };
+  get("aligned-comparison").hidden = false;
+  assert.equal(press("ArrowRight").prevented, true);
+  assert.equal(get("aligned-next").clicks, 1);
+  press("ArrowLeft");
+  assert.equal(get("aligned-prev").clicks, 1);
+  assert.equal(press(" ").prevented, true);
+  assert.equal(get("aligned-play").clicks, 1);
+  get("moment-advice-button").disabled = false;
+  press("Enter");
+  assert.equal(get("moment-advice-button").clicks, 1);
+  // Form controls and buttons keep their own keys.
+  for (const tag of ["INPUT", "SELECT", "TEXTAREA", "BUTTON", "SUMMARY", "A"]) {
+    assert.equal(press("ArrowRight", tag).prevented, false);
+  }
+  assert.equal(get("aligned-next").clicks, 1);
+  // Disabled controls and a hidden view ignore keys.
+  get("moment-advice-button").disabled = true;
+  press("Enter");
+  assert.equal(get("moment-advice-button").clicks, 1);
+  get("aligned-comparison").hidden = true;
+  assert.equal(press("ArrowRight").prevented, false);
+  assert.equal(get("aligned-next").clicks, 1);
+});
+
+test("the page opens with a three-step guide and a keyboard hint", () => {
+  const html = fs.readFileSync(path.join(__dirname, "../src/pitch_analysis/local_app/index.html"), "utf8");
+  const guide = html.slice(html.indexOf('id="steps-guide"'));
+  assert.ok(html.indexOf('id="steps-guide"') > 0 && html.indexOf('id="steps-guide"') < html.indexOf('id="input-title"'));
+  const order = ["上傳影片或開啟已保存結果", "選擇範本選手", "看這一刻的建議"].map(text => guide.indexOf(text));
+  assert.ok(order.every(index => index > 0) && order[0] < order[1] && order[1] < order[2], String(order));
+  assert.ok(html.includes('id="aligned-keys"'));
+  assert.ok(html.includes("← →"));
 });

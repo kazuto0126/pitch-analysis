@@ -21,7 +21,12 @@
 
     <main>
       <section class="intro" aria-labelledby="page-title">
-        <div><p class="eyebrow">單球影片 · 二維動作證據</p><h1 id="page-title">從一支影片，查看動作差異。</h1><p class="intro-copy">選擇固定後方視角、全身完整的單次投球 MP4。系統自動處理，並與相同投球側的參考投手比較。</p></div>
+        <div><p class="eyebrow">單球影片 · 二維動作證據</p><h1 id="page-title">從一支影片，查看動作差異。</h1><p class="intro-copy">選擇固定後方視角、全身完整的單次投球 MP4。系統自動處理，並與相同投球側的參考投手比較。</p>
+          <ol id="steps-guide" class="steps-guide" aria-label="使用步驟">
+            <li><span aria-hidden="true">1</span>上傳影片或開啟已保存結果</li>
+            <li><span aria-hidden="true">2</span>選擇範本選手</li>
+            <li><span aria-hidden="true">3</span>拖到想看的時刻，按「看這一刻的建議」</li>
+          </ol></div>
         <div class="version-card"><span>固定參考版本</span><strong id="reference-version">載入中…</strong><small>六位投手 · 左右投分組比較</small></div>
       </section>
 
@@ -76,6 +81,7 @@
           <div><h2 id="template-title">選擇範本選手</h2><p class="result-summary" id="template-header"></p></div>
           <label class="template-picker">範本選手 <select id="template-select"></select></label>
         </div>
+        <p id="template-loading" class="template-loading" role="status" hidden>正在載入範本，約需數秒…</p>
         <p id="template-prompt" class="template-prompt"></p>
         <ol id="template-list" class="template-list"></ol>
         <p id="template-note" class="angle-note"></p>
@@ -108,6 +114,7 @@
           </div>
         </div>
         <p id="aligned-status" class="sync-status" role="status"></p>
+        <p id="aligned-keys" class="aligned-keys">鍵盤：← → 上一組／下一組 · 空白鍵 播放／暫停 · Enter 看這一刻的建議</p>
         <section class="angle-evidence" aria-labelledby="aligned-angle-title">
           <div class="angle-heading"><h3 id="aligned-angle-title">角度讀值</h3><p id="aligned-angle-status">這份結果未提供可核對的角度資料。</p></div>
           <table class="angle-table" aria-describedby="aligned-angle-note">
