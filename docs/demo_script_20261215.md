@@ -4,6 +4,8 @@
 
 ## 1. 事前準備（demo前一天）
 
+0. demo前至少備份一次：`.\scripts\backup_project.cmd E:\pitch-analysis-backup`（約17 GB，見[備份與復原](backup_and_restore.md)）。
+
 1. 在專案資料夾的`scripts`裡雙擊`start_demo.cmd`（或在專案根目錄執行下列指令）。它會先檢查五筆demo工作與備案錄影是否都在，再準備拒絕示範用的`not_a_video.txt`並開啟它所在的資料夾，最後以正式模式啟動本機介面並開啟瀏覽器。demo結束後關閉黑色視窗即可。
 
    ```powershell
