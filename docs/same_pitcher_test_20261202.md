@@ -62,7 +62,7 @@
 - 大谷仍幾乎比不出結果（14球停下13球），主要是多段動作與分不出投球側。
 - 這仍不是正式驗收；MVP仍是NOT_EVALUATED。這批球也不能拿來調門檻。
 
-第二輪檔案在`analysis_results/same_pitcher_test_20261202b/`（不進Git）：`clips/`（57球複本）、`same_pitcher_results.json`、`same_pitcher_upload.cjs`、`upload.log`、`upload_retry.log`。
+第二輪檔案在`analysis_results/same_pitcher_test_20261202b/`（不進Git）：`same_pitcher_results.json`、`same_pitcher_upload.cjs`、`upload.log`、`upload_retry.log`、`clips.txt`（57球檔名）。57球複本已於12/7刪除；重測時從供片資料夾依`clips.txt`重新複製。
 
 ## 檔案
 
