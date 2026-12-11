@@ -141,9 +141,9 @@ test("the page wires optional angle controls to their real markup without changi
   assert.ok(ids.includes("comparison-basis"));
 });
 
-async function submitFixture(job) {
+async function submitFixture(job, additions = {}) {
   const { get, requests } = await mountFixture(url =>
-    url === "/api/jobs" ? { job_id: "job_fixture", status: "queued" } : job);
+    url === "/api/jobs" ? { job_id: "job_fixture", status: "queued" } : job, additions);
   get("video-file").listeners.change({ target: { files: [{ name: "test pitch.mp4", size: 2048 }] } });
   await get("upload-form").listeners.submit({ preventDefault() {} });
   assert.deepEqual(requests.map(request => request.url), ["/api/config", "/api/jobs", "/api/jobs/job_fixture"]);
@@ -671,4 +671,25 @@ test("the page opens with a three-step guide and a keyboard hint", () => {
   assert.ok(order.every(index => index > 0) && order[0] < order[1] && order[1] < order[2], String(order));
   assert.ok(html.includes('id="aligned-keys"'));
   assert.ok(html.includes("← →"));
+});
+
+test("a completed comparison draws closeness bars in the fixed roster order, next to the unchanged table", async () => {
+  const bars = require("../src/pitch_analysis/local_app/similarity-bars.js");
+  const get = await submitFixture({ status: "completed", elapsed_seconds: 2, reason_codes: [],
+    result: { pipeline_status: "initial_distances_prepared", throwing_side: "RIGHT",
+      numerical_coverage_status: "compared", pitchers, product_ranking_available: false, evidence: {} } },
+    { PitchSimilarityBars: bars });
+  assert.equal(get("similarity-bars").hidden, false);
+  const items = get("similarity-list").children;
+  assert.deepEqual(items.map(item => item.children[0].textContent), ["Right A", "Right C"]);
+  assert.deepEqual(items.map(item => String(item.children[1].attributes.value)), ["13", "100"]);
+  assert.equal(get("similarity-unclear").hidden, true);
+  assert.deepEqual(get("reference-rows").children.map(row => row.children[0].textContent), ["Right A", "Right C"]);
+});
+
+test("the closeness chart stays hidden when nothing was compared", async () => {
+  const bars = require("../src/pitch_analysis/local_app/similarity-bars.js");
+  const get = await submitFixture({ status: "failed", elapsed_seconds: 2, reason_codes: ["terminal_track_break"],
+    result: null }, { PitchSimilarityBars: bars });
+  assert.equal(get("similarity-bars").hidden, true);
 });

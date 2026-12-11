@@ -9,6 +9,7 @@
   <script src="/sync-playback.js" defer></script>
   <script src="/aligned-comparison.js" defer></script>
   <script src="/template-differences.js" defer></script>
+  <script src="/similarity-bars.js" defer></script>
   <script src="/moment-suggestions.js" defer></script>
   <script src="/app.js" defer></script>
 </head>
@@ -64,6 +65,12 @@
           <a id="aligned-link" class="evidence-link" href="#aligned-title" hidden>同步動作對照 ↓</a>
           <a id="evidence-link" class="evidence-link" href="#evidence-title" hidden>查看影片證據 ↓</a>
         </div>
+        <section id="similarity-bars" class="similarity-bars" aria-labelledby="similarity-title" hidden>
+          <h3 id="similarity-title">動作接近程度</h3>
+          <p class="similarity-note">長條越長，代表和你的動作越接近。投手依固定名單排列，長條只表示相對接近程度，不是百分比，也不代表動作好壞。</p>
+          <ul id="similarity-list" class="similarity-list"></ul>
+          <p id="similarity-unclear" class="similarity-unclear" hidden></p>
+        </section>
         <div id="comparison-table" class="table-scroll" hidden><table><caption class="visually-hidden">同側投手，依固定名單排列</caption><thead><tr><th scope="col">參考投手</th><th scope="col">比較狀態</th><th scope="col" class="numeric">工程距離</th><th scope="col" class="numeric">各球範圍</th><th scope="col" class="numeric">有效參考</th><th scope="col">動作分項</th></tr></thead><tbody id="reference-rows"></tbody></table></div>
         <p id="distance-note" class="table-note" hidden>數字越小，代表此方法量到的二維動作差異越小。投手依固定名單順序顯示。「各球範圍」是每顆參考球單獨比較的最小到最大距離；兩位投手的範圍重疊時，代表兩者的差距並不明確。</p>
         <section id="comparison-basis" class="comparison-basis" aria-labelledby="comparison-basis-title" hidden>

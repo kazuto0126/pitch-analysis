@@ -205,7 +205,7 @@ class LocalAppTests(unittest.TestCase):
         self.assertEqual(code, 200)
         self.assertIn("text/html", headers["Content-Type"])
         self.assertTrue(html)
-        for url in ("/native-motion-viewer.js", "/sync-playback.js", "/moment-suggestions.js"):
+        for url in ("/native-motion-viewer.js", "/sync-playback.js", "/moment-suggestions.js", "/similarity-bars.js"):
             with self.subTest(url=url):
                 code, headers, script = self.request("GET", url)
                 self.assertEqual(code, 200)

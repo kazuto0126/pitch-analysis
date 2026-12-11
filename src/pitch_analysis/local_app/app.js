@@ -60,7 +60,10 @@
         total: applicable && row ? safeCount(row.reference_count) : null,
         groups: applicable && row && row.per_group_median_distances && typeof row.per_group_median_distances === "object" ? row.per_group_median_distances : {},
         hasResult: applicable && row && formatDistance(row.distance) !== "—",
-        range: applicable && row ? rangeText(row.ball_distance_range) : "—"
+        range: applicable && row ? rangeText(row.ball_distance_range) : "—",
+        // Raw numbers for the closeness bars; the table keeps the formatted text above.
+        bar: applicable && row ? { distance: row.distance, low: row.ball_distance_range?.low_distance,
+          high: row.ball_distance_range?.high_distance } : null
       };
     });
   }
@@ -225,6 +228,13 @@
     byId("comparison-table").hidden = !comparisonAvailable;
     byId("distance-note").hidden = !applicable.some(row => row.hasResult);
     byId("comparison-basis").hidden = !applicable.some(row => row.hasResult);
+    const bars = global.PitchSimilarityBars;
+    if (bars) {
+      const model = comparisonAvailable
+        ? bars.buildBars(applicable.map(row => ({ name: row.name, ...(row.bar || {}) }))) : null;
+      bars.render({ panel: byId("similarity-bars"), list: byId("similarity-list"),
+        unclear: byId("similarity-unclear") }, model, tag => document.createElement(tag));
+    }
     if (!comparisonAvailable) return;
     applicable.forEach(row => {
       const tr = element("tr");
