@@ -25,6 +25,7 @@ from ..query.preparation import _snapshot
 from ..query.result_contract import matching_result_contract, read_result_contract, result_contract
 from .comparison_evidence import closest_alignment, reference_timeline, template_alignment
 from .angle_evidence import build_angle_evidence
+from .skeleton_overlay import build_skeleton_overlay
 from .template_angle_ranges import build_template_angle_ranges
 from .template_differences import build_template_differences
 
@@ -36,6 +37,8 @@ _ASSETS = {"/": ("index.html", "text/html; charset=utf-8"),
            "/template-differences.js": ("template-differences.js", "text/javascript; charset=utf-8"),
            "/similarity-bars.js": ("similarity-bars.js", "text/javascript; charset=utf-8"),
            "/moment-suggestions.js": ("moment-suggestions.js", "text/javascript; charset=utf-8"),
+           "/ghost-overlay.js": ("ghost-overlay.js", "text/javascript; charset=utf-8"),
+           "/heat-strip.js": ("heat-strip.js", "text/javascript; charset=utf-8"),
            "/sync-playback.js": ("sync-playback.js", "text/javascript; charset=utf-8"),
            "/native-motion-viewer.js": ("../review_assets/native_motion_viewer.js", "text/javascript; charset=utf-8"),
            "/style.css": ("style.css", "text/css; charset=utf-8")}
@@ -401,6 +404,7 @@ class JobManager:
                                                  fps_fraction=record["fps_fraction"])
                 evidence = build_angle_evidence(query_frames, reference_frames, pairs, record["throwing_side"])
                 evidence["source_refs"] = {"query_keypoints": query_ref, "reference_keypoints": reference_ref}
+                evidence["skeleton_overlay"] = build_skeleton_overlay(query_frames, reference_frames, pairs)
                 # Recheck before publishing, including cached raw source identity.
                 bound.path(query_ref)
                 bound.path(reference_ref)
@@ -461,6 +465,7 @@ class JobManager:
                 return (payload, path), None
             payload["angle_evidence"] = self._paired_angles(item, reader, found["record"], payload["frame_pairs"],
                                                             query_timeline)
+            _split_overlay(payload)
             differences, ranges = self._template_differences(item, reader, found, query_timeline) or (None, None)
             if ranges is not None:
                 payload["template_angle_ranges"] = ranges
@@ -528,6 +533,7 @@ class JobManager:
                 return None
             if include_angles:
                 payload["angle_evidence"] = self._paired_angles(item, reader, record, payload["frame_pairs"], query_timeline)
+                _split_overlay(payload)
             return payload, path
         except (StopIteration, KeyError, TypeError, ValueError, OSError, ArithmeticError):
             return None
@@ -896,6 +902,14 @@ class Handler(BaseHTTPRequestHandler):
             self._refuse_upload(400, str(exc), length, body)
         except OSError:
             self._refuse_upload(400, "影片傳輸或儲存失敗。", length, body)
+
+
+def _split_overlay(payload):
+    """Move the display-only ghost skeleton next to the angle evidence it was built with."""
+    evidence = payload.get("angle_evidence")
+    overlay = evidence.pop("skeleton_overlay", None) if isinstance(evidence, dict) else None
+    if overlay is not None:
+        payload["skeleton_overlay"] = overlay
 
 
 def create_server(root, release_path, *, host="127.0.0.1", port=0, runner=None,

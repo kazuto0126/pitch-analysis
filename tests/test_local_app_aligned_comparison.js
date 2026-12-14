@@ -290,3 +290,23 @@ test("degenerate model geometry is explained without replacing a missing angle b
   assert.match(elbow.reason.textContent, /點位重合，無法計算/);
   ui.viewer.connect(null);
 });
+
+test("the ghost skeleton follows the current pair and clears when evidence goes away", () => {
+  const shown = [];
+  const view = { show: (entry, bones) => shown.push([entry?.query_frame ?? null, bones]), clear: () => shown.push(["clear"]) };
+  const read = (value, pairs) => value ? { bones: [["LEFT_HIP", "RIGHT_HIP"]],
+    pairs: pairs.map(([q, r]) => ({ query_frame: q, reference_frame: r, query: {}, template: null })) } : null;
+  const ui = component(false, { ghost: { read, view } });
+  const value = { ...result(firstJob), skeleton_overlay: { any: true } };
+  ui.viewer.connect(value, firstJob);
+  ui.query.present();
+  ui.reference.present();
+  assert.deepEqual(shown.at(-1), [22, [["LEFT_HIP", "RIGHT_HIP"]]]);
+  ui.next.click();
+  assert.deepEqual(shown.at(-1)[0], 23);
+  ui.viewer.connect(result(nextJob), nextJob);
+  assert.ok(shown.some(([kind]) => kind === "clear"));
+  ui.query.present();
+  ui.reference.present();
+  assert.equal(shown.at(-1)[0], null);
+});

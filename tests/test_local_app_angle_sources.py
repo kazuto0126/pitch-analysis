@@ -88,6 +88,17 @@ class AngleSourceTests(unittest.TestCase):
             self.assertAlmostEqual(second["measurements"][0]["throwing_elbow"]["query_deg"], 90)
         self.assertEqual({path: path.read_bytes() for path in paths}, original)
 
+    def test_ghost_skeleton_is_built_from_the_same_bound_points_and_moved_to_the_payload(self):
+        payload = {"angle_evidence": self.evidence()}
+        server._split_overlay(payload)
+        self.assertNotIn("skeleton_overlay", payload["angle_evidence"])
+        overlay = payload["skeleton_overlay"]
+        self.assertEqual(overlay["schema_version"], "skeleton-overlay-v1")
+        self.assertFalse(overlay["used_in_distance"])
+        self.assertEqual([[p["query_frame"], p["reference_frame"]] for p in overlay["pairs"]], self.pairs)
+        self.assertEqual(overlay["pairs"][0]["query"]["RIGHT_ELBOW"], [20, 10])
+        server._split_overlay({"angle_evidence": None})
+
     def test_cached_angles_are_not_served_after_source_tampering(self):
         self.assertIsNotNone(self.evidence())
         self.query_path.write_text("changed", encoding="utf-8")

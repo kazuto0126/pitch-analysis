@@ -143,7 +143,7 @@
   let templateView = null, templatePitcher = null;
   // Template joint-angle ranges for pick-a-moment suggestions; null keeps the button off.
   const moment = global.PitchMomentSuggestions || null;
-  let momentRanges = null;
+  let momentRanges = null, momentPairs = null, heatView = null;
 
   function clearMomentCard() {
     const card = byId("moment-advice-card");
@@ -151,8 +151,10 @@
     card.hidden = true;
   }
 
-  function setMomentRanges(value) {
+  function setMomentRanges(value, pairs = null) {
     momentRanges = moment && templatePitcher ? moment.readAngleRanges(value) : null;
+    momentPairs = momentRanges && Array.isArray(pairs) ? pairs : null;
+    heatView?.update(momentRanges, momentPairs);
     byId("moment-advice-button").disabled = !momentRanges;
     byId("moment-advice-prompt").textContent = momentRanges || !moment ? ""
       : templatePitcher ? moment.NO_RANGES : moment.PROMPT;
@@ -308,7 +310,8 @@
       byId("result-scope-note").hidden = !result || outcome.kind === "compared";
       renderRows(rows);
       alignedComparison?.connect(outcome.kind === "compared" ? result.aligned_comparison : null, job.job_id);
-      setMomentRanges(outcome.kind === "compared" ? result.aligned_comparison?.template_angle_ranges : null);
+      setMomentRanges(outcome.kind === "compared" ? result.aligned_comparison?.template_angle_ranges : null,
+        result?.aligned_comparison?.frame_pairs);
       if (templateView) {
         const compared = outcome.kind === "compared";
         byId("template-differences").hidden = !compared;
@@ -494,6 +497,17 @@
       next: byId("sync-next"), seek: byId("sync-seek"), frame: byId("sync-frame"), status: byId("sync-status"),
       independent: byId("sync-independent"), source: byId("source-video"), overlay: byId("overlay-video")
     });
+    // Optional display-only views; the fake DOM in tests has no canvas, so both stay off there.
+    const canDraw = id => typeof byId(id).getContext === "function";
+    const ghostView = global.PitchGhostOverlay && canDraw("aligned-ghost") ? global.PitchGhostOverlay.mount({
+      canvas: byId("aligned-ghost"), video: byId("aligned-query"), toggle: byId("aligned-ghost-toggle") }) : null;
+    heatView = global.PitchHeatStrip && moment && canDraw("heat-canvas") ? global.PitchHeatStrip.mount({
+      panel: byId("heat-strip"), canvas: byId("heat-canvas"), list: byId("heat-moments"), judge: moment.judge,
+      createElement: tag => document.createElement(tag),
+      onPick: index => {
+        const pair = momentPairs?.[index];
+        if (pair && alignedComparison?.jumpTo(pair[0], pair[1])) showMomentCard();
+      } }) : null;
     alignedComparison = global.PitchAlignedComparison?.mount({
       panel: byId("aligned-comparison"), link: byId("aligned-link"), selection: byId("aligned-selection"),
       pitcher: byId("aligned-pitcher"), queryFrame: byId("aligned-query-frame"), referenceFrame: byId("aligned-reference-frame"),
@@ -501,6 +515,7 @@
       step: byId("aligned-step"), play: byId("aligned-play"), prev: byId("aligned-prev"),
       next: byId("aligned-next"), status: byId("aligned-status"), angleStatus: byId("aligned-angle-status"),
       onMove: () => clearMomentCard(),
+      ghost: ghostView ? { read: global.PitchGhostOverlay.readOverlay, view: ghostView } : null,
       angleRows: {
         throwing_elbow: { query: byId("aligned-elbow-query"), reference: byId("aligned-elbow-reference"),
           difference: byId("aligned-elbow-difference"), reason: byId("aligned-elbow-reason") },

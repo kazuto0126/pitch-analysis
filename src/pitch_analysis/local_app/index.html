@@ -11,6 +11,8 @@
   <script src="/template-differences.js" defer></script>
   <script src="/similarity-bars.js" defer></script>
   <script src="/moment-suggestions.js" defer></script>
+  <script src="/ghost-overlay.js" defer></script>
+  <script src="/heat-strip.js" defer></script>
   <script src="/app.js" defer></script>
 </head>
 <body>
@@ -101,8 +103,9 @@
         </div>
         <div class="video-grid">
           <article class="video-card">
-            <div class="video-label"><h3>上傳影片</h3><span id="aligned-query-frame"></span></div>
-            <div class="video-stage"><video id="aligned-query" muted playsinline preload="metadata" aria-label="上傳影片動作對照"></video></div>
+            <div class="video-label"><h3>上傳影片</h3><label class="ghost-toggle"><input id="aligned-ghost-toggle" type="checkbox" checked>骨架疊影</label><span id="aligned-query-frame"></span></div>
+            <div class="video-stage"><video id="aligned-query" muted playsinline preload="metadata" aria-label="上傳影片動作對照"></video><canvas id="aligned-ghost" class="ghost-canvas" aria-hidden="true"></canvas></div>
+            <p class="ghost-legend">白色：你的骨架　綠色：範本骨架（對齊到你的髖部，縮放成你的身材）</p>
           </article>
           <article class="video-card">
             <div class="video-label"><h3 id="aligned-pitcher"></h3><span id="aligned-reference-frame"></span></div>
@@ -118,6 +121,12 @@
           <div class="sync-timeline">
             <div class="sync-timeline-label"><label for="aligned-seek">動作對齊進度</label><span id="aligned-step"></span></div>
             <input id="aligned-seek" type="range" min="0" max="0" step="1" value="0" disabled>
+            <div id="heat-strip" class="heat-strip" hidden>
+              <canvas id="heat-canvas" class="heat-canvas" role="img" aria-label="差異熱度條：上排手肘、中排前腳膝蓋、下排上半身側傾，顏色越深代表和範本差越多"></canvas>
+              <p class="heat-legend">差異熱度條　上：手肘　中：前腳膝蓋　下：上半身側傾　顏色越深，和範本差越多；點一下就跳到那一組</p>
+              <p class="heat-title">差最多的時刻</p>
+              <div id="heat-moments" class="heat-moments"></div>
+            </div>
           </div>
         </div>
         <p id="aligned-status" class="sync-status" role="status"></p>

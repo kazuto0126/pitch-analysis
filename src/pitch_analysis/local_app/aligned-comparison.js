@@ -86,7 +86,7 @@
   }
 
   function mount({ panel, link, selection, pitcher, queryFrame, referenceFrame, query, reference,
-    seek, step, play, prev, next, status, angleStatus = null, angleRows = null, onMove = null }) {
+    seek, step, play, prev, next, status, angleStatus = null, angleRows = null, onMove = null, ghost = null }) {
     const videos = [query, reference];
     let dispose = null, jump = null, current = null, notified;
 
@@ -126,6 +126,7 @@
       jump = null;
       setCurrent(null);
       drawAngles(null);
+      ghost?.view.clear();
       const comparison = readComparison(value, jobId);
       panel.hidden = link.hidden = !comparison;
       if (!comparison) return;
@@ -135,6 +136,8 @@
         ? `使用者選定範本 · 參考球 ${value.pitch_id}，單球距離 ${value.clip_distance.toFixed(4)}`
         : `同側投手工程距離最小 · ${value.pitcher_distance.toFixed(4)} · 參考球 ${value.pitch_id}，單球距離 ${value.clip_distance.toFixed(4)}`;
       const { clips, pairs, angles } = comparison;
+      // Optional display-only ghost skeleton; a missing or invalid overlay just draws nothing.
+      const overlay = ghost ? ghost.read(value.skeleton_overlay, pairs) : null;
       const events = new AbortController();
       const options = { signal: events.signal };
       const last = pairs.length - 1;
@@ -163,6 +166,7 @@
         queryFrame.textContent = `原片第 ${pairs[target][0]} 格`;
         referenceFrame.textContent = `原片第 ${pairs[target][1]} 格`;
         drawAngles(angles, target, pairs);
+        ghost?.view.show(overlay?.pairs[target], overlay?.bones);
         setCurrent(pairs[target]);
         const message = failure || (!available ? "正在載入兩支影片" :
           !settled ? "正在定位配對影格" : playing ? "沿對齊影格慢放中" : "已定位這組配對影格");
