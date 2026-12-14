@@ -39,7 +39,16 @@ def _frames_by_index(frames):
     return indexed
 
 
-def _angle(frame, names):
+# The throwing arm counts as pointing toward the camera at a frame when its on-screen
+# length (shoulder-elbow plus elbow-wrist, over torso length) falls below this fraction of
+# the same clip's typical longest value (see PEAK_PERCENTILE). Fixed a priori on 12/14 (design
+# 2026-12-14-more-moment-feedback); never tuned on evaluated clips.
+FORESHORTENED_BELOW = 0.75
+PEAK_PERCENTILE = 0.9
+
+
+def _coordinates(frame, names):
+    """(list of (x, y) or None, status) for observed in-image joints, in the given order."""
     if frame is None:
         return None, "missing_coordinates"
     size = frame.get("image_size")
@@ -59,6 +68,13 @@ def _angle(frame, names):
     coordinates = [(point["x_px"], point["y_px"]) for point in selected]
     if any(not (0 <= x < size["width"] and 0 <= y < size["height"]) for x, y in coordinates):
         return None, "outside_source_image"
+    return coordinates, None
+
+
+def _angle(frame, names):
+    coordinates, status = _coordinates(frame, names)
+    if coordinates is None:
+        return None, status
     # Keep original pixel aspect ratio. There is no score/visibility gate and
     # no independent width/height normalization, interpolation or smoothing.
     angle = joint_angle(*coordinates)
@@ -78,8 +94,69 @@ def angle_roles(throwing_side):
     }
 
 
+def _torso(frame):
+    """((hip_mid, shoulder_mid), status) from both hips and both shoulders."""
+    coordinates, status = _coordinates(frame, ["LEFT_HIP", "RIGHT_HIP", "LEFT_SHOULDER", "RIGHT_SHOULDER"])
+    if coordinates is None:
+        return None, status
+    (lhx, lhy), (rhx, rhy), (lsx, lsy), (rsx, rsy) = coordinates
+    hip, shoulder = ((lhx + rhx) / 2, (lhy + rhy) / 2), ((lsx + rsx) / 2, (lsy + rsy) / 2)
+    if math.hypot(shoulder[0] - hip[0], shoulder[1] - hip[1]) < 1:
+        return None, "degenerate_geometry"
+    return (hip, shoulder), None
+
+
+def trunk_tilt(frame, throwing_side):
+    """Signed degrees between hip-mid->shoulder-mid and image vertical.
+
+    Rear-view input is required by the input contract, so the thrower's throwing side is
+    image right for RIGHT and image left for LEFT; positive means leaning toward it.
+    """
+    if throwing_side not in ("LEFT", "RIGHT"):
+        raise ValueError("Explicit LEFT or RIGHT throwing_side is required")
+    torso, status = _torso(frame)
+    if torso is None:
+        return None, status
+    (hx, hy), (sx, sy) = torso
+    tilt = math.degrees(math.atan2(sx - hx, hy - sy))
+    return (tilt if throwing_side == "RIGHT" else -tilt), "calculated_from_model_xy"
+
+
+def arm_ratio(frame, throwing_side):
+    """On-screen throwing-arm length over torso length, or None when not measurable."""
+    torso, _ = _torso(frame)
+    arm, _ = _coordinates(frame, [f"{throwing_side}_{joint}" for joint in ("SHOULDER", "ELBOW", "WRIST")])
+    if torso is None or arm is None:
+        return None
+    (hx, hy), (sx, sy) = torso
+    (ax, ay), (bx, by), (cx, cy) = arm
+    return (math.hypot(bx - ax, by - ay) + math.hypot(cx - bx, cy - by)) / math.hypot(sx - hx, sy - hy)
+
+
+def arm_toward_camera(frames, throwing_side):
+    """{frame_index: True/False/None}; True when the arm is foreshortened against the clip peak."""
+    ratios = {index: arm_ratio(frame, throwing_side) for index, frame in _frames_by_index(frames).items()}
+    known = sorted(value for value in ratios.values() if value is not None)
+    # The clip's reference length is its 90th percentile (nearest rank), not its maximum:
+    # a single misplaced wrist can double the on-screen arm length and would otherwise flag
+    # nearly every frame (found on the 12/14 demo clips).
+    peak = known[math.ceil(PEAK_PERCENTILE * len(known)) - 1] if known else None
+    return {index: None if value is None or not peak else value < FORESHORTENED_BELOW * peak
+            for index, value in ratios.items()}
+
+
+def measure(frame, role, roles, throwing_side):
+    """(degrees, status) for one display role; trunk_tilt is signed, the others are joint angles."""
+    if role == "trunk_tilt":
+        return trunk_tilt(frame, throwing_side)
+    return _angle(frame, roles[role])
+
+
+DISPLAY_ROLES = ("throwing_elbow", "lead_knee", "trunk_tilt")
+
+
 def build_angle_evidence(query_frames, reference_frames, frame_pairs, throwing_side):
-    """Compute two display-only angles at every saved original-frame pair.
+    """Compute the display-only angles (two joint angles and trunk tilt) at every saved pair.
 
     Frame storage order is irrelevant; IDs must be unique. Pair order and
     repeated pairs are retained exactly. An absent ID never borrows a frame.
@@ -100,9 +177,9 @@ def build_angle_evidence(query_frames, reference_frames, frame_pairs, throwing_s
             raise ValueError("Original-frame pairs must contain two nonnegative integer IDs")
         q_index, r_index = pair
         row = {"query_frame": q_index, "reference_frame": r_index}
-        for role, names in roles.items():
-            q_angle, q_status = _angle(query.get(q_index), names)
-            r_angle, r_status = _angle(reference.get(r_index), names)
+        for role in DISPLAY_ROLES:
+            q_angle, q_status = measure(query.get(q_index), role, roles, throwing_side)
+            r_angle, r_status = measure(reference.get(r_index), role, roles, throwing_side)
             row[role] = {"query_deg": q_angle, "reference_deg": r_angle,
                          "difference_deg": abs(q_angle - r_angle) if q_angle is not None and r_angle is not None else None,
                          "query_status": q_status, "reference_status": r_status}

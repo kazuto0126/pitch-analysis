@@ -31,7 +31,7 @@ def build(query_elbows, balls, needed=None):
 class TemplateAngleRangeTests(unittest.TestCase):
     def test_contract_fields(self):
         result = build([90], [ball("a", [80]), ball("b", [100])])
-        self.assertEqual(result["schema_version"], "template-angle-ranges-v1")
+        self.assertEqual(result["schema_version"], "template-angle-ranges-v2")
         self.assertIs(result["used_in_distance"], False)
         self.assertEqual(result["pointwise_reliability"], "unknown")
         self.assertEqual(result["minimum_balls"], MINIMUM_BALLS)

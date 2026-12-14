@@ -155,7 +155,7 @@ class TemplateSourceTests(unittest.TestCase):
     def test_template_payload_carries_angle_ranges_for_every_paired_query_frame(self):
         payload = self.template("right_a")[0][0]
         ranges = payload["template_angle_ranges"]
-        self.assertEqual(ranges["schema_version"], "template-angle-ranges-v1")
+        self.assertEqual(ranges["schema_version"], "template-angle-ranges-v2")
         self.assertIs(ranges["used_in_distance"], False)
         self.assertEqual(sorted(ranges["frames"]), sorted({str(q) for q, _ in payload["frame_pairs"]}))
         knee = ranges["frames"]["0"]["lead_knee"]

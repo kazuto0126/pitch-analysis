@@ -434,8 +434,9 @@ test("pick-a-moment suggestions follow the current pair, template and job", asyn
   const rows = [{ pitcher_id: "right_a", display_name: "Right A", throwing_side: "RIGHT", status: "compared", distance: .8 }];
   const joint = (query, low, high) => ({ query_deg: query, query_status: "calculated_from_model_xy",
     low_deg: low, high_deg: high, ball_count: 3 });
-  const ranges = { schema_version: "template-angle-ranges-v1", used_in_distance: false, pointwise_reliability: "unknown",
-    minimum_balls: 2, frames: { "124": { throwing_elbow: joint(104.8, 61.2, 67.9), lead_knee: joint(166.4, 160, 175) } } };
+  const ranges = { schema_version: "template-angle-ranges-v2", used_in_distance: false, pointwise_reliability: "unknown",
+    minimum_balls: 2, frames: { "124": { throwing_elbow: { ...joint(104.8, 61.2, 67.9), query_arm_toward_camera: false,
+      toward_camera_ball_count: 0 }, lead_knee: joint(166.4, 160, 175), trunk_tilt: joint(1, -2, 3) } } };
   const base = { job_id: "job_fixture", status: "completed", elapsed_seconds: 2, reason_codes: [],
     result: { pipeline_status: "initial_distances_prepared", throwing_side: "RIGHT", numerical_coverage_status: "compared",
       pitchers: rows, release_blockers: [], product_ranking_available: false, evidence: {},
@@ -467,7 +468,9 @@ test("pick-a-moment suggestions follow the current pair, template and job", asyn
   const text = JSON.stringify(card.children.map(function flat(node) {
     return [node.textContent, ...node.children.map(flat)]; }));
   assert.match(text, /這一刻的比較（本次第 124 格 · 範本第 58 格）/);
-  assert.match(text, /肘角僅供參考，不給練習方向/);
+  assert.match(text, /你的手肘比範本伸得更直約 37°。/);
+  assert.match(text, /軀幹側傾/);
+  assert.doesNotMatch(text, /僅供參考/);
   assert.doesNotMatch(text, /不是唯一正確的動作/);
   assert.doesNotMatch(text, /讓手肘|讓手臂/);
   assert.match(text, /在範本的正常範圍內。/);
@@ -497,8 +500,9 @@ test("changing template clears the old suggestion at once and a template without
     { pitcher_id: "right_c", display_name: "Right C", throwing_side: "RIGHT", status: "compared", distance: .1 }];
   const joint = (query, low, high) => ({ query_deg: query, query_status: "calculated_from_model_xy",
     low_deg: low, high_deg: high, ball_count: 3 });
-  const ranges = { schema_version: "template-angle-ranges-v1", used_in_distance: false, pointwise_reliability: "unknown",
-    minimum_balls: 2, frames: { "124": { throwing_elbow: joint(104.8, 61.2, 67.9), lead_knee: joint(166.4, 160, 175) } } };
+  const ranges = { schema_version: "template-angle-ranges-v2", used_in_distance: false, pointwise_reliability: "unknown",
+    minimum_balls: 2, frames: { "124": { throwing_elbow: { ...joint(104.8, 61.2, 67.9), query_arm_toward_camera: false,
+      toward_camera_ball_count: 0 }, lead_knee: joint(166.4, 160, 175), trunk_tilt: joint(1, -2, 3) } } };
   const base = { job_id: "job_fixture", status: "completed", elapsed_seconds: 2, reason_codes: [],
     result: { pipeline_status: "initial_distances_prepared", throwing_side: "RIGHT", numerical_coverage_status: "compared",
       pitchers: rows, release_blockers: [], product_ranking_available: false, evidence: {},
@@ -543,8 +547,8 @@ test("disclaimers sit in one bottom section after the evidence videos", () => {
   assert.ok(bottom > html.indexOf('id="evidence-title"'));
   assert.ok(bottom < html.indexOf("</main>"));
   const after = html.slice(bottom);
-  for (const text of ["請提供準備到收尾完整的單球", "肘／膝角度是同步影格的補充讀值", "二維模型投影角度；逐點可靠性未知",
-    "不是唯一正確的動作", "手臂常朝鏡頭方向伸", 'id="disclaimer-scope"', 'id="config-limitations"', 'id="aligned-angle-note"']) {
+  for (const text of ["請提供準備到收尾完整的單球", "肘角、膝角與軀幹側傾是同步影格的補充讀值", "二維模型投影角度；逐點可靠性未知",
+    "不是唯一正確的動作", "手臂朝向鏡頭的時刻量不到肘角", 'id="disclaimer-scope"', 'id="config-limitations"', 'id="aligned-angle-note"']) {
     assert.ok(after.includes(text), text);
     assert.equal(html.indexOf(text), html.lastIndexOf(text), text);
   }

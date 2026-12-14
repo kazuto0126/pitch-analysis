@@ -130,9 +130,10 @@
             <tbody>
               <tr><th scope="row">投球側肘角<small>肩－肘－腕</small></th><td id="aligned-elbow-query" class="numeric">—</td><td id="aligned-elbow-reference" class="numeric">—</td><td id="aligned-elbow-difference" class="numeric">—</td></tr>
               <tr><th scope="row">前導膝角<small>髖－膝－踝</small></th><td id="aligned-knee-query" class="numeric">—</td><td id="aligned-knee-reference" class="numeric">—</td><td id="aligned-knee-difference" class="numeric">—</td></tr>
+              <tr><th scope="row">軀幹側傾<small>髖部中心－肩部中心</small></th><td id="aligned-trunk-query" class="numeric">—</td><td id="aligned-trunk-reference" class="numeric">—</td><td id="aligned-trunk-difference" class="numeric">—</td></tr>
             </tbody>
           </table>
-          <p id="aligned-elbow-reason" class="angle-reason" hidden></p><p id="aligned-knee-reason" class="angle-reason" hidden></p>
+          <p id="aligned-elbow-reason" class="angle-reason" hidden></p><p id="aligned-knee-reason" class="angle-reason" hidden></p><p id="aligned-trunk-reason" class="angle-reason" hidden></p>
         </section>
         <section class="moment-advice" aria-labelledby="moment-advice-title">
           <div class="moment-advice-heading">
@@ -179,10 +180,10 @@
         <ul class="disclaimer-list">
           <li><strong>請提供準備到收尾完整的單球，系統尚未確認完整性。</strong>截短影片仍可能產生距離。比較有效性與處理速度尚未通過驗收，產品排名保持關閉；關節座標的實際準確性仍未知。數值不代表相似度百分比。</li>
           <li id="disclaimer-scope" hidden></li>
-          <li>肘／膝角度是同步影格的補充讀值。整體工程距離仍由座標計算，角度未加入權重；數值不是相似度百分比。</li>
+          <li>肘角、膝角與軀幹側傾是同步影格的補充讀值。整體工程距離仍由座標計算，角度未加入權重；數值不是相似度百分比。</li>
           <li id="aligned-angle-note">二維模型投影角度；逐點可靠性未知。角度未用於整體距離計算。</li>
-          <li>「這一刻的建議」是和你選的範本比較，不是唯一正確的動作。前導膝角超出範本各球在同一時刻的範圍10°以上才給練習方向；二維畫面角度會受鏡頭角度影響，逐點可靠性未驗證。</li>
-          <li>投球側肘角只顯示數字、不給練習方向：從後方拍攝時，手臂常朝鏡頭方向伸，二維畫面上的肘角容易失真。</li>
+          <li>「這一刻的建議」是和你選的範本比較，不是唯一正確的動作。肘角、前導膝角與軀幹側傾超出範本各球在同一時刻的範圍10°以上才給練習方向。</li>
+          <li>從後方拍攝時，手臂朝向鏡頭的時刻量不到肘角，系統會請你拖到前後幾組再看；這些時刻也不計入範本範圍。</li>
           <li>參考庫每位投手目前只有3–4顆有效球，範本範圍與工程距離都只供參考。</li>
         </ul>
         <ul id="config-limitations" class="disclaimer-list" hidden></ul>

@@ -5,10 +5,13 @@
     ? require("../review_assets/native_motion_viewer.js") : global.NativeMotionViewer;
   const finiteNonnegative = value => Number.isFinite(value) && value >= 0;
   const nonempty = value => typeof value === "string" && value.trim() !== "";
-  const angleKinds = [["throwing_elbow", "投球側肘角"], ["lead_knee", "前導膝角"]];
+  const angleKinds = [["throwing_elbow", "投球側肘角"], ["lead_knee", "前導膝角"], ["trunk_tilt", "軀幹側傾"]];
   const angleReasons = { missing_coordinates: "缺少座標", outside_source_image: "關節在畫面外",
     degenerate_geometry: "點位重合，無法計算" };
   const validAngle = value => Number.isFinite(value) && value >= 0 && value <= 180;
+  // Trunk tilt is signed toward the throwing side, so its values and differences have wider ranges.
+  const validTilt = value => Number.isFinite(value) && value >= -180 && value <= 180;
+  const validTiltDifference = value => Number.isFinite(value) && value >= 0 && value <= 360;
 
   function readAngleEvidence(value, pairs) {
     if (value?.schema_version !== "aligned-model-xy-angles-v1" ||
@@ -19,15 +22,17 @@
       if (row?.query_frame !== pairs[index][0] || row.reference_frame !== pairs[index][1]) return false;
       return angleKinds.every(([name]) => {
         const joint = row[name];
+        const tilt = name === "trunk_tilt";
+        const value = tilt ? validTilt : validAngle, gap = tilt ? validTiltDifference : validAngle;
         if (!joint || !["query", "reference"].every(side => {
           const status = joint[`${side}_status`], angle = joint[`${side}_deg`];
-          return status === "calculated_from_model_xy" ? validAngle(angle)
+          return status === "calculated_from_model_xy" ? value(angle)
             : Object.hasOwn(angleReasons, status) && angle === null;
         })) return false;
         const q = joint.query_deg, r = joint.reference_deg, difference = joint.difference_deg;
         if (q === null || r === null) return difference === null;
         // This only checks floating-point arithmetic consistency; it is not a quality gate.
-        return validAngle(difference) && Math.abs(difference - Math.abs(q - r)) <=
+        return gap(difference) && Math.abs(difference - Math.abs(q - r)) <=
           8 * Number.EPSILON * Math.max(1, Math.abs(q), Math.abs(r));
       });
     });
@@ -35,6 +40,18 @@
   }
 
   function formatAngle(value) { return validAngle(value) ? `${value.toFixed(1)}°` : "—"; }
+
+  function formatTilt(value) {
+    if (!validTilt(value)) return "—";
+    const size = Math.abs(value).toFixed(1);
+    return Number(size) === 0 ? `直立 ${size}°` : `${value > 0 ? "投球手側" : "手套側"} ${size}°`;
+  }
+
+  function formatCell(name, side, value) {
+    if (name !== "trunk_tilt") return formatAngle(value);
+    if (side !== "difference") return formatTilt(value);
+    return validTiltDifference(value) ? `${value.toFixed(1)}°` : "—";
+  }
 
   function readClip(clip, url) {
     if (clip?.url !== url || typeof clip.fps_fraction !== "string" ||
@@ -91,7 +108,7 @@
         if (!cells) return;
         const joint = angles?.[index][name];
         for (const side of ["query", "reference", "difference"]) {
-          if (cells[side]) cells[side].textContent = formatAngle(joint?.[`${side}_deg`]);
+          if (cells[side]) cells[side].textContent = formatCell(name, side, joint?.[`${side}_deg`]);
         }
         if (cells.reason) {
           const reasons = joint ? [["query", "本次"], ["reference", "參考"]]

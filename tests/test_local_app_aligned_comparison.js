@@ -44,7 +44,7 @@ function component(withAngles = false, extra = {}) {
   controls.reference = new Video();
   if (withAngles) {
     controls.angleStatus = new Control();
-    controls.angleRows = Object.fromEntries(["throwing_elbow", "lead_knee"].map(name => [name,
+    controls.angleRows = Object.fromEntries(["throwing_elbow", "lead_knee", "trunk_tilt"].map(name => [name,
       Object.fromEntries(["query", "reference", "difference", "reason"].map(key => [key, new Control()]))]));
   }
   return { ...controls, viewer: mount(controls) };
@@ -62,7 +62,8 @@ function resultWithAngles(jobId) {
     coordinate_space: "original_image_pixels_xy", pointwise_reliability: "unknown", used_in_distance: false,
     measurements: value.frame_pairs.map(([query_frame, reference_frame], index) => ({ query_frame, reference_frame,
       throwing_elbow: [joint(0, 10), joint(45.25, 40), joint(120, null, "calculated_from_model_xy", "outside_source_image")][index],
-      lead_knee: [joint(100, 105), joint(null, 90, "missing_coordinates"), joint(45, 45)][index] })) };
+      lead_knee: [joint(100, 105), joint(null, 90, "missing_coordinates"), joint(45, 45)][index],
+      trunk_tilt: [joint(9.04, -4.5), joint(-2, -2), joint(0, 3)][index] })) };
   return value;
 }
 
@@ -199,7 +200,9 @@ test("model angle evidence requires exact pair identity and compatible numeric s
     value => { value.measurements[0].throwing_elbow.query_status = "missing_coordinates"; },
     value => { value.measurements[0].throwing_elbow.difference_deg = -10; },
     value => { value.measurements[0].throwing_elbow.difference_deg = 11; },
-    value => { value.measurements[1].lead_knee.difference_deg = 0; }
+    value => { value.measurements[1].lead_knee.difference_deg = 0; },
+    value => { value.measurements[0].trunk_tilt.query_deg = -200; },
+    value => { delete value.measurements[0].trunk_tilt; }
   ];
   for (const corrupt of corruptions) {
     const value = structuredClone(valid);
@@ -215,7 +218,10 @@ test("angle values follow next, previous and seek targets, retaining zero and vi
   ui.viewer.connect(resultWithAngles(firstJob), firstJob);
   ui.query.present();
   ui.reference.present();
-  const elbow = ui.angleRows.throwing_elbow, knee = ui.angleRows.lead_knee;
+  const elbow = ui.angleRows.throwing_elbow, knee = ui.angleRows.lead_knee, trunk = ui.angleRows.trunk_tilt;
+  assert.equal(trunk.query.textContent, "投球手側 9.0°");
+  assert.equal(trunk.reference.textContent, "手套側 4.5°");
+  assert.equal(trunk.difference.textContent, "13.5°");
   assert.equal(elbow.query.textContent, "0.0°");
   assert.equal(elbow.reference.textContent, "10.0°");
   assert.equal(elbow.difference.textContent, "10.0°");

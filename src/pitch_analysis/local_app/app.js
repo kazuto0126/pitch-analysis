@@ -505,7 +505,9 @@
         throwing_elbow: { query: byId("aligned-elbow-query"), reference: byId("aligned-elbow-reference"),
           difference: byId("aligned-elbow-difference"), reason: byId("aligned-elbow-reason") },
         lead_knee: { query: byId("aligned-knee-query"), reference: byId("aligned-knee-reference"),
-          difference: byId("aligned-knee-difference"), reason: byId("aligned-knee-reason") }
+          difference: byId("aligned-knee-difference"), reason: byId("aligned-knee-reason") },
+        trunk_tilt: { query: byId("aligned-trunk-query"), reference: byId("aligned-trunk-reference"),
+          difference: byId("aligned-trunk-difference"), reason: byId("aligned-trunk-reason") }
       }
     });
     templateView = global.PitchTemplateDifferences?.mount({
